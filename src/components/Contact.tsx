@@ -77,27 +77,27 @@ export function Contact() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="scroll-mt-24 py-24"
+      className="scroll-mt-24 py-24 sm:py-28"
     >
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeading
           eyebrow="Contact"
-          title="Let's build something durable"
+          title="Let's talk"
           description={portfolio.contactBlurb}
         />
         <h2 id="contact-heading" className="sr-only">
           Contact
         </h2>
 
-        <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
+        <div className="grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
           <motion.form
             onSubmit={onSubmit}
             noValidate
-            initial={prefersReducedMotion ? false : { y: 12 }}
-            whileInView={{ y: 0 }}
+            initial={prefersReducedMotion ? false : { y: 12, opacity: 0 }}
+            whileInView={{ y: 0, opacity: 1 }}
             viewport={{ once: true }}
             transition={{ duration: prefersReducedMotion ? 0 : 0.35 }}
-            className="rounded-2xl border border-border bg-elevated p-6 sm:p-8"
+            className="space-y-5"
           >
             <div className="grid gap-5 sm:grid-cols-2">
               <Field
@@ -118,7 +118,7 @@ export function Contact() {
                 autoComplete="email"
               />
             </div>
-            <div className="mt-5">
+            <div>
               <label
                 htmlFor="message"
                 className="text-sm font-medium text-foreground"
@@ -132,13 +132,13 @@ export function Contact() {
                 onChange={(e) =>
                   setValues((v) => ({ ...v, message: e.target.value }))
                 }
-                className="mt-2 w-full resize-y rounded-xl border border-border bg-background px-3 py-2.5 text-sm text-foreground outline-none transition placeholder:text-muted focus:border-accent"
+                className="mt-2 w-full resize-y border border-border bg-elevated/60 px-3 py-2.5 text-sm text-foreground outline-none transition placeholder:text-muted focus:border-accent"
                 placeholder="Tell me about the role, product, or problem…"
                 aria-invalid={Boolean(errors.message)}
                 aria-describedby={errors.message ? "message-error" : undefined}
               />
               {errors.message ? (
-                <p id="message-error" className="mt-1.5 text-xs text-red-400">
+                <p id="message-error" className="mt-1.5 text-xs text-red-500">
                   {errors.message}
                 </p>
               ) : null}
@@ -147,7 +147,7 @@ export function Contact() {
             <button
               type="submit"
               disabled={submitting}
-              className="mt-6 inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-accent px-5 text-sm font-medium text-white transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-70"
+              className="inline-flex h-12 items-center justify-center gap-2 bg-accent px-5 text-sm font-medium text-white transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-70"
             >
               {submitting ? (
                 <>
@@ -164,22 +164,25 @@ export function Contact() {
           </motion.form>
 
           <motion.aside
-            initial={prefersReducedMotion ? false : { y: 12 }}
-            whileInView={{ y: 0 }}
+            initial={prefersReducedMotion ? false : { y: 12, opacity: 0 }}
+            whileInView={{ y: 0, opacity: 1 }}
             viewport={{ once: true }}
             transition={{
               duration: prefersReducedMotion ? 0 : 0.35,
               delay: prefersReducedMotion ? 0 : 0.05,
             }}
-            className="rounded-2xl border border-border bg-elevated p-6 sm:p-8"
           >
-            <h3 className="text-lg font-semibold text-foreground">
+            <p className="text-sm leading-relaxed text-muted">
+              {portfolio.bio[0]}
+            </p>
+            <p className="mt-4 text-sm leading-relaxed text-muted">
+              {portfolio.bio[1]}
+            </p>
+
+            <h3 className="font-display mt-10 text-lg font-semibold text-foreground">
               Direct links
             </h3>
-            <p className="mt-2 text-sm text-muted">
-              Prefer a faster path? Reach out on any of these channels.
-            </p>
-            <ul className="mt-6 space-y-3">
+            <ul className="mt-5 space-y-1">
               {portfolio.socials.map((social) => (
                 <SocialItem key={social.href} social={social} />
               ))}
@@ -219,12 +222,12 @@ function Field({
         value={value}
         autoComplete={autoComplete}
         onChange={(e) => onChange(e.target.value)}
-        className="mt-2 w-full rounded-xl border border-border bg-background px-3 py-2.5 text-sm text-foreground outline-none transition placeholder:text-muted focus:border-accent"
+        className="mt-2 w-full border border-border bg-elevated/60 px-3 py-2.5 text-sm text-foreground outline-none transition placeholder:text-muted focus:border-accent"
         aria-invalid={Boolean(error)}
         aria-describedby={error ? `${id}-error` : undefined}
       />
       {error ? (
-        <p id={`${id}-error`} className="mt-1.5 text-xs text-red-400">
+        <p id={`${id}-error`} className="mt-1.5 text-xs text-red-500">
           {error}
         </p>
       ) : null}
@@ -240,12 +243,14 @@ function SocialItem({ social }: { social: SocialLink }) {
         href={social.href}
         target={social.icon === "email" ? undefined : "_blank"}
         rel={social.icon === "email" ? undefined : "noopener noreferrer"}
-        className="flex items-center gap-3 rounded-xl border border-border bg-background/60 px-4 py-3 text-sm text-foreground transition hover:border-accent/40 hover:text-accent"
+        className="flex items-center gap-3 py-3 text-sm text-foreground transition hover:text-accent"
       >
         <Icon className="size-4 shrink-0" aria-hidden />
         <span>{social.label}</span>
         <span className="ml-auto truncate font-mono text-xs text-muted">
-          {social.icon === "email" ? portfolio.email : social.href.replace(/^https?:\/\//, "")}
+          {social.icon === "email"
+            ? portfolio.email
+            : social.href.replace(/^https?:\/\//, "")}
         </span>
       </a>
     </li>

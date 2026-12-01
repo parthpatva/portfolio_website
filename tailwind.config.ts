@@ -18,13 +18,17 @@ const config: Config = {
         accent: "var(--accent)",
       },
       fontFamily: {
-        sans: ["var(--font-geist-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
+        sans: ["var(--font-figtree)", "ui-sans-serif", "system-ui", "sans-serif"],
+        display: ["var(--font-syne)", "var(--font-figtree)", "ui-sans-serif", "system-ui", "sans-serif"],
         mono: [
           "var(--font-jetbrains-mono)",
           "ui-monospace",
           "SFMono-Regular",
           "monospace",
         ],
+      },
+      letterSpacing: {
+        tightest: "-0.04em",
       },
     },
   },

@@ -1,17 +1,25 @@
 import type { Metadata } from "next";
-import { Geist, JetBrains_Mono } from "next/font/google";
+import { Figtree, JetBrains_Mono, Syne } from "next/font/google";
 import { Providers } from "@/components/Providers";
 import { portfolio } from "@/data/portfolio";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const syne = Syne({
+  variable: "--font-syne",
   subsets: ["latin"],
+  weight: ["500", "600", "700", "800"],
+});
+
+const figtree = Figtree({
+  variable: "--font-figtree",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
 const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
   subsets: ["latin"],
+  weight: ["400", "500"],
 });
 
 export const metadata: Metadata = {
@@ -22,10 +30,10 @@ export const metadata: Metadata = {
   description: portfolio.headline,
   keywords: [
     portfolio.role,
-    "portfolio",
-    "TypeScript",
-    "Next.js",
-    "full-stack engineer",
+    "AI Engineer",
+    "Machine Learning",
+    "Data Science",
+    "FinTech",
     portfolio.name,
   ],
   authors: [{ name: portfolio.name }],
@@ -33,7 +41,7 @@ export const metadata: Metadata = {
     title: `${portfolio.name} · ${portfolio.role}`,
     description: portfolio.headline,
     type: "website",
-    locale: "en_US",
+    locale: "en_IN",
   },
   twitter: {
     card: "summary_large_image",
@@ -50,7 +58,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${jetbrainsMono.variable} dark h-full antialiased`}
+      className={`${syne.variable} ${figtree.variable} ${jetbrainsMono.variable} dark h-full antialiased`}
       suppressHydrationWarning
     >
       <head>
@@ -60,7 +68,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           }}
         />
       </head>
-      <body className="min-h-full bg-background font-sans text-foreground">
+      <body className="site-atmosphere min-h-full bg-background font-sans text-foreground">
         <Providers>{children}</Providers>
       </body>
     </html>

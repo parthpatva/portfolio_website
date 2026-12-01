@@ -54,7 +54,7 @@ export function Navbar() {
       <div
         className={`border-b transition-colors ${
           scrolled || open
-            ? "border-border/80 bg-background/75 backdrop-blur-xl"
+            ? "border-border/70 bg-background/70 backdrop-blur-xl"
             : "border-transparent bg-transparent"
         }`}
       >
@@ -68,7 +68,7 @@ export function Navbar() {
               e.preventDefault();
               handleNav("#hero");
             }}
-            className="font-semibold tracking-tight text-foreground transition hover:text-accent"
+            className="font-display text-sm font-semibold tracking-tight text-foreground transition hover:text-accent"
           >
             {portfolio.name}
           </a>
@@ -85,7 +85,7 @@ export function Navbar() {
                       e.preventDefault();
                       handleNav(link.href);
                     }}
-                    className={`relative rounded-lg px-3 py-2 text-sm transition ${
+                    className={`relative px-3 py-2 text-sm transition ${
                       isActive
                         ? "text-foreground"
                         : "text-muted hover:text-foreground"
@@ -95,7 +95,7 @@ export function Navbar() {
                     {link.label}
                     {isActive ? (
                       <motion.span
-                        layoutId={prefersReducedMotion ? undefined : "nav-pill"}
+                        layoutId={prefersReducedMotion ? undefined : "nav-line"}
                         className="absolute inset-x-2 -bottom-0.5 h-px bg-accent"
                       />
                     ) : null}
@@ -109,7 +109,7 @@ export function Navbar() {
             <button
               type="button"
               onClick={toggleTheme}
-              className="inline-flex size-10 items-center justify-center rounded-xl border border-border bg-elevated/60 text-foreground transition hover:border-accent/40 hover:text-accent"
+              className="inline-flex size-10 items-center justify-center border border-border/80 bg-elevated/50 text-foreground transition hover:border-accent/40 hover:text-accent"
               aria-label={
                 theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
               }
@@ -123,7 +123,7 @@ export function Navbar() {
 
             <button
               type="button"
-              className="inline-flex size-10 items-center justify-center rounded-xl border border-border bg-elevated/60 text-foreground md:hidden"
+              className="inline-flex size-10 items-center justify-center border border-border/80 bg-elevated/50 text-foreground md:hidden"
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
               aria-controls="mobile-nav"
@@ -157,10 +157,10 @@ export function Navbar() {
                         e.preventDefault();
                         handleNav(link.href);
                       }}
-                      className={`block rounded-xl px-3 py-3 text-base ${
+                      className={`block px-3 py-3 text-base ${
                         isActive
-                          ? "bg-elevated text-foreground"
-                          : "text-muted hover:bg-elevated/70 hover:text-foreground"
+                          ? "text-foreground"
+                          : "text-muted hover:text-foreground"
                       }`}
                       aria-current={isActive ? "true" : undefined}
                     >

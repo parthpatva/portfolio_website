@@ -19,16 +19,16 @@ export function Footer({ year }: { year: number }) {
       <div className="mx-auto flex max-w-6xl flex-col gap-4 px-6 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p className="text-sm text-muted">
-            © {year} {portfolio.name}. All rights reserved.
+            © {year} {portfolio.name}
           </p>
           <p className="mt-1 font-mono text-xs text-muted/80">
-            Built with Next.js, Tailwind CSS, and Framer Motion.
+            AI · FinTech · Analytics
           </p>
         </div>
         <button
           type="button"
           onClick={backToTop}
-          className="inline-flex h-10 items-center justify-center gap-2 self-start rounded-xl border border-border bg-elevated px-4 text-sm text-muted transition hover:text-foreground sm:self-auto"
+          className="inline-flex h-10 items-center justify-center gap-2 self-start border border-border bg-elevated/60 px-4 text-sm text-muted transition hover:text-foreground sm:self-auto"
           aria-label="Back to top"
         >
           Back to top

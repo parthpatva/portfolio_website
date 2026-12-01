@@ -1,71 +1,121 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { useRef } from "react";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "framer-motion";
 import { portfolio } from "@/data/portfolio";
 import { SectionHeading } from "@/components/SectionHeading";
 
 export function Experience() {
   const prefersReducedMotion = useReducedMotion();
+  const listRef = useRef<HTMLOListElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: listRef,
+    offset: ["start end", "end start"],
+  });
+  const accentY = useTransform(
+    scrollYProgress,
+    [0, 1],
+    prefersReducedMotion ? ["0%", "0%"] : ["0%", "70%"],
+  );
 
   return (
     <section
       id="experience"
       aria-labelledby="experience-heading"
-      className="scroll-mt-24 py-24"
+      className="scroll-mt-24 py-24 sm:py-28"
     >
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeading
-          eyebrow="Career"
-          title="Experience with measurable impact"
-          description="Roles where shipping reliability, product outcomes, and team leverage mattered."
+          eyebrow="Path"
+          title="Experience"
+          description="Professional roles across FinTech engineering, founding, and analytics — plus a short note on education."
         />
         <h2 id="experience-heading" className="sr-only">
           Experience
         </h2>
 
-        <ol className="relative space-y-0 border-l border-border pl-6 sm:pl-8">
-          {portfolio.experience.map((role, index) => (
-            <motion.li
-              key={role.id}
-              initial={prefersReducedMotion ? false : { x: -10 }}
-              whileInView={{ x: 0 }}
-              viewport={{ once: true, margin: "-40px" }}
-              transition={{
-                duration: prefersReducedMotion ? 0 : 0.35,
-                delay: prefersReducedMotion ? 0 : index * 0.05,
-              }}
-              className="relative pb-12 last:pb-0"
-            >
-              <span
-                aria-hidden
-                className="absolute top-1.5 -left-[1.9rem] size-3 rounded-full border-2 border-accent bg-background sm:-left-[2.4rem]"
-              />
-              <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
-                <div>
-                  <h3 className="text-xl font-semibold text-foreground">
-                    {role.role}
-                  </h3>
-                  <p className="mt-1 text-sm text-muted">
-                    {role.company} · {role.location}
+        <div className="relative">
+          <div
+            aria-hidden
+            className="absolute top-2 bottom-2 left-[5px] w-px bg-border sm:left-[7px]"
+          />
+          <motion.div
+            aria-hidden
+            style={{ top: accentY }}
+            className="absolute left-[2px] size-2 rounded-full bg-accent sm:left-[4px]"
+          />
+
+          <ol ref={listRef} className="relative space-y-0 pl-8 sm:pl-10">
+            {portfolio.experience.map((role, index) => (
+              <motion.li
+                key={role.id}
+                initial={prefersReducedMotion ? false : { x: -12, opacity: 0 }}
+                whileInView={{ x: 0, opacity: 1 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{
+                  duration: prefersReducedMotion ? 0 : 0.4,
+                  delay: prefersReducedMotion ? 0 : index * 0.04,
+                }}
+                className="relative pb-12 last:pb-0"
+              >
+                <span
+                  aria-hidden
+                  className="absolute top-2 -left-[1.85rem] size-2.5 rounded-full border border-accent bg-background sm:-left-[2.1rem]"
+                />
+                <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
+                  <div>
+                    <h3 className="font-display text-xl font-semibold text-foreground">
+                      {role.role}
+                    </h3>
+                    <p className="mt-1 text-sm text-muted">
+                      {role.company} · {role.location}
+                    </p>
+                  </div>
+                  <p className="font-mono text-xs tracking-wide text-muted">
+                    {role.startDate} — {role.endDate}
                   </p>
                 </div>
+                <ul className="mt-4 max-w-2xl space-y-2">
+                  {role.bullets.map((bullet) => (
+                    <li
+                      key={bullet}
+                      className="text-sm leading-relaxed text-muted"
+                    >
+                      {bullet}
+                    </li>
+                  ))}
+                </ul>
+              </motion.li>
+            ))}
+          </ol>
+        </div>
+
+        <div className="mt-16 border-t border-border pt-12">
+          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent">
+            Education
+          </p>
+          <ul className="mt-6 space-y-5">
+            {portfolio.education.map((item) => (
+              <li
+                key={item.id}
+                className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between"
+              >
+                <div>
+                  <p className="font-medium text-foreground">{item.school}</p>
+                  <p className="mt-0.5 text-sm text-muted">{item.credential}</p>
+                </div>
                 <p className="font-mono text-xs tracking-wide text-muted">
-                  {role.startDate} — {role.endDate}
+                  {item.period}
                 </p>
-              </div>
-              <ul className="mt-4 space-y-2">
-                {role.bullets.map((bullet) => (
-                  <li
-                    key={bullet}
-                    className="relative pl-4 text-sm leading-relaxed text-muted before:absolute before:top-2 before:left-0 before:size-1 before:rounded-full before:bg-accent"
-                  >
-                    {bullet}
-                  </li>
-                ))}
-              </ul>
-            </motion.li>
-          ))}
-        </ol>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );
