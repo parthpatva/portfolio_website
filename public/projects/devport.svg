@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="480" viewBox="0 0 800 480" fill="none">
-  <rect width="800" height="480" fill="#022c22"/>
+  <rect width="800" height="480" fill="#0f172a"/>
   <rect x="48" y="48" width="704" height="384" rx="16" fill="#141416" stroke="#27272A"/>
   <rect x="96" y="96" width="608" height="288" rx="12" fill="#0A0A0B" stroke="#27272A"/>
   <text x="120" y="150" fill="#3B82F6" font-family="monospace" font-size="20">$ devport up</text>

@@ -133,7 +133,7 @@ export function Contact() {
                   setValues((v) => ({ ...v, message: e.target.value }))
                 }
                 className="mt-2 w-full resize-y border border-border bg-elevated/60 px-3 py-2.5 text-sm text-foreground outline-none transition placeholder:text-muted focus:border-accent"
-                placeholder="Tell me about the role, product, or problem…"
+                placeholder="Tell me about a product, collaboration, or problem…"
                 aria-invalid={Boolean(errors.message)}
                 aria-describedby={errors.message ? "message-error" : undefined}
               />

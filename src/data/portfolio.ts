@@ -59,7 +59,7 @@ export interface PortfolioData {
   location: string;
   email: string;
   resumeUrl: string;
-  availability: string;
+  focusLine: string;
   headline: string;
   bio: [string, string];
   navLinks: NavLink[];
@@ -79,7 +79,7 @@ export const portfolio: PortfolioData = {
   location: "Mumbai Metropolitan Region",
   email: "parthpatva29@gmail.com",
   resumeUrl: "/resume.pdf",
-  availability: "Open to AI/ML, Data Science & Analytics roles",
+  focusLine: "AI systems · Machine Learning · FinTech",
   headline: "Building AI for FinTech — turning complex data into intelligent systems.",
   bio: [
     "I'm a B.Tech graduate in Artificial Intelligence and Machine Learning from Dwarkadas J. Sanghvi College of Engineering, with hands-on experience in data analytics, predictive modeling, and AI-driven automation.",
@@ -335,5 +335,5 @@ export const portfolio: PortfolioData = {
     "Google AI/ML Virtual Internship",
   ],
   contactBlurb:
-    "I'm currently seeking opportunities in AI/ML, Data Science, or Analytics. Prefer email for introductions — happy to talk about roles, collaborations, or product ideas.",
+    "Prefer email for a quick hello — happy to talk about collaborations, product ideas, or interesting AI problems.",
 };

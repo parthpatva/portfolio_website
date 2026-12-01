@@ -3,27 +3,27 @@
 @tailwind utilities;
 
 :root {
-  --background: #f3f6f7;
+  --background: #f4f7fb;
   --elevated: #ffffff;
-  --border: #d5dee2;
-  --foreground: #0c1214;
-  --muted: #5a6a72;
-  --accent: #0b7a75;
-  --accent-soft: rgba(11, 122, 117, 0.12);
-  --glow: rgba(11, 122, 117, 0.18);
-  --grain: rgba(12, 18, 20, 0.035);
+  --border: #d5dde8;
+  --foreground: #0c1219;
+  --muted: #5a6678;
+  --accent: #3b82f6;
+  --accent-soft: rgba(59, 130, 246, 0.12);
+  --glow: rgba(59, 130, 246, 0.18);
+  --grain: rgba(12, 18, 25, 0.035);
 }
 
 .dark {
-  --background: #080d0f;
-  --elevated: #10171a;
-  --border: #243036;
-  --foreground: #eef4f5;
-  --muted: #91a3ab;
-  --accent: #2bb8b0;
-  --accent-soft: rgba(43, 184, 176, 0.14);
-  --glow: rgba(43, 184, 176, 0.16);
-  --grain: rgba(238, 244, 245, 0.03);
+  --background: #080b12;
+  --elevated: #10151e;
+  --border: #243044;
+  --foreground: #eef2f8;
+  --muted: #91a0b5;
+  --accent: #60a5fa;
+  --accent-soft: rgba(96, 165, 250, 0.14);
+  --glow: rgba(59, 130, 246, 0.16);
+  --grain: rgba(238, 242, 248, 0.03);
 }
 
 html {
@@ -72,7 +72,7 @@ body {
     radial-gradient(ellipse 80% 55% at 12% -10%, var(--glow), transparent 55%),
     radial-gradient(ellipse 60% 45% at 90% 8%, var(--accent-soft), transparent 50%),
     radial-gradient(ellipse 70% 50% at 50% 100%, var(--glow), transparent 55%),
-    linear-gradient(180deg, var(--background) 0%, color-mix(in oklab, var(--background) 88%, #c5d5d8) 100%);
+    linear-gradient(180deg, var(--background) 0%, color-mix(in oklab, var(--background) 88%, #c5d0e0) 100%);
 }
 
 .site-atmosphere::after {

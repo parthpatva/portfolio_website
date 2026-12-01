@@ -94,7 +94,7 @@ export function Hero() {
           className="max-w-3xl"
         >
           <p className="font-mono text-[11px] tracking-[0.18em] text-muted uppercase">
-            {portfolio.availability}
+            {portfolio.focusLine}
           </p>
 
           <p className="mt-8 font-mono text-sm tracking-wide text-accent">
