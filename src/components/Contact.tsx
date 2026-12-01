@@ -68,11 +68,44 @@ export function Contact() {
     if (Object.keys(nextErrors).length > 0) return;
 
     setSubmitting(true);
-    await new Promise((resolve) => setTimeout(resolve, 900));
-    setSubmitting(false);
-    setSubmitted(true);
-    setValues({ name: "", email: "", message: "" });
-    toast("Message sent — I'll get back to you soon");
+    try {
+      const form = e.currentTarget as HTMLFormElement;
+      const honeypot = (
+        form.elements.namedItem("company") as HTMLInputElement | null
+      )?.value;
+
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: values.name,
+          email: values.email,
+          message: values.message,
+          company: honeypot ?? "",
+        }),
+      });
+
+      const data = (await res.json().catch(() => null)) as {
+        ok?: boolean;
+        error?: string;
+      } | null;
+
+      if (!res.ok || !data?.ok) {
+        throw new Error(data?.error || "Could not send message");
+      }
+
+      setSubmitted(true);
+      setValues({ name: "", email: "", message: "" });
+      toast(`Message sent to ${portfolio.email}`);
+    } catch (err) {
+      toast(
+        err instanceof Error
+          ? err.message
+          : "Could not send — try emailing me directly",
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -105,6 +138,14 @@ export function Contact() {
             transition={appleTween(0.8)}
             className="space-y-5 rounded-[2rem] border border-border bg-elevated/40 p-6 sm:p-8"
           >
+            <input
+              type="text"
+              name="company"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden
+              className="pointer-events-none absolute -left-[9999px] h-0 w-0 opacity-0"
+            />
             <div className="grid gap-5 sm:grid-cols-2">
               <Field
                 id="name"
