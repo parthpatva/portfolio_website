@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 
 export function ProjectVisual({
   projectId,
@@ -108,81 +109,276 @@ function TradeFinanceScene({
   reduced: boolean;
   compact: boolean;
 }) {
-  const steps = ["LC", "Lodge", "Examine", "Retire", "SWIFT"];
+  const steps = [
+    { label: "Import LC", meta: "Issuance", short: "LC" },
+    { label: "Lodgement", meta: "Docs in", short: "Lodge" },
+    { label: "Examination", meta: "Checks", short: "Examine" },
+    { label: "Retirement", meta: "Settlement", short: "Retire" },
+    { label: "SWIFT", meta: "Dispatch", short: "SWIFT" },
+  ];
+  const [active, setActive] = useState(reduced ? 2 : 0);
+
+  useEffect(() => {
+    if (reduced) return;
+    const id = window.setInterval(() => {
+      setActive((prev) => (prev + 1) % steps.length);
+    }, 1800);
+    return () => window.clearInterval(id);
+  }, [reduced, steps.length]);
+
+  const current = steps[active] ?? steps[0];
+  const progress = (active + 1) / steps.length;
+
+  if (compact) {
+    return (
+      <TradeFinanceSheet
+        steps={steps}
+        active={active}
+        current={current}
+        progress={progress}
+        reduced={reduced}
+      />
+    );
+  }
 
   return (
     <>
       <Backdrop from="#1d4ed855" to="#38bdf822" />
-      <div className="absolute inset-0 opacity-25 [background-image:linear-gradient(to_right,rgba(255,255,255,.07)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,.07)_1px,transparent_1px)] [background-size:36px_36px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_78%)]" />
-
-      <div
-        className={`absolute inset-x-0 flex flex-col items-center justify-center px-6 ${
-          compact ? "top-[12%] bottom-[12%]" : "top-[10%] bottom-[22%]"
-        }`}
-      >
-        <p className="mb-5 text-[11px] font-medium tracking-[0.18em] text-sky-200/70 uppercase">
-          Instrument lifecycle
-        </p>
-
-        <div className="flex w-full max-w-md items-center justify-between gap-1">
-          {steps.map((step, i) => (
-            <div key={step} className="flex flex-1 items-center">
-              <div className="flex w-full flex-col items-center gap-2">
-                <motion.span
-                  className="flex size-9 items-center justify-center rounded-full border border-sky-300/35 bg-sky-400/10 text-[11px] font-semibold text-sky-100"
-                  animate={
-                    reduced
-                      ? undefined
-                      : {
-                          borderColor: [
-                            "rgba(125,211,252,0.25)",
-                            "rgba(125,211,252,0.9)",
-                            "rgba(125,211,252,0.25)",
-                          ],
-                          backgroundColor: [
-                            "rgba(56,189,248,0.08)",
-                            "rgba(56,189,248,0.22)",
-                            "rgba(56,189,248,0.08)",
-                          ],
-                        }
-                  }
-                  transition={{
-                    duration: 2.8,
-                    delay: i * 0.45,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                  }}
+      <div className="absolute inset-0 opacity-[0.16] [background-image:linear-gradient(to_right,rgba(255,255,255,.07)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,.07)_1px,transparent_1px)] [background-size:28px_28px]" />
+      <div className="absolute inset-0 flex flex-col justify-center gap-5 px-5 py-6">
+        <div className="flex items-center justify-between gap-3">
+          <p className="text-[11px] font-medium tracking-[0.18em] text-sky-200/75 uppercase">
+            Instrument lifecycle
+          </p>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300/25 bg-emerald-400/10 px-2.5 py-1 text-[10px] font-medium text-emerald-200/90">
+            <span className="size-1.5 rounded-full bg-emerald-300" />
+            Live
+          </span>
+        </div>
+        <div className="relative h-1.5 overflow-hidden rounded-full bg-white/10">
+          <motion.div
+            className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-sky-400 to-blue-500"
+            animate={{ width: `${progress * 100}%` }}
+            transition={{ type: "spring", stiffness: 140, damping: 26 }}
+          />
+        </div>
+        <div className="grid grid-cols-5 gap-2">
+          {steps.map((step, i) => {
+            const state: StepState =
+              i < active ? "done" : i === active ? "active" : "idle";
+            return (
+              <motion.div
+                key={step.label}
+                className={`rounded-2xl border px-2 py-3 text-center ${
+                  state === "active"
+                    ? "border-sky-300/40 bg-sky-400/12"
+                    : "border-white/10 bg-white/[0.04]"
+                }`}
+                animate={{ opacity: state === "idle" ? 0.45 : 1 }}
+                transition={{ duration: 0.35 }}
+              >
+                <span
+                  className={`mx-auto flex size-7 items-center justify-center rounded-full text-[11px] font-semibold ${
+                    state === "done"
+                      ? "bg-sky-400 text-slate-950"
+                      : state === "active"
+                        ? "border border-sky-300/60 bg-sky-400/20 text-sky-50"
+                        : "border border-white/15 text-white/55"
+                  }`}
                 >
-                  {i + 1}
-                </motion.span>
-                <span className="text-[10px] font-medium text-white/70">
-                  {step}
+                  {state === "done" ? "✓" : i + 1}
                 </span>
-              </div>
-              {i < steps.length - 1 ? (
-                <motion.span
-                  className="mb-5 h-px flex-1 bg-gradient-to-r from-sky-300/40 to-sky-300/10"
-                  animate={
-                    reduced ? undefined : { opacity: [0.25, 0.85, 0.25] }
-                  }
-                  transition={{
-                    duration: 2.8,
-                    delay: i * 0.45,
-                    repeat: Infinity,
-                  }}
-                />
-              ) : null}
+                <p className="mt-2 text-[11px] font-semibold text-white">
+                  {step.short}
+                </p>
+                <p className="text-[9px] text-white/40">{step.meta}</p>
+              </motion.div>
+            );
+          })}
+        </div>
+        <div className="grid grid-cols-3 gap-2">
+          {[
+            { label: "Rule engine", value: "12 checks" },
+            { label: "SWIFT queue", value: "MT700" },
+            { label: "Audit", value: "Immutable" },
+          ].map((item) => (
+            <div
+              key={item.label}
+              className="rounded-xl border border-white/10 bg-black/25 px-3 py-2.5"
+            >
+              <p className="text-[10px] tracking-wide text-white/45 uppercase">
+                {item.label}
+              </p>
+              <p className="text-xs font-medium text-white/85">{item.value}</p>
             </div>
           ))}
         </div>
+      </div>
+    </>
+  );
+}
 
-        <motion.div
-          className="mt-6 rounded-full border border-white/10 bg-white/[0.04] px-4 py-1.5 text-[11px] text-white/60"
-          animate={reduced ? undefined : { opacity: [0.55, 1, 0.55] }}
-          transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
-        >
-          Maker–checker · Rule engine · Correspondence
-        </motion.div>
+type StepState = "done" | "active" | "idle";
+
+function TradeFinanceSheet({
+  steps,
+  active,
+  current,
+  progress,
+  reduced,
+}: {
+  steps: { label: string; meta: string; short: string }[];
+  active: number;
+  current: { label: string; meta: string; short: string };
+  progress: number;
+  reduced: boolean;
+}) {
+  return (
+    <>
+      <div className="absolute inset-0 bg-[#05080f]" />
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(ellipse 120% 70% at 0% 0%, rgba(56,189,248,0.28), transparent 52%), radial-gradient(ellipse 80% 55% at 100% 100%, rgba(37,99,235,0.22), transparent 48%)",
+        }}
+      />
+      <div className="absolute inset-0 opacity-[0.12] [background-image:linear-gradient(to_right,rgba(255,255,255,.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,.08)_1px,transparent_1px)] [background-size:40px_40px]" />
+
+      <div className="absolute inset-0 flex flex-col p-5 pr-12 sm:p-6 sm:pr-14 md:p-8 md:pr-14">
+        <div className="flex shrink-0 items-center justify-between gap-3">
+          <p className="text-[11px] font-medium tracking-[0.2em] text-white/40 uppercase">
+            Instrument lifecycle
+          </p>
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-emerald-200/90">
+            <motion.span
+              className="size-1.5 rounded-full bg-emerald-300"
+              animate={reduced ? undefined : { opacity: [1, 0.3, 1] }}
+              transition={{ duration: 1.8, repeat: Infinity }}
+            />
+            Live path
+          </span>
+        </div>
+
+        <div className="mt-8 flex min-h-0 flex-1 flex-col md:mt-10">
+          <div className="shrink-0">
+            <p className="text-[12px] tracking-[0.14em] text-sky-200/55 uppercase">
+              Current stage
+            </p>
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={current.label}
+                initial={reduced ? false : { opacity: 0, y: 12, filter: "blur(4px)" }}
+                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                exit={
+                  reduced
+                    ? undefined
+                    : { opacity: 0, y: -10, filter: "blur(4px)" }
+                }
+                transition={{ duration: 0.45, ease: [0.32, 0.72, 0, 1] }}
+                className="mt-3"
+              >
+                <p className="font-display text-[clamp(2.1rem,4.6vw,3.4rem)] leading-[1.05] font-semibold tracking-tight text-white">
+                  {current.label}
+                </p>
+                <p className="mt-3 max-w-[16rem] text-[15px] leading-relaxed text-white/50">
+                  {current.meta} · maker–checker gated before advance
+                </p>
+              </motion.div>
+            </AnimatePresence>
+
+            <div className="mt-8">
+              <div className="mb-2 flex items-center justify-between text-[12px] text-white/40">
+                <span>
+                  Step{" "}
+                  <span className="font-semibold text-white/75">
+                    {String(active + 1).padStart(2, "0")}
+                  </span>{" "}
+                  of {String(steps.length).padStart(2, "0")}
+                </span>
+                <span className="font-medium text-white/55">
+                  {Math.round(progress * 100)}%
+                </span>
+              </div>
+              <div className="h-1 overflow-hidden rounded-full bg-white/10">
+                <motion.div
+                  className="h-full rounded-full bg-gradient-to-r from-sky-300 to-blue-500"
+                  animate={{ width: `${progress * 100}%` }}
+                  transition={{ type: "spring", stiffness: 120, damping: 28 }}
+                />
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-auto pt-10">
+            <div className="relative px-1">
+              <div className="absolute top-[18px] right-[8%] left-[8%] h-px bg-white/10" />
+              <motion.div
+                className="absolute top-[18px] left-[8%] h-px origin-left bg-gradient-to-r from-sky-300 to-blue-500"
+                animate={{
+                  width: `${(active / Math.max(steps.length - 1, 1)) * 84}%`,
+                }}
+                transition={{ type: "spring", stiffness: 110, damping: 26 }}
+              />
+              <div className="relative z-[1] grid grid-cols-5">
+                {steps.map((step, i) => {
+                  const state: StepState =
+                    i < active ? "done" : i === active ? "active" : "idle";
+                  return (
+                    <div
+                      key={step.short}
+                      className="flex flex-col items-center"
+                    >
+                      <motion.span
+                        className={`flex size-9 items-center justify-center rounded-full text-[12px] font-semibold ${
+                          state === "done"
+                            ? "bg-sky-400 text-slate-950"
+                            : state === "active"
+                              ? "bg-white text-slate-950"
+                              : "border border-white/15 bg-[#070b14] text-white/40"
+                        }`}
+                        animate={
+                          state === "active" && !reduced
+                            ? {
+                                boxShadow: [
+                                  "0 0 0 0 rgba(56,189,248,0.0)",
+                                  "0 0 0 8px rgba(56,189,248,0.18)",
+                                  "0 0 0 0 rgba(56,189,248,0.0)",
+                                ],
+                              }
+                            : { boxShadow: "0 0 0 0 rgba(56,189,248,0)" }
+                        }
+                        transition={{
+                          duration: 2,
+                          repeat: state === "active" && !reduced ? Infinity : 0,
+                        }}
+                      >
+                        {state === "done" ? "✓" : i + 1}
+                      </motion.span>
+                      <p
+                        className={`mt-3 text-[11px] font-medium ${
+                          state === "active" ? "text-white" : "text-white/35"
+                        }`}
+                      >
+                        {step.short}
+                      </p>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="mt-8 hidden border-t border-white/10 pt-5 md:block">
+              <div className="flex flex-wrap gap-x-5 gap-y-2 text-[12px] text-white/45">
+                <span>Maker–checker</span>
+                <span className="text-white/20">·</span>
+                <span>Rule engine</span>
+                <span className="text-white/20">·</span>
+                <span>SWIFT / correspondence</span>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </>
   );
