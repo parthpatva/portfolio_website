@@ -72,6 +72,16 @@ export function CaseStudyDrawer({
             }
             className="relative z-10 grid h-[94svh] w-full max-w-7xl overflow-hidden rounded-t-[1.5rem] border border-border bg-elevated shadow-[0_30px_100px_rgba(0,0,0,0.45)] sm:h-[min(90svh,900px)] sm:rounded-[1.5rem] md:grid-cols-12"
           >
+            <button
+              ref={closeRef}
+              type="button"
+              onClick={onClose}
+              className="absolute right-3 top-3 z-30 inline-flex size-10 items-center justify-center rounded-full border border-border bg-elevated/90 text-foreground shadow-sm backdrop-blur-md hover:bg-background sm:right-4 sm:top-4"
+              aria-label="Close project details"
+            >
+              <X className="size-4" />
+            </button>
+
             <div className="relative h-56 overflow-hidden border-b border-border sm:h-64 md:col-span-5 md:h-auto md:min-h-0 md:border-b-0 md:border-r lg:col-span-5">
               <ProjectVisual
                 projectId={project.id}
@@ -79,21 +89,12 @@ export function CaseStudyDrawer({
                 variant="sheet"
                 className="h-full w-full"
               />
-              <button
-                ref={closeRef}
-                type="button"
-                onClick={onClose}
-                className="absolute right-3 top-3 z-20 inline-flex size-10 items-center justify-center rounded-full bg-white/20 text-white ring-1 ring-white/30 backdrop-blur-md hover:bg-white/30 md:right-4 md:top-4"
-                aria-label="Close project details"
-              >
-                <X className="size-4" />
-              </button>
               <div className="absolute inset-x-0 top-2 flex justify-center md:hidden">
                 <span className="h-1 w-10 rounded-full bg-white/35" />
               </div>
             </div>
 
-            <div className="sheet-scroll min-h-0 overflow-y-auto px-6 py-7 sm:px-8 sm:py-9 md:col-span-7 md:px-9 md:py-10 lg:px-12 lg:py-12">
+            <div className="sheet-scroll min-h-0 overflow-y-auto px-6 py-7 pr-14 sm:px-8 sm:py-9 sm:pr-16 md:col-span-7 md:px-9 md:py-10 md:pr-16 lg:px-12 lg:py-12 lg:pr-16">
               <p className="text-sm font-medium text-accent">
                 {project.category}
               </p>
