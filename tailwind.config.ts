@@ -18,8 +18,19 @@ const config: Config = {
         accent: "var(--accent)",
       },
       fontFamily: {
-        sans: ["var(--font-figtree)", "ui-sans-serif", "system-ui", "sans-serif"],
-        display: ["var(--font-syne)", "var(--font-figtree)", "ui-sans-serif", "system-ui", "sans-serif"],
+        sans: [
+          "var(--font-manrope)",
+          "ui-sans-serif",
+          "system-ui",
+          "sans-serif",
+        ],
+        display: [
+          "var(--font-sora)",
+          "var(--font-manrope)",
+          "ui-sans-serif",
+          "system-ui",
+          "sans-serif",
+        ],
         mono: [
           "var(--font-jetbrains-mono)",
           "ui-monospace",
@@ -28,7 +39,14 @@ const config: Config = {
         ],
       },
       letterSpacing: {
-        tightest: "-0.04em",
+        tightest: "-0.05em",
+      },
+      borderRadius: {
+        apple: "1.75rem",
+        "apple-sm": "1.125rem",
+      },
+      transitionTimingFunction: {
+        apple: "cubic-bezier(0.32, 0.72, 0, 1)",
       },
     },
   },

@@ -6,6 +6,8 @@ import { Loader2, Mail, Send } from "lucide-react";
 import { portfolio, type SocialLink } from "@/data/portfolio";
 import { SectionHeading } from "@/components/SectionHeading";
 import { useToast } from "@/components/Toast";
+import { MagneticButton } from "@/components/MagneticButton";
+import { appleTween } from "@/lib/motion";
 import {
   GitHubIcon,
   LinkedInIcon,
@@ -77,30 +79,31 @@ export function Contact() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="site-section border-t border-border"
+      className="site-section relative overflow-hidden border-t border-border"
     >
-      <div className="site-shell">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute bottom-[-20%] left-[-10%] h-[26rem] w-[26rem] rounded-full bg-accent/10 blur-[110px]"
+      />
+      <div className="site-shell relative">
         <SectionHeading
           eyebrow="Contact"
-          title="Let's talk"
+          title="Say hello."
           description={portfolio.contactBlurb}
         />
         <h2 id="contact-heading" className="sr-only">
           Contact
         </h2>
 
-        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
+        <div className="grid gap-10 lg:grid-cols-2 lg:gap-12">
           <motion.form
             onSubmit={onSubmit}
             noValidate
-            initial={prefersReducedMotion ? false : { y: 14, opacity: 0 }}
+            initial={prefersReducedMotion ? false : { y: 24, opacity: 0 }}
             whileInView={{ y: 0, opacity: 1 }}
             viewport={{ once: true }}
-            transition={{
-              duration: prefersReducedMotion ? 0 : 0.45,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-            className="space-y-5"
+            transition={appleTween(0.8)}
+            className="space-y-5 rounded-[2rem] border border-border bg-elevated/40 p-6 sm:p-8"
           >
             <div className="grid gap-5 sm:grid-cols-2">
               <Field
@@ -135,7 +138,7 @@ export function Contact() {
                 onChange={(e) =>
                   setValues((v) => ({ ...v, message: e.target.value }))
                 }
-                className="mt-2 w-full resize-y border border-border bg-elevated/60 px-3 py-2.5 text-sm text-foreground outline-none placeholder:text-muted focus:border-accent"
+                className="mt-2 w-full resize-y rounded-apple-sm border border-border bg-background/50 px-4 py-3 text-sm text-foreground outline-none placeholder:text-muted focus:border-accent"
                 placeholder="Tell me about a product, collaboration, or problem…"
                 aria-invalid={Boolean(errors.message)}
                 aria-describedby={errors.message ? "message-error" : undefined}
@@ -147,10 +150,10 @@ export function Contact() {
               ) : null}
             </div>
 
-            <button
+            <MagneticButton
               type="submit"
               disabled={submitting}
-              className="inline-flex h-12 items-center justify-center gap-2 bg-accent px-5 text-sm font-medium text-white hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-70"
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-accent px-6 text-sm font-semibold text-white hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-70"
             >
               {submitting ? (
                 <>
@@ -163,35 +166,38 @@ export function Contact() {
                   {submitted ? "Send another message" : "Send message"}
                 </>
               )}
-            </button>
+            </MagneticButton>
           </motion.form>
 
           <motion.aside
-            initial={prefersReducedMotion ? false : { y: 14, opacity: 0 }}
+            initial={prefersReducedMotion ? false : { y: 24, opacity: 0 }}
             whileInView={{ y: 0, opacity: 1 }}
             viewport={{ once: true }}
             transition={{
-              duration: prefersReducedMotion ? 0 : 0.45,
-              delay: prefersReducedMotion ? 0 : 0.05,
-              ease: [0.22, 1, 0.36, 1],
+              ...appleTween(0.8),
+              delay: prefersReducedMotion ? 0 : 0.08,
             }}
-            className="min-w-0"
+            className="flex min-w-0 flex-col justify-between rounded-[2rem] border border-border bg-elevated/25 p-6 sm:p-8"
           >
-            <p className="text-sm leading-relaxed text-muted">
-              {portfolio.bio[0]}
-            </p>
-            <p className="mt-4 text-sm leading-relaxed text-muted">
-              {portfolio.bio[1]}
-            </p>
+            <div>
+              <p className="text-base leading-relaxed text-muted">
+                {portfolio.bio[0]}
+              </p>
+              <p className="mt-4 text-base leading-relaxed text-muted">
+                {portfolio.bio[1]}
+              </p>
+            </div>
 
-            <h3 className="font-display mt-10 text-lg font-semibold text-foreground">
-              Direct links
-            </h3>
-            <ul className="mt-5 space-y-1 border-t border-border">
-              {portfolio.socials.map((social) => (
-                <SocialItem key={social.href} social={social} />
-              ))}
-            </ul>
+            <div className="mt-10">
+              <h3 className="font-display text-lg font-semibold tracking-tight text-foreground">
+                Direct links
+              </h3>
+              <ul className="mt-4 space-y-2">
+                {portfolio.socials.map((social) => (
+                  <SocialItem key={social.href} social={social} />
+                ))}
+              </ul>
+            </div>
           </motion.aside>
         </div>
       </div>
@@ -227,7 +233,7 @@ function Field({
         value={value}
         autoComplete={autoComplete}
         onChange={(e) => onChange(e.target.value)}
-        className="mt-2 w-full border border-border bg-elevated/60 px-3 py-2.5 text-sm text-foreground outline-none placeholder:text-muted focus:border-accent"
+        className="mt-2 w-full rounded-apple-sm border border-border bg-background/50 px-4 py-3 text-sm text-foreground outline-none placeholder:text-muted focus:border-accent"
         aria-invalid={Boolean(error)}
         aria-describedby={error ? `${id}-error` : undefined}
       />
@@ -243,12 +249,12 @@ function Field({
 function SocialItem({ social }: { social: SocialLink }) {
   const Icon = iconMap[social.icon];
   return (
-    <li className="border-b border-border">
+    <li>
       <a
         href={social.href}
         target={social.icon === "email" ? undefined : "_blank"}
         rel={social.icon === "email" ? undefined : "noopener noreferrer"}
-        className="grid grid-cols-[1rem_minmax(0,1fr)_auto] items-center gap-3 py-3.5 text-sm text-foreground hover:text-accent"
+        className="grid grid-cols-[1rem_minmax(0,1fr)_auto] items-center gap-3 rounded-apple-sm border border-transparent px-3 py-3 text-sm text-foreground transition hover:border-border hover:bg-background/40 hover:text-accent"
       >
         <Icon className="size-4 shrink-0" aria-hidden />
         <span>{social.label}</span>

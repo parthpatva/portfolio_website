@@ -10,6 +10,7 @@ import {
 } from "framer-motion";
 import { portfolio } from "@/data/portfolio";
 import { SectionHeading } from "@/components/SectionHeading";
+import { appleSpring, appleTween } from "@/lib/motion";
 
 export function Experience() {
   const prefersReducedMotion = useReducedMotion();
@@ -18,12 +19,7 @@ export function Experience() {
     target: listRef,
     offset: ["start 0.85", "end 0.35"],
   });
-  const progress = useSpring(scrollYProgress, {
-    stiffness: prefersReducedMotion ? 400 : 130,
-    damping: prefersReducedMotion ? 40 : 32,
-    mass: 0.75,
-    restDelta: 0.001,
-  });
+  const progress = useSpring(scrollYProgress, appleSpring);
   const fillScale = useTransform(
     progress,
     [0, 1],
@@ -39,8 +35,8 @@ export function Experience() {
       <div className="site-shell">
         <SectionHeading
           eyebrow="Path"
-          title="Experience"
-          description="Professional roles across FinTech engineering, founding, and analytics — plus a short note on education."
+          title="Experience, compressed."
+          description="FinTech engineering, founding, and analytics roles — plus education."
         />
         <h2 id="experience-heading" className="sr-only">
           Experience
@@ -58,27 +54,23 @@ export function Experience() {
           </div>
 
           <ol ref={listRef} className="space-y-0">
-            {portfolio.experience.map((role, index) => (
+            {portfolio.experience.map((role) => (
               <motion.li
                 key={role.id}
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 22 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
-                transition={{
-                  duration: prefersReducedMotion ? 0 : 0.45,
-                  delay: prefersReducedMotion ? 0 : index * 0.04,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                className="grid grid-cols-[0.625rem_minmax(0,1fr)] gap-x-5 pb-12 last:pb-0 sm:gap-x-6"
+                transition={appleTween(0.75)}
+                className="grid grid-cols-[0.625rem_minmax(0,1fr)] gap-x-5 pb-10 last:pb-0 sm:gap-x-6"
               >
                 <span
                   aria-hidden
-                  className="mt-2 size-2.5 shrink-0 rounded-full border border-accent bg-background"
+                  className="mt-2 size-2.5 shrink-0 rounded-full border border-accent bg-background shadow-[0_0_0_4px_color-mix(in_oklab,var(--accent)_18%,transparent)]"
                 />
-                <div className="min-w-0">
+                <div className="min-w-0 rounded-[1.5rem] border border-border bg-elevated/35 p-5 sm:p-6">
                   <div className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-baseline sm:gap-8">
                     <div className="min-w-0">
-                      <h3 className="font-display text-xl font-semibold text-foreground">
+                      <h3 className="font-display text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
                         {role.role}
                       </h3>
                       <p className="mt-1 text-sm text-muted">
@@ -109,20 +101,25 @@ export function Experience() {
           <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent">
             Education
           </p>
-          <ul className="mt-6 space-y-5">
-            {portfolio.education.map((item) => (
-              <li
+          <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {portfolio.education.map((item, index) => (
+              <motion.li
                 key={item.id}
-                className="grid gap-1 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-baseline sm:gap-8"
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{
+                  ...appleTween(0.7),
+                  delay: prefersReducedMotion ? 0 : index * 0.06,
+                }}
+                className="rounded-[1.25rem] border border-border bg-elevated/30 p-5"
               >
-                <div className="min-w-0">
-                  <p className="font-medium text-foreground">{item.school}</p>
-                  <p className="mt-0.5 text-sm text-muted">{item.credential}</p>
-                </div>
-                <p className="font-mono text-xs tracking-wide text-muted">
+                <p className="font-medium text-foreground">{item.school}</p>
+                <p className="mt-1 text-sm text-muted">{item.credential}</p>
+                <p className="mt-3 font-mono text-xs tracking-wide text-muted">
                   {item.period}
                 </p>
-              </li>
+              </motion.li>
             ))}
           </ul>
         </div>

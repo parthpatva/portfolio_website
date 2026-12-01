@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
+import { appleTween } from "@/lib/motion";
 
 interface SectionHeadingProps {
   eyebrow: string;
@@ -17,23 +18,20 @@ export function SectionHeading({
 
   return (
     <motion.div
-      initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+      initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
-      transition={{
-        duration: prefersReducedMotion ? 0 : 0.5,
-        ease: [0.22, 1, 0.36, 1],
-      }}
-      className="mb-12 max-w-2xl sm:mb-14"
+      transition={appleTween(0.9)}
+      className="mb-14 max-w-3xl sm:mb-16"
     >
-      <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-accent">
+      <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-accent">
         {eyebrow}
       </p>
-      <h2 className="font-display mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+      <h2 className="font-display mt-4 text-[clamp(2rem,5vw,3.5rem)] font-semibold tracking-tightest text-foreground text-balance">
         {title}
       </h2>
       {description ? (
-        <p className="mt-4 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
+        <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
           {description}
         </p>
       ) : null}

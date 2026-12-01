@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
-import { Figtree, JetBrains_Mono, Syne } from "next/font/google";
+import { JetBrains_Mono, Manrope, Sora } from "next/font/google";
 import { Providers } from "@/components/Providers";
 import { portfolio } from "@/data/portfolio";
 import "./globals.css";
 
-const syne = Syne({
-  variable: "--font-syne",
+const sora = Sora({
+  variable: "--font-sora",
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
+  weight: ["400", "500", "600", "700"],
 });
 
-const figtree = Figtree({
-  variable: "--font-figtree",
+const manrope = Manrope({
+  variable: "--font-manrope",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
 });
@@ -30,10 +30,10 @@ export const metadata: Metadata = {
   description: portfolio.headline,
   keywords: [
     portfolio.role,
+    "Trade Finance",
+    "FinTech",
     "AI Engineer",
     "Machine Learning",
-    "Data Science",
-    "FinTech",
     portfolio.name,
   ],
   authors: [{ name: portfolio.name }],
@@ -42,11 +42,13 @@ export const metadata: Metadata = {
     description: portfolio.headline,
     type: "website",
     locale: "en_IN",
+    images: [{ url: "/profile.jpg" }],
   },
   twitter: {
     card: "summary_large_image",
     title: `${portfolio.name} · ${portfolio.role}`,
     description: portfolio.headline,
+    images: ["/profile.jpg"],
   },
   robots: {
     index: true,
@@ -58,7 +60,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${syne.variable} ${figtree.variable} ${jetbrainsMono.variable} dark h-full antialiased`}
+      className={`${sora.variable} ${manrope.variable} ${jetbrainsMono.variable} dark h-full antialiased`}
       suppressHydrationWarning
     >
       <head>
