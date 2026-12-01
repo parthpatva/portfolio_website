@@ -34,16 +34,18 @@ export function Hero() {
         aria-hidden
         className="pointer-events-none absolute inset-0 -z-10"
       >
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,color-mix(in_oklab,var(--color-border)_55%,transparent)_1px,transparent_1px),linear-gradient(to_bottom,color-mix(in_oklab,var(--color-border)_55%,transparent)_1px,transparent_1px)] bg-size-[56px_56px] mask-[radial-gradient(ellipse_at_center,black_20%,transparent_70%)]" />
+        <div
+          className="absolute inset-0 opacity-70 [background-image:linear-gradient(to_right,rgba(39,39,42,0.55)_1px,transparent_1px),linear-gradient(to_bottom,rgba(39,39,42,0.55)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_70%)]"
+        />
         <div className="absolute top-1/4 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-accent/20 blur-[100px]" />
         <div className="absolute right-[12%] bottom-10 h-56 w-56 rounded-full bg-accent/10 blur-[90px]" />
       </div>
 
       <div className="mx-auto max-w-6xl px-6">
         <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+          initial={prefersReducedMotion ? false : { opacity: 0.01, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: prefersReducedMotion ? 0 : 0.5 }}
+          transition={{ duration: prefersReducedMotion ? 0 : 0.45, ease: "easeOut" }}
           className="max-w-3xl"
         >
           <div className="inline-flex items-center gap-2 rounded-full border border-border bg-elevated/80 px-3 py-1.5 text-sm text-muted backdrop-blur">

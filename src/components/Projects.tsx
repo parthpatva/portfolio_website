@@ -72,18 +72,19 @@ export function Projects() {
               <motion.article
                 key={project.id}
                 layout={!prefersReducedMotion}
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+                initial={prefersReducedMotion ? false : { opacity: 0.01, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={prefersReducedMotion ? undefined : { opacity: 0, scale: 0.98 }}
                 transition={{ duration: prefersReducedMotion ? 0 : 0.25 }}
-                className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-elevated"
+                className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-elevated"
               >
-                <div className="relative aspect-16/10 overflow-hidden border-b border-border bg-background">
+                <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-border bg-background">
                   <Image
                     src={project.thumbnail}
                     alt=""
                     fill
-                    className="object-cover transition duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                    unoptimized
+                    className="object-cover object-center transition duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                     sizes="(max-width: 768px) 100vw, 50vw"
                   />
                 </div>
