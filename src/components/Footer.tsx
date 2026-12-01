@@ -16,13 +16,13 @@ export function Footer({ year }: { year: number }) {
 
   return (
     <footer className="border-t border-border py-10">
-      <div className="mx-auto flex max-w-6xl flex-col gap-4 px-6 sm:flex-row sm:items-center sm:justify-between">
+      <div className="site-shell flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p className="text-sm text-muted">
             © {year} {portfolio.name}
           </p>
           <p className="mt-1 font-mono text-xs text-muted/80">
-            AI · FinTech · Analytics
+            Trade Finance · FinTech · AI
           </p>
         </div>
         <button

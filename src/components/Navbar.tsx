@@ -6,7 +6,7 @@ import { Menu, Moon, Sun, X } from "lucide-react";
 import { portfolio } from "@/data/portfolio";
 import { useTheme } from "@/components/ThemeProvider";
 
-const sectionIds = ["hero", "projects", "experience", "skills", "contact"];
+const sectionIds = ["hero", "projects", "experience", "contact"];
 
 export function Navbar() {
   const { theme, toggleTheme } = useTheme();
@@ -59,7 +59,7 @@ export function Navbar() {
         }`}
       >
         <nav
-          className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6"
+          className="site-shell flex h-16 items-center justify-between"
           aria-label="Primary"
         >
           <a
@@ -145,7 +145,7 @@ export function Navbar() {
             transition={{ duration: prefersReducedMotion ? 0 : 0.2 }}
             className="border-b border-border bg-background/95 backdrop-blur-xl md:hidden"
           >
-            <ul className="mx-auto flex max-w-6xl flex-col gap-1 px-6 py-4">
+            <ul className="site-shell flex flex-col gap-1 py-4">
               {portfolio.navLinks.map((link) => {
                 const id = link.href.replace("#", "");
                 const isActive = active === id;

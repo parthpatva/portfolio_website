@@ -17,18 +17,14 @@ export function SectionHeading({
 
   return (
     <motion.div
-      initial={
-        prefersReducedMotion
-          ? false
-          : { opacity: 0, y: 16, filter: "blur(6px)" }
-      }
-      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+      initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
       transition={{
-        duration: prefersReducedMotion ? 0 : 0.55,
-        ease: [0.16, 1, 0.3, 1],
+        duration: prefersReducedMotion ? 0 : 0.5,
+        ease: [0.22, 1, 0.36, 1],
       }}
-      className="mb-14 max-w-2xl"
+      className="mb-12 max-w-2xl sm:mb-14"
     >
       <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-accent">
         {eyebrow}

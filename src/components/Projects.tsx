@@ -35,20 +35,20 @@ export function Projects() {
     <section
       id="projects"
       aria-labelledby="projects-heading"
-      className="scroll-mt-24 py-24 sm:py-28"
+      className="site-section border-t border-border"
     >
-      <div className="mx-auto max-w-6xl px-6">
+      <div className="site-shell">
         <SectionHeading
           eyebrow="Selected work"
           title="Projects shaped from real builds"
-          description="Derived from founding, platform, and analytics work — no invented case-study metrics."
+          description="Derived from founding, platform, and analytics work — stack and craft live with each project."
         />
         <h2 id="projects-heading" className="sr-only">
           Projects
         </h2>
 
         <div
-          className="mb-12 flex flex-wrap gap-x-6 gap-y-2 border-b border-border pb-3"
+          className="mb-12 flex flex-wrap gap-x-8 gap-y-2 border-b border-border"
           role="tablist"
           aria-label="Project filters"
         >
@@ -61,7 +61,7 @@ export function Projects() {
                 role="tab"
                 aria-selected={selected}
                 onClick={() => setFilter(item)}
-                className={`relative pb-3 text-sm transition ${
+                className={`relative pb-3 text-sm ${
                   selected
                     ? "text-foreground"
                     : "text-muted hover:text-foreground"
@@ -70,8 +70,11 @@ export function Projects() {
                 {item}
                 {selected ? (
                   <motion.span
-                    layoutId={prefersReducedMotion ? undefined : "project-filter"}
+                    layoutId={
+                      prefersReducedMotion ? undefined : "project-filter"
+                    }
                     className="absolute inset-x-0 -bottom-px h-px bg-accent"
+                    transition={{ type: "spring", stiffness: 380, damping: 34 }}
                   />
                 ) : null}
               </button>
@@ -79,7 +82,7 @@ export function Projects() {
           })}
         </div>
 
-        <div className="space-y-16 sm:space-y-20">
+        <div className="space-y-0 divide-y divide-border">
           <AnimatePresence mode="popLayout">
             {filtered.map((project, index) => (
               <ProjectRow
@@ -114,48 +117,36 @@ function ProjectRow({
     offset: ["start end", "end start"],
   });
   const progress = useSpring(scrollYProgress, {
-    stiffness: prefersReducedMotion ? 500 : 110,
-    damping: prefersReducedMotion ? 50 : 32,
+    stiffness: prefersReducedMotion ? 400 : 140,
+    damping: prefersReducedMotion ? 40 : 30,
+    mass: 0.7,
     restDelta: 0.001,
   });
-  // Modern cover zoom: settles as the block enters, not a sliding Y parallax
   const mediaScale = useTransform(
     progress,
-    [0, 0.45, 1],
-    prefersReducedMotion ? [1, 1, 1] : [1.14, 1.04, 1],
+    [0, 0.5, 1],
+    prefersReducedMotion ? [1, 1, 1] : [1.06, 1, 1],
   );
-  const mediaOpacity = useTransform(
-    progress,
-    [0, 0.2, 1],
-    prefersReducedMotion ? [1, 1, 1] : [0.72, 1, 1],
-  );
-
-  const reverse = index % 2 === 1;
 
   return (
     <motion.article
       layout={!prefersReducedMotion}
-      initial={
-        prefersReducedMotion
-          ? false
-          : { y: 22, opacity: 0, filter: "blur(6px)" }
-      }
-      whileInView={{ y: 0, opacity: 1, filter: "blur(0px)" }}
-      viewport={{ once: true, margin: "-60px" }}
+      initial={prefersReducedMotion ? false : { y: 18, opacity: 0 }}
+      whileInView={{ y: 0, opacity: 1 }}
+      viewport={{ once: true, margin: "-50px" }}
       transition={{
-        duration: prefersReducedMotion ? 0 : 0.55,
-        ease: [0.16, 1, 0.3, 1],
+        duration: prefersReducedMotion ? 0 : 0.5,
+        delay: prefersReducedMotion ? 0 : Math.min(index, 3) * 0.04,
+        ease: [0.22, 1, 0.36, 1],
       }}
-      className={`grid items-center gap-8 lg:grid-cols-2 lg:gap-14 ${
-        reverse ? "lg:[&>*:first-child]:order-2" : ""
-      }`}
+      className="grid items-center gap-8 py-12 first:pt-2 last:pb-2 lg:grid-cols-12 lg:gap-10 lg:py-16"
     >
       <div
         ref={mediaRef}
-        className="relative aspect-[16/10] overflow-hidden border border-border bg-elevated/40"
+        className="relative aspect-[16/10] overflow-hidden border border-border bg-elevated/40 lg:col-span-6"
       >
         <motion.div
-          style={{ scale: mediaScale, opacity: mediaOpacity }}
+          style={{ scale: mediaScale }}
           className="absolute inset-0 origin-center will-change-transform"
         >
           <Image
@@ -169,21 +160,21 @@ function ProjectRow({
         </motion.div>
       </div>
 
-      <div className="min-w-0">
+      <div className="min-w-0 lg:col-span-6">
         <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
           {project.category}
         </p>
         <h3 className="font-display mt-3 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
           {project.title}
         </h3>
-        <p className="mt-4 text-base leading-relaxed text-muted">
+        <p className="mt-4 max-w-xl text-base leading-relaxed text-muted">
           {project.summary}
         </p>
-        <ul className="mt-5 flex flex-wrap gap-x-3 gap-y-1">
+        <ul className="mt-6 flex flex-wrap gap-2">
           {project.tech.map((tech) => (
             <li
               key={tech}
-              className="font-mono text-[11px] tracking-wide text-muted"
+              className="border border-border bg-elevated/50 px-2.5 py-1 font-mono text-[11px] tracking-wide text-muted"
             >
               {tech}
             </li>
@@ -193,7 +184,7 @@ function ProjectRow({
           <button
             type="button"
             onClick={onOpen}
-            className="inline-flex h-10 items-center border border-border px-4 text-sm text-foreground transition hover:border-accent/50 hover:text-accent"
+            className="inline-flex h-10 items-center border border-border px-4 text-sm text-foreground hover:border-accent/50 hover:text-accent"
           >
             Read details
           </button>
@@ -202,7 +193,7 @@ function ProjectRow({
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-sm text-muted transition hover:text-accent"
+              className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-accent"
             >
               <GitHubIcon className="size-4" />
               GitHub
@@ -213,7 +204,7 @@ function ProjectRow({
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-sm text-muted transition hover:text-accent"
+              className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-accent"
             >
               <ExternalLink className="size-4" aria-hidden />
               Live
@@ -276,8 +267,8 @@ function CaseStudyDrawer({
             exit={prefersReducedMotion ? { opacity: 0 } : { x: "100%" }}
             transition={{
               type: prefersReducedMotion ? "tween" : "spring",
-              stiffness: 380,
-              damping: 36,
+              stiffness: 420,
+              damping: 38,
               duration: prefersReducedMotion ? 0 : undefined,
             }}
             className="relative z-10 flex h-full w-full max-w-lg flex-col border-l border-border bg-elevated"
@@ -298,7 +289,7 @@ function CaseStudyDrawer({
                 ref={closeRef}
                 type="button"
                 onClick={onClose}
-                className="border border-border p-2 text-muted transition hover:text-foreground"
+                className="border border-border p-2 text-muted hover:text-foreground"
                 aria-label="Close project details"
               >
                 <X className="size-4" />
@@ -321,6 +312,19 @@ function CaseStudyDrawer({
                 <p className="mt-2 text-sm leading-relaxed text-muted">
                   {project.caseStudy.architecture}
                 </p>
+              </div>
+              <div>
+                <h4 className="text-sm font-semibold text-foreground">Stack</h4>
+                <ul className="mt-3 flex flex-wrap gap-2">
+                  {project.tech.map((tech) => (
+                    <li
+                      key={tech}
+                      className="border border-border px-2.5 py-1 font-mono text-[11px] text-muted"
+                    >
+                      {tech}
+                    </li>
+                  ))}
+                </ul>
               </div>
               <div>
                 <h4 className="text-sm font-semibold text-foreground">

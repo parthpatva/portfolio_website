@@ -77,9 +77,9 @@ export function Contact() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="scroll-mt-24 py-24 sm:py-28"
+      className="site-section border-t border-border"
     >
-      <div className="mx-auto max-w-6xl px-6">
+      <div className="site-shell">
         <SectionHeading
           eyebrow="Contact"
           title="Let's talk"
@@ -89,20 +89,16 @@ export function Contact() {
           Contact
         </h2>
 
-        <div className="grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
+        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
           <motion.form
             onSubmit={onSubmit}
             noValidate
-            initial={
-              prefersReducedMotion
-                ? false
-                : { y: 16, opacity: 0, filter: "blur(5px)" }
-            }
-            whileInView={{ y: 0, opacity: 1, filter: "blur(0px)" }}
+            initial={prefersReducedMotion ? false : { y: 14, opacity: 0 }}
+            whileInView={{ y: 0, opacity: 1 }}
             viewport={{ once: true }}
             transition={{
               duration: prefersReducedMotion ? 0 : 0.45,
-              ease: [0.16, 1, 0.3, 1],
+              ease: [0.22, 1, 0.36, 1],
             }}
             className="space-y-5"
           >
@@ -139,7 +135,7 @@ export function Contact() {
                 onChange={(e) =>
                   setValues((v) => ({ ...v, message: e.target.value }))
                 }
-                className="mt-2 w-full resize-y border border-border bg-elevated/60 px-3 py-2.5 text-sm text-foreground outline-none transition placeholder:text-muted focus:border-accent"
+                className="mt-2 w-full resize-y border border-border bg-elevated/60 px-3 py-2.5 text-sm text-foreground outline-none placeholder:text-muted focus:border-accent"
                 placeholder="Tell me about a product, collaboration, or problem…"
                 aria-invalid={Boolean(errors.message)}
                 aria-describedby={errors.message ? "message-error" : undefined}
@@ -154,7 +150,7 @@ export function Contact() {
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex h-12 items-center justify-center gap-2 bg-accent px-5 text-sm font-medium text-white transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-70"
+              className="inline-flex h-12 items-center justify-center gap-2 bg-accent px-5 text-sm font-medium text-white hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-70"
             >
               {submitting ? (
                 <>
@@ -171,18 +167,15 @@ export function Contact() {
           </motion.form>
 
           <motion.aside
-            initial={
-              prefersReducedMotion
-                ? false
-                : { y: 16, opacity: 0, filter: "blur(5px)" }
-            }
-            whileInView={{ y: 0, opacity: 1, filter: "blur(0px)" }}
+            initial={prefersReducedMotion ? false : { y: 14, opacity: 0 }}
+            whileInView={{ y: 0, opacity: 1 }}
             viewport={{ once: true }}
             transition={{
               duration: prefersReducedMotion ? 0 : 0.45,
-              delay: prefersReducedMotion ? 0 : 0.06,
-              ease: [0.16, 1, 0.3, 1],
+              delay: prefersReducedMotion ? 0 : 0.05,
+              ease: [0.22, 1, 0.36, 1],
             }}
+            className="min-w-0"
           >
             <p className="text-sm leading-relaxed text-muted">
               {portfolio.bio[0]}
@@ -194,7 +187,7 @@ export function Contact() {
             <h3 className="font-display mt-10 text-lg font-semibold text-foreground">
               Direct links
             </h3>
-            <ul className="mt-5 space-y-1">
+            <ul className="mt-5 space-y-1 border-t border-border">
               {portfolio.socials.map((social) => (
                 <SocialItem key={social.href} social={social} />
               ))}
@@ -234,7 +227,7 @@ function Field({
         value={value}
         autoComplete={autoComplete}
         onChange={(e) => onChange(e.target.value)}
-        className="mt-2 w-full border border-border bg-elevated/60 px-3 py-2.5 text-sm text-foreground outline-none transition placeholder:text-muted focus:border-accent"
+        className="mt-2 w-full border border-border bg-elevated/60 px-3 py-2.5 text-sm text-foreground outline-none placeholder:text-muted focus:border-accent"
         aria-invalid={Boolean(error)}
         aria-describedby={error ? `${id}-error` : undefined}
       />
@@ -250,16 +243,16 @@ function Field({
 function SocialItem({ social }: { social: SocialLink }) {
   const Icon = iconMap[social.icon];
   return (
-    <li>
+    <li className="border-b border-border">
       <a
         href={social.href}
         target={social.icon === "email" ? undefined : "_blank"}
         rel={social.icon === "email" ? undefined : "noopener noreferrer"}
-        className="flex items-center gap-3 py-3 text-sm text-foreground transition hover:text-accent"
+        className="grid grid-cols-[1rem_minmax(0,1fr)_auto] items-center gap-3 py-3.5 text-sm text-foreground hover:text-accent"
       >
         <Icon className="size-4 shrink-0" aria-hidden />
         <span>{social.label}</span>
-        <span className="ml-auto truncate font-mono text-xs text-muted">
+        <span className="truncate font-mono text-xs text-muted">
           {social.icon === "email"
             ? portfolio.email
             : social.href.replace(/^https?:\/\//, "")}

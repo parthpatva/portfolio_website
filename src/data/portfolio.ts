@@ -43,13 +43,6 @@ export interface ExperienceRole {
   bullets: [string, string, string];
 }
 
-export interface SkillCategory {
-  id: string;
-  title: string;
-  description: string;
-  skills: string[];
-}
-
 export interface EducationItem {
   id: string;
   school: string;
@@ -71,9 +64,7 @@ export interface PortfolioData {
   projects: Project[];
   projectFilters: Array<"All" | ProjectCategory>;
   experience: ExperienceRole[];
-  skills: SkillCategory[];
   education: EducationItem[];
-  certifications: string[];
   contactBlurb: string;
 }
 
@@ -92,7 +83,6 @@ export const portfolio: PortfolioData = {
   navLinks: [
     { label: "Work", href: "#projects" },
     { label: "Experience", href: "#experience" },
-    { label: "Skills", href: "#skills" },
     { label: "Contact", href: "#contact" },
   ],
   socials: [
@@ -322,60 +312,6 @@ export const portfolio: PortfolioData = {
       ],
     },
   ],
-  skills: [
-    {
-      id: "ai",
-      title: "AI & Machine Learning",
-      description: "Models and automation that turn complexity into insight.",
-      skills: [
-        "Machine Learning",
-        "Deep Learning",
-        "NLP",
-        "Computer Vision",
-        "Generative AI",
-        "Chatbot Development",
-      ],
-    },
-    {
-      id: "data",
-      title: "Data & Analytics",
-      description: "From raw tables to decisions people can act on.",
-      skills: [
-        "Python",
-        "SQL",
-        "PostgreSQL",
-        "Power BI",
-        "Data Visualization",
-        "Predictive Modeling",
-      ],
-    },
-    {
-      id: "systems",
-      title: "Systems & Delivery",
-      description: "Practical infrastructure for shipping reliable work.",
-      skills: [
-        "Systems Design",
-        "Docker",
-        "Product Design",
-        "Workflow Architecture",
-        "UI/UX",
-        "Stakeholder Communication",
-      ],
-    },
-    {
-      id: "strengths",
-      title: "Core Strengths",
-      description: "How I show up beyond the tool stack.",
-      skills: [
-        "Analytical Thinking",
-        "Problem Solving",
-        "Leadership",
-        "Applied AI Translation",
-        "Cross-team Collaboration",
-        "Execution Ownership",
-      ],
-    },
-  ],
   education: [
     {
       id: "djsce",
@@ -395,15 +331,6 @@ export const portfolio: PortfolioData = {
       credential: "Secondary education",
       period: "India",
     },
-  ],
-  certifications: [
-    "Deloitte Australia — Data Analytics Job Simulation",
-    "Build Your First Chatbot",
-    "Machine Learning A-Z: AI, Python & R + ChatGPT Prize [2025]",
-    "Python Basic",
-    "J.P. Morgan — Quantitative Research Job Simulation",
-    "Generative AI",
-    "Google AI/ML Virtual Internship",
   ],
   contactBlurb:
     "Not open to hiring right now. Prefer email for collaborations, product ideas, or interesting AI problems.",

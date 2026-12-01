@@ -19,24 +19,24 @@ export function Experience() {
     offset: ["start 0.85", "end 0.35"],
   });
   const progress = useSpring(scrollYProgress, {
-    stiffness: prefersReducedMotion ? 500 : 100,
-    damping: prefersReducedMotion ? 50 : 30,
+    stiffness: prefersReducedMotion ? 400 : 130,
+    damping: prefersReducedMotion ? 40 : 32,
+    mass: 0.75,
     restDelta: 0.001,
   });
-  // Modern timeline: fill grows with scroll instead of a sliding marker
-  const fillHeight = useTransform(
+  const fillScale = useTransform(
     progress,
     [0, 1],
-    prefersReducedMotion ? ["100%", "100%"] : ["0%", "100%"],
+    prefersReducedMotion ? [1, 1] : [0, 1],
   );
 
   return (
     <section
       id="experience"
       aria-labelledby="experience-heading"
-      className="scroll-mt-24 py-24 sm:py-28"
+      className="site-section border-t border-border"
     >
-      <div className="mx-auto max-w-6xl px-6">
+      <div className="site-shell">
         <SectionHeading
           eyebrow="Path"
           title="Experience"
@@ -49,59 +49,57 @@ export function Experience() {
         <div className="relative">
           <div
             aria-hidden
-            className="absolute top-2 bottom-2 left-[5px] w-px overflow-hidden bg-border sm:left-[7px]"
+            className="pointer-events-none absolute top-3 bottom-3 left-[4.5px] w-px overflow-hidden bg-border"
           >
             <motion.div
-              style={{ height: fillHeight }}
-              className="w-full origin-top bg-accent will-change-[height]"
+              style={{ scaleY: fillScale }}
+              className="h-full w-full origin-top bg-accent will-change-transform"
             />
           </div>
 
-          <ol ref={listRef} className="relative space-y-0 pl-8 sm:pl-10">
+          <ol ref={listRef} className="space-y-0">
             {portfolio.experience.map((role, index) => (
               <motion.li
                 key={role.id}
-                initial={
-                  prefersReducedMotion
-                    ? false
-                    : { opacity: 0, y: 18, filter: "blur(4px)" }
-                }
-                whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
                 transition={{
                   duration: prefersReducedMotion ? 0 : 0.45,
-                  delay: prefersReducedMotion ? 0 : index * 0.05,
-                  ease: [0.16, 1, 0.3, 1],
+                  delay: prefersReducedMotion ? 0 : index * 0.04,
+                  ease: [0.22, 1, 0.36, 1],
                 }}
-                className="relative pb-12 last:pb-0"
+                className="grid grid-cols-[0.625rem_minmax(0,1fr)] gap-x-5 pb-12 last:pb-0 sm:gap-x-6"
               >
                 <span
                   aria-hidden
-                  className="absolute top-2 -left-[1.85rem] size-2.5 rounded-full border border-accent bg-background sm:-left-[2.1rem]"
+                  className="mt-2 size-2.5 shrink-0 rounded-full border border-accent bg-background"
                 />
-                <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
-                  <div>
-                    <h3 className="font-display text-xl font-semibold text-foreground">
-                      {role.role}
-                    </h3>
-                    <p className="mt-1 text-sm text-muted">
-                      {role.company} · {role.location}
+                <div className="min-w-0">
+                  <div className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-baseline sm:gap-8">
+                    <div className="min-w-0">
+                      <h3 className="font-display text-xl font-semibold text-foreground">
+                        {role.role}
+                      </h3>
+                      <p className="mt-1 text-sm text-muted">
+                        {role.company} · {role.location}
+                      </p>
+                    </div>
+                    <p className="font-mono text-xs tracking-wide text-muted">
+                      {role.startDate} — {role.endDate}
                     </p>
                   </div>
-                  <p className="font-mono text-xs tracking-wide text-muted">
-                    {role.startDate} — {role.endDate}
-                  </p>
+                  <ul className="mt-4 max-w-2xl space-y-2">
+                    {role.bullets.map((bullet) => (
+                      <li
+                        key={bullet}
+                        className="text-sm leading-relaxed text-muted"
+                      >
+                        {bullet}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-                <ul className="mt-4 max-w-2xl space-y-2">
-                  {role.bullets.map((bullet) => (
-                    <li
-                      key={bullet}
-                      className="text-sm leading-relaxed text-muted"
-                    >
-                      {bullet}
-                    </li>
-                  ))}
-                </ul>
               </motion.li>
             ))}
           </ol>
@@ -115,9 +113,9 @@ export function Experience() {
             {portfolio.education.map((item) => (
               <li
                 key={item.id}
-                className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between"
+                className="grid gap-1 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-baseline sm:gap-8"
               >
-                <div>
+                <div className="min-w-0">
                   <p className="font-medium text-foreground">{item.school}</p>
                   <p className="mt-0.5 text-sm text-muted">{item.credential}</p>
                 </div>
