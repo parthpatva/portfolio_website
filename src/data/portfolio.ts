@@ -50,6 +50,13 @@ export interface EducationItem {
   period: string;
 }
 
+export interface SkillGroup {
+  id: string;
+  title: string;
+  description: string;
+  skills: string[];
+}
+
 export interface PortfolioData {
   name: string;
   siteName: string;
@@ -66,6 +73,8 @@ export interface PortfolioData {
   projectFilters: Array<"All" | ProjectCategory>;
   experience: ExperienceRole[];
   education: EducationItem[];
+  skillGroups: SkillGroup[];
+  certifications: string[];
   contactBlurb: string;
 }
 
@@ -86,6 +95,7 @@ export const portfolio: PortfolioData = {
   navLinks: [
     { label: "Work", href: "#projects" },
     { label: "Experience", href: "#experience" },
+    { label: "Skills", href: "#skills" },
     { label: "Contact", href: "#contact" },
   ],
   socials: [
@@ -334,6 +344,75 @@ export const portfolio: PortfolioData = {
       credential: "Secondary education",
       period: "India",
     },
+  ],
+  skillGroups: [
+    {
+      id: "fintech",
+      title: "Trade Finance & Banking",
+      description: "Platform engineering for instruments and ops",
+      skills: [
+        "Java 21",
+        "Spring Boot",
+        "Angular",
+        "NestJS",
+        "Kafka",
+        "MySQL",
+        "Redis",
+        "Flutter",
+        "REST APIs",
+        "Workflow systems",
+      ],
+    },
+    {
+      id: "ai",
+      title: "AI & Machine Learning",
+      description: "Models that turn data into product behaviour",
+      skills: [
+        "Machine Learning",
+        "Deep Learning",
+        "Computer Vision",
+        "NLP",
+        "Generative AI",
+        "Python",
+        "YOLO",
+        "Predictive Modeling",
+      ],
+    },
+    {
+      id: "data",
+      title: "Data & Analytics",
+      description: "From raw tables to decision-ready views",
+      skills: [
+        "SQL",
+        "PostgreSQL",
+        "Power BI",
+        "Data Visualization",
+        "Quant analysis",
+        "Geospatial analytics",
+      ],
+    },
+    {
+      id: "delivery",
+      title: "Systems & Delivery",
+      description: "How the work actually ships",
+      skills: [
+        "Systems Design",
+        "Product Design",
+        "UI/UX",
+        "Docker",
+        "Stakeholder communication",
+        "Execution ownership",
+      ],
+    },
+  ],
+  certifications: [
+    "Google AI/ML Virtual Internship",
+    "J.P. Morgan — Quantitative Research Job Simulation",
+    "Deloitte Australia — Data Analytics Job Simulation",
+    "Machine Learning A-Z: AI, Python & R + ChatGPT Prize [2025]",
+    "Generative AI",
+    "Build Your First Chatbot",
+    "Python Basic",
   ],
   contactBlurb:
     "Not open to hiring right now. Prefer email for collaborations, product ideas, or interesting AI problems.",
