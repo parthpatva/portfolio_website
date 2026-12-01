@@ -129,21 +129,16 @@ function ProjectRow({
   const mediaScale = useTransform(
     progress,
     [0, 0.45, 1],
-    prefersReducedMotion ? [1, 1, 1] : [1.08, 1, 1.02],
-  );
-  const mediaY = useTransform(
-    progress,
-    [0, 1],
-    prefersReducedMotion ? [0, 0] : [24, -24],
+    prefersReducedMotion ? [1, 1, 1] : [1.05, 1, 1.01],
   );
 
   return (
     <motion.article
       layout={!prefersReducedMotion}
-      initial={prefersReducedMotion ? false : { y: 36, opacity: 0 }}
+      initial={prefersReducedMotion ? false : { y: 28, opacity: 0 }}
       whileInView={{ y: 0, opacity: 1 }}
       viewport={{ once: true, margin: "-60px" }}
-      transition={appleTween(0.85)}
+      transition={appleTween(0.8)}
       className="group grid items-stretch gap-6 overflow-hidden rounded-[2rem] border border-border bg-elevated/40 p-4 sm:p-5 lg:grid-cols-12 lg:gap-8 lg:p-6"
     >
       <div
@@ -151,7 +146,7 @@ function ProjectRow({
         className="relative aspect-[16/10] overflow-hidden rounded-[1.5rem] lg:col-span-7"
       >
         <motion.div
-          style={{ scale: mediaScale, y: mediaY }}
+          style={{ scale: mediaScale }}
           className="absolute inset-0 origin-center will-change-transform"
         >
           <ProjectVisual
@@ -160,7 +155,7 @@ function ProjectRow({
             className="h-full w-full"
           />
         </motion.div>
-        <span className="font-display pointer-events-none absolute left-4 top-4 z-10 text-5xl font-semibold tracking-tightest text-white/30 sm:text-6xl">
+        <span className="font-display pointer-events-none absolute left-4 top-4 z-10 text-5xl font-semibold tracking-tightest text-white/25 sm:text-6xl">
           {String(index + 1).padStart(2, "0")}
         </span>
       </div>
@@ -189,7 +184,7 @@ function ProjectRow({
           <motion.button
             type="button"
             onClick={onOpen}
-            whileHover={prefersReducedMotion ? undefined : { scale: 1.03 }}
+            whileHover={prefersReducedMotion ? undefined : { scale: 1.02 }}
             whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
             transition={appleSpringSnappy}
             className="inline-flex h-11 items-center rounded-full bg-foreground px-5 text-sm font-semibold text-background"
@@ -263,7 +258,7 @@ function CaseStudyDrawer({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: prefersReducedMotion ? 0 : 0.28 }}
+            transition={{ duration: prefersReducedMotion ? 0 : 0.25 }}
             onClick={onClose}
           />
 
@@ -271,136 +266,126 @@ function CaseStudyDrawer({
             role="dialog"
             aria-modal="true"
             aria-labelledby={titleId}
-            initial={
-              prefersReducedMotion
-                ? false
-                : { y: 40, opacity: 0, scale: 0.96 }
-            }
-            animate={{ y: 0, opacity: 1, scale: 1 }}
-            exit={
-              prefersReducedMotion
-                ? { opacity: 0 }
-                : { y: 28, opacity: 0, scale: 0.97 }
-            }
+            initial={prefersReducedMotion ? false : { y: 36, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            exit={prefersReducedMotion ? { opacity: 0 } : { y: 24, opacity: 0 }}
             transition={
               prefersReducedMotion
                 ? { duration: 0 }
-                : { type: "spring", stiffness: 380, damping: 34, mass: 0.85 }
+                : { type: "spring", stiffness: 420, damping: 38, mass: 0.8 }
             }
-            className="relative z-10 flex max-h-[92svh] w-full max-w-xl flex-col overflow-hidden rounded-t-[1.75rem] border border-border bg-elevated shadow-[0_24px_80px_rgba(0,0,0,0.45)] sm:rounded-[1.75rem]"
+            className="relative z-10 flex max-h-[90svh] w-full max-w-lg flex-col overflow-hidden rounded-t-[1.5rem] border border-border bg-elevated shadow-[0_24px_80px_rgba(0,0,0,0.4)] sm:rounded-[1.5rem]"
           >
-            <div className="relative aspect-[16/9] shrink-0 overflow-hidden">
+            <div className="relative aspect-[16/10] shrink-0 overflow-hidden border-b border-border">
               <ProjectVisual
                 projectId={project.id}
                 title={project.title}
+                variant="sheet"
                 className="h-full w-full"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-elevated via-transparent to-transparent" />
               <button
                 ref={closeRef}
                 type="button"
                 onClick={onClose}
-                className="absolute right-4 top-4 inline-flex size-10 items-center justify-center rounded-full bg-black/45 text-white backdrop-blur-md hover:bg-black/60"
+                className="absolute right-3 top-3 inline-flex size-9 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-md hover:bg-black/65"
                 aria-label="Close project details"
               >
                 <X className="size-4" />
               </button>
-              <div className="absolute inset-x-0 top-2.5 flex justify-center sm:hidden">
-                <span className="h-1 w-10 rounded-full bg-white/35" />
+              <div className="absolute inset-x-0 top-2 flex justify-center sm:hidden">
+                <span className="h-1 w-9 rounded-full bg-white/30" />
               </div>
             </div>
 
-            <div className="flex items-start justify-between gap-4 px-6 pb-2 pt-5 sm:px-8">
-              <div className="min-w-0">
-                <p className="text-sm font-medium text-accent">
-                  {project.category}
-                </p>
-                <h3
-                  id={titleId}
-                  className="font-display mt-1.5 text-2xl font-semibold tracking-tight text-foreground sm:text-[1.75rem]"
-                >
-                  {project.title}
-                </h3>
+            <div className="sheet-scroll flex-1 overflow-y-auto px-6 py-5 sm:px-7 sm:py-6">
+              <p className="text-sm font-medium text-accent">
+                {project.category}
+              </p>
+              <h3
+                id={titleId}
+                className="font-display mt-1.5 text-2xl font-semibold tracking-tight text-foreground"
+              >
+                {project.title}
+              </h3>
+
+              <div className="mt-6 space-y-6">
+                <section>
+                  <h4 className="text-xs font-semibold tracking-[0.14em] text-muted uppercase">
+                    Challenge
+                  </h4>
+                  <p className="mt-2 text-[15px] leading-relaxed text-foreground">
+                    {project.caseStudy.challenge}
+                  </p>
+                </section>
+
+                <section>
+                  <h4 className="text-xs font-semibold tracking-[0.14em] text-muted uppercase">
+                    Approach
+                  </h4>
+                  <p className="mt-2 text-[15px] leading-relaxed text-foreground">
+                    {project.caseStudy.architecture}
+                  </p>
+                </section>
+
+                <section>
+                  <h4 className="text-xs font-semibold tracking-[0.14em] text-muted uppercase">
+                    Stack
+                  </h4>
+                  <ul className="mt-3 flex flex-wrap gap-2">
+                    {project.tech.map((tech) => (
+                      <li
+                        key={tech}
+                        className="rounded-full bg-foreground/[0.06] px-3 py-1.5 text-xs font-medium text-foreground"
+                      >
+                        {tech}
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+
+                <section>
+                  <h4 className="text-xs font-semibold tracking-[0.14em] text-muted uppercase">
+                    Highlights
+                  </h4>
+                  <ul className="mt-3 space-y-2">
+                    {project.caseStudy.highlights.map((item) => (
+                      <li
+                        key={item}
+                        className="rounded-xl border border-border bg-background/50 px-3.5 py-3 text-[15px] leading-relaxed text-foreground"
+                      >
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+
+                {(project.githubUrl || project.liveUrl) && (
+                  <div className="flex flex-wrap gap-3 border-t border-border pt-5">
+                    {project.githubUrl ? (
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex h-10 items-center gap-2 rounded-full bg-foreground px-4 text-sm font-semibold text-background"
+                      >
+                        <GitHubIcon className="size-4" />
+                        GitHub
+                      </a>
+                    ) : null}
+                    {project.liveUrl ? (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex h-10 items-center gap-2 rounded-full border border-border px-4 text-sm font-semibold text-foreground hover:text-accent"
+                      >
+                        <ExternalLink className="size-4" aria-hidden />
+                        Live
+                      </a>
+                    ) : null}
+                  </div>
+                )}
               </div>
-            </div>
-
-            <div className="sheet-scroll flex-1 space-y-7 overflow-y-auto px-6 py-5 sm:px-8 sm:pb-8">
-              <section>
-                <h4 className="text-[13px] font-semibold uppercase tracking-[0.14em] text-muted">
-                  Challenge
-                </h4>
-                <p className="mt-2.5 text-[15px] leading-relaxed text-foreground/90">
-                  {project.caseStudy.challenge}
-                </p>
-              </section>
-
-              <section>
-                <h4 className="text-[13px] font-semibold uppercase tracking-[0.14em] text-muted">
-                  Approach
-                </h4>
-                <p className="mt-2.5 text-[15px] leading-relaxed text-foreground/90">
-                  {project.caseStudy.architecture}
-                </p>
-              </section>
-
-              <section>
-                <h4 className="text-[13px] font-semibold uppercase tracking-[0.14em] text-muted">
-                  Stack
-                </h4>
-                <ul className="mt-3 flex flex-wrap gap-2">
-                  {project.tech.map((tech) => (
-                    <li
-                      key={tech}
-                      className="rounded-full bg-foreground/[0.06] px-3.5 py-1.5 text-xs font-medium text-foreground"
-                    >
-                      {tech}
-                    </li>
-                  ))}
-                </ul>
-              </section>
-
-              <section>
-                <h4 className="text-[13px] font-semibold uppercase tracking-[0.14em] text-muted">
-                  Highlights
-                </h4>
-                <ul className="mt-3 space-y-2.5">
-                  {project.caseStudy.highlights.map((item) => (
-                    <li
-                      key={item}
-                      className="rounded-2xl bg-foreground/[0.04] px-4 py-3.5 text-[15px] leading-relaxed text-foreground"
-                    >
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </section>
-
-              {(project.githubUrl || project.liveUrl) && (
-                <div className="flex flex-wrap gap-3 border-t border-border pt-5">
-                  {project.githubUrl ? (
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex h-11 items-center gap-2 rounded-full bg-foreground px-5 text-sm font-semibold text-background"
-                    >
-                      <GitHubIcon className="size-4" />
-                      GitHub
-                    </a>
-                  ) : null}
-                  {project.liveUrl ? (
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex h-11 items-center gap-2 rounded-full border border-border px-5 text-sm font-semibold text-foreground hover:border-accent/40 hover:text-accent"
-                    >
-                      <ExternalLink className="size-4" aria-hidden />
-                      Live
-                    </a>
-                  ) : null}
-                </div>
-              )}
             </div>
           </motion.aside>
         </div>
