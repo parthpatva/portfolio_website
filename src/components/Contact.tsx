@@ -88,10 +88,25 @@ export function Contact() {
       const data = (await res.json().catch(() => null)) as {
         ok?: boolean;
         error?: string;
+        mailto?: string;
+        provider?: string;
       } | null;
 
       if (!res.ok || !data?.ok) {
+        if (data?.mailto) {
+          window.location.href = data.mailto;
+          toast("Opening your email app to finish sending");
+          return;
+        }
         throw new Error(data?.error || "Could not send message");
+      }
+
+      if (data.provider === "mailto" && data.mailto) {
+        window.location.href = data.mailto;
+        setSubmitted(true);
+        setValues({ name: "", email: "", message: "" });
+        toast(`Opening mail to ${portfolio.email}`);
+        return;
       }
 
       setSubmitted(true);

@@ -13,7 +13,7 @@ import { ArrowDownRight, Copy, Download } from "lucide-react";
 import { portfolio } from "@/data/portfolio";
 import { useToast } from "@/components/Toast";
 import { MagneticButton } from "@/components/MagneticButton";
-import { appleSpring, fadeUp, fadeUpStagger, scaleIn } from "@/lib/motion";
+import { appleSpring, fadeUp, fadeUpStagger } from "@/lib/motion";
 
 export function Hero() {
   const { toast } = useToast();
@@ -25,16 +25,15 @@ export function Hero() {
     offset: ["start start", "end start"],
   });
   const progress = useSpring(scrollYProgress, appleSpring);
-
-  const photoY = useTransform(
+  const stageY = useTransform(
     progress,
     [0, 1],
-    prefersReducedMotion ? [0, 0] : [0, 40],
+    prefersReducedMotion ? [0, 0] : [0, 48],
   );
-  const copyY = useTransform(
+  const stageOpacity = useTransform(
     progress,
-    [0, 1],
-    prefersReducedMotion ? [0, 0] : [0, 24],
+    [0, 0.75],
+    prefersReducedMotion ? [1, 1] : [1, 0.35],
   );
 
   const copyEmail = async () => {
@@ -57,163 +56,150 @@ export function Hero() {
       ref={sectionRef}
       id="hero"
       aria-labelledby="hero-heading"
-      className="relative overflow-hidden pt-[calc(var(--nav-h)+1rem)]"
+      className="relative min-h-[100svh] overflow-hidden"
     >
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10"
-      >
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(41,151,255,0.18),transparent_55%)]" />
         <motion.div
-          className="absolute left-[-10%] top-[18%] h-72 w-72 rounded-full bg-accent/20 blur-[100px]"
+          className="absolute -left-24 top-24 size-[28rem] rounded-full bg-accent/20 blur-[120px]"
           animate={
             prefersReducedMotion
               ? undefined
-              : { x: [0, 40, 0], opacity: [0.35, 0.55, 0.35] }
+              : { x: [0, 50, 0], y: [0, 30, 0] }
           }
-          transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
+          transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
         />
         <motion.div
-          className="absolute right-[-5%] top-[30%] h-80 w-80 rounded-full bg-accent/10 blur-[110px]"
+          className="absolute -right-16 bottom-10 size-[24rem] rounded-full bg-sky-400/10 blur-[110px]"
           animate={
             prefersReducedMotion
               ? undefined
-              : { y: [0, -30, 0], opacity: [0.25, 0.45, 0.25] }
+              : { x: [0, -40, 0], y: [0, -25, 0] }
           }
-          transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
+          transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
         />
+        <div className="absolute inset-0 opacity-[0.22] [background-image:linear-gradient(to_right,color-mix(in_oklab,var(--foreground)_12%,transparent)_1px,transparent_1px),linear-gradient(to_bottom,color-mix(in_oklab,var(--foreground)_12%,transparent)_1px,transparent_1px)] [background-size:4.5rem_4.5rem] [mask-image:radial-gradient(ellipse_at_center,black,transparent_72%)]" />
       </div>
 
-      <div className="site-shell grid min-h-[calc(100svh-var(--nav-h)-1rem)] items-center gap-12 pb-16 lg:grid-cols-12 lg:gap-8 lg:pb-20">
+      <motion.div
+        style={{ y: stageY, opacity: stageOpacity }}
+        className="site-shell relative grid min-h-[100svh] items-center gap-10 pt-[calc(var(--nav-h)+1.5rem)] pb-16 lg:grid-cols-12 lg:gap-6"
+      >
         <motion.div
-          style={{ y: copyY }}
-          className="relative z-10 lg:col-span-7"
+          variants={fadeUpStagger}
+          initial={prefersReducedMotion ? false : "hidden"}
+          animate="show"
+          className="lg:col-span-7"
         >
           <motion.div
-            variants={fadeUpStagger}
-            initial={prefersReducedMotion ? false : "hidden"}
-            animate="show"
-            className="max-w-2xl"
+            variants={fadeUp}
+            className="inline-flex items-center gap-2 rounded-full border border-border/80 bg-elevated/60 px-3 py-1.5 text-sm text-muted backdrop-blur"
           >
-            <motion.p
-              variants={fadeUp}
-              className="text-sm font-medium text-accent"
+            <span className="size-1.5 rounded-full bg-accent" />
+            {portfolio.role}
+          </motion.div>
+
+          <motion.h1
+            id="hero-heading"
+            variants={fadeUp}
+            className="font-display mt-6 text-[clamp(3.4rem,9.5vw,6.4rem)] font-semibold leading-[0.92] tracking-tightest text-foreground"
+          >
+            {portfolio.name.split(" ")[0]}
+            <br />
+            <span className="bg-gradient-to-r from-foreground via-foreground to-accent bg-clip-text text-transparent">
+              {portfolio.name.split(" ").slice(1).join(" ")}
+            </span>
+          </motion.h1>
+
+          <motion.p
+            variants={fadeUp}
+            className="mt-6 max-w-xl text-lg leading-relaxed text-muted sm:text-xl"
+          >
+            {portfolio.headline}
+          </motion.p>
+
+          <motion.div
+            variants={fadeUp}
+            className="mt-9 flex flex-wrap items-center gap-3"
+          >
+            <MagneticButton
+              onClick={scrollToProjects}
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-accent px-6 text-sm font-semibold text-white hover:brightness-110"
             >
-              {portfolio.role}
-            </motion.p>
-
-            <motion.h1
-              id="hero-heading"
-              variants={fadeUp}
-              className="font-display mt-4 text-[clamp(3.25rem,9vw,6rem)] font-semibold leading-[0.94] tracking-tightest text-foreground"
+              View work
+              <ArrowDownRight className="size-4" aria-hidden />
+            </MagneticButton>
+            <MagneticButton
+              href={portfolio.resumeUrl}
+              download
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-border bg-elevated/80 px-6 text-sm font-semibold text-foreground hover:border-accent/40 hover:text-accent"
             >
-              {portfolio.name}
-            </motion.h1>
-
-            <motion.p
-              variants={fadeUp}
-              className="mt-6 max-w-xl text-xl leading-relaxed text-muted sm:text-2xl"
+              <Download className="size-4" aria-hidden />
+              Resume
+            </MagneticButton>
+            <MagneticButton
+              onClick={copyEmail}
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-full px-4 text-sm font-medium text-muted hover:text-foreground"
             >
-              {portfolio.headline}
-            </motion.p>
+              <Copy className="size-4" aria-hidden />
+              Email
+            </MagneticButton>
+          </motion.div>
 
-            <motion.div
-              variants={fadeUp}
-              className="mt-10 flex flex-wrap items-center gap-3"
-            >
-              <MagneticButton
-                onClick={scrollToProjects}
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-accent px-6 text-sm font-semibold text-white hover:brightness-110"
-              >
-                View work
-                <ArrowDownRight className="size-4" aria-hidden />
-              </MagneticButton>
-
-              <MagneticButton
-                href={portfolio.resumeUrl}
-                download
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-border bg-elevated/80 px-6 text-sm font-semibold text-foreground hover:border-accent/40 hover:text-accent"
-              >
-                <Download className="size-4" aria-hidden />
-                Resume
-              </MagneticButton>
-
-              <MagneticButton
-                onClick={copyEmail}
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-full px-4 text-sm font-medium text-muted hover:text-foreground"
-              >
-                <Copy className="size-4" aria-hidden />
-                Email
-              </MagneticButton>
-            </motion.div>
-
-            <motion.p
-              variants={fadeUp}
-              className="mt-8 text-sm text-muted"
-            >
-              {portfolio.focusLine}
-              <span className="mx-2 text-border">·</span>
-              {portfolio.location}
-            </motion.p>
+          <motion.div
+            variants={fadeUp}
+            className="mt-10 flex flex-wrap gap-2"
+          >
+            {["Trade finance", "Banking systems", "AI / ML", "Founding"].map(
+              (item) => (
+                <span
+                  key={item}
+                  className="rounded-full border border-border/80 bg-background/40 px-3 py-1 text-xs font-medium text-muted"
+                >
+                  {item}
+                </span>
+              ),
+            )}
           </motion.div>
         </motion.div>
 
-        <motion.div
-          variants={scaleIn}
-          initial={prefersReducedMotion ? false : "hidden"}
-          animate="show"
-          className="relative lg:col-span-5"
-        >
-          <div className="relative mx-auto w-full max-w-[26rem] lg:ml-auto lg:max-w-none">
+        <div className="relative lg:col-span-5">
+          <div className="relative mx-auto aspect-[4/5] w-full max-w-md lg:ml-auto lg:max-w-none">
             <motion.div
               aria-hidden
-              className="absolute -inset-6 rounded-[2.5rem] bg-accent/15 blur-2xl"
-              animate={
-                prefersReducedMotion
-                  ? undefined
-                  : { opacity: [0.35, 0.6, 0.35], scale: [0.98, 1.03, 0.98] }
-              }
-              transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute -inset-8 rounded-full border border-accent/20"
+              animate={prefersReducedMotion ? undefined : { rotate: 360 }}
+              transition={{ duration: 28, repeat: Infinity, ease: "linear" }}
             />
-
-            <motion.div style={{ y: photoY }} className="will-change-transform">
-              <motion.div
-                animate={
-                  prefersReducedMotion ? undefined : { y: [0, -8, 0] }
-                }
-                transition={{
-                  duration: 5.5,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
-                className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-border/70 bg-elevated shadow-[0_30px_80px_rgba(0,0,0,0.28)]"
-              >
-                <Image
-                  src="/profile.jpg"
-                  alt={portfolio.name}
-                  fill
-                  priority
-                  unoptimized
-                  className="object-cover object-[center_18%]"
-                  sizes="(max-width: 1024px) 80vw, 28vw"
-                />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-white/5" />
-                <div className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/10" />
-
-                <div className="absolute bottom-4 left-4 right-4">
-                  <div className="rounded-2xl border border-white/15 bg-black/35 px-4 py-3 backdrop-blur-md">
-                    <p className="text-xs font-medium text-white/70">
-                      Building at Veefin
-                    </p>
-                    <p className="mt-0.5 text-sm font-semibold text-white">
-                      Trade finance systems
-                    </p>
-                  </div>
-                </div>
-              </motion.div>
+            <motion.div
+              aria-hidden
+              className="absolute -inset-3 rounded-full border border-dashed border-accent/30"
+              animate={prefersReducedMotion ? undefined : { rotate: -360 }}
+              transition={{ duration: 38, repeat: Infinity, ease: "linear" }}
+            />
+            <motion.div
+              initial={
+                prefersReducedMotion ? false : { opacity: 0, scale: 0.94 }
+              }
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.9, ease: [0.32, 0.72, 0, 1] }}
+              className="absolute inset-[8%] overflow-hidden rounded-[2rem] border border-border bg-elevated shadow-[0_40px_100px_rgba(0,0,0,0.35)]"
+            >
+              <Image
+                src="/profile.jpg"
+                alt={portfolio.name}
+                fill
+                priority
+                unoptimized
+                className="object-cover object-[center_18%]"
+                sizes="(max-width: 1024px) 70vw, 28vw"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/10" />
             </motion.div>
+
           </div>
-        </motion.div>
-      </div>
+        </div>
+      </motion.div>
     </section>
   );
 }
