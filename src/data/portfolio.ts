@@ -9,7 +9,11 @@ export interface NavLink {
   href: string;
 }
 
-export type ProjectCategory = "AI Platforms" | "Founding" | "Analytics";
+export type ProjectCategory =
+  | "FinTech"
+  | "AI / ML"
+  | "Analytics"
+  | "Founding";
 
 export interface ProjectCaseStudy {
   challenge: string;
@@ -108,25 +112,237 @@ export const portfolio: PortfolioData = {
       icon: "email",
     },
   ],
-  projectFilters: ["All", "AI Platforms", "Founding", "Analytics"],
+  projectFilters: ["All", "FinTech", "AI / ML", "Analytics", "Founding"],
   projects: [
+    {
+      id: "retail360",
+      title: "Retail 360 Banking Platform",
+      summary:
+        "Full-stack retail banking experience — Flutter mobile client with a Spring Boot services layer for accounts, onboarding, and day-to-day banking flows.",
+      category: "FinTech",
+      tech: ["Flutter", "Dart", "Spring Boot", "Java", "MySQL", "REST"],
+      thumbnail: "/projects/retail360.svg",
+      caseStudy: {
+        challenge:
+          "Modern retail banking needs a reliable mobile experience backed by secure, modular services — without exposing sensitive product internals.",
+        architecture:
+          "Shipped a Flutter app (BLoC, secure storage, typed networking) against a Spring Boot platform for core retail banking capabilities, with local profiles for safe development.",
+        highlights: [
+          "Cross-platform mobile banking UI with production-minded architecture",
+          "Backend services for retail banking workflows and integrations",
+          "Verified locally: Flutter dependencies resolve; backend package builds cleanly",
+        ],
+      },
+    },
+    {
+      id: "event-lab",
+      title: "FinTech Event Simulation Lab",
+      summary:
+        "Local developer console for crafting and validating integration test events across payments and trade-finance style workflows.",
+      category: "FinTech",
+      tech: ["Node.js", "Express", "Developer Tooling", "API Testing"],
+      thumbnail: "/projects/event-lab.svg",
+      caseStudy: {
+        challenge:
+          "Manual integration testing is slow and error-prone when payloads must stay consistent across many scenarios.",
+        architecture:
+          "Built a small UI + server that generates scenario-based event payloads, keeps secrets on the server side, and lets engineers inspect requests before send.",
+        highlights: [
+          "Scenario-driven event drafting with live payload preview",
+          "Safer local testing without putting credentials in the browser",
+          "Speeds up validation of FinTech workflow edge cases",
+        ],
+      },
+    },
     {
       id: "onethrive",
       title: "OneThrive",
       summary:
-        "AI-driven employee engagement platform shaped as Technical Lead and Co-Founder — aligning product design with stakeholder goals.",
-      category: "AI Platforms",
+        "AI-driven employee engagement platform led as Technical Lead & Co-Founder — product, stakeholders, and scalable workflows.",
+      category: "Founding",
       tech: ["AI Automation", "Product Design", "Systems Design", "Workflows"],
       thumbnail: "/projects/onethrive.svg",
       caseStudy: {
         challenge:
-          "Teams needed engagement experiences that felt personal while staying operationally scalable for growing organizations.",
+          "Engagement products only work when personalization, UX, and operations scale together.",
         architecture:
-          "Led platform development end-to-end: product design, stakeholder communication, and scalable workflow architecture to support growth.",
+          "Owned end-to-end platform direction: product design, stakeholder alignment, and workflow architecture for growth.",
         highlights: [
-          "AI-driven engagement experiences for teams and organizations",
-          "Stakeholder-aligned product design and communication",
-          "Scalable workflows built for operational efficiency",
+          "AI-assisted engagement experiences for teams",
+          "Clear product communication with stakeholders",
+          "Operational workflows designed to scale",
+        ],
+      },
+    },
+    {
+      id: "ai-glasses",
+      title: "AI Assistive Vision",
+      summary:
+        "Computer-vision prototype using YOLO models for real-time object awareness and navigation assistance.",
+      category: "AI / ML",
+      tech: ["Python", "YOLO", "Computer Vision", "OpenCV"],
+      githubUrl: "https://github.com/parthpatva/ai-glasses",
+      thumbnail: "/projects/ai-glasses.svg",
+      caseStudy: {
+        challenge:
+          "Assistive vision needs low-latency perception that is practical on everyday capture hardware.",
+        architecture:
+          "Combined YOLO-based detection with camera capture and navigation helpers for a lightweight assistive prototype.",
+        highlights: [
+          "Real-time object detection pipeline",
+          "Explores assistive navigation use cases",
+          "Public research/prototype codebase on GitHub",
+        ],
+      },
+    },
+    {
+      id: "geo-analytics",
+      title: "Geospatial Threat Analytics",
+      summary:
+        "3D globe analytics over historical incident data — replacing flat heatmaps with Cesium/Pydeck spatial storytelling.",
+      category: "Analytics",
+      tech: ["Python", "CesiumJS", "Pydeck", "Geospatial", "Jupyter"],
+      githubUrl:
+        "https://github.com/parthpatva/Global-Terrorism-Analytics-Trends-Tactics-and-Geospatial-Analysis",
+      thumbnail: "/projects/geo-analytics.svg",
+      caseStudy: {
+        challenge:
+          "Large historical datasets are hard to interpret without spatial context and clearer visual hierarchy.",
+        architecture:
+          "Analyzed multi-decade public incident data and visualized patterns on interactive 3D globe views to surface regional and tactical shifts.",
+        highlights: [
+          "Spatial analytics beyond 2D heatmaps",
+          "Interactive globe-oriented visualization",
+          "Focus on trends, tactics, and regional outliers",
+        ],
+      },
+    },
+    {
+      id: "mpt-optimizer",
+      title: "Indian Market Portfolio Optimizer",
+      summary:
+        "Python financial analytics using Modern Portfolio Theory and Black–Litterman ideas for risk-aware equity allocation.",
+      category: "Analytics",
+      tech: ["Python", "MPT", "Black–Litterman", "Quant", "Jupyter"],
+      githubUrl:
+        "https://github.com/parthpatva/indian-market-portfolio-optimization",
+      thumbnail: "/projects/mpt.svg",
+      caseStudy: {
+        challenge:
+          "Investors need disciplined, risk-adjusted allocation frameworks — not gut-feel stock lists.",
+        architecture:
+          "Implemented portfolio construction workflows that balance expected return and risk using classical optimization models on major Indian equities.",
+        highlights: [
+          "Risk-adjusted portfolio construction",
+          "Classical quant models applied to NSE-focused universes",
+          "Notebook-driven, reproducible analysis",
+        ],
+      },
+    },
+    {
+      id: "stat-arb",
+      title: "Pairs Trading Engine",
+      summary:
+        "Statistical arbitrage research system for correlated NSE pairs using rolling cointegration and z-score signals.",
+      category: "Analytics",
+      tech: ["Python", "Cointegration", "Z-Score", "Pairs Trading", "Jupyter"],
+      githubUrl: "https://github.com/parthpatva/indian-market-stat-arb",
+      thumbnail: "/projects/pairs.svg",
+      caseStudy: {
+        challenge:
+          "Mean-reversion opportunities only matter when signals are statistically grounded and easy to inspect.",
+        architecture:
+          "Built a pairs-trading research workflow with rolling cointegration checks and z-score entry/exit framing for highly correlated Indian equities.",
+        highlights: [
+          "Research-grade pairs trading signals",
+          "Transparent statistical assumptions",
+          "Focused on Indian market pair dynamics",
+        ],
+      },
+    },
+    {
+      id: "sherlock-lstm",
+      title: "SherlockPredict LSTM",
+      summary:
+        "Next-word prediction with LSTM networks trained on classic Sherlock Holmes literature.",
+      category: "AI / ML",
+      tech: ["Python", "LSTM", "Deep Learning", "NLP", "Keras/TensorFlow"],
+      githubUrl:
+        "https://github.com/parthpatva/SherlockPredict-LSTM-Next-Word-Prediction",
+      thumbnail: "/projects/lstm.svg",
+      caseStudy: {
+        challenge:
+          "Sequence models need careful tokenization and training design before they feel useful in interactive prediction.",
+        architecture:
+          "Trained an LSTM next-word model on public-domain Holmes text to demonstrate sequential language modeling end-to-end.",
+        highlights: [
+          "End-to-end NLP deep-learning pipeline",
+          "Classic literature as a clean training corpus",
+          "Clear demonstration of sequence prediction",
+        ],
+      },
+    },
+    {
+      id: "langchain-labs",
+      title: "LangChain Mini Projects",
+      summary:
+        "Compact LangChain experiments exploring practical LLM application patterns.",
+      category: "AI / ML",
+      tech: ["Python", "LangChain", "LLMs", "Jupyter"],
+      githubUrl: "https://github.com/parthpatva/Langchain-Miniprojects",
+      thumbnail: "/projects/langchain.svg",
+      caseStudy: {
+        challenge:
+          "LLM ideas move fast — small, focused labs are the best way to learn composition patterns that actually ship.",
+        architecture:
+          "A set of mini LangChain projects used to practice prompting, chaining, and tool-oriented LLM workflows.",
+        highlights: [
+          "Hands-on LLM application patterns",
+          "Composable chain experiments",
+          "Fast iteration notebook format",
+        ],
+      },
+    },
+    {
+      id: "blinkit-dashboard",
+      title: "Commerce Analytics Dashboard",
+      summary:
+        "Power BI dashboard focused on commerce KPIs — clear views for performance, trends, and operational metrics.",
+      category: "Analytics",
+      tech: ["Power BI", "Data Modeling", "DAX", "Visualization"],
+      githubUrl: "https://github.com/parthpatva/blinkit-dashboard",
+      thumbnail: "/projects/dashboard.svg",
+      caseStudy: {
+        challenge:
+          "Raw commerce data rarely answers questions until it is modeled into decision-ready visuals.",
+        architecture:
+          "Designed a Power BI report that surfaces key commerce metrics with clean visual hierarchy and filterable views.",
+        highlights: [
+          "Business-facing KPI storytelling",
+          "Structured metric modeling in Power BI",
+          "Portfolio-ready analytics craft",
+        ],
+      },
+    },
+    {
+      id: "credit-dashboard",
+      title: "Credit Card Financial Dashboard",
+      summary:
+        "Interactive Power BI dashboard for credit-card financial performance and customer insights.",
+      category: "Analytics",
+      tech: ["Power BI", "Finance Analytics", "Visualization"],
+      githubUrl:
+        "https://github.com/parthpatva/Credit_card_financial-dashboard",
+      thumbnail: "/projects/pulse.svg",
+      caseStudy: {
+        challenge:
+          "Financial stakeholders need concise views of portfolio health without drowning in spreadsheets.",
+        architecture:
+          "Built a Power BI dashboard that organizes credit-card metrics into readable financial and customer lenses.",
+        highlights: [
+          "Finance-oriented dashboard design",
+          "Clear segmentation of key metrics",
+          "Emphasis on readability over chart clutter",
         ],
       },
     },
@@ -147,52 +363,6 @@ export const portfolio: PortfolioData = {
           "Founded and operated a digital marketing agency",
           "End-to-end client engagement and delivery ownership",
           "Strategy-led creative execution for growth-focused brands",
-        ],
-      },
-    },
-    {
-      id: "gochanakya",
-      title: "GoChanakya",
-      summary:
-        "Data analytics and UI/UX development work bridging insights with usable product interfaces.",
-      category: "Analytics",
-      tech: ["Data Analytics", "UI/UX", "SQL", "Visualization"],
-      thumbnail: "/projects/gochanakya.svg",
-      caseStudy: {
-        challenge:
-          "Analytical insight only creates value when it is easy to interpret and act on inside the product experience.",
-        architecture:
-          "Contributed as Data Analytics & UI/UX Developer — connecting analysis, visualization, and interface design.",
-        highlights: [
-          "Analytics paired with practical UI/UX craft",
-          "Clearer translation of data into product decisions",
-          "Cross-functional collaboration across insight and design",
-        ],
-      },
-    },
-    {
-      id: "ai-systems",
-      title: "Applied AI Systems",
-      summary:
-        "Hands-on work across machine learning, NLP, computer vision, generative AI, and chatbot development.",
-      category: "AI Platforms",
-      tech: [
-        "Python",
-        "Machine Learning",
-        "NLP",
-        "Computer Vision",
-        "Generative AI",
-      ],
-      thumbnail: "/projects/ai-systems.svg",
-      caseStudy: {
-        challenge:
-          "Real-world problems demand models and automation that are usable — not just theoretically sound.",
-        architecture:
-          "Applied ML, deep learning, NLP, computer vision, and generative AI techniques to build intelligent, practical systems.",
-        highlights: [
-          "Predictive modeling and AI-driven automation",
-          "Chatbot and generative AI application experience",
-          "Focus on insights that solve concrete problems",
         ],
       },
     },
@@ -335,5 +505,5 @@ export const portfolio: PortfolioData = {
     "Google AI/ML Virtual Internship",
   ],
   contactBlurb:
-    "Prefer email for a quick hello — happy to talk about collaborations, product ideas, or interesting AI problems.",
+    "Not open to hiring right now. Prefer email for collaborations, product ideas, or interesting AI problems.",
 };
