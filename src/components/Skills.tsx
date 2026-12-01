@@ -27,12 +27,17 @@ export function Skills() {
           {portfolio.skills.map((category, index) => (
             <motion.article
               key={category.id}
-              initial={prefersReducedMotion ? false : { y: 14, opacity: 0 }}
-              whileInView={{ y: 0, opacity: 1 }}
+              initial={
+                prefersReducedMotion
+                  ? false
+                  : { y: 16, opacity: 0, filter: "blur(5px)" }
+              }
+              whileInView={{ y: 0, opacity: 1, filter: "blur(0px)" }}
               viewport={{ once: true, margin: "-40px" }}
               transition={{
-                duration: prefersReducedMotion ? 0 : 0.35,
-                delay: prefersReducedMotion ? 0 : index * 0.04,
+                duration: prefersReducedMotion ? 0 : 0.45,
+                delay: prefersReducedMotion ? 0 : index * 0.05,
+                ease: [0.16, 1, 0.3, 1],
               }}
             >
               <h3 className="font-display text-lg font-semibold text-foreground">

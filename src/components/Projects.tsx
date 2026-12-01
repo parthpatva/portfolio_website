@@ -7,6 +7,7 @@ import {
   motion,
   useReducedMotion,
   useScroll,
+  useSpring,
   useTransform,
 } from "framer-motion";
 import { ExternalLink, X } from "lucide-react";
@@ -112,10 +113,21 @@ function ProjectRow({
     target: mediaRef,
     offset: ["start end", "end start"],
   });
-  const mediaY = useTransform(
-    scrollYProgress,
-    [0, 1],
-    prefersReducedMotion ? [0, 0] : [28, -28],
+  const progress = useSpring(scrollYProgress, {
+    stiffness: prefersReducedMotion ? 500 : 110,
+    damping: prefersReducedMotion ? 50 : 32,
+    restDelta: 0.001,
+  });
+  // Modern cover zoom: settles as the block enters, not a sliding Y parallax
+  const mediaScale = useTransform(
+    progress,
+    [0, 0.45, 1],
+    prefersReducedMotion ? [1, 1, 1] : [1.14, 1.04, 1],
+  );
+  const mediaOpacity = useTransform(
+    progress,
+    [0, 0.2, 1],
+    prefersReducedMotion ? [1, 1, 1] : [0.72, 1, 1],
   );
 
   const reverse = index % 2 === 1;
@@ -123,10 +135,17 @@ function ProjectRow({
   return (
     <motion.article
       layout={!prefersReducedMotion}
-      initial={prefersReducedMotion ? false : { y: 18, opacity: 0 }}
-      whileInView={{ y: 0, opacity: 1 }}
+      initial={
+        prefersReducedMotion
+          ? false
+          : { y: 22, opacity: 0, filter: "blur(6px)" }
+      }
+      whileInView={{ y: 0, opacity: 1, filter: "blur(0px)" }}
       viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: prefersReducedMotion ? 0 : 0.45 }}
+      transition={{
+        duration: prefersReducedMotion ? 0 : 0.55,
+        ease: [0.16, 1, 0.3, 1],
+      }}
       className={`grid items-center gap-8 lg:grid-cols-2 lg:gap-14 ${
         reverse ? "lg:[&>*:first-child]:order-2" : ""
       }`}
@@ -135,7 +154,10 @@ function ProjectRow({
         ref={mediaRef}
         className="relative aspect-[16/10] overflow-hidden border border-border bg-elevated/40"
       >
-        <motion.div style={{ y: mediaY }} className="absolute inset-[-12%]">
+        <motion.div
+          style={{ scale: mediaScale, opacity: mediaOpacity }}
+          className="absolute inset-0 origin-center will-change-transform"
+        >
           <Image
             src={project.thumbnail}
             alt=""

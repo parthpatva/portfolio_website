@@ -93,10 +93,17 @@ export function Contact() {
           <motion.form
             onSubmit={onSubmit}
             noValidate
-            initial={prefersReducedMotion ? false : { y: 12, opacity: 0 }}
-            whileInView={{ y: 0, opacity: 1 }}
+            initial={
+              prefersReducedMotion
+                ? false
+                : { y: 16, opacity: 0, filter: "blur(5px)" }
+            }
+            whileInView={{ y: 0, opacity: 1, filter: "blur(0px)" }}
             viewport={{ once: true }}
-            transition={{ duration: prefersReducedMotion ? 0 : 0.35 }}
+            transition={{
+              duration: prefersReducedMotion ? 0 : 0.45,
+              ease: [0.16, 1, 0.3, 1],
+            }}
             className="space-y-5"
           >
             <div className="grid gap-5 sm:grid-cols-2">
@@ -164,12 +171,17 @@ export function Contact() {
           </motion.form>
 
           <motion.aside
-            initial={prefersReducedMotion ? false : { y: 12, opacity: 0 }}
-            whileInView={{ y: 0, opacity: 1 }}
+            initial={
+              prefersReducedMotion
+                ? false
+                : { y: 16, opacity: 0, filter: "blur(5px)" }
+            }
+            whileInView={{ y: 0, opacity: 1, filter: "blur(0px)" }}
             viewport={{ once: true }}
             transition={{
-              duration: prefersReducedMotion ? 0 : 0.35,
-              delay: prefersReducedMotion ? 0 : 0.05,
+              duration: prefersReducedMotion ? 0 : 0.45,
+              delay: prefersReducedMotion ? 0 : 0.06,
+              ease: [0.16, 1, 0.3, 1],
             }}
           >
             <p className="text-sm leading-relaxed text-muted">

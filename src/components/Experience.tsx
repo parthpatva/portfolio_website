@@ -5,6 +5,7 @@ import {
   motion,
   useReducedMotion,
   useScroll,
+  useSpring,
   useTransform,
 } from "framer-motion";
 import { portfolio } from "@/data/portfolio";
@@ -15,12 +16,18 @@ export function Experience() {
   const listRef = useRef<HTMLOListElement>(null);
   const { scrollYProgress } = useScroll({
     target: listRef,
-    offset: ["start end", "end start"],
+    offset: ["start 0.85", "end 0.35"],
   });
-  const accentY = useTransform(
-    scrollYProgress,
+  const progress = useSpring(scrollYProgress, {
+    stiffness: prefersReducedMotion ? 500 : 100,
+    damping: prefersReducedMotion ? 50 : 30,
+    restDelta: 0.001,
+  });
+  // Modern timeline: fill grows with scroll instead of a sliding marker
+  const fillHeight = useTransform(
+    progress,
     [0, 1],
-    prefersReducedMotion ? ["0%", "0%"] : ["0%", "70%"],
+    prefersReducedMotion ? ["100%", "100%"] : ["0%", "100%"],
   );
 
   return (
@@ -42,24 +49,29 @@ export function Experience() {
         <div className="relative">
           <div
             aria-hidden
-            className="absolute top-2 bottom-2 left-[5px] w-px bg-border sm:left-[7px]"
-          />
-          <motion.div
-            aria-hidden
-            style={{ top: accentY }}
-            className="absolute left-[2px] size-2 rounded-full bg-accent sm:left-[4px]"
-          />
+            className="absolute top-2 bottom-2 left-[5px] w-px overflow-hidden bg-border sm:left-[7px]"
+          >
+            <motion.div
+              style={{ height: fillHeight }}
+              className="w-full origin-top bg-accent will-change-[height]"
+            />
+          </div>
 
           <ol ref={listRef} className="relative space-y-0 pl-8 sm:pl-10">
             {portfolio.experience.map((role, index) => (
               <motion.li
                 key={role.id}
-                initial={prefersReducedMotion ? false : { x: -12, opacity: 0 }}
-                whileInView={{ x: 0, opacity: 1 }}
+                initial={
+                  prefersReducedMotion
+                    ? false
+                    : { opacity: 0, y: 18, filter: "blur(4px)" }
+                }
+                whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                 viewport={{ once: true, margin: "-40px" }}
                 transition={{
-                  duration: prefersReducedMotion ? 0 : 0.4,
-                  delay: prefersReducedMotion ? 0 : index * 0.04,
+                  duration: prefersReducedMotion ? 0 : 0.45,
+                  delay: prefersReducedMotion ? 0 : index * 0.05,
+                  ease: [0.16, 1, 0.3, 1],
                 }}
                 className="relative pb-12 last:pb-0"
               >

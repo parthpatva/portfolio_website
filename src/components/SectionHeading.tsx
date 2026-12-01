@@ -1,12 +1,6 @@
 "use client";
 
-import { useRef } from "react";
-import {
-  motion,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-} from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 interface SectionHeadingProps {
   eyebrow: string;
@@ -19,20 +13,23 @@ export function SectionHeading({
   title,
   description,
 }: SectionHeadingProps) {
-  const ref = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "end start"],
-  });
-  const y = useTransform(
-    scrollYProgress,
-    [0, 1],
-    prefersReducedMotion ? [0, 0] : [18, -12],
-  );
 
   return (
-    <motion.div ref={ref} style={{ y }} className="mb-14 max-w-2xl">
+    <motion.div
+      initial={
+        prefersReducedMotion
+          ? false
+          : { opacity: 0, y: 16, filter: "blur(6px)" }
+      }
+      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+      viewport={{ once: true, margin: "-80px" }}
+      transition={{
+        duration: prefersReducedMotion ? 0 : 0.55,
+        ease: [0.16, 1, 0.3, 1],
+      }}
+      className="mb-14 max-w-2xl"
+    >
       <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-accent">
         {eyebrow}
       </p>
