@@ -21,10 +21,11 @@ export const metadata: Metadata = {
   keywords: [
     portfolio.siteName,
     portfolio.name,
-    "Trade Finance",
+    "Software Engineer",
+    "Product Engineer",
     "FinTech",
+    "AI / ML",
     "Veefin",
-    "AI Engineer",
   ],
   authors: [{ name: portfolio.name }],
   openGraph: {

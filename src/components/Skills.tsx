@@ -19,7 +19,7 @@ export function Skills() {
         <SectionHeading
           eyebrow="Capabilities"
           title="Skills & certifications"
-          description="Core stack for trade-finance platforms, banking clients, and applied ML."
+          description="Languages, frameworks, and delivery skills used across recent work."
         />
         <h2 id="skills-heading" className="sr-only">
           Skills and certifications

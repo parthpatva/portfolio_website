@@ -36,7 +36,7 @@ export function Experience() {
         <SectionHeading
           eyebrow="Experience"
           title="Experience"
-          description="Trade-finance engineering, founding roles, and prior analytics work."
+          description="Current platform engineering, founding roles, and earlier product work."
         />
         <h2 id="experience-heading" className="sr-only">
           Experience

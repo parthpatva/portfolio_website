@@ -85,12 +85,12 @@ export const portfolio: PortfolioData = {
   location: "Mumbai",
   email: "parthpatva29@gmail.com",
   resumeUrl: "/resume.pdf",
-  focusLine: "Trade finance platforms · Banking systems · Applied AI",
+  focusLine: "Currently: FinTech platforms · Previously: founding & applied AI",
   headline:
-    "Building production trade-finance and banking systems — instrument workflows, controls, and integrations banks can operate with confidence.",
+    "I design and ship complex software products — from platform workflows and mobile clients to AI-backed systems that hold up in production.",
   bio: [
-    "Software engineer at Veefin working on multi-tenant trade-finance platforms: instrument lifecycles, product configuration, rule evaluation, and correspondence flows across Spring Boot services and Angular clients.",
-    "Previously Technical Lead & Co-Founder at OneThrive, and founder of ShoutMedia. B.Tech in Artificial Intelligence and Machine Learning from Dwarkadas J. Sanghvi College of Engineering.",
+    "Software engineer focused on reliable product systems. At Veefin I work on multi-tenant FinTech platforms; before that I led product engineering as Technical Lead & Co-Founder at OneThrive and founded ShoutMedia.",
+    "B.Tech in Artificial Intelligence and Machine Learning from Dwarkadas J. Sanghvi College of Engineering. Comfortable across backend services, client apps, and turning ambiguous problem spaces into shipped product.",
   ],
   navLinks: [
     { label: "Work", href: "#projects" },
@@ -399,5 +399,5 @@ export const portfolio: PortfolioData = {
     "Deloitte Australia — Data Analytics Job Simulation",
   ],
   contactBlurb:
-    "Not open to full-time opportunities right now. For collaborations, product discussions, or technical conversations, email is best.",
+    "Not open to full-time roles right now. For collaborations, product discussions, or interesting technical problems, email is best.",
 };
