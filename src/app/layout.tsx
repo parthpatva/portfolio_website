@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Outfit } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import { Providers } from "@/components/Providers";
 import { portfolio } from "@/data/portfolio";
 import "./globals.css";
@@ -62,6 +63,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="site-atmosphere min-h-full bg-background font-sans text-foreground">
         <Providers>{children}</Providers>
+        <Analytics />
       </body>
     </html>
   );
