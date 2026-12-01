@@ -43,8 +43,8 @@ export function Hero() {
 
       <div className="mx-auto max-w-6xl px-6">
         <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0.01, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={prefersReducedMotion ? false : { y: 16 }}
+          animate={{ y: 0 }}
           transition={{ duration: prefersReducedMotion ? 0 : 0.45, ease: "easeOut" }}
           className="max-w-3xl"
         >

@@ -40,8 +40,8 @@ export function Skills() {
             return (
               <motion.article
                 key={category.id}
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={prefersReducedMotion ? false : { y: 14 }}
+                whileInView={{ y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
                 transition={{
                   duration: prefersReducedMotion ? 0 : 0.35,

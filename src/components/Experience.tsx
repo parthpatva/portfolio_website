@@ -27,8 +27,8 @@ export function Experience() {
           {portfolio.experience.map((role, index) => (
             <motion.li
               key={role.id}
-              initial={prefersReducedMotion ? false : { opacity: 0, x: -10 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={prefersReducedMotion ? false : { x: -10 }}
+              whileInView={{ x: 0 }}
               viewport={{ once: true, margin: "-40px" }}
               transition={{
                 duration: prefersReducedMotion ? 0 : 0.35,

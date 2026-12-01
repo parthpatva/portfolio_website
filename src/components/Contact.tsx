@@ -93,8 +93,8 @@ export function Contact() {
           <motion.form
             onSubmit={onSubmit}
             noValidate
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={prefersReducedMotion ? false : { y: 12 }}
+            whileInView={{ y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: prefersReducedMotion ? 0 : 0.35 }}
             className="rounded-2xl border border-border bg-elevated p-6 sm:p-8"
@@ -164,8 +164,8 @@ export function Contact() {
           </motion.form>
 
           <motion.aside
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={prefersReducedMotion ? false : { y: 12 }}
+            whileInView={{ y: 0 }}
             viewport={{ once: true }}
             transition={{
               duration: prefersReducedMotion ? 0 : 0.35,

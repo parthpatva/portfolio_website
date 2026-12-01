@@ -72,8 +72,8 @@ export function Projects() {
               <motion.article
                 key={project.id}
                 layout={!prefersReducedMotion}
-                initial={prefersReducedMotion ? false : { opacity: 0.01, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
+                initial={prefersReducedMotion ? false : { y: 10 }}
+                animate={{ y: 0 }}
                 exit={prefersReducedMotion ? undefined : { opacity: 0, scale: 0.98 }}
                 transition={{ duration: prefersReducedMotion ? 0 : 0.25 }}
                 className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-elevated"
