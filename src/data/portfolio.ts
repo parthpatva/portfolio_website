@@ -83,11 +83,11 @@ export const portfolio: PortfolioData = {
   location: "Mumbai Metropolitan Region",
   email: "parthpatva29@gmail.com",
   resumeUrl: "/resume.pdf",
-  focusLine: "AI systems · Machine Learning · FinTech",
-  headline: "Building AI for FinTech — turning complex data into intelligent systems.",
+  focusLine: "Trade Finance · FinTech Systems · AI",
+  headline: "Engineering trade-finance and banking platforms — systems that turn complex financial workflows into reliable products.",
   bio: [
-    "I'm a B.Tech graduate in Artificial Intelligence and Machine Learning from Dwarkadas J. Sanghvi College of Engineering, with hands-on experience in data analytics, predictive modeling, and AI-driven automation.",
-    "As Co-Founder of OneThrive I blend technology and strategy to design engagement platforms; previously I founded ShoutMedia and led campus initiatives that strengthened communication, collaboration, and execution.",
+    "I'm a B.Tech graduate in Artificial Intelligence and Machine Learning from Dwarkadas J. Sanghvi College of Engineering. At Veefin I contribute to trade-finance platform engineering spanning instrument workflows, product configuration, and back-office operations.",
+    "As Co-Founder of OneThrive I blend technology and strategy to design engagement platforms; previously I founded ShoutMedia and led initiatives that strengthened communication, collaboration, and execution.",
   ],
   navLinks: [
     { label: "Work", href: "#projects" },
@@ -115,42 +115,70 @@ export const portfolio: PortfolioData = {
   projectFilters: ["All", "FinTech", "AI / ML", "Analytics", "Founding"],
   projects: [
     {
-      id: "retail360",
-      title: "Retail 360 Banking Platform",
+      id: "trade-finance",
+      title: "Trade Finance Platform",
       summary:
-        "Full-stack retail banking experience — Flutter mobile client with a Spring Boot services layer for accounts, onboarding, and day-to-day banking flows.",
+        "Enterprise trade-finance back-office at Veefin — Import LC, import bills, guarantees, product configuration, rule evaluation, and SWIFT correspondence on a multi-tenant Spring + Angular stack.",
       category: "FinTech",
-      tech: ["Flutter", "Dart", "Spring Boot", "Java", "MySQL", "REST"],
-      thumbnail: "/projects/retail360.svg",
+      tech: [
+        "Java 21",
+        "Spring Boot",
+        "Angular",
+        "NestJS",
+        "MySQL",
+        "Kafka",
+        "Redis",
+      ],
+      thumbnail: "/projects/trade-finance.jpg",
       caseStudy: {
         challenge:
-          "Modern retail banking needs a reliable mobile experience backed by secure, modular services — without exposing sensitive product internals.",
+          "Banks need one configurable platform for trade instruments — LC and bills operations, maker–checker approvals, masters, and compliance messaging — without brittle one-off flows.",
         architecture:
-          "Shipped a Flutter app (BLoC, secure storage, typed networking) against a Spring Boot platform for core retail banking capabilities, with local profiles for safe development.",
+          "Contributed across TRADE-CORE: Spring Boot trade services with Angular + Nest BFF, product/customer configuration, instrument data-entry workflows, rule-engine evaluation, workflow orchestration, and event-driven integrations for correspondence and operations.",
         highlights: [
-          "Cross-platform mobile banking UI with production-minded architecture",
-          "Backend services for retail banking workflows and integrations",
-          "Verified locally: Flutter dependencies resolve; backend package builds cleanly",
+          "Import LC and import-bill lifecycle operations (lodgement through retirement)",
+          "Product & customer configuration with enforceable runtime behaviour",
+          "Rule engine, workflow approvals, and SWIFT-oriented correspondence flows",
         ],
       },
     },
     {
-      id: "event-lab",
-      title: "FinTech Event Simulation Lab",
+      id: "retail360",
+      title: "Retail 360 Banking Platform",
       summary:
-        "Local developer console for crafting and validating integration test events across payments and trade-finance style workflows.",
+        "Full-stack retail banking experience — Flutter mobile client with a Spring Boot services layer for accounts, payments, cards, investments, and day-to-day banking.",
       category: "FinTech",
-      tech: ["Node.js", "Express", "Developer Tooling", "API Testing"],
-      thumbnail: "/projects/event-lab.svg",
+      tech: ["Flutter", "Dart", "Spring Boot", "Java", "MySQL", "REST"],
+      thumbnail: "/projects/retail360.jpg",
       caseStudy: {
         challenge:
-          "Manual integration testing is slow and error-prone when payloads must stay consistent across many scenarios.",
+          "Modern retail banking needs a reliable mobile experience backed by secure, modular services across accounts, transfers, KYC, and wealth features.",
         architecture:
-          "Built a small UI + server that generates scenario-based event payloads, keeps secrets on the server side, and lets engineers inspect requests before send.",
+          "Built a Flutter app (BLoC, secure storage, typed networking) against Spring Boot retail services covering dashboard, transfers, cards, loans, investments, statements, and related banking modules.",
         highlights: [
-          "Scenario-driven event drafting with live payload preview",
-          "Safer local testing without putting credentials in the browser",
-          "Speeds up validation of FinTech workflow edge cases",
+          "Cross-platform mobile banking UI with production-minded architecture",
+          "Broad retail feature surface: payments, cards, KYC, wealth, and PFM",
+          "Modular backend services designed for iterative banking delivery",
+        ],
+      },
+    },
+    {
+      id: "banking-onboarding",
+      title: "Digital Banking Onboarding",
+      summary:
+        "Retail and corporate banking onboarding experiences — KYC-led applicant journeys, checklist-driven reviews, and approval-ready ops consoles for internet banking intake.",
+      category: "FinTech",
+      tech: ["Flutter", "Spring Boot", "KYC Workflows", "REST", "MySQL"],
+      thumbnail: "/projects/onboarding.jpg",
+      caseStudy: {
+        challenge:
+          "Bank onboarding fails when KYC steps, document checks, and ops approvals live in disconnected tools with no shared status model.",
+        architecture:
+          "Designed and implemented onboarding flows spanning mobile/client capture and back-office review — structured applicant profiles, document/checklist states, and handoff into core banking readiness.",
+        highlights: [
+          "End-to-end KYC and applicant progress tracking",
+          "Ops-ready review surfaces for retail and corporate intake",
+          "Aligned mobile capture with backend onboarding services",
         ],
       },
     },
@@ -161,7 +189,7 @@ export const portfolio: PortfolioData = {
         "AI-driven employee engagement platform led as Technical Lead & Co-Founder — product, stakeholders, and scalable workflows.",
       category: "Founding",
       tech: ["AI Automation", "Product Design", "Systems Design", "Workflows"],
-      thumbnail: "/projects/onethrive.svg",
+      thumbnail: "/projects/onethrive.jpg",
       caseStudy: {
         challenge:
           "Engagement products only work when personalization, UX, and operations scale together.",
@@ -175,27 +203,6 @@ export const portfolio: PortfolioData = {
       },
     },
     {
-      id: "ai-glasses",
-      title: "AI Assistive Vision",
-      summary:
-        "Computer-vision prototype using YOLO models for real-time object awareness and navigation assistance.",
-      category: "AI / ML",
-      tech: ["Python", "YOLO", "Computer Vision", "OpenCV"],
-      githubUrl: "https://github.com/parthpatva/ai-glasses",
-      thumbnail: "/projects/ai-glasses.svg",
-      caseStudy: {
-        challenge:
-          "Assistive vision needs low-latency perception that is practical on everyday capture hardware.",
-        architecture:
-          "Combined YOLO-based detection with camera capture and navigation helpers for a lightweight assistive prototype.",
-        highlights: [
-          "Real-time object detection pipeline",
-          "Explores assistive navigation use cases",
-          "Public research/prototype codebase on GitHub",
-        ],
-      },
-    },
-    {
       id: "geo-analytics",
       title: "Geospatial Threat Analytics",
       summary:
@@ -204,7 +211,7 @@ export const portfolio: PortfolioData = {
       tech: ["Python", "CesiumJS", "Pydeck", "Geospatial", "Jupyter"],
       githubUrl:
         "https://github.com/parthpatva/Global-Terrorism-Analytics-Trends-Tactics-and-Geospatial-Analysis",
-      thumbnail: "/projects/geo-analytics.svg",
+      thumbnail: "/projects/geospatial.jpg",
       caseStudy: {
         challenge:
           "Large historical datasets are hard to interpret without spatial context and clearer visual hierarchy.",
@@ -226,7 +233,7 @@ export const portfolio: PortfolioData = {
       tech: ["Python", "MPT", "Black–Litterman", "Quant", "Jupyter"],
       githubUrl:
         "https://github.com/parthpatva/indian-market-portfolio-optimization",
-      thumbnail: "/projects/mpt.svg",
+      thumbnail: "/projects/mpt.jpg",
       caseStudy: {
         challenge:
           "Investors need disciplined, risk-adjusted allocation frameworks — not gut-feel stock lists.",
@@ -240,129 +247,23 @@ export const portfolio: PortfolioData = {
       },
     },
     {
-      id: "stat-arb",
-      title: "Pairs Trading Engine",
+      id: "ai-glasses",
+      title: "AI Assistive Vision",
       summary:
-        "Statistical arbitrage research system for correlated NSE pairs using rolling cointegration and z-score signals.",
-      category: "Analytics",
-      tech: ["Python", "Cointegration", "Z-Score", "Pairs Trading", "Jupyter"],
-      githubUrl: "https://github.com/parthpatva/indian-market-stat-arb",
-      thumbnail: "/projects/pairs.svg",
-      caseStudy: {
-        challenge:
-          "Mean-reversion opportunities only matter when signals are statistically grounded and easy to inspect.",
-        architecture:
-          "Built a pairs-trading research workflow with rolling cointegration checks and z-score entry/exit framing for highly correlated Indian equities.",
-        highlights: [
-          "Research-grade pairs trading signals",
-          "Transparent statistical assumptions",
-          "Focused on Indian market pair dynamics",
-        ],
-      },
-    },
-    {
-      id: "sherlock-lstm",
-      title: "SherlockPredict LSTM",
-      summary:
-        "Next-word prediction with LSTM networks trained on classic Sherlock Holmes literature.",
+        "Computer-vision prototype using YOLO models for real-time object awareness and navigation assistance.",
       category: "AI / ML",
-      tech: ["Python", "LSTM", "Deep Learning", "NLP", "Keras/TensorFlow"],
-      githubUrl:
-        "https://github.com/parthpatva/SherlockPredict-LSTM-Next-Word-Prediction",
-      thumbnail: "/projects/lstm.svg",
+      tech: ["Python", "YOLO", "Computer Vision", "OpenCV"],
+      githubUrl: "https://github.com/parthpatva/ai-glasses",
+      thumbnail: "/projects/ai-glasses.jpg",
       caseStudy: {
         challenge:
-          "Sequence models need careful tokenization and training design before they feel useful in interactive prediction.",
+          "Assistive vision needs low-latency perception that is practical on everyday capture hardware.",
         architecture:
-          "Trained an LSTM next-word model on public-domain Holmes text to demonstrate sequential language modeling end-to-end.",
+          "Combined YOLO-based detection with camera capture and navigation helpers for a lightweight assistive prototype.",
         highlights: [
-          "End-to-end NLP deep-learning pipeline",
-          "Classic literature as a clean training corpus",
-          "Clear demonstration of sequence prediction",
-        ],
-      },
-    },
-    {
-      id: "langchain-labs",
-      title: "LangChain Mini Projects",
-      summary:
-        "Compact LangChain experiments exploring practical LLM application patterns.",
-      category: "AI / ML",
-      tech: ["Python", "LangChain", "LLMs", "Jupyter"],
-      githubUrl: "https://github.com/parthpatva/Langchain-Miniprojects",
-      thumbnail: "/projects/langchain.svg",
-      caseStudy: {
-        challenge:
-          "LLM ideas move fast — small, focused labs are the best way to learn composition patterns that actually ship.",
-        architecture:
-          "A set of mini LangChain projects used to practice prompting, chaining, and tool-oriented LLM workflows.",
-        highlights: [
-          "Hands-on LLM application patterns",
-          "Composable chain experiments",
-          "Fast iteration notebook format",
-        ],
-      },
-    },
-    {
-      id: "blinkit-dashboard",
-      title: "Commerce Analytics Dashboard",
-      summary:
-        "Power BI dashboard focused on commerce KPIs — clear views for performance, trends, and operational metrics.",
-      category: "Analytics",
-      tech: ["Power BI", "Data Modeling", "DAX", "Visualization"],
-      githubUrl: "https://github.com/parthpatva/blinkit-dashboard",
-      thumbnail: "/projects/dashboard.svg",
-      caseStudy: {
-        challenge:
-          "Raw commerce data rarely answers questions until it is modeled into decision-ready visuals.",
-        architecture:
-          "Designed a Power BI report that surfaces key commerce metrics with clean visual hierarchy and filterable views.",
-        highlights: [
-          "Business-facing KPI storytelling",
-          "Structured metric modeling in Power BI",
-          "Portfolio-ready analytics craft",
-        ],
-      },
-    },
-    {
-      id: "credit-dashboard",
-      title: "Credit Card Financial Dashboard",
-      summary:
-        "Interactive Power BI dashboard for credit-card financial performance and customer insights.",
-      category: "Analytics",
-      tech: ["Power BI", "Finance Analytics", "Visualization"],
-      githubUrl:
-        "https://github.com/parthpatva/Credit_card_financial-dashboard",
-      thumbnail: "/projects/pulse.svg",
-      caseStudy: {
-        challenge:
-          "Financial stakeholders need concise views of portfolio health without drowning in spreadsheets.",
-        architecture:
-          "Built a Power BI dashboard that organizes credit-card metrics into readable financial and customer lenses.",
-        highlights: [
-          "Finance-oriented dashboard design",
-          "Clear segmentation of key metrics",
-          "Emphasis on readability over chart clutter",
-        ],
-      },
-    },
-    {
-      id: "shoutmedia",
-      title: "ShoutMedia",
-      summary:
-        "Digital marketing agency founded to help brands grow through strategy, creative delivery, and client-focused execution.",
-      category: "Founding",
-      tech: ["Digital Strategy", "Client Delivery", "Brand Systems"],
-      thumbnail: "/projects/shoutmedia.svg",
-      caseStudy: {
-        challenge:
-          "Early-stage brands needed a partner who could own strategy and delivery without bloated agency overhead.",
-        architecture:
-          "Built ShoutMedia as a lean digital marketing practice — combining strategy, creative direction, and hands-on client communication.",
-        highlights: [
-          "Founded and operated a digital marketing agency",
-          "End-to-end client engagement and delivery ownership",
-          "Strategy-led creative execution for growth-focused brands",
+          "Real-time object detection pipeline",
+          "Explores assistive navigation use cases",
+          "Public research/prototype codebase on GitHub",
         ],
       },
     },
@@ -376,9 +277,9 @@ export const portfolio: PortfolioData = {
       startDate: "Mar 2026",
       endDate: "Present",
       bullets: [
-        "Building AI capabilities for FinTech products at Veefin Solutions.",
-        "Applying systems design across data-aware and automation-oriented workflows.",
-        "Collaborating on intelligent features that turn complex financial data into usable outcomes.",
+        "Engineering the trade-finance platform: Import LC / bills operations, product configuration, and back-office workflows.",
+        "Working across Spring Boot services, Angular UI, and event-driven integrations for instrument processing and correspondence.",
+        "Improving rule evaluation, workflow approvals, and multi-tenant FinTech delivery patterns.",
       ],
     },
     {
