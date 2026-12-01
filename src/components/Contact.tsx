@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, type FormEvent } from "react";
 import { motion, useReducedMotion } from "framer-motion";
@@ -88,7 +88,7 @@ export function Contact() {
       <div className="site-shell relative">
         <SectionHeading
           eyebrow="Contact"
-          title="Say hello."
+          title="Get in touch"
           description={portfolio.contactBlurb}
         />
         <h2 id="contact-heading" className="sr-only">
@@ -258,7 +258,7 @@ function SocialItem({ social }: { social: SocialLink }) {
       >
         <Icon className="size-4 shrink-0" aria-hidden />
         <span>{social.label}</span>
-        <span className="truncate font-mono text-xs text-muted">
+        <span className="truncate text-xs text-muted">
           {social.icon === "email"
             ? portfolio.email
             : social.href.replace(/^https?:\/\//, "")}

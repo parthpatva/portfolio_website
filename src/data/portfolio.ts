@@ -52,6 +52,7 @@ export interface EducationItem {
 
 export interface PortfolioData {
   name: string;
+  siteName: string;
   role: string;
   location: string;
   email: string;
@@ -70,12 +71,14 @@ export interface PortfolioData {
 
 export const portfolio: PortfolioData = {
   name: "Parth Patva",
+  siteName: "parthpatva.com",
   role: "Engineer @ Veefin Solutions",
-  location: "Mumbai Metropolitan Region",
+  location: "Mumbai",
   email: "parthpatva29@gmail.com",
   resumeUrl: "/resume.pdf",
-  focusLine: "Trade Finance · FinTech Systems · AI",
-  headline: "Engineering trade-finance and banking platforms — systems that turn complex financial workflows into reliable products.",
+  focusLine: "Trade finance · Banking systems · AI",
+  headline:
+    "I build trade-finance and banking platforms — turning complex financial workflows into products people can trust.",
   bio: [
     "I'm a B.Tech graduate in Artificial Intelligence and Machine Learning from Dwarkadas J. Sanghvi College of Engineering. At Veefin I contribute to trade-finance platform engineering spanning instrument workflows, product configuration, and back-office operations.",
     "As Co-Founder of OneThrive I blend technology and strategy to design engagement platforms; previously I founded ShoutMedia and led initiatives that strengthened communication, collaboration, and execution.",

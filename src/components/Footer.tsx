@@ -20,15 +20,15 @@ export function Footer({ year }: { year: number }) {
       <div className="site-shell flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p className="font-display text-sm font-semibold tracking-tight text-foreground">
-            {portfolio.name}
+            {portfolio.siteName}
           </p>
           <p className="mt-1 text-sm text-muted">
-            © {year} · Trade Finance · FinTech · AI
+            © {year} {portfolio.name}
           </p>
         </div>
         <MagneticButton
           onClick={backToTop}
-          className="glass-panel inline-flex h-11 items-center justify-center gap-2 self-start rounded-full px-5 text-sm text-muted hover:text-foreground sm:self-auto"
+          className="inline-flex h-10 items-center justify-center gap-2 self-start rounded-full border border-border px-4 text-sm text-muted hover:text-foreground sm:self-auto"
           aria-label="Back to top"
         >
           Back to top

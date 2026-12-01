@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useRef } from "react";
 import {
@@ -34,9 +34,9 @@ export function Experience() {
     >
       <div className="site-shell">
         <SectionHeading
-          eyebrow="Path"
-          title="Experience, compressed."
-          description="FinTech engineering, founding, and analytics roles — plus education."
+          eyebrow="Experience"
+          title="Where I've built"
+          description="FinTech engineering, founding, and analytics — plus education."
         />
         <h2 id="experience-heading" className="sr-only">
           Experience
@@ -77,7 +77,7 @@ export function Experience() {
                         {role.company} · {role.location}
                       </p>
                     </div>
-                    <p className="font-mono text-xs tracking-wide text-muted">
+                    <p className="text-xs font-medium tracking-wide text-muted">
                       {role.startDate} — {role.endDate}
                     </p>
                   </div>
@@ -98,7 +98,7 @@ export function Experience() {
         </div>
 
         <div className="mt-16 border-t border-border pt-12">
-          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent">
+          <p className="text-sm font-medium tracking-wide text-accent">
             Education
           </p>
           <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -116,7 +116,7 @@ export function Experience() {
               >
                 <p className="font-medium text-foreground">{item.school}</p>
                 <p className="mt-1 text-sm text-muted">{item.credential}</p>
-                <p className="mt-3 font-mono text-xs tracking-wide text-muted">
+                <p className="mt-3 text-xs font-medium tracking-wide text-muted">
                   {item.period}
                 </p>
               </motion.li>

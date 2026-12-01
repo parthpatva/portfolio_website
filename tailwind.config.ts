@@ -18,28 +18,16 @@ const config: Config = {
         accent: "var(--accent)",
       },
       fontFamily: {
-        sans: [
-          "var(--font-manrope)",
-          "ui-sans-serif",
-          "system-ui",
-          "sans-serif",
-        ],
+        sans: ["var(--font-outfit)", "ui-sans-serif", "system-ui", "sans-serif"],
         display: [
-          "var(--font-sora)",
-          "var(--font-manrope)",
+          "var(--font-outfit)",
           "ui-sans-serif",
           "system-ui",
           "sans-serif",
-        ],
-        mono: [
-          "var(--font-jetbrains-mono)",
-          "ui-monospace",
-          "SFMono-Regular",
-          "monospace",
         ],
       },
       letterSpacing: {
-        tightest: "-0.05em",
+        tightest: "-0.055em",
       },
       borderRadius: {
         apple: "1.75rem",

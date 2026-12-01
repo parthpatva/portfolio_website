@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useId, useRef, useState } from "react";
 import Image from "next/image";
@@ -44,9 +44,9 @@ export function Projects() {
       />
       <div className="site-shell relative">
         <SectionHeading
-          eyebrow="Selected work"
-          title="Projects that actually shipped."
-          description="Major builds across trade finance, banking, founding, and analytics — stack lives with each piece."
+          eyebrow="Work"
+          title="Selected projects"
+          description="Major builds across trade finance, banking, founding, and analytics."
         />
         <h2 id="projects-heading" className="sr-only">
           Projects
@@ -170,7 +170,7 @@ function ProjectRow({
       </div>
 
       <div className="flex min-w-0 flex-col justify-center px-1 py-2 lg:col-span-5 lg:px-2">
-        <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent">
+        <p className="text-sm font-medium tracking-wide text-accent">
           {project.category}
         </p>
         <h3 className="font-display mt-3 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
@@ -183,7 +183,7 @@ function ProjectRow({
           {project.tech.map((tech) => (
             <li
               key={tech}
-              className="rounded-full border border-border bg-background/50 px-3 py-1 font-mono text-[11px] tracking-wide text-muted"
+              className="rounded-full border border-border bg-background/50 px-3 py-1 text-xs font-medium text-muted"
             >
               {tech}
             </li>
@@ -286,7 +286,7 @@ function CaseStudyDrawer({
           >
             <div className="flex items-start justify-between gap-4 border-b border-border px-6 py-5">
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent">
+                <p className="text-sm font-medium tracking-wide text-accent">
                   Details
                 </p>
                 <h3
@@ -330,7 +330,7 @@ function CaseStudyDrawer({
                   {project.tech.map((tech) => (
                     <li
                       key={tech}
-                      className="rounded-full border border-border px-3 py-1 font-mono text-[11px] text-muted"
+                      className="rounded-full border border-border px-3 py-1 text-xs font-medium text-muted"
                     >
                       {tech}
                     </li>
