@@ -24,6 +24,18 @@ export function Footer({ year }: { year: number }) {
           </p>
           <p className="mt-1 text-sm text-muted">
             © {year} {portfolio.name}
+            <span className="mx-2 text-border">·</span>
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new Event("vibe:logo"))}
+              className="text-muted transition hover:text-accent"
+              title="curiosity is a skill"
+            >
+              built with vibes
+            </button>
+          </p>
+          <p className="mt-2 font-mono text-[10px] text-muted/50">
+            tip: press ` or click ~/
           </p>
         </div>
         <MagneticButton

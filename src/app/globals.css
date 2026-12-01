@@ -165,3 +165,32 @@ button {
   border: 2px solid transparent;
   background-clip: padding-box;
 }
+
+html[data-vibe="party"] body {
+  animation: vibeHue 2.4s linear infinite;
+}
+
+@keyframes vibeHue {
+  from {
+    filter: hue-rotate(0deg);
+  }
+  to {
+    filter: hue-rotate(360deg);
+  }
+}
+
+@keyframes vibePulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-vibe="party"] body {
+    animation: none;
+  }
+}

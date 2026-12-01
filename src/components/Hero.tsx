@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
 import {
   motion,
@@ -19,6 +19,7 @@ export function Hero() {
   const { toast } = useToast();
   const prefersReducedMotion = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
+  const [photoSpin, setPhotoSpin] = useState(0);
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -177,13 +178,19 @@ export function Hero() {
               animate={prefersReducedMotion ? undefined : { rotate: -360 }}
               transition={{ duration: 38, repeat: Infinity, ease: "linear" }}
             />
-            <motion.div
+            <motion.button
+              type="button"
               initial={
                 prefersReducedMotion ? false : { opacity: 0, scale: 0.94 }
               }
-              animate={{ opacity: 1, scale: 1 }}
+              animate={{ opacity: 1, scale: 1, rotate: photoSpin }}
               transition={{ duration: 0.9, ease: [0.32, 0.72, 0, 1] }}
+              onClick={() => {
+                if (!prefersReducedMotion) setPhotoSpin((v) => v + 360);
+                window.dispatchEvent(new Event("vibe:photo"));
+              }}
               className="absolute inset-[8%] overflow-hidden rounded-[2rem] border border-border bg-elevated shadow-[0_40px_100px_rgba(0,0,0,0.35)]"
+              aria-label={`${portfolio.name} portrait — click for a surprise`}
             >
               <Image
                 src="/profile.jpg"
@@ -195,7 +202,7 @@ export function Hero() {
                 sizes="(max-width: 1024px) 70vw, 28vw"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/10" />
-            </motion.div>
+            </motion.button>
 
           </div>
         </div>
