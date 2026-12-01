@@ -136,7 +136,7 @@ export function Contact() {
       <div className="site-shell relative">
         <SectionHeading
           eyebrow="Contact"
-          title="Get in touch"
+          title="Contact"
           description={portfolio.contactBlurb}
         />
         <h2 id="contact-heading" className="sr-only">
@@ -195,7 +195,7 @@ export function Contact() {
                   setValues((v) => ({ ...v, message: e.target.value }))
                 }
                 className="mt-2 w-full resize-y rounded-apple-sm border border-border bg-background/50 px-4 py-3 text-sm text-foreground outline-none placeholder:text-muted focus:border-accent"
-                placeholder="Tell me about a product, collaboration, or problem…"
+                placeholder="Context on the product, collaboration, or technical problem…"
                 aria-invalid={Boolean(errors.message)}
                 aria-describedby={errors.message ? "message-error" : undefined}
               />

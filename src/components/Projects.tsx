@@ -37,17 +37,13 @@ export function Projects() {
     <section
       id="projects"
       aria-labelledby="projects-heading"
-      className="site-section relative overflow-hidden"
+      className="site-section border-t border-border"
     >
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -top-24 right-[-10%] h-[28rem] w-[28rem] rounded-full bg-accent/10 blur-[120px]"
-      />
-      <div className="site-shell relative">
+      <div className="site-shell">
         <SectionHeading
           eyebrow="Work"
           title="Selected projects"
-          description="Major builds across trade finance, banking, founding, and analytics."
+          description="Production systems and applied work across trade finance, banking, and analytics."
         />
         <h2 id="projects-heading" className="sr-only">
           Projects
@@ -140,7 +136,7 @@ function ProjectRow({
       whileInView={{ y: 0, opacity: 1 }}
       viewport={{ once: true, margin: "-60px" }}
       transition={appleTween(0.8)}
-      className="group grid items-stretch gap-6 overflow-hidden rounded-[2rem] border border-border bg-elevated/40 p-4 sm:p-5 lg:grid-cols-12 lg:gap-8 lg:p-6"
+      className="group grid items-stretch gap-6 overflow-hidden rounded-[1.75rem] border border-border bg-elevated/50 p-3 sm:p-4 lg:grid-cols-12 lg:gap-8 lg:p-5"
     >
       <div
         ref={mediaRef}
@@ -190,7 +186,7 @@ function ProjectRow({
             transition={appleSpringSnappy}
             className="inline-flex h-11 items-center rounded-full bg-foreground px-5 text-sm font-semibold text-background"
           >
-            Read details
+            Case study
           </motion.button>
           {project.githubUrl ? (
             <a

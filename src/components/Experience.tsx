@@ -35,8 +35,8 @@ export function Experience() {
       <div className="site-shell">
         <SectionHeading
           eyebrow="Experience"
-          title="Where I've built"
-          description="FinTech engineering, founding, and analytics — plus education."
+          title="Experience"
+          description="Trade-finance engineering, founding roles, and prior analytics work."
         />
         <h2 id="experience-heading" className="sr-only">
           Experience

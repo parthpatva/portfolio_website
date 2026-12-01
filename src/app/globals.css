@@ -109,12 +109,7 @@ body {
   inset: 0;
   z-index: -2;
   background:
-    radial-gradient(ellipse 50% 40% at 85% 10%, var(--glow), transparent 55%),
-    radial-gradient(
-      ellipse 40% 35% at 5% 60%,
-      var(--accent-soft),
-      transparent 50%
-    ),
+    radial-gradient(ellipse 45% 35% at 90% 0%, var(--glow), transparent 60%),
     var(--background);
 }
 
@@ -166,31 +161,3 @@ button {
   background-clip: padding-box;
 }
 
-html[data-vibe="party"] body {
-  animation: vibeHue 2.4s linear infinite;
-}
-
-@keyframes vibeHue {
-  from {
-    filter: hue-rotate(0deg);
-  }
-  to {
-    filter: hue-rotate(360deg);
-  }
-}
-
-@keyframes vibePulse {
-  0%,
-  100% {
-    opacity: 0.55;
-  }
-  50% {
-    opacity: 0.9;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html[data-vibe="party"] body {
-    animation: none;
-  }
-}

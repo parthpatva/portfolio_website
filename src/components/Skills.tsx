@@ -13,18 +13,13 @@ export function Skills() {
     <section
       id="skills"
       aria-labelledby="skills-heading"
-      className="site-section relative overflow-hidden border-t border-border"
+      className="site-section border-t border-border"
     >
-      <div
-        aria-hidden
-        className="pointer-events-none absolute top-[-10%] left-[-8%] h-[22rem] w-[22rem] rounded-full bg-accent/10 blur-[110px]"
-      />
-
-      <div className="site-shell relative">
+      <div className="site-shell">
         <SectionHeading
           eyebrow="Capabilities"
-          title="Top skills & certifications"
-          description="The stack and credentials behind the trade-finance, banking, and AI work."
+          title="Skills & certifications"
+          description="Core stack for trade-finance platforms, banking clients, and applied ML."
         />
         <h2 id="skills-heading" className="sr-only">
           Skills and certifications

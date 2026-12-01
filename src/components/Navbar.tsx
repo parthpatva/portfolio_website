@@ -67,11 +67,10 @@ export function Navbar() {
             href="#hero"
             onClick={(e) => {
               e.preventDefault();
-              window.dispatchEvent(new Event("vibe:logo"));
+              window.dispatchEvent(new Event("dev:logo"));
               handleNav("#hero");
             }}
             className="font-display text-[15px] font-semibold tracking-tight text-foreground hover:text-accent"
-            title="definitely not an easter egg"
           >
             {portfolio.siteName}
           </a>
