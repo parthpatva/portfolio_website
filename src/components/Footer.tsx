@@ -25,9 +25,6 @@ export function Footer({ year }: { year: number }) {
           <p className="mt-1 text-sm text-muted">
             © {year} {portfolio.name}
           </p>
-          <p className="mt-2 font-mono text-[10px] tracking-wide text-muted/45">
-            ⌘/Ctrl+K · developer console
-          </p>
         </div>
         <MagneticButton
           onClick={backToTop}

@@ -133,14 +133,11 @@ export function Hero() {
         </motion.div>
 
         <div className="relative lg:col-span-5">
-          <motion.button
-            type="button"
+          <motion.div
             initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, ease: [0.32, 0.72, 0, 1] }}
-            onClick={() => window.dispatchEvent(new Event("dev:photo"))}
             className="relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden rounded-[1.75rem] border border-border bg-elevated shadow-[0_28px_80px_rgba(0,0,0,0.28)] lg:ml-auto lg:max-w-none"
-            aria-label={`${portfolio.name} portrait`}
           >
             <Image
               src="/profile.jpg"
@@ -152,7 +149,7 @@ export function Hero() {
               sizes="(max-width: 1024px) 70vw, 28vw"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
-          </motion.button>
+          </motion.div>
         </div>
       </motion.div>
     </section>
