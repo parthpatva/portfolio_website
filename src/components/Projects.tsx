@@ -1,7 +1,6 @@
 ﻿"use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import Image from "next/image";
 import {
   AnimatePresence,
   motion,
@@ -17,6 +16,7 @@ import {
   type ProjectCategory,
 } from "@/data/portfolio";
 import { SectionHeading } from "@/components/SectionHeading";
+import { ProjectVisual } from "@/components/ProjectVisual";
 import { GitHubIcon } from "@/components/SocialIcons";
 import { appleSpring, appleSpringSnappy, appleTween } from "@/lib/motion";
 
@@ -148,23 +148,19 @@ function ProjectRow({
     >
       <div
         ref={mediaRef}
-        className="relative aspect-[16/10] overflow-hidden rounded-[1.5rem] bg-black/20 lg:col-span-7"
+        className="relative aspect-[16/10] overflow-hidden rounded-[1.5rem] lg:col-span-7"
       >
         <motion.div
           style={{ scale: mediaScale, y: mediaY }}
           className="absolute inset-0 origin-center will-change-transform"
         >
-          <Image
-            src={project.thumbnail}
-            alt=""
-            fill
-            unoptimized
-            className="object-cover object-center transition duration-700 ease-apple group-hover:brightness-110"
-            sizes="(max-width: 1024px) 100vw, 58vw"
+          <ProjectVisual
+            projectId={project.id}
+            title={project.title}
+            className="h-full w-full"
           />
         </motion.div>
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-black/35 via-transparent to-accent/10" />
-        <span className="font-display absolute left-4 top-4 text-5xl font-semibold tracking-tightest text-white/25 sm:text-6xl">
+        <span className="font-display pointer-events-none absolute left-4 top-4 z-10 text-5xl font-semibold tracking-tightest text-white/30 sm:text-6xl">
           {String(index + 1).padStart(2, "0")}
         </span>
       </div>
@@ -293,16 +289,13 @@ function CaseStudyDrawer({
             }
             className="relative z-10 flex max-h-[92svh] w-full max-w-xl flex-col overflow-hidden rounded-t-[1.75rem] border border-border bg-elevated shadow-[0_24px_80px_rgba(0,0,0,0.45)] sm:rounded-[1.75rem]"
           >
-            <div className="relative aspect-[16/9] shrink-0 overflow-hidden bg-black/30">
-              <Image
-                src={project.thumbnail}
-                alt=""
-                fill
-                unoptimized
-                className="object-cover"
-                sizes="(max-width: 640px) 100vw, 36rem"
+            <div className="relative aspect-[16/9] shrink-0 overflow-hidden">
+              <ProjectVisual
+                projectId={project.id}
+                title={project.title}
+                className="h-full w-full"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-elevated via-elevated/20 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-elevated via-transparent to-transparent" />
               <button
                 ref={closeRef}
                 type="button"
