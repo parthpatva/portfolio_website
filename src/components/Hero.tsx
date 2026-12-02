@@ -93,7 +93,7 @@ export function Hero() {
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <motion.div
           style={{ scale: glowScale }}
-          className="absolute inset-0 origin-top bg-[radial-gradient(ellipse_at_top,rgba(41,151,255,0.12),transparent_58%)]"
+          className="absolute inset-0 origin-top bg-[radial-gradient(ellipse_at_top,color-mix(in_oklab,var(--accent)_14%,transparent),transparent_58%)]"
         />
       </div>
 
@@ -121,7 +121,15 @@ export function Hero() {
           >
             {portfolio.name.split(" ")[0]}
             <br />
-            {portfolio.name.split(" ").slice(1).join(" ")}
+            <span
+              className="bg-clip-text text-transparent"
+              style={{
+                backgroundImage:
+                  "linear-gradient(92deg, var(--accent) 10%, var(--accent-2) 90%)",
+              }}
+            >
+              {portfolio.name.split(" ").slice(1).join(" ")}
+            </span>
           </motion.h1>
 
           <motion.p

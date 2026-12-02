@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Menu, Moon, Sun, X } from "lucide-react";
 import { portfolio } from "@/data/portfolio";
+import { BrandWordmark } from "@/components/BrandMark";
 import { useTheme } from "@/components/ThemeProvider";
 import { appleSpringSnappy } from "@/lib/motion";
 
@@ -76,9 +77,10 @@ export function Navbar() {
               e.preventDefault();
               handleNav("#hero");
             }}
-            className="font-display text-[15px] font-semibold tracking-tight text-foreground hover:text-accent"
+            className="text-[15px] hover:opacity-85"
+            aria-label={portfolio.siteName}
           >
-            {portfolio.siteName}
+            <BrandWordmark />
           </a>
 
           <ul className="hidden items-center gap-1 md:flex">

@@ -4,6 +4,7 @@ import { useSyncExternalStore } from "react";
 import { ArrowUp } from "lucide-react";
 import { useReducedMotion } from "framer-motion";
 import { portfolio } from "@/data/portfolio";
+import { BrandWordmark } from "@/components/BrandMark";
 import { MagneticButton } from "@/components/MagneticButton";
 
 const subscribeNoop = () => () => {};
@@ -31,9 +32,7 @@ export function Footer() {
     <footer className="border-t border-border py-10">
       <div className="site-shell flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="font-display text-sm font-semibold tracking-tight text-foreground">
-            {portfolio.siteName}
-          </p>
+          <BrandWordmark className="text-sm" />
           <p className="mt-1 text-sm text-muted">
             © {year ?? ""} {portfolio.name}
           </p>

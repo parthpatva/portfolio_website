@@ -101,7 +101,7 @@ export function About() {
   ];
 
   const statement = (
-    <p className="font-display max-w-4xl text-[clamp(1.9rem,5vw,3.6rem)] font-semibold leading-[1.12] tracking-tightest text-foreground">
+    <p className="font-display max-w-4xl text-[clamp(1.8rem,4.6vw,3.3rem)] font-semibold leading-[1.14] tracking-tightest text-foreground">
       {prefersReducedMotion
         ? portfolio.aboutStatement
         : words.map((word, i) => (
@@ -127,8 +127,8 @@ export function About() {
           <div className="mt-6">{statement}</div>
         </div>
       ) : (
-        <div ref={pinRef} className="relative h-[210vh]">
-          <div className="sticky top-0 flex h-[100svh] items-center overflow-hidden">
+        <div ref={pinRef} className="relative h-[190vh]">
+          <div className="sticky top-0 flex h-[100svh] items-center overflow-hidden pt-[var(--nav-h)]">
             <motion.div
               aria-hidden
               style={{ y: glowY, scale: glowScale }}
@@ -139,22 +139,30 @@ export function About() {
                 initial={{ opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                className="text-sm font-medium tracking-wide text-accent"
+                className="flex items-center gap-2.5 text-sm font-semibold tracking-wide text-accent"
               >
+                <span
+                  aria-hidden
+                  className="h-px w-8 shrink-0"
+                  style={{
+                    background:
+                      "linear-gradient(90deg, var(--accent), var(--accent-2))",
+                  }}
+                />
                 About
               </motion.p>
               <div className="mt-6">{statement}</div>
-              <div className="mt-8 hidden max-w-2xl gap-3 text-base leading-relaxed text-muted md:grid lg:text-lg">
-                <p>{portfolio.bio[0]}</p>
-                <p>{portfolio.bio[1]}</p>
-              </div>
             </div>
           </div>
         </div>
       )}
 
       <div ref={factsRef} className="site-shell relative pb-[var(--section-y)]">
-        <div className="grid gap-4 sm:grid-cols-3 sm:gap-5">
+        <div className="grid max-w-2xl gap-3 text-base leading-relaxed text-muted lg:text-lg">
+          <p>{portfolio.bio[0]}</p>
+          <p>{portfolio.bio[1]}</p>
+        </div>
+        <div className="mt-20 grid gap-4 sm:grid-cols-3 sm:gap-5">
           {facts.map((fact, i) => (
             <motion.article
               key={fact.label}

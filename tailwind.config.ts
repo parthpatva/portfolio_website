@@ -28,9 +28,9 @@ const config: Config = {
           "sans-serif",
         ],
         display: [
+          "var(--font-display-font)",
           "-apple-system",
           "BlinkMacSystemFont",
-          "'SF Pro Display'",
           "var(--font-inter)",
           "'Segoe UI'",
           "sans-serif",
