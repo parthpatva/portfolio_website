@@ -12,6 +12,7 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(`https://${portfolio.siteName}`),
   title: {
     default: `${portfolio.siteName} · ${portfolio.name}`,
     template: `%s · ${portfolio.siteName}`,

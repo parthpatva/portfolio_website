@@ -136,7 +136,7 @@ export function Contact() {
       <div className="site-shell relative">
         <SectionHeading
           eyebrow="Contact"
-          title="Contact"
+          title="Start a conversation"
           description={portfolio.contactBlurb}
         />
         <h2 id="contact-heading" className="sr-only">
@@ -236,12 +236,23 @@ export function Contact() {
             className="flex min-w-0 flex-col justify-between rounded-[2rem] border border-border bg-elevated/25 p-6 sm:p-8"
           >
             <div>
-              <p className="text-base leading-relaxed text-muted">
+              <h3 className="font-display text-lg font-semibold tracking-tight text-foreground">
+                About
+              </h3>
+              <p className="mt-3 text-base leading-relaxed text-muted">
                 {portfolio.bio[0]}
               </p>
               <p className="mt-4 text-base leading-relaxed text-muted">
                 {portfolio.bio[1]}
               </p>
+              <dl className="mt-6 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 border-t border-border pt-5 text-sm">
+                <dt className="text-muted">Current role</dt>
+                <dd className="font-medium text-foreground">{portfolio.role}</dd>
+                <dt className="text-muted">Base</dt>
+                <dd className="font-medium text-foreground">{portfolio.location}</dd>
+                <dt className="text-muted">Focus</dt>
+                <dd className="font-medium text-foreground">{portfolio.focusLine}</dd>
+              </dl>
             </div>
 
             <div className="mt-10">

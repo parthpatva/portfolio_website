@@ -18,11 +18,11 @@ export function Skills() {
       <div className="site-shell">
         <SectionHeading
           eyebrow="Capabilities"
-          title="Skills & certifications"
+          title="Skills & credentials"
           description="Languages, frameworks, and delivery skills used across recent work."
         />
         <h2 id="skills-heading" className="sr-only">
-          Skills and certifications
+          Skills and credentials
         </h2>
 
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
@@ -70,7 +70,7 @@ export function Skills() {
               <div className="flex items-center gap-2">
                 <Award className="size-4 text-accent" aria-hidden />
                 <h3 className="font-display text-lg font-semibold tracking-tight text-foreground">
-                  Certifications
+                  Credentials
                 </h3>
               </div>
               <ul className="mt-5 space-y-3">

@@ -18,7 +18,7 @@ export default function Home() {
         <Skills />
         <Contact />
       </main>
-      <Footer year={2026} />
+      <Footer />
       <CommandPalette />
     </>
   );

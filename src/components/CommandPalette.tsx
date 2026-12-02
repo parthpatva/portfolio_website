@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ArrowUpRight,
@@ -33,18 +33,23 @@ export function CommandPalette() {
   const [active, setActive] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  const close = () => {
+  const close = useCallback(() => {
     setOpen(false);
     setQuery("");
     setActive(0);
-  };
+  }, []);
 
-  const go = (id: string) => {
-    close();
-    document
-      .getElementById(id)
-      ?.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
-  };
+  const go = useCallback(
+    (id: string) => {
+      close();
+      document
+        .getElementById(id)
+        ?.scrollIntoView({
+          behavior: prefersReducedMotion ? "auto" : "smooth",
+        });
+    },
+    [close, prefersReducedMotion],
+  );
 
   const actions = useMemo<Action[]>(() => {
     const navigate = (id: string) => () => go(id);
@@ -140,7 +145,7 @@ export function CommandPalette() {
         },
       },
     ];
-  }, [prefersReducedMotion, theme, toast, toggleTheme]);
+  }, [close, go, theme, toast, toggleTheme]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -152,9 +157,9 @@ export function CommandPalette() {
     );
   }, [actions, query]);
 
-  useEffect(() => {
-    setActive(0);
-  }, [query, open]);
+  // Clamp instead of resetting in an effect: the highlight always
+  // points at a real row even after the filter narrows the list.
+  const activeIndex = Math.min(active, Math.max(filtered.length - 1, 0));
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -190,15 +195,15 @@ export function CommandPalette() {
         return;
       }
 
-      if (e.key === "Enter" && filtered[active]) {
+      if (e.key === "Enter" && filtered[activeIndex]) {
         e.preventDefault();
-        void filtered[active].run();
+        void filtered[activeIndex].run();
       }
     };
 
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [active, filtered, open]);
+  }, [activeIndex, close, filtered, open]);
 
   useEffect(() => {
     if (open) {
@@ -278,7 +283,7 @@ export function CommandPalette() {
               ) : (
                 filtered.map((action, index) => {
                   const Icon = iconFor(action.id);
-                  const selected = index === active;
+                  const selected = index === activeIndex;
                   return (
                     <li key={action.id}>
                       <button

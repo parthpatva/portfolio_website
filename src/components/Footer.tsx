@@ -1,12 +1,24 @@
 "use client";
 
+import { useSyncExternalStore } from "react";
 import { ArrowUp } from "lucide-react";
 import { useReducedMotion } from "framer-motion";
 import { portfolio } from "@/data/portfolio";
 import { MagneticButton } from "@/components/MagneticButton";
 
-export function Footer({ year }: { year: number }) {
+const subscribeNoop = () => () => {};
+const getClientYear = () => new Date().getFullYear();
+const getServerYear = (): number | null => null;
+
+export function Footer() {
   const prefersReducedMotion = useReducedMotion();
+  // Read on the client at visit time — never hard-coded, never stale,
+  // and no server/client markup mismatch (server renders no year).
+  const year = useSyncExternalStore(
+    subscribeNoop,
+    getClientYear,
+    getServerYear,
+  );
 
   const backToTop = () => {
     window.scrollTo({
@@ -23,7 +35,7 @@ export function Footer({ year }: { year: number }) {
             {portfolio.siteName}
           </p>
           <p className="mt-1 text-sm text-muted">
-            © {year} {portfolio.name}
+            © {year ?? ""} {portfolio.name}
           </p>
         </div>
         <MagneticButton

@@ -12,9 +12,39 @@ import { portfolio } from "@/data/portfolio";
 import { SectionHeading } from "@/components/SectionHeading";
 import { appleSpring, appleTween } from "@/lib/motion";
 
+const MONTH_INDEX: Record<string, number> = {
+  Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5,
+  Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11,
+};
+
+function startSortKey(startDate: string): number {
+  const [month, year] = startDate.split(" ");
+  return (Number(year) || 0) * 12 + (MONTH_INDEX[month] ?? 0);
+}
+
+function educationSortKey(item: (typeof portfolio.education)[number]): number {
+  return (item.endYear ?? 0) * 100 + (item.startYear ?? 0);
+}
+
+function educationMeta(item: (typeof portfolio.education)[number]): string {
+  const years =
+    item.startYear && item.endYear
+      ? `${item.startYear} — ${item.endYear}`
+      : item.endYear
+        ? `Completed ${item.endYear}`
+        : null;
+  return [item.level, years, item.location].filter(Boolean).join(" · ");
+}
+
 export function Experience() {
   const prefersReducedMotion = useReducedMotion();
   const listRef = useRef<HTMLOListElement>(null);
+  const roles = [...portfolio.experience].sort(
+    (a, b) => startSortKey(b.startDate) - startSortKey(a.startDate),
+  );
+  const education = [...portfolio.education].sort(
+    (a, b) => educationSortKey(b) - educationSortKey(a),
+  );
   const { scrollYProgress } = useScroll({
     target: listRef,
     offset: ["start 0.85", "end 0.35"],
@@ -34,9 +64,9 @@ export function Experience() {
     >
       <div className="site-shell">
         <SectionHeading
-          eyebrow="Experience"
+          eyebrow="Career"
           title="Experience"
-          description="Current platform engineering, founding roles, and earlier product work."
+          description="Current platform engineering, founding roles, and earlier product work — most recent first."
         />
         <h2 id="experience-heading" className="sr-only">
           Experience
@@ -54,7 +84,7 @@ export function Experience() {
           </div>
 
           <ol ref={listRef} className="space-y-0">
-            {portfolio.experience.map((role) => (
+            {roles.map((role) => (
               <motion.li
                 key={role.id}
                 initial={prefersReducedMotion ? false : { opacity: 0, y: 22 }}
@@ -102,7 +132,7 @@ export function Experience() {
             Education
           </p>
           <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {portfolio.education.map((item, index) => (
+            {education.map((item, index) => (
               <motion.li
                 key={item.id}
                 initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
@@ -117,7 +147,7 @@ export function Experience() {
                 <p className="font-medium text-foreground">{item.school}</p>
                 <p className="mt-1 text-sm text-muted">{item.credential}</p>
                 <p className="mt-3 text-xs font-medium tracking-wide text-muted">
-                  {item.period}
+                  {educationMeta(item)}
                 </p>
               </motion.li>
             ))}

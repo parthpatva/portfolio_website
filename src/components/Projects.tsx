@@ -28,10 +28,11 @@ export function Projects() {
   const [active, setActive] = useState<Project | null>(null);
   const prefersReducedMotion = useReducedMotion();
 
-  const filtered =
-    filter === "All"
-      ? portfolio.projects
-      : portfolio.projects.filter((p) => p.category === filter);
+  const filtered = portfolio.projects
+    .map((project, index) => ({ project, index }))
+    .filter(
+      ({ project }) => filter === "All" || project.category === filter,
+    );
 
   return (
     <section
@@ -43,7 +44,7 @@ export function Projects() {
         <SectionHeading
           eyebrow="Work"
           title="Selected projects"
-          description="Selected builds across platforms, products, analytics, and founding work."
+          description="Work across platforms, client products, analytics, and ventures I founded — in portfolio order."
         />
         <h2 id="projects-heading" className="sr-only">
           Projects
@@ -90,7 +91,7 @@ export function Projects() {
 
         <div className="space-y-8 lg:space-y-12">
           <AnimatePresence mode="popLayout">
-            {filtered.map((project, index) => (
+            {filtered.map(({ project, index }) => (
               <ProjectRow
                 key={project.id}
                 project={project}

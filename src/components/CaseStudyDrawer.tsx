@@ -130,7 +130,7 @@ export function CaseStudyDrawer({
                 <div className="grid gap-8 sm:grid-cols-2">
                   <section>
                     <h4 className="text-xs font-semibold tracking-[0.16em] text-muted uppercase">
-                      Stack
+                      Stack &amp; focus
                     </h4>
                     <ul className="mt-4 flex flex-wrap gap-2">
                       {project.tech.map((tech) => (

@@ -111,10 +111,10 @@ function TradeFinanceScene({
 }) {
   const steps = [
     { label: "Import LC", meta: "Issuance", short: "LC" },
-    { label: "Lodgement", meta: "Docs in", short: "Lodge" },
-    { label: "Examination", meta: "Checks", short: "Examine" },
-    { label: "Retirement", meta: "Settlement", short: "Retire" },
-    { label: "SWIFT", meta: "Dispatch", short: "SWIFT" },
+    { label: "Lodgement", meta: "Documents presented", short: "Lodge" },
+    { label: "Examination", meta: "Document checks", short: "Examine" },
+    { label: "Acceptance", meta: "Approval to pay", short: "Accept" },
+    { label: "Settlement", meta: "Payment / retirement", short: "Settle" },
   ];
   const [active, setActive] = useState(reduced ? 2 : 0);
 
@@ -150,9 +150,9 @@ function TradeFinanceScene({
           <p className="text-[11px] font-medium tracking-[0.18em] text-sky-200/75 uppercase">
             Instrument lifecycle
           </p>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300/25 bg-emerald-400/10 px-2.5 py-1 text-[10px] font-medium text-emerald-200/90">
-            <span className="size-1.5 rounded-full bg-emerald-300" />
-            Live
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] px-2.5 py-1 text-[10px] font-medium text-white/60">
+            <span className="size-1.5 rounded-full bg-sky-300" />
+            Illustrative
           </span>
         </div>
         <div className="relative h-1.5 overflow-hidden rounded-full bg-white/10">
@@ -198,9 +198,9 @@ function TradeFinanceScene({
         </div>
         <div className="grid grid-cols-3 gap-2">
           {[
-            { label: "Rule engine", value: "12 checks" },
-            { label: "SWIFT queue", value: "MT700" },
-            { label: "Audit", value: "Immutable" },
+            { label: "Rule engine", value: "Policy checks" },
+            { label: "Correspondence", value: "SWIFT" },
+            { label: "Audit", value: "Traceable" },
           ].map((item) => (
             <div
               key={item.label}
@@ -250,13 +250,9 @@ function TradeFinanceSheet({
           <p className="text-[11px] font-medium tracking-[0.2em] text-white/40 uppercase">
             Instrument lifecycle
           </p>
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-emerald-200/90">
-            <motion.span
-              className="size-1.5 rounded-full bg-emerald-300"
-              animate={reduced ? undefined : { opacity: [1, 0.3, 1] }}
-              transition={{ duration: 1.8, repeat: Infinity }}
-            />
-            Live path
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-white/50">
+            <span className="size-1.5 rounded-full bg-sky-300" />
+            Illustrative flow
           </span>
         </div>
 
@@ -282,7 +278,7 @@ function TradeFinanceSheet({
                   {current.label}
                 </p>
                 <p className="mt-3 max-w-[16rem] text-[15px] leading-relaxed text-white/50">
-                  {current.meta} · maker–checker gated before advance
+                  {current.meta} · SWIFT correspondence throughout
                 </p>
               </motion.div>
             </AnimatePresence>
@@ -397,7 +393,9 @@ function RetailScene({ reduced }: { reduced: boolean }) {
           <div className="h-full rounded-[1.15rem] bg-gradient-to-b from-[#12233a] to-[#0a121c] p-3">
             <div className="mx-auto mb-3 h-1 w-8 rounded-full bg-white/20" />
             <p className="text-[10px] text-white/45">Accounts</p>
-            <p className="mt-1 text-sm font-semibold text-white">₹ 2,48,920</p>
+            <p className="mt-1 text-sm font-semibold text-white">
+              Savings · Current
+            </p>
             <div className="mt-4 space-y-1.5">
               {["Transfers", "Cards", "Invest"].map((item) => (
                 <div
@@ -420,7 +418,7 @@ function OnboardingScene({ reduced }: { reduced: boolean }) {
     { label: "Identity", done: true },
     { label: "Documents", done: true },
     { label: "Review", active: true },
-    { label: "Approved", done: false },
+    { label: "Decision", done: false },
   ];
 
   return (
@@ -501,7 +499,9 @@ function OneThriveScene({ reduced }: { reduced: boolean }) {
       ))}
       <div className="absolute left-1/2 top-1/2 w-[52%] -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-white/12 bg-white/[0.05] px-4 py-3 backdrop-blur-sm">
         <p className="text-[10px] text-white/45">Team pulse</p>
-        <p className="mt-0.5 text-sm font-semibold text-white">Engagement +18%</p>
+        <p className="mt-0.5 text-sm font-semibold text-white">
+          Engagement overview
+        </p>
       </div>
     </>
   );
