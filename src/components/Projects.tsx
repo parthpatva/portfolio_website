@@ -124,10 +124,17 @@ function ProjectRow({
     offset: ["start end", "end start"],
   });
   const progress = useSpring(scrollYProgress, appleSpring);
+  // Zoom parallax: the visual starts zoomed in as the card enters,
+  // settles to natural scale mid-viewport, then drifts as it leaves.
   const mediaScale = useTransform(
     progress,
     [0, 0.45, 1],
-    prefersReducedMotion ? [1, 1, 1] : [1.05, 1, 1.01],
+    prefersReducedMotion ? [1, 1, 1] : [1.16, 1, 1.08],
+  );
+  const mediaY = useTransform(
+    progress,
+    [0, 0.45, 1],
+    prefersReducedMotion ? ["0%", "0%", "0%"] : ["-4%", "0%", "4%"],
   );
 
   return (
@@ -144,7 +151,7 @@ function ProjectRow({
         className="relative aspect-[16/10] overflow-hidden rounded-[1.5rem] lg:col-span-7"
       >
         <motion.div
-          style={{ scale: mediaScale }}
+          style={{ scale: mediaScale, y: mediaY }}
           className="absolute inset-0 origin-center will-change-transform"
         >
           <ProjectVisual

@@ -35,6 +35,38 @@ export function Hero() {
     [0, 0.8],
     prefersReducedMotion ? [1, 1] : [1, 0.4],
   );
+  const stageScale = useTransform(
+    progress,
+    [0, 1],
+    prefersReducedMotion ? [1, 1] : [1, 0.98],
+  );
+  // Portrait parallax: the frame lags the scroll slightly while the
+  // photo itself slowly zooms out and drifts — depth, not decoration.
+  const frameY = useTransform(
+    progress,
+    [0, 1],
+    prefersReducedMotion ? [0, 0] : [0, 72],
+  );
+  const frameScale = useTransform(
+    progress,
+    [0, 1],
+    prefersReducedMotion ? [1, 1] : [1, 0.96],
+  );
+  const photoScale = useTransform(
+    progress,
+    [0, 1],
+    prefersReducedMotion ? [1.05, 1.05] : [1.18, 1.03],
+  );
+  const photoY = useTransform(
+    progress,
+    [0, 1],
+    prefersReducedMotion ? [0, 0] : [-28, 28],
+  );
+  const glowScale = useTransform(
+    progress,
+    [0, 1],
+    prefersReducedMotion ? [1, 1] : [1, 1.25],
+  );
 
   const copyEmail = async () => {
     try {
@@ -59,11 +91,14 @@ export function Hero() {
       className="relative min-h-[100svh] overflow-hidden"
     >
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(41,151,255,0.12),transparent_58%)]" />
+        <motion.div
+          style={{ scale: glowScale }}
+          className="absolute inset-0 origin-top bg-[radial-gradient(ellipse_at_top,rgba(41,151,255,0.12),transparent_58%)]"
+        />
       </div>
 
       <motion.div
-        style={{ y: stageY, opacity: stageOpacity }}
+        style={{ y: stageY, opacity: stageOpacity, scale: stageScale }}
         className="site-shell relative grid min-h-[100svh] items-center gap-12 pt-[calc(var(--nav-h)+2rem)] pb-20 lg:grid-cols-12 lg:gap-8"
       >
         <motion.div
@@ -137,18 +172,28 @@ export function Hero() {
             initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, ease: [0.32, 0.72, 0, 1] }}
-            className="relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden rounded-[1.75rem] border border-border bg-elevated shadow-[0_28px_80px_rgba(0,0,0,0.28)] lg:ml-auto lg:max-w-none"
+            className="relative mx-auto w-full max-w-md lg:ml-auto lg:max-w-none"
           >
-            <Image
-              src="/profile.jpg"
-              alt={portfolio.name}
-              fill
-              priority
-              unoptimized
-              className="object-cover object-[center_18%]"
-              sizes="(max-width: 1024px) 70vw, 28vw"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
+            <motion.div
+              style={{ y: frameY, scale: frameScale }}
+              className="relative aspect-[4/5] w-full overflow-hidden rounded-[1.75rem] border border-border bg-elevated shadow-[0_28px_80px_rgba(0,0,0,0.28)] will-change-transform"
+            >
+              <motion.div
+                style={{ scale: photoScale, y: photoY }}
+                className="absolute inset-0 will-change-transform"
+              >
+                <Image
+                  src="/profile.jpg"
+                  alt={portfolio.name}
+                  fill
+                  priority
+                  unoptimized
+                  className="object-cover object-[center_18%]"
+                  sizes="(max-width: 1024px) 70vw, 28vw"
+                />
+              </motion.div>
+              <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
+            </motion.div>
           </motion.div>
         </div>
       </motion.div>
