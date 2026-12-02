@@ -37,7 +37,7 @@ export function Skills() {
                   ...appleTween(0.75),
                   delay: prefersReducedMotion ? 0 : index * 0.05,
                 }}
-                className="rounded-[1.5rem] border border-border bg-elevated/35 p-5 sm:p-6"
+                className="apple-card rounded-[1.5rem] border border-border bg-elevated/35 p-5 sm:p-6"
               >
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <h3 className="font-display text-lg font-semibold tracking-tight text-foreground">
@@ -66,7 +66,7 @@ export function Skills() {
             transition={appleTween(0.8)}
             className="lg:col-span-5"
           >
-            <div className="h-full rounded-[1.5rem] border border-border bg-elevated/35 p-5 sm:p-6">
+            <div className="apple-card h-full rounded-[1.5rem] border border-border bg-elevated/35 p-5 sm:p-6">
               <div className="flex items-center gap-2">
                 <Award className="size-4 text-accent" aria-hidden />
                 <h3 className="font-display text-lg font-semibold tracking-tight text-foreground">

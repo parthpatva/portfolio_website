@@ -151,7 +151,7 @@ export function Contact() {
             whileInView={{ y: 0, opacity: 1 }}
             viewport={{ once: true }}
             transition={appleTween(0.8)}
-            className="space-y-5 rounded-[2rem] border border-border bg-elevated/40 p-6 sm:p-8"
+            className="apple-card space-y-5 rounded-[2rem] border border-border bg-elevated/40 p-6 sm:p-8"
           >
             <input
               type="text"
@@ -233,7 +233,7 @@ export function Contact() {
               ...appleTween(0.8),
               delay: prefersReducedMotion ? 0 : 0.08,
             }}
-            className="flex min-w-0 flex-col justify-between rounded-[2rem] border border-border bg-elevated/25 p-6 sm:p-8"
+            className="apple-card flex min-w-0 flex-col justify-between rounded-[2rem] border border-border bg-elevated/25 p-6 sm:p-8"
           >
             <div>
               <h3 className="font-display text-lg font-semibold tracking-tight text-foreground">

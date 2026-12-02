@@ -18,16 +18,33 @@ const config: Config = {
         accent: "var(--accent)",
       },
       fontFamily: {
-        sans: ["var(--font-outfit)", "ui-sans-serif", "system-ui", "sans-serif"],
-        display: [
-          "var(--font-outfit)",
-          "ui-sans-serif",
-          "system-ui",
+        // Apple system stack: SF Pro on Apple devices, Inter elsewhere.
+        sans: [
+          "-apple-system",
+          "BlinkMacSystemFont",
+          "'SF Pro Text'",
+          "var(--font-inter)",
+          "'Segoe UI'",
           "sans-serif",
+        ],
+        display: [
+          "-apple-system",
+          "BlinkMacSystemFont",
+          "'SF Pro Display'",
+          "var(--font-inter)",
+          "'Segoe UI'",
+          "sans-serif",
+        ],
+        mono: [
+          "ui-monospace",
+          "'SF Mono'",
+          "SFMono-Regular",
+          "Menlo",
+          "monospace",
         ],
       },
       letterSpacing: {
-        tightest: "-0.055em",
+        tightest: "-0.045em",
       },
       borderRadius: {
         apple: "1.75rem",

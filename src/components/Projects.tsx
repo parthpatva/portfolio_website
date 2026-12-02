@@ -144,7 +144,7 @@ function ProjectRow({
       whileInView={{ y: 0, opacity: 1 }}
       viewport={{ once: true, margin: "-60px" }}
       transition={appleTween(0.8)}
-      className="group grid items-stretch gap-6 overflow-hidden rounded-[1.75rem] border border-border bg-elevated/50 p-3 sm:p-4 lg:grid-cols-12 lg:gap-8 lg:p-5"
+      className="apple-card group grid items-stretch gap-6 overflow-hidden rounded-[1.75rem] border border-border bg-elevated/50 p-3 sm:p-4 lg:grid-cols-12 lg:gap-8 lg:p-5"
     >
       <div
         ref={mediaRef}

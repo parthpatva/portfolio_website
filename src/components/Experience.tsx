@@ -97,7 +97,7 @@ export function Experience() {
                   aria-hidden
                   className="mt-2 size-2.5 shrink-0 rounded-full border border-accent bg-background shadow-[0_0_0_4px_color-mix(in_oklab,var(--accent)_18%,transparent)]"
                 />
-                <div className="min-w-0 rounded-[1.5rem] border border-border bg-elevated/35 p-5 sm:p-6">
+                <div className="apple-card min-w-0 rounded-[1.5rem] border border-border bg-elevated/35 p-5 sm:p-6">
                   <div className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-baseline sm:gap-8">
                     <div className="min-w-0">
                       <h3 className="font-display text-xl font-semibold tracking-tight text-foreground sm:text-2xl">

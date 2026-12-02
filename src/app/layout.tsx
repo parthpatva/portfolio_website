@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
-import { Outfit } from "next/font/google";
+import { Inter } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { Providers } from "@/components/Providers";
 import { portfolio } from "@/data/portfolio";
 import "./globals.css";
 
-const outfit = Outfit({
-  variable: "--font-outfit",
+// Fallback only: on Apple devices the CSS stack resolves to real SF Pro
+// (-apple-system) before Inter is ever used. SF itself can't be bundled.
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -53,7 +56,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${outfit.variable} dark h-full antialiased`}
+      className={`${inter.variable} dark h-full antialiased`}
       suppressHydrationWarning
     >
       <head>
