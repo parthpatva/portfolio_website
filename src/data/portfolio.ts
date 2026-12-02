@@ -415,8 +415,12 @@ export const portfolio: PortfolioData = {
   ],
   certifications: [
     "Google AI/ML Virtual Internship",
+    "Generative AI",
+    "Machine Learning A-Z: AI, Python & R + ChatGPT Prize [2025]",
     "J.P. Morgan — Quantitative Research Job Simulation",
     "Deloitte Australia — Data Analytics Job Simulation",
+    "Build Your First Chatbot",
+    "Python Basic",
   ],
   contactBlurb:
     "Not open to full-time roles right now. For collaborations, product discussions, or interesting technical problems, email is best.",
