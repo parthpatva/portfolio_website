@@ -70,6 +70,7 @@ export interface PortfolioData {
   resumeUrl: string;
   focusLine: string;
   headline: string;
+  aboutStatement: string;
   bio: [string, string];
   navLinks: NavLink[];
   socials: SocialLink[];
@@ -92,11 +93,14 @@ export const portfolio: PortfolioData = {
   focusLine: "Now: FinTech platforms · Background: founding, product engineering & applied AI",
   headline:
     "I design and ship complex software products — platform workflows, web and mobile clients, and applied AI systems built for real users and real operations.",
+  aboutStatement:
+    "I work across the whole product — services, clients, and the AI in between — turning ambiguous problems into systems people can rely on.",
   bio: [
     "Software engineer focused on reliable product systems. At Veefin I work on multi-tenant FinTech platforms; before that I led product engineering as Technical Lead & Co-Founder at OneThrive and founded ShoutMedia.",
     "B.Tech in Artificial Intelligence and Machine Learning from Dwarkadas J. Sanghvi College of Engineering. My work spans backend services (Spring Boot), web and mobile clients (Angular, Flutter), and applied ML — so I can contribute across a product, not just one layer of it.",
   ],
   navLinks: [
+    { label: "About", href: "#about" },
     { label: "Work", href: "#projects" },
     { label: "Experience", href: "#experience" },
     { label: "Skills", href: "#skills" },

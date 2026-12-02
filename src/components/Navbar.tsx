@@ -7,7 +7,14 @@ import { portfolio } from "@/data/portfolio";
 import { useTheme } from "@/components/ThemeProvider";
 import { appleSpringSnappy } from "@/lib/motion";
 
-const sectionIds = ["hero", "projects", "experience", "skills", "contact"];
+const sectionIds = [
+  "hero",
+  "about",
+  "projects",
+  "experience",
+  "skills",
+  "contact",
+];
 
 export function Navbar() {
   const { theme, toggleTheme } = useTheme();

@@ -237,15 +237,9 @@ export function Contact() {
           >
             <div>
               <h3 className="font-display text-lg font-semibold tracking-tight text-foreground">
-                About
+                At a glance
               </h3>
-              <p className="mt-3 text-base leading-relaxed text-muted">
-                {portfolio.bio[0]}
-              </p>
-              <p className="mt-4 text-base leading-relaxed text-muted">
-                {portfolio.bio[1]}
-              </p>
-              <dl className="mt-6 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 border-t border-border pt-5 text-sm">
+              <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
                 <dt className="text-muted">Current role</dt>
                 <dd className="font-medium text-foreground">{portfolio.role}</dd>
                 <dt className="text-muted">Base</dt>

@@ -55,6 +55,13 @@ export function CommandPalette() {
     const navigate = (id: string) => () => go(id);
     return [
       {
+        id: "about",
+        label: "Go to About",
+        group: "Navigate",
+        keywords: "bio profile",
+        run: navigate("about"),
+      },
+      {
         id: "work",
         label: "Go to Work",
         hint: "Projects",
