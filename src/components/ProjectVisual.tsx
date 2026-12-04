@@ -35,7 +35,9 @@ export function ProjectVisual({
       <Scene
         id={projectId}
         reduced={reduced}
-        compact={variant === "sheet"}
+        // Always use the card scene — the old "sheet" compact layout
+        // clipped badly inside the details panel.
+        compact={false}
       />
       {showCaption ? (
         <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent px-5 pb-5 pt-14">
