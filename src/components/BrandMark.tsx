@@ -8,7 +8,7 @@ export function BrandMark() {
       className="font-display flex size-8 shrink-0 items-center justify-center rounded-[0.55rem] text-[15px] font-bold text-white shadow-[0_8px_20px_-6px_var(--accent)]"
       style={{
         background:
-          "linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 130%)",
+          "linear-gradient(140deg, var(--accent) 0%, var(--accent-2) 100%)",
       }}
     >
       {portfolio.name.charAt(0)}

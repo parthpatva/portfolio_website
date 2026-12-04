@@ -93,7 +93,7 @@ export function Hero() {
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <motion.div
           style={{ scale: glowScale }}
-          className="absolute inset-0 origin-top bg-[radial-gradient(ellipse_at_top,color-mix(in_oklab,var(--accent)_14%,transparent),transparent_58%)]"
+          className="absolute inset-0 origin-top bg-[radial-gradient(ellipse_at_top,color-mix(in_oklab,var(--accent)_11%,transparent),transparent_60%)]"
         />
       </div>
 
