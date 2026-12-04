@@ -19,7 +19,7 @@ export function Skills() {
         <SectionHeading
           eyebrow="Capabilities"
           title="Skills & certificates"
-          description="Languages, frameworks, and delivery skills used across recent work."
+          description="Depth across platforms, AI, analytics, and delivery — skills I use in production and keep sharpening."
         />
         <h2 id="skills-heading" className="sr-only">
           Skills and certificates
