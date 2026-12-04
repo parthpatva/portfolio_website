@@ -1,49 +1,48 @@
 import type { Transition, Variants } from "framer-motion";
 
-/** Apple-like settle — soft spring, no bounce overshoot */
+/** Soft settle for layout accents (nav underline, filter pill) */
 export const appleSpring: Transition = {
   type: "spring",
-  stiffness: 120,
-  damping: 22,
-  mass: 1,
+  stiffness: 380,
+  damping: 34,
+  mass: 0.7,
 };
 
 export const appleSpringSnappy: Transition = {
   type: "spring",
-  stiffness: 280,
-  damping: 28,
-  mass: 0.85,
+  stiffness: 520,
+  damping: 36,
+  mass: 0.6,
 };
 
-/** Product-page ease used across Apple marketing */
-export const appleEase = [0.32, 0.72, 0, 1] as const;
+export const appleEase = [0.22, 1, 0.36, 1] as const;
 
-export const appleTween = (duration = 0.9): Transition => ({
+export const appleTween = (duration = 0.45): Transition => ({
   duration,
   ease: appleEase,
 });
 
 export const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 28 },
+  hidden: { opacity: 0, y: 14 },
   show: {
     opacity: 1,
     y: 0,
-    transition: appleTween(0.85),
+    transition: appleTween(0.45),
   },
 };
 
 export const fadeUpStagger: Variants = {
   hidden: {},
   show: {
-    transition: { staggerChildren: 0.08, delayChildren: 0.12 },
+    transition: { staggerChildren: 0.05, delayChildren: 0.04 },
   },
 };
 
 export const scaleIn: Variants = {
-  hidden: { opacity: 0, scale: 1.06 },
+  hidden: { opacity: 0, scale: 1.03 },
   show: {
     opacity: 1,
     scale: 1,
-    transition: appleTween(1.1),
+    transition: appleTween(0.5),
   },
 };

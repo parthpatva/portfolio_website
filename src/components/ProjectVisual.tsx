@@ -1,7 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import {
+  AnimatePresence,
+  motion,
+  useInView,
+  useReducedMotion,
+} from "framer-motion";
 
 export function ProjectVisual({
   projectId,
@@ -15,16 +20,21 @@ export function ProjectVisual({
   variant?: "card" | "sheet";
 }) {
   const prefersReducedMotion = useReducedMotion();
+  const rootRef = useRef<HTMLDivElement>(null);
+  const inView = useInView(rootRef, { margin: "80px 0px", amount: 0.2 });
   const showCaption = variant === "card";
+  // Pause looping visuals when off-screen — big win for scroll smoothness
+  const reduced = Boolean(prefersReducedMotion) || !inView;
 
   return (
     <div
+      ref={rootRef}
       className={`relative isolate overflow-hidden bg-[#070b14] ${className}`}
       aria-hidden
     >
       <Scene
         id={projectId}
-        reduced={Boolean(prefersReducedMotion)}
+        reduced={reduced}
         compact={variant === "sheet"}
       />
       {showCaption ? (

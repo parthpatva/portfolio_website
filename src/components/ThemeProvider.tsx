@@ -29,7 +29,7 @@ function applyTheme(theme: Theme) {
 
 function readStoredTheme(): Theme {
   const stored = window.localStorage.getItem("portfolio-theme");
-  return stored === "light" || stored === "dark" ? stored : "dark";
+  return stored === "light" || stored === "dark" ? stored : "light";
 }
 
 function emit() {
@@ -46,7 +46,7 @@ function getSnapshot(): Theme {
 }
 
 function getServerSnapshot(): Theme {
-  return "dark";
+  return "light";
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {

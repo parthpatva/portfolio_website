@@ -131,7 +131,7 @@ export function Contact() {
     >
       <div
         aria-hidden
-        className="pointer-events-none absolute bottom-[-20%] left-[-10%] h-[26rem] w-[26rem] rounded-full bg-accent/10 blur-[110px]"
+        className="pointer-events-none absolute bottom-[-12%] left-[-8%] h-[18rem] w-[18rem] rounded-full bg-accent/[0.07] blur-[80px]"
       />
       <div className="site-shell relative">
         <SectionHeading
@@ -147,11 +147,11 @@ export function Contact() {
           <motion.form
             onSubmit={onSubmit}
             noValidate
-            initial={prefersReducedMotion ? false : { y: 24, opacity: 0 }}
+            initial={prefersReducedMotion ? false : { y: 12, opacity: 0 }}
             whileInView={{ y: 0, opacity: 1 }}
             viewport={{ once: true }}
-            transition={appleTween(0.8)}
-            className="apple-card space-y-5 rounded-[2rem] border border-border bg-elevated/40 p-6 sm:p-8"
+            transition={appleTween(0.4)}
+            className="space-y-5 rounded-[1.5rem] border border-border bg-elevated p-6 sm:p-8"
           >
             <input
               type="text"

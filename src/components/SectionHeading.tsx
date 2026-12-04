@@ -18,11 +18,11 @@ export function SectionHeading({
 
   return (
     <motion.div
-      initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+      initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={appleTween(0.85)}
-      className="mb-12 max-w-2xl sm:mb-14"
+      viewport={{ once: true, margin: "-48px" }}
+      transition={appleTween(0.4)}
+      className="mb-10 max-w-2xl sm:mb-12"
     >
       <p className="flex items-center gap-2.5 text-sm font-semibold tracking-wide text-accent">
         <span

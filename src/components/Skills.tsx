@@ -30,14 +30,14 @@ export function Skills() {
             {portfolio.skillGroups.map((group, index) => (
               <motion.article
                 key={group.id}
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-40px" }}
+                viewport={{ once: true, margin: "-32px" }}
                 transition={{
-                  ...appleTween(0.75),
-                  delay: prefersReducedMotion ? 0 : index * 0.05,
+                  ...appleTween(0.4),
+                  delay: prefersReducedMotion ? 0 : index * 0.03,
                 }}
-                className="apple-card rounded-[1.5rem] border border-border bg-elevated/35 p-5 sm:p-6"
+                className="rounded-[1.25rem] border border-border bg-elevated p-5 sm:p-6"
               >
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <h3 className="font-display text-lg font-semibold tracking-tight text-foreground">
@@ -60,13 +60,13 @@ export function Skills() {
           </div>
 
           <motion.aside
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-40px" }}
-            transition={appleTween(0.8)}
+            viewport={{ once: true, margin: "-32px" }}
+            transition={appleTween(0.4)}
             className="lg:col-span-5"
           >
-            <div className="apple-card h-full rounded-[1.5rem] border border-border bg-elevated/35 p-5 sm:p-6">
+            <div className="h-full rounded-[1.25rem] border border-border bg-elevated p-5 sm:p-6">
               <div className="flex items-center gap-2">
                 <Award className="size-4 text-accent" aria-hidden />
                 <h3 className="font-display text-lg font-semibold tracking-tight text-foreground">

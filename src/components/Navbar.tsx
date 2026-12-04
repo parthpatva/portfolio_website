@@ -61,7 +61,7 @@ export function Navbar() {
   return (
     <header className="fixed inset-x-0 top-0 z-50">
       <div
-        className={`transition-[background,border-color,backdrop-filter] duration-500 ease-apple ${
+        className={`transition-[background,border-color,backdrop-filter] duration-200 ${
           scrolled || open
             ? "glass-panel border-b"
             : "border-b border-transparent bg-transparent"

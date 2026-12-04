@@ -1,68 +1,13 @@
 "use client";
 
-import { useRef } from "react";
 import Image from "next/image";
-import {
-  motion,
-  useReducedMotion,
-  useScroll,
-  useSpring,
-  useTransform,
-} from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDownRight, ArrowRight } from "lucide-react";
 import { portfolio } from "@/data/portfolio";
-import { MagneticButton } from "@/components/MagneticButton";
-import { appleSpring, fadeUp, fadeUpStagger } from "@/lib/motion";
+import { fadeUp, fadeUpStagger } from "@/lib/motion";
 
 export function Hero() {
   const prefersReducedMotion = useReducedMotion();
-  const sectionRef = useRef<HTMLElement>(null);
-
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start start", "end start"],
-  });
-  const progress = useSpring(scrollYProgress, appleSpring);
-  const stageY = useTransform(
-    progress,
-    [0, 1],
-    prefersReducedMotion ? [0, 0] : [0, 36],
-  );
-  const stageOpacity = useTransform(
-    progress,
-    [0, 0.8],
-    prefersReducedMotion ? [1, 1] : [1, 0.4],
-  );
-  const stageScale = useTransform(
-    progress,
-    [0, 1],
-    prefersReducedMotion ? [1, 1] : [1, 0.98],
-  );
-  const frameY = useTransform(
-    progress,
-    [0, 1],
-    prefersReducedMotion ? [0, 0] : [0, 72],
-  );
-  const frameScale = useTransform(
-    progress,
-    [0, 1],
-    prefersReducedMotion ? [1, 1] : [1, 0.96],
-  );
-  const photoScale = useTransform(
-    progress,
-    [0, 1],
-    prefersReducedMotion ? [1.05, 1.05] : [1.18, 1.03],
-  );
-  const photoY = useTransform(
-    progress,
-    [0, 1],
-    prefersReducedMotion ? [0, 0] : [-28, 28],
-  );
-  const glowScale = useTransform(
-    progress,
-    [0, 1],
-    prefersReducedMotion ? [1, 1] : [1, 1.25],
-  );
 
   const scrollTo = (id: string) => {
     document
@@ -72,22 +17,16 @@ export function Hero() {
 
   return (
     <section
-      ref={sectionRef}
       id="hero"
       aria-labelledby="hero-heading"
       className="relative min-h-[100svh] overflow-hidden"
     >
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <motion.div
-          style={{ scale: glowScale }}
-          className="absolute inset-0 origin-top bg-[radial-gradient(ellipse_at_top,color-mix(in_oklab,var(--accent)_9%,transparent),transparent_62%)]"
-        />
-      </div>
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,color-mix(in_oklab,var(--accent)_8%,transparent),transparent_58%)]"
+      />
 
-      <motion.div
-        style={{ y: stageY, opacity: stageOpacity, scale: stageScale }}
-        className="site-shell relative grid min-h-[100svh] items-center gap-12 pt-[calc(var(--nav-h)+2rem)] pb-20 lg:grid-cols-12 lg:gap-8"
-      >
+      <div className="site-shell relative grid min-h-[100svh] items-center gap-10 pt-[calc(var(--nav-h)+2rem)] pb-16 lg:grid-cols-12 lg:gap-10">
         <motion.div
           variants={fadeUpStagger}
           initial={prefersReducedMotion ? false : "hidden"}
@@ -104,77 +43,69 @@ export function Hero() {
           <motion.h1
             id="hero-heading"
             variants={fadeUp}
-            className="font-display mt-5 text-[clamp(3.2rem,8.5vw,5.8rem)] font-semibold leading-[0.94] tracking-tightest text-foreground"
+            className="font-display mt-4 text-[clamp(3rem,8vw,5.4rem)] font-semibold leading-[0.95] tracking-tightest text-foreground"
           >
             {portfolio.name.split(" ")[0]}
             <br />
-            <span className="text-foreground/80">
+            <span className="text-foreground/75">
               {portfolio.name.split(" ").slice(1).join(" ")}
             </span>
           </motion.h1>
 
           <motion.p
             variants={fadeUp}
-            className="mt-6 max-w-xl text-lg leading-relaxed text-muted sm:text-xl"
+            className="mt-5 max-w-xl text-lg leading-relaxed text-muted sm:text-xl"
           >
             {portfolio.headline}
           </motion.p>
 
           <motion.div
             variants={fadeUp}
-            className="mt-10 flex flex-wrap items-center gap-3"
+            className="mt-9 flex flex-wrap items-center gap-3"
           >
-            <MagneticButton
+            <button
+              type="button"
               onClick={() => scrollTo("projects")}
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-foreground px-6 text-sm font-semibold text-background"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-foreground px-5 text-sm font-semibold text-background hover:opacity-90"
             >
               View work
               <ArrowDownRight className="size-4" aria-hidden />
-            </MagneticButton>
-            <MagneticButton
+            </button>
+            <button
+              type="button"
               onClick={() => scrollTo("contact")}
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-border bg-elevated/80 px-6 text-sm font-semibold text-foreground hover:border-foreground/20"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-border bg-elevated px-5 text-sm font-semibold text-foreground hover:border-foreground/25"
             >
               Get in touch
               <ArrowRight className="size-4" aria-hidden />
-            </MagneticButton>
+            </button>
           </motion.div>
 
-          <motion.p variants={fadeUp} className="mt-10 text-sm text-muted">
+          <motion.p variants={fadeUp} className="mt-8 text-sm text-muted">
             {portfolio.focusLine}
           </motion.p>
         </motion.div>
 
-        <div className="relative lg:col-span-5">
-          <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, ease: [0.32, 0.72, 0, 1] }}
-            className="relative mx-auto w-full max-w-md lg:ml-auto lg:max-w-none"
-          >
-            <motion.div
-              style={{ y: frameY, scale: frameScale }}
-              className="relative aspect-[4/5] w-full overflow-hidden rounded-[1.5rem] border border-border bg-elevated shadow-[0_20px_60px_-24px_rgba(14,165,164,0.28),0_8px_24px_-12px_rgba(15,23,32,0.12)] will-change-transform"
-            >
-              <motion.div
-                style={{ scale: photoScale, y: photoY }}
-                className="absolute inset-0 will-change-transform"
-              >
-                <Image
-                  src="/profile.jpg"
-                  alt={portfolio.name}
-                  fill
-                  priority
-                  unoptimized
-                  className="object-cover object-[center_18%]"
-                  sizes="(max-width: 1024px) 70vw, 28vw"
-                />
-              </motion.div>
-              <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent" />
-            </motion.div>
-          </motion.div>
-        </div>
-      </motion.div>
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1], delay: 0.08 }}
+          className="relative lg:col-span-5"
+        >
+          <div className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-[1.35rem] border border-border bg-elevated shadow-[0_16px_48px_-20px_rgba(13,148,136,0.22),0_6px_18px_-10px_rgba(18,24,28,0.1)] lg:ml-auto lg:max-w-none">
+            <Image
+              src="/profile.jpg"
+              alt={portfolio.name}
+              fill
+              priority
+              unoptimized
+              className="object-cover object-[center_18%]"
+              sizes="(max-width: 1024px) 70vw, 28vw"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent" />
+          </div>
+        </motion.div>
+      </div>
     </section>
   );
 }

@@ -5,12 +5,11 @@ import {
   motion,
   useReducedMotion,
   useScroll,
-  useSpring,
   useTransform,
 } from "framer-motion";
 import { portfolio } from "@/data/portfolio";
 import { SectionHeading } from "@/components/SectionHeading";
-import { appleSpring, appleTween } from "@/lib/motion";
+import { appleTween } from "@/lib/motion";
 
 const MONTH_INDEX: Record<string, number> = {
   Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5,
@@ -49,9 +48,8 @@ export function Experience() {
     target: listRef,
     offset: ["start 0.85", "end 0.35"],
   });
-  const progress = useSpring(scrollYProgress, appleSpring);
   const fillScale = useTransform(
-    progress,
+    scrollYProgress,
     [0, 1],
     prefersReducedMotion ? [1, 1] : [0, 1],
   );
@@ -79,7 +77,7 @@ export function Experience() {
           >
             <motion.div
               style={{ scaleY: fillScale }}
-              className="h-full w-full origin-top bg-accent will-change-transform"
+              className="h-full w-full origin-top bg-accent"
             />
           </div>
 
@@ -87,17 +85,17 @@ export function Experience() {
             {roles.map((role) => (
               <motion.li
                 key={role.id}
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 22 }}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-40px" }}
-                transition={appleTween(0.75)}
-                className="grid grid-cols-[0.625rem_minmax(0,1fr)] gap-x-5 pb-10 last:pb-0 sm:gap-x-6"
+                viewport={{ once: true, margin: "-32px" }}
+                transition={appleTween(0.4)}
+                className="grid grid-cols-[0.625rem_minmax(0,1fr)] gap-x-5 pb-8 last:pb-0 sm:gap-x-6"
               >
                 <span
                   aria-hidden
-                  className="mt-2 size-2.5 shrink-0 rounded-full border border-accent bg-background shadow-[0_0_0_4px_color-mix(in_oklab,var(--accent)_18%,transparent)]"
+                  className="mt-2 size-2.5 shrink-0 rounded-full border border-accent bg-background shadow-[0_0_0_4px_color-mix(in_oklab,var(--accent)_16%,transparent)]"
                 />
-                <div className="apple-card min-w-0 rounded-[1.5rem] border border-border bg-elevated/35 p-5 sm:p-6">
+                <div className="min-w-0 rounded-[1.25rem] border border-border bg-elevated p-5 sm:p-6">
                   <div className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-baseline sm:gap-8">
                     <div className="min-w-0">
                       <h3 className="font-display text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
@@ -127,22 +125,22 @@ export function Experience() {
           </ol>
         </div>
 
-        <div className="mt-16 border-t border-border pt-12">
+        <div className="mt-14 border-t border-border pt-10">
           <p className="text-sm font-medium tracking-wide text-accent">
             Education
           </p>
-          <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {education.map((item, index) => (
               <motion.li
                 key={item.id}
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{
-                  ...appleTween(0.7),
-                  delay: prefersReducedMotion ? 0 : index * 0.06,
+                  ...appleTween(0.4),
+                  delay: prefersReducedMotion ? 0 : index * 0.04,
                 }}
-                className="rounded-[1.25rem] border border-border bg-elevated/60 p-5"
+                className="rounded-[1.15rem] border border-border bg-elevated p-5"
               >
                 <div className="flex items-start justify-between gap-3">
                   <p className="font-medium text-foreground">{item.school}</p>
