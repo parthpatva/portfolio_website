@@ -94,15 +94,14 @@ export const portfolio: PortfolioData = {
   location: "Mumbai",
   email: "parthpatva29@gmail.com",
   resumeUrl: "/resume.pdf",
-  focusLine:
-    "FinTech platforms at Veefin · Earlier: founding & product work · Based in Mumbai",
+  focusLine: "Software Engineer at Veefin · Mumbai",
   headline:
-    "I build software for banking and product teams — backend services, web and mobile apps, and applied AI where it helps.",
+    "Software engineer working on banking software — backend services, web and mobile apps, with a background in AI.",
   aboutStatement:
-    "I work across services, web, and mobile — turning messy product problems into software people can use every day.",
+    "I work on backend services, web apps, and mobile apps used by banking and product teams.",
   bio: [
-    "I am a software engineer at Veefin, working on trade-finance platforms used by banks. Before this I was Technical Lead & Co-Founder at OneThrive, and I founded ShoutMedia.",
-    "I studied Artificial Intelligence and Machine Learning at Dwarkadas J. Sanghvi College of Engineering (B.Tech). Day to day I use Spring Boot, Angular, Flutter, and Python — and I am always learning the next layer of the stack.",
+    "Software engineer at Veefin, on trade-finance platforms for banks. Earlier: Technical Lead & Co-Founder at OneThrive, and Founder at ShoutMedia.",
+    "B.Tech in Artificial Intelligence and Machine Learning from Dwarkadas J. Sanghvi College of Engineering. Usual tools: Spring Boot, Angular, Flutter, and Python.",
   ],
   navLinks: [
     { label: "About", href: "#about" },
@@ -202,7 +201,7 @@ export const portfolio: PortfolioData = {
       id: "onethrive",
       title: "OneThrive",
       summary:
-        "AI-assisted employee engagement platform. I was Technical Lead & Co-Founder — product direction, systems design, and delivery.",
+        "AI-assisted employee engagement platform. Role: Technical Lead & Co-Founder — product, systems design, and delivery.",
       category: "Founding",
       tech: ["AI Automation", "Product Design", "Systems Design", "Workflows"],
       thumbnail: "/projects/onethrive.jpg",
@@ -210,9 +209,9 @@ export const portfolio: PortfolioData = {
         challenge:
           "Engagement does not improve from a dashboard alone — recommendations, team routines, and follow-through have to connect.",
         architecture:
-          "As co-founder I led product and engineering: engagement workflows, stakeholder priorities, and AI-assisted features around recurring team routines.",
+          "Product and engineering as co-founder: engagement workflows, stakeholder priorities, and AI-assisted features around recurring team routines.",
         highlights: [
-          "Technical Lead & Co-Founder for product and engineering",
+          "Technical Lead & Co-Founder role covering product and engineering",
           "Workflows built around recurring team routines",
           "Roadmap, stakeholder communication, and delivery",
         ],
@@ -422,7 +421,7 @@ export const portfolio: PortfolioData = {
         "UI/UX",
         "Docker",
         "Stakeholder communication",
-        "Execution ownership",
+        "Delivery",
       ],
     },
   ],
@@ -435,6 +434,5 @@ export const portfolio: PortfolioData = {
     "Build Your First Chatbot",
     "Python Basic",
   ],
-  contactBlurb:
-    "Happy to talk about work, projects, or ideas. Email works best.",
+  contactBlurb: "For work or project questions, use the form below or email me.",
 };

@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# parthpatva.com
 
-## Getting Started
+Personal portfolio — Next.js, Tailwind, Framer Motion. Deployed on Vercel.
 
-First, run the development server:
+## Local development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Contact form (email + database)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Inquiries are saved to **Neon Postgres** and emailed with **Resend**.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Create a free [Neon](https://console.neon.tech) project. Copy the connection string.
+2. In the Neon SQL Editor, run:
 
-## Learn More
+```sql
+CREATE TABLE IF NOT EXISTS "inquiries" (
+  "id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
+  "name" text NOT NULL,
+  "email" text NOT NULL,
+  "message" text NOT NULL,
+  "created_at" timestamptz DEFAULT now() NOT NULL
+);
+```
 
-To learn more about Next.js, take a look at the following resources:
+3. Create a [Resend](https://resend.com) API key.
+4. Copy `.env.example` → `.env.local` and fill in values. On Vercel, add the same env vars under Project → Settings → Environment Variables:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Variable | Purpose |
+| --- | --- |
+| `DATABASE_URL` | Neon connection string |
+| `RESEND_API_KEY` | Sends mail to your inbox |
+| `CONTACT_EMAIL` | Destination inbox (default `parthpatva29@gmail.com`) |
+| `CONTACT_FROM` | Resend “from” address |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Until a custom domain is verified in Resend, `CONTACT_FROM` can stay as `parthpatva.com <onboarding@resend.dev>`.

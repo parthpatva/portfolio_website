@@ -1,3 +1,6 @@
+import { inquiries } from "@/db/schema";
+import { getDb } from "@/db";
+
 const CONTACT_TO =
   process.env.CONTACT_EMAIL?.trim() || "parthpatva29@gmail.com";
 
@@ -54,10 +57,32 @@ export async function POST(request: Request) {
     }
 
     const fallback = mailtoUrl(name, email, message);
+    const db = getDb();
     const resendKey = process.env.RESEND_API_KEY?.trim();
-    const web3Key = process.env.WEB3FORMS_ACCESS_KEY?.trim();
 
-    // Preferred: Resend (set RESEND_API_KEY in Vercel)
+    let inquiryId: string | null = null;
+
+    // 1) Persist inquiry when Neon is configured
+    if (db) {
+      try {
+        const [row] = await db
+          .insert(inquiries)
+          .values({ name, email, message })
+          .returning({ id: inquiries.id });
+        inquiryId = row?.id ?? null;
+      } catch {
+        return Response.json(
+          {
+            ok: false,
+            error: "Could not save your message. Please try again.",
+            mailto: fallback,
+          },
+          { status: 502 },
+        );
+      }
+    }
+
+    // 2) Deliver to inbox via Resend
     if (resendKey) {
       const { Resend } = await import("resend");
       const resend = new Resend(resendKey);
@@ -81,20 +106,30 @@ export async function POST(request: Request) {
       });
 
       if (error) {
+        // Inquiry may already be stored — still offer mailto as backup
         return Response.json(
           {
             ok: false,
             error: error.message || "Email provider rejected the message.",
+            stored: Boolean(inquiryId),
+            inquiryId,
             mailto: fallback,
           },
           { status: 502 },
         );
       }
 
-      return Response.json({ ok: true, to: CONTACT_TO, provider: "resend" });
+      return Response.json({
+        ok: true,
+        to: CONTACT_TO,
+        provider: "resend",
+        stored: Boolean(inquiryId),
+        inquiryId,
+      });
     }
 
-    // Optional: Web3Forms (set WEB3FORMS_ACCESS_KEY in Vercel)
+    // Optional: Web3Forms if Resend is not set
+    const web3Key = process.env.WEB3FORMS_ACCESS_KEY?.trim();
     if (web3Key) {
       const upstream = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
@@ -122,20 +157,40 @@ export async function POST(request: Request) {
           {
             ok: false,
             error: payload?.message || "Could not deliver the message.",
+            stored: Boolean(inquiryId),
+            inquiryId,
             mailto: fallback,
           },
           { status: 502 },
         );
       }
 
-      return Response.json({ ok: true, to: CONTACT_TO, provider: "web3forms" });
+      return Response.json({
+        ok: true,
+        to: CONTACT_TO,
+        provider: "web3forms",
+        stored: Boolean(inquiryId),
+        inquiryId,
+      });
     }
 
-    // No email provider configured — client should open mail app
+    // Stored but no email provider — ask client to finish via mail app
+    if (inquiryId) {
+      return Response.json({
+        ok: true,
+        to: CONTACT_TO,
+        provider: "mailto",
+        stored: true,
+        inquiryId,
+        mailto: fallback,
+      });
+    }
+
     return Response.json({
       ok: true,
       to: CONTACT_TO,
       provider: "mailto",
+      stored: false,
       mailto: fallback,
     });
   } catch {

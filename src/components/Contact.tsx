@@ -136,7 +136,7 @@ export function Contact() {
       <div className="site-shell relative">
         <SectionHeading
           eyebrow="Contact"
-          title="Start a conversation"
+          title="Get in touch"
           description={portfolio.contactBlurb}
         />
         <h2 id="contact-heading" className="sr-only">
