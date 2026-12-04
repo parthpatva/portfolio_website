@@ -9,14 +9,12 @@ import {
   useSpring,
   useTransform,
 } from "framer-motion";
-import { ArrowDownRight, Copy, Download } from "lucide-react";
+import { ArrowDownRight, ArrowRight } from "lucide-react";
 import { portfolio } from "@/data/portfolio";
-import { useToast } from "@/components/Toast";
 import { MagneticButton } from "@/components/MagneticButton";
 import { appleSpring, fadeUp, fadeUpStagger } from "@/lib/motion";
 
 export function Hero() {
-  const { toast } = useToast();
   const prefersReducedMotion = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
 
@@ -40,8 +38,6 @@ export function Hero() {
     [0, 1],
     prefersReducedMotion ? [1, 1] : [1, 0.98],
   );
-  // Portrait parallax: the frame lags the scroll slightly while the
-  // photo itself slowly zooms out and drifts — depth, not decoration.
   const frameY = useTransform(
     progress,
     [0, 1],
@@ -68,18 +64,9 @@ export function Hero() {
     prefersReducedMotion ? [1, 1] : [1, 1.25],
   );
 
-  const copyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(portfolio.email);
-      toast("Email copied");
-    } catch {
-      toast("Could not copy email");
-    }
-  };
-
-  const scrollToProjects = () => {
+  const scrollTo = (id: string) => {
     document
-      .getElementById("projects")
+      .getElementById(id)
       ?.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
   };
 
@@ -93,7 +80,7 @@ export function Hero() {
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <motion.div
           style={{ scale: glowScale }}
-          className="absolute inset-0 origin-top bg-[radial-gradient(ellipse_at_top,color-mix(in_oklab,var(--accent)_11%,transparent),transparent_60%)]"
+          className="absolute inset-0 origin-top bg-[radial-gradient(ellipse_at_top,color-mix(in_oklab,var(--accent)_9%,transparent),transparent_62%)]"
         />
       </div>
 
@@ -121,13 +108,7 @@ export function Hero() {
           >
             {portfolio.name.split(" ")[0]}
             <br />
-            <span
-              className="bg-clip-text text-transparent"
-              style={{
-                backgroundImage:
-                  "linear-gradient(92deg, var(--accent) 10%, var(--accent-2) 90%)",
-              }}
-            >
+            <span className="text-foreground/80">
               {portfolio.name.split(" ").slice(1).join(" ")}
             </span>
           </motion.h1>
@@ -144,33 +125,22 @@ export function Hero() {
             className="mt-10 flex flex-wrap items-center gap-3"
           >
             <MagneticButton
-              onClick={scrollToProjects}
+              onClick={() => scrollTo("projects")}
               className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-foreground px-6 text-sm font-semibold text-background"
             >
               View work
               <ArrowDownRight className="size-4" aria-hidden />
             </MagneticButton>
             <MagneticButton
-              href={portfolio.resumeUrl}
-              download
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-border bg-elevated/80 px-6 text-sm font-semibold text-foreground hover:border-foreground/25"
+              onClick={() => scrollTo("contact")}
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-border bg-elevated/80 px-6 text-sm font-semibold text-foreground hover:border-foreground/20"
             >
-              <Download className="size-4" aria-hidden />
-              Resume
-            </MagneticButton>
-            <MagneticButton
-              onClick={copyEmail}
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-full px-4 text-sm font-medium text-muted hover:text-foreground"
-            >
-              <Copy className="size-4" aria-hidden />
-              Email
+              Get in touch
+              <ArrowRight className="size-4" aria-hidden />
             </MagneticButton>
           </motion.div>
 
-          <motion.p
-            variants={fadeUp}
-            className="mt-10 text-sm text-muted"
-          >
+          <motion.p variants={fadeUp} className="mt-10 text-sm text-muted">
             {portfolio.focusLine}
           </motion.p>
         </motion.div>
@@ -184,7 +154,7 @@ export function Hero() {
           >
             <motion.div
               style={{ y: frameY, scale: frameScale }}
-              className="relative aspect-[4/5] w-full overflow-hidden rounded-[1.75rem] border border-border bg-elevated shadow-[0_28px_80px_rgba(0,0,0,0.28)] will-change-transform"
+              className="relative aspect-[4/5] w-full overflow-hidden rounded-[1.5rem] border border-border bg-elevated shadow-[0_20px_60px_-24px_rgba(14,165,164,0.28),0_8px_24px_-12px_rgba(15,23,32,0.12)] will-change-transform"
             >
               <motion.div
                 style={{ scale: photoScale, y: photoY }}
@@ -200,7 +170,7 @@ export function Hero() {
                   sizes="(max-width: 1024px) 70vw, 28vw"
                 />
               </motion.div>
-              <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent" />
             </motion.div>
           </motion.div>
         </div>

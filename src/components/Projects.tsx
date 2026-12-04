@@ -44,7 +44,7 @@ export function Projects() {
         <SectionHeading
           eyebrow="Work"
           title="Selected projects"
-          description="High-ownership work across FinTech platforms, AI, analytics, and ventures I founded."
+          description="Selected projects across banking platforms, AI, analytics, and ventures I started."
         />
         <h2 id="projects-heading" className="sr-only">
           Projects
@@ -194,7 +194,7 @@ function ProjectRow({
             transition={appleSpringSnappy}
             className="inline-flex h-11 items-center rounded-full bg-foreground px-5 text-sm font-semibold text-background"
           >
-            Case study
+            View details
           </motion.button>
           {project.githubUrl ? (
             <a

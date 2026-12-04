@@ -52,6 +52,10 @@ export interface EducationItem {
   location?: string;
   startYear?: number;
   endYear?: number;
+  /** Board name when relevant, e.g. "ICSE" */
+  board?: string;
+  /** Score shown on the card, e.g. "92.83%", "7.9 CGPA" */
+  score?: string;
 }
 
 export interface SkillGroup {
@@ -91,14 +95,14 @@ export const portfolio: PortfolioData = {
   email: "parthpatva29@gmail.com",
   resumeUrl: "/resume.pdf",
   focusLine:
-    "Deep in FinTech platforms · Built as a founder · Always leveling up in systems & AI",
+    "FinTech platforms at Veefin · Earlier: founding & product work · Based in Mumbai",
   headline:
-    "I own hard product problems end to end — production FinTech platforms, multi-tenant workflows, and applied AI — and I keep raising the bar on what I can design, ship, and learn next.",
+    "I build software for banking and product teams — backend services, web and mobile apps, and applied AI where it helps.",
   aboutStatement:
-    "I bring strong systems depth and full-stack ownership — and I stay hungry for harder problems, sharper craft, and the next level of technical excellence.",
+    "I work across services, web, and mobile — turning messy product problems into software people can use every day.",
   bio: [
-    "Software engineer with production ownership on multi-tenant FinTech platforms at Veefin — trade-finance workflows, rule engines, and compliance-grade operations. Before that I led product engineering as Technical Lead & Co-Founder at OneThrive and founded ShoutMedia, so I know what it means to carry a product from idea to delivery.",
-    "B.Tech in Artificial Intelligence and Machine Learning from Dwarkadas J. Sanghvi College of Engineering. Strong across Spring Boot services, Angular and Flutter clients, event-driven integrations, and applied ML. I care about depth over surface-level work — and I am deliberately growing into bigger architecture, sharper domain expertise, and higher-impact engineering.",
+    "I am a software engineer at Veefin, working on trade-finance platforms used by banks. Before this I was Technical Lead & Co-Founder at OneThrive, and I founded ShoutMedia.",
+    "I studied Artificial Intelligence and Machine Learning at Dwarkadas J. Sanghvi College of Engineering (B.Tech). Day to day I use Spring Boot, Angular, Flutter, and Python — and I am always learning the next layer of the stack.",
   ],
   navLinks: [
     { label: "About", href: "#about" },
@@ -130,7 +134,7 @@ export const portfolio: PortfolioData = {
       id: "trade-finance",
       title: "Trade Finance Platform",
       summary:
-        "Production trade-finance platform at Veefin — Import LC, bills, guarantees, product configuration, rule engines, and SWIFT correspondence on a multi-tenant Spring + Angular stack built for real bank operations.",
+        "Trade-finance back office at Veefin — letters of credit, bills, guarantees, product setup, rules, and SWIFT messaging on Spring Boot and Angular.",
       category: "FinTech",
       tech: [
         "Java 21",
@@ -144,13 +148,13 @@ export const portfolio: PortfolioData = {
       thumbnail: "/projects/trade-finance.jpg",
       caseStudy: {
         challenge:
-          "Banks need a configurable, audit-ready platform for trade instruments — LC and bills operations, maker–checker controls, masters, and compliance messaging — without brittle one-off flows per product.",
+          "Banks need one configurable platform for trade products — LC and bill flows, approvals, masters, and compliance messaging — instead of separate brittle flows for each product.",
         architecture:
-          "Owned delivery across TRADE-CORE: Spring Boot trade services with Angular and Nest BFF layers, product/customer configuration, instrument data-entry workflows, rule-engine evaluation, workflow orchestration, and event-driven integrations for correspondence and operations.",
+          "Worked across TRADE-CORE: Spring Boot services, Angular UI, Nest BFF, product and customer configuration, data-entry workflows, rule evaluation, and event-driven correspondence.",
         highlights: [
-          "End-to-end Import LC and import-bill operations — lodgement through examination to retirement",
-          "Configurable product and customer masters with enforceable runtime behaviour",
-          "Rule-engine evaluation, maker–checker controls, and SWIFT correspondence across the lifecycle",
+          "Import LC and import-bill flows — from documents in to retirement",
+          "Product and customer configuration that drives runtime behaviour",
+          "Rule checks, maker–checker approvals, and SWIFT correspondence",
         ],
       },
     },
@@ -158,19 +162,19 @@ export const portfolio: PortfolioData = {
       id: "retail360",
       title: "Retail 360 Banking Platform",
       summary:
-        "Full-stack retail banking product — Flutter client and Spring Boot services for accounts, transfers, cards, loans, investments, and statements with production-minded architecture.",
+        "Retail banking app with a Flutter client and Spring Boot services for accounts, transfers, cards, loans, investments, and statements.",
       category: "FinTech",
       tech: ["Flutter", "Dart", "Spring Boot", "Java", "MySQL", "REST"],
       thumbnail: "/projects/retail360.jpg",
       caseStudy: {
         challenge:
-          "Retail banking needs one coherent mobile experience backed by modular services, with consistent handling of accounts, transfers, KYC, cards, and investments — each feature cannot be a one-off flow.",
+          "Retail banking needs one clear mobile experience, backed by modular services, so accounts, transfers, KYC, cards, and investments stay consistent.",
         architecture:
-          "Built a Flutter client (BLoC state management, secure storage, typed networking) against Spring Boot retail services covering dashboard, transfers, cards, loans, investments, and statements.",
+          "Built a Flutter client (BLoC, secure storage, typed networking) against Spring Boot retail services for dashboard, transfers, cards, loans, investments, and statements.",
         highlights: [
-          "Cross-platform mobile banking UI with a layered, testable client architecture",
-          "Broad retail feature surface — payments, cards, KYC, investments, statements",
-          "Modular backend services structured for independent, reliable feature delivery",
+          "Cross-platform mobile banking UI with a clear client structure",
+          "Features across payments, cards, KYC, investments, and statements",
+          "Backend services split so features can ship independently",
         ],
       },
     },
@@ -178,19 +182,19 @@ export const portfolio: PortfolioData = {
       id: "banking-onboarding",
       title: "Digital Banking Onboarding",
       summary:
-        "KYC-led retail and corporate onboarding — applicant journeys, checklist-driven ops review, and handoff to account opening with a single source of truth for status.",
+        "Retail and corporate onboarding — KYC journeys, checklist review for ops, and handoff to account opening.",
       category: "FinTech",
       tech: ["Flutter", "Spring Boot", "KYC Workflows", "REST", "MySQL"],
       thumbnail: "/projects/onboarding.jpg",
       caseStudy: {
         challenge:
-          "Onboarding fails when KYC steps, document checks, and ops approvals live in disconnected tools without a shared status model — nobody can say where an application actually stands.",
+          "Onboarding breaks when KYC, documents, and ops approvals sit in separate tools with no shared status — nobody knows where an application stands.",
         architecture:
-          "Implemented onboarding flows spanning client capture and back-office review: structured applicant profiles, document and checklist states, review decisions, and handoff to account-opening processes.",
+          "Built flows from client capture to back-office review: applicant profiles, document and checklist states, review decisions, and handoff to account opening.",
         highlights: [
-          "End-to-end KYC tracking against one shared status model",
-          "Ops review with explicit approve / refer-back decisions",
-          "Mobile capture tightly aligned with backend onboarding services",
+          "KYC progress tracked against one shared status model",
+          "Ops review with clear approve or refer-back actions",
+          "Mobile capture aligned with backend onboarding services",
         ],
       },
     },
@@ -198,19 +202,19 @@ export const portfolio: PortfolioData = {
       id: "onethrive",
       title: "OneThrive",
       summary:
-        "AI-assisted employee engagement platform — Technical Lead & Co-Founder ownership of product direction, systems design, stakeholder alignment, and delivery.",
+        "AI-assisted employee engagement platform. I was Technical Lead & Co-Founder — product direction, systems design, and delivery.",
       category: "Founding",
       tech: ["AI Automation", "Product Design", "Systems Design", "Workflows"],
       thumbnail: "/projects/onethrive.jpg",
       caseStudy: {
         challenge:
-          "Employee engagement does not improve from a dashboard alone — recommendations, recurring team workflows, and follow-through have to be connected.",
+          "Engagement does not improve from a dashboard alone — recommendations, team routines, and follow-through have to connect.",
         architecture:
-          "Led product and engineering as co-founder: defined engagement workflows, aligned stakeholders on priorities, and shaped AI-assisted features around recurring team routines.",
+          "As co-founder I led product and engineering: engagement workflows, stakeholder priorities, and AI-assisted features around recurring team routines.",
         highlights: [
-          "Full product and technical ownership as Technical Lead & Co-Founder",
-          "Engagement systems designed around recurring routines, not one-off campaigns",
-          "Roadmap leadership, stakeholder communication, and accountable delivery",
+          "Technical Lead & Co-Founder for product and engineering",
+          "Workflows built around recurring team routines",
+          "Roadmap, stakeholder communication, and delivery",
         ],
       },
     },
@@ -218,7 +222,7 @@ export const portfolio: PortfolioData = {
       id: "geo-analytics",
       title: "Geospatial Threat Analytics",
       summary:
-        "Advanced spatial analytics on multi-decade incident data — interactive 3D globe views with Cesium and Pydeck that go beyond flat heatmaps.",
+        "Interactive 3D globe views over historical incident data — spatial context beyond flat heatmaps, using Cesium and Pydeck.",
       category: "Analytics",
       tech: ["Python", "CesiumJS", "Pydeck", "Geospatial", "Jupyter"],
       githubUrl:
@@ -226,13 +230,13 @@ export const portfolio: PortfolioData = {
       thumbnail: "/projects/geospatial.jpg",
       caseStudy: {
         challenge:
-          "Large historical datasets are difficult to interpret without spatial context and a clear visual hierarchy.",
+          "Large historical datasets are hard to read without spatial context and a clear visual hierarchy.",
         architecture:
-          "Analyzed multi-decade public incident data and visualized patterns on interactive 3D globe views to surface regional and tactical shifts over time.",
+          "Analyzed multi-decade public incident data and showed patterns on interactive 3D globe views.",
         highlights: [
-          "Spatial analytics that surface patterns flat 2D heatmaps miss",
-          "Interactive 3D globe visualization (Cesium / Pydeck)",
-          "Clear breakdowns by region, period, and tactic",
+          "Spatial views beyond flat 2D heatmaps",
+          "Interactive 3D globe (Cesium / Pydeck)",
+          "Breakdowns by region, period, and tactic",
         ],
       },
     },
@@ -240,7 +244,7 @@ export const portfolio: PortfolioData = {
       id: "mpt-optimizer",
       title: "Indian Market Portfolio Optimizer",
       summary:
-        "Quantitative portfolio construction for Indian equities — Modern Portfolio Theory and Black–Litterman for disciplined, risk-aware allocation.",
+        "Portfolio construction for Indian equities using Modern Portfolio Theory and the Black–Litterman model.",
       category: "Analytics",
       tech: ["Python", "MPT", "Black–Litterman", "Quant", "Jupyter"],
       githubUrl:
@@ -248,13 +252,13 @@ export const portfolio: PortfolioData = {
       thumbnail: "/projects/mpt.jpg",
       caseStudy: {
         challenge:
-          "Allocation needs disciplined, risk-adjusted frameworks — not ad-hoc stock lists.",
+          "Allocation needs a clear risk-adjusted method — not an ad-hoc list of stocks.",
         architecture:
-          "Implemented portfolio-construction workflows that balance expected return against risk using classical optimization models over selected NSE-listed equities.",
+          "Built portfolio workflows that balance expected return and risk using classical models over selected NSE equities.",
         highlights: [
-          "Risk-adjusted allocation grounded in classical quant models",
+          "Risk-adjusted allocation with classical models",
           "Mean–variance optimization with Black–Litterman views",
-          "Notebook-driven, reproducible analysis pipeline",
+          "Notebook-based, repeatable analysis",
         ],
       },
     },
@@ -262,20 +266,20 @@ export const portfolio: PortfolioData = {
       id: "ai-glasses",
       title: "AI Assistive Vision",
       summary:
-        "Real-time computer-vision prototype — YOLO-based object awareness and assistive navigation experiments under low-latency constraints.",
+        "Computer-vision prototype using YOLO for object detection and assistive navigation experiments.",
       category: "AI / ML",
       tech: ["Python", "YOLO", "Computer Vision", "OpenCV"],
       githubUrl: "https://github.com/parthpatva/ai-glasses",
       thumbnail: "/projects/ai-glasses.jpg",
       caseStudy: {
         challenge:
-          "Assistive vision needs object detection fast enough to be useful while the user is moving, on everyday capture hardware — heavyweight models do not meet that constraint.",
+          "Assistive vision needs detection fast enough to help while someone is moving — heavy models do not fit that constraint.",
         architecture:
-          "Combined YOLO-based detection with live camera capture and navigation helpers into a lightweight assistive prototype.",
+          "Combined YOLO detection with live camera capture and navigation helpers in a lightweight prototype.",
         highlights: [
-          "Low-latency YOLO detection from a live camera feed",
+          "YOLO object detection from a live camera feed",
           "Assistive navigation prototype scenarios",
-          "Public codebase for inspection and iteration",
+          "Code available on GitHub",
         ],
       },
     },
@@ -289,9 +293,9 @@ export const portfolio: PortfolioData = {
       startDate: "Mar 2026",
       endDate: "Present",
       bullets: [
-        "Owning production trade-finance capabilities across Import LC / bills, product configuration, rule evaluation, and multi-tenant back-office workflows.",
-        "Shipping end-to-end across Spring Boot services, Angular UI, Kafka-driven integrations, and compliance-sensitive correspondence flows.",
-        "Raising quality on maker–checker controls, auditability, and reliable instrument processing under real bank operating constraints.",
+        "Build trade-finance features for Import LC and bills, product configuration, and back-office workflows.",
+        "Ship work across Spring Boot services, Angular UI, and event-driven integrations for instrument processing.",
+        "Improve rule evaluation, maker–checker approvals, and audit trails in a multi-tenant setup.",
       ],
     },
     {
@@ -302,9 +306,9 @@ export const portfolio: PortfolioData = {
       startDate: "Apr 2025",
       endDate: "Mar 2026",
       bullets: [
-        "Led an AI-assisted engagement platform from product design through engineering delivery — full ownership, not handoff theater.",
-        "Drove stakeholder alignment so roadmap calls stayed tied to business outcomes and technical reality.",
-        "Architected workflows and operating systems built to scale beyond the first customers.",
+        "Led an AI-assisted employee engagement platform from product design through engineering delivery.",
+        "Kept stakeholders aligned so roadmap choices matched business goals.",
+        "Designed workflows and operating processes for the next stage of adoption.",
       ],
     },
     {
@@ -315,9 +319,9 @@ export const portfolio: PortfolioData = {
       startDate: "Apr 2024",
       endDate: "Oct 2025",
       bullets: [
-        "Founded and ran a growth-focused digital agency — strategy, creative direction, and accountable delivery for client brands.",
-        "Owned the full client relationship from engagement through execution, with a bias for clarity and follow-through.",
-        "Built lean operating practices that kept quality high and timelines honest.",
+        "Founded a digital marketing agency focused on clear strategy and delivery for client brands.",
+        "Handled client communication, creative direction, and project delivery end to end.",
+        "Set up simple operating practices so projects stayed on schedule.",
       ],
     },
     {
@@ -328,9 +332,9 @@ export const portfolio: PortfolioData = {
       startDate: "May 2023",
       endDate: "Jun 2024",
       bullets: [
-        "Delivered analytics and UI/UX that turned raw product data into decision-ready exploration surfaces.",
-        "Bridged analytical rigor with clear visualization and interaction patterns.",
-        "Worked across analytics and design so insights stayed practical, not decorative.",
+        "Built analytics and UI/UX that made product data easier to explore and act on.",
+        "Connected findings with clearer charts and interaction patterns.",
+        "Worked across analytics and design so outputs stayed practical.",
       ],
     },
   ],
@@ -342,28 +346,31 @@ export const portfolio: PortfolioData = {
       level: "Undergraduate degree",
       startYear: 2021,
       endYear: 2025,
+      score: "7.9 CGPA",
     },
     {
       id: "nirmala",
       school: "Nirmala Memorial Foundation College of Commerce & Science",
-      credential: "HSC — Higher Secondary Certificate (Class XII)",
+      credential: "HSC — Class XII",
       level: "Higher secondary",
       endYear: 2021,
+      score: "94%",
     },
     {
       id: "kapol",
       school: "Kapol Vidyanidhi International School",
-      credential: "Secondary education (Class X)",
+      credential: "ICSE — Class X",
       level: "Secondary",
+      board: "ICSE",
       location: "India",
+      score: "92.83%",
     },
   ],
   skillGroups: [
     {
       id: "fintech",
       title: "FinTech & Banking Platforms",
-      description:
-        "Production-grade backend, web, and mobile delivery for high-stakes financial products",
+      description: "Backend, web, and mobile work for financial products",
       skills: [
         "Java 21",
         "Spring Boot",
@@ -375,15 +382,12 @@ export const portfolio: PortfolioData = {
         "Flutter",
         "REST APIs",
         "Workflow systems",
-        "Multi-tenant platforms",
-        "Maker–checker controls",
       ],
     },
     {
       id: "ai",
       title: "AI & Machine Learning",
-      description:
-        "Applied ML depth — from classical models to computer vision and generative systems",
+      description: "ML used in projects and product experiments",
       skills: [
         "Machine Learning",
         "Deep Learning",
@@ -398,8 +402,7 @@ export const portfolio: PortfolioData = {
     {
       id: "data",
       title: "Data & Analytics",
-      description:
-        "Turning operational and market data into sharp, decision-ready insight",
+      description: "From raw data to clear views for decisions",
       skills: [
         "SQL",
         "PostgreSQL",
@@ -412,8 +415,7 @@ export const portfolio: PortfolioData = {
     {
       id: "delivery",
       title: "Systems, Product & Delivery",
-      description:
-        "Architecture, ownership, and leadership beyond any single framework",
+      description: "How work gets designed and shipped",
       skills: [
         "Systems Design",
         "Product Design",
@@ -421,7 +423,6 @@ export const portfolio: PortfolioData = {
         "Docker",
         "Stakeholder communication",
         "Execution ownership",
-        "Technical leadership",
       ],
     },
   ],
@@ -435,5 +436,5 @@ export const portfolio: PortfolioData = {
     "Python Basic",
   ],
   contactBlurb:
-    "I am building hard things and looking for the next challenge that stretches me. Collaborations, ambitious product problems, and sharp technical conversations — email is best.",
+    "Happy to talk about work, projects, or ideas. Email works best.",
 };

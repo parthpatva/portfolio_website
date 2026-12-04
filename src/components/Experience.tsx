@@ -66,7 +66,7 @@ export function Experience() {
         <SectionHeading
           eyebrow="Career"
           title="Experience"
-          description="Production FinTech ownership, founding leadership, and earlier product work — most recent first."
+          description="Roles and education — most recent first."
         />
         <h2 id="experience-heading" className="sr-only">
           Experience
@@ -142,9 +142,16 @@ export function Experience() {
                   ...appleTween(0.7),
                   delay: prefersReducedMotion ? 0 : index * 0.06,
                 }}
-                className="rounded-[1.25rem] border border-border bg-elevated/30 p-5"
+                className="rounded-[1.25rem] border border-border bg-elevated/60 p-5"
               >
-                <p className="font-medium text-foreground">{item.school}</p>
+                <div className="flex items-start justify-between gap-3">
+                  <p className="font-medium text-foreground">{item.school}</p>
+                  {item.score ? (
+                    <p className="shrink-0 text-sm font-semibold tabular-nums text-accent">
+                      {item.score}
+                    </p>
+                  ) : null}
+                </div>
                 <p className="mt-1 text-sm text-muted">{item.credential}</p>
                 <p className="mt-3 text-xs font-medium tracking-wide text-muted">
                   {educationMeta(item)}

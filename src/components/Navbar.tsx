@@ -78,7 +78,7 @@ export function Navbar() {
               handleNav("#hero");
             }}
             className="text-[15px] hover:opacity-85"
-            aria-label={portfolio.siteName}
+            aria-label={portfolio.name}
           >
             <BrandWordmark />
           </a>

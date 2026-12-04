@@ -17,16 +17,12 @@ export function BrandMark() {
 }
 
 export function BrandWordmark({ className = "" }: { className?: string }) {
-  const base = portfolio.siteName.replace(/\.com$/, "");
   return (
     <span
       className={`font-display inline-flex items-center gap-2.5 font-semibold tracking-tight text-foreground ${className}`}
     >
       <BrandMark />
-      <span>
-        {base}
-        <span className="text-accent">.com</span>
-      </span>
+      <span>{portfolio.name}</span>
     </span>
   );
 }

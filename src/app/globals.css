@@ -3,22 +3,22 @@
 @tailwind utilities;
 
 :root {
-  /* parthpatva brand: clean white + subtle aqua splash */
-  --background: #ffffff;
+  /* clean white base, quiet aqua accent */
+  --background: #fbfcfc;
   --elevated: #ffffff;
-  --border: #e8eef0;
-  --foreground: #0f1720;
-  --muted: #5b6b73;
-  --accent: #0ea5a4;
-  --accent-2: #38bdf8;
-  --accent-soft: rgba(14, 165, 164, 0.09);
-  --glow: rgba(14, 165, 164, 0.12);
+  --border: #e6ecee;
+  --foreground: #12181c;
+  --muted: #5f6d74;
+  --accent: #0d9488;
+  --accent-2: #2dd4bf;
+  --accent-soft: rgba(13, 148, 136, 0.08);
+  --glow: rgba(13, 148, 136, 0.1);
   --shell-max: 72rem;
   --shell-pad: 1.5rem;
   --section-y: 6rem;
   --nav-h: 3.75rem;
-  --glass: rgba(255, 255, 255, 0.78);
-  --glass-border: rgba(15, 23, 32, 0.07);
+  --glass: rgba(251, 252, 252, 0.82);
+  --glass-border: rgba(18, 24, 28, 0.07);
 }
 
 .dark {
@@ -110,11 +110,10 @@ body {
     text-wrap: balance;
   }
 
-  /* Soft card lift — cool tint suits white + aqua */
   .apple-card {
     box-shadow:
-      0 24px 50px -24px rgba(14, 165, 164, 0.14),
-      0 2px 10px -2px rgba(15, 23, 32, 0.05);
+      0 18px 40px -28px rgba(18, 24, 28, 0.18),
+      0 2px 8px -2px rgba(18, 24, 28, 0.05);
   }
 
   .dark .apple-card {
@@ -137,14 +136,9 @@ body {
   z-index: -2;
   background:
     radial-gradient(
-      ellipse 48% 38% at 88% 0%,
-      color-mix(in oklab, var(--accent) 16%, transparent),
-      transparent 62%
-    ),
-    radial-gradient(
-      ellipse 36% 30% at 8% 72%,
-      color-mix(in oklab, var(--accent-2) 10%, transparent),
-      transparent 55%
+      ellipse 42% 32% at 92% 0%,
+      color-mix(in oklab, var(--accent) 11%, transparent),
+      transparent 64%
     ),
     var(--background);
 }
