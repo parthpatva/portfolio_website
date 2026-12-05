@@ -19,36 +19,36 @@ export const roundups: RoundupEdition[] = [
     weekOf: "2026-12-01",
     title: "Week of Dec 1, 2026",
     intro:
-      "A short pass over what stood out in FinTech platforms, applied AI, and the backend stack I work with day to day.",
+      "Five notes from the stack I work in — trade-finance platforms, applied AI, and the boring infrastructure that actually ships.",
     items: [
       {
         headline: "Banks keep pushing agentic workflows into ops",
         summary:
-          "More trade-finance and KYC teams are piloting agents that draft maker-checker steps instead of only answering chat. The hard part is still audit trails and who owns a wrong decision.",
+          "Trade-finance and KYC teams are piloting agents that draft maker-checker steps — not just chat answers. The constraint is still audit: who owns a wrong decision when the agent filled the form.",
         tags: ["FinTech", "AI"],
       },
       {
-        headline: "Kafka remains the default for event-heavy products",
+        headline: "Kafka is still the safe default for event-heavy products",
         summary:
-          "New case studies still land on Kafka (or Kafka-compatible) for multi-tenant banking flows. Schema discipline and consumer lag matter more than picking another broker.",
+          "Multi-tenant banking flows keep landing on Kafka or Kafka-compatible brokers. Schema discipline and consumer lag usually matter more than swapping the bus.",
         tags: ["Backend", "Kafka"],
       },
       {
-        headline: "Flutter + native modules for regulated mobile",
+        headline: "Flutter + thin native modules for regulated mobile",
         summary:
-          "Teams shipping banking apps are splitting: Flutter for product UI, thin native modules for device binding and secure storage. Fewer full rewrites, more hybrid edges.",
+          "Banking apps are settling into a split: Flutter for product UI, native modules for device binding and secure storage. Fewer full rewrites, sharper edges.",
         tags: ["Mobile", "Flutter"],
       },
       {
-        headline: "Spring Boot 4 / Java LTS chatter for enterprise upgrades",
+        headline: "Java LTS upgrade talk is getting real again",
         summary:
-          "Upgrade talk is heating up around supported LTS lines. Worth planning dependency and observability work before the deadline, not during a release freeze.",
+          "Enterprise teams are lining up Spring / LTS moves before release freezes. Plan observability and dependency cleanup now — not during the cutover weekend.",
         tags: ["Java", "Spring"],
       },
       {
-        headline: "Open models keep closing the gap for internal tools",
+        headline: "Open models are good enough for internal triage",
         summary:
-          "For summarization and triage inside a company firewall, mid-size open models are often good enough. Production wins still come from evals and retrieval, not the logo on the model card.",
+          "For summarization behind the firewall, mid-size open models clear the bar. The wins still come from evals and retrieval — not the logo on the model card.",
         tags: ["AI/ML"],
       },
     ],

@@ -16,6 +16,7 @@ const config: Config = {
         foreground: "var(--foreground)",
         muted: "var(--muted)",
         accent: "var(--accent)",
+        "accent-2": "var(--accent-2)",
       },
       fontFamily: {
         // Apple system stack: SF Pro on Apple devices, Inter elsewhere.

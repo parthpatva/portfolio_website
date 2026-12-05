@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
-import { getLatestRoundup } from "@/data/roundups";
-import { SectionHeading } from "@/components/SectionHeading";
+import { ArrowRight } from "lucide-react";
+import { formatWeekLabel, getLatestRoundup } from "@/data/roundups";
+import { RoundupStories } from "@/components/RoundupStories";
 import { appleTween } from "@/lib/motion";
 
 const TEASER_COUNT = 4;
@@ -21,84 +21,96 @@ export function TechRoundup() {
     <section
       id="roundup"
       aria-labelledby="roundup-heading"
-      className="site-section border-t border-border"
+      className="site-section relative overflow-hidden border-t border-border"
     >
-      <div className="site-shell">
-        <SectionHeading
-          eyebrow="Weekly"
-          title="Tech roundup"
-          description={latest.intro}
-        />
-        <h2 id="roundup-heading" className="sr-only">
-          Weekly tech roundup
-        </h2>
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -right-[12%] top-[-8%] h-[22rem] w-[22rem] rounded-full bg-[radial-gradient(circle,color-mix(in_oklab,var(--accent-2)_16%,transparent),transparent_68%)] blur-2xl"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -left-[8%] bottom-[-18%] h-[18rem] w-[18rem] rounded-full bg-[radial-gradient(circle,color-mix(in_oklab,var(--accent)_12%,transparent),transparent_70%)] blur-2xl"
+      />
 
-        <p className="mb-6 text-sm font-medium text-muted">{latest.title}</p>
-
-        <ol className="space-y-0 divide-y divide-border border-y border-border">
-          {items.map((item, index) => (
-            <motion.li
-              key={item.headline}
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-32px" }}
-              transition={{
-                ...appleTween(0.4),
-                delay: prefersReducedMotion ? 0 : index * 0.04,
-              }}
-              className="grid gap-2 py-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-baseline sm:gap-8"
+      <div className="site-shell relative">
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-12 lg:items-end">
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-48px" }}
+            transition={appleTween(0.45)}
+            className="lg:col-span-7"
+          >
+            <p className="flex items-center gap-2.5 text-sm font-semibold tracking-wide text-accent">
+              <span
+                aria-hidden
+                className="h-px w-8 shrink-0"
+                style={{
+                  background:
+                    "linear-gradient(90deg, var(--accent), var(--accent-2))",
+                }}
+              />
+              Signal
+            </p>
+            <h2
+              id="roundup-heading"
+              className="font-display mt-3 text-[clamp(1.85rem,4vw,2.75rem)] font-semibold tracking-tightest text-foreground text-balance"
             >
-              <div className="min-w-0">
-                <h3 className="font-display text-lg font-semibold tracking-tight text-foreground text-balance">
-                  {item.url ? (
-                    <a
-                      href={item.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="hover:text-accent"
-                    >
-                      {item.headline}
-                    </a>
-                  ) : (
-                    item.headline
-                  )}
-                </h3>
-                <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
-                  {item.summary}
-                </p>
-              </div>
-              {item.tags && item.tags.length > 0 ? (
-                <ul className="flex flex-wrap gap-2 sm:justify-end">
-                  {item.tags.map((tag) => (
-                    <li
-                      key={tag}
-                      className="text-xs font-medium tracking-wide text-muted"
-                    >
-                      {tag}
-                    </li>
-                  ))}
-                </ul>
-              ) : null}
-            </motion.li>
-          ))}
-        </ol>
+              This week in tech
+            </h2>
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
+              {latest.intro}
+            </p>
+          </motion.div>
+
+          <motion.aside
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-48px" }}
+            transition={{ ...appleTween(0.45), delay: prefersReducedMotion ? 0 : 0.06 }}
+            className="flex flex-wrap gap-x-8 gap-y-3 lg:col-span-5 lg:justify-end"
+          >
+            <Meta label="Week of" value={formatWeekLabel(latest.weekOf)} />
+            <Meta label="Notes" value={`${latest.items.length}`} />
+            <Meta label="Lens" value="FinTech · AI · Backend" />
+          </motion.aside>
+        </div>
+
+        <div className="mt-12 sm:mt-14">
+          <RoundupStories items={items} featured compact />
+        </div>
 
         <motion.div
           initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-24px" }}
           transition={appleTween(0.4)}
-          className="mt-8"
+          className="mt-10 flex flex-wrap items-center gap-4 border-t border-border pt-8"
         >
           <Link
             href="/roundup"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-accent hover:opacity-85"
+            className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-foreground px-5 text-sm font-semibold text-background hover:opacity-90"
           >
-            Full roundup & archive
-            <ArrowUpRight className="size-3.5" aria-hidden />
+            Open full roundup
+            <ArrowRight className="size-4" aria-hidden />
           </Link>
+          <p className="text-sm text-muted">
+            Full edition + earlier weeks on{" "}
+            <span className="font-medium text-foreground">/roundup</span>
+          </p>
         </motion.div>
       </div>
     </section>
+  );
+}
+
+function Meta({ label, value }: { label: string; value: string }) {
+  return (
+    <div>
+      <p className="text-[11px] font-semibold tracking-[0.16em] text-muted uppercase">
+        {label}
+      </p>
+      <p className="mt-1 text-sm font-medium text-foreground">{value}</p>
+    </div>
   );
 }
