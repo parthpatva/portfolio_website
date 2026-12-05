@@ -15,18 +15,11 @@ function isEmail(value: string) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 }
 
-function mailtoUrl(name: string, email: string, message: string) {
-  const subject = encodeURIComponent(`parthpatva.com — message from ${name}`);
-  const body = encodeURIComponent(
-    `Name: ${name}\nEmail: ${email}\n\n${message}`,
-  );
-  return `mailto:${CONTACT_TO}?subject=${subject}&body=${body}`;
-}
-
 export async function POST(request: Request) {
   try {
     const body = (await request.json()) as ContactBody;
 
+    // Honeypot — bots fill this; humans don't
     if (String(body.company ?? "").trim()) {
       return Response.json({ ok: true });
     }
@@ -56,13 +49,24 @@ export async function POST(request: Request) {
       );
     }
 
-    const fallback = mailtoUrl(name, email, message);
-    const db = getDb();
     const resendKey = process.env.RESEND_API_KEY?.trim();
+    const web3Key = process.env.WEB3FORMS_ACCESS_KEY?.trim();
 
+    if (!resendKey && !web3Key) {
+      return Response.json(
+        {
+          ok: false,
+          error:
+            "Email delivery is not configured yet. Please email parthpatva29@gmail.com directly.",
+        },
+        { status: 503 },
+      );
+    }
+
+    const db = getDb();
     let inquiryId: string | null = null;
 
-    // 1) Persist inquiry when Neon is configured
+    // Save to Neon when available (non-fatal if DB is down — email still sends)
     if (db) {
       try {
         const [row] = await db
@@ -71,18 +75,11 @@ export async function POST(request: Request) {
           .returning({ id: inquiries.id });
         inquiryId = row?.id ?? null;
       } catch {
-        return Response.json(
-          {
-            ok: false,
-            error: "Could not save your message. Please try again.",
-            mailto: fallback,
-          },
-          { status: 502 },
-        );
+        // Continue — inbox delivery is the priority
       }
     }
 
-    // 2) Deliver to inbox via Resend
+    // Preferred: Resend → lands in CONTACT_EMAIL
     if (resendKey) {
       const { Resend } = await import("resend");
       const resend = new Resend(resendKey);
@@ -90,30 +87,27 @@ export async function POST(request: Request) {
         process.env.CONTACT_FROM?.trim() ||
         "parthpatva.com <onboarding@resend.dev>";
 
-      const { error } = await resend.emails.send({
+      const { data, error } = await resend.emails.send({
         from,
         to: [CONTACT_TO],
         replyTo: email,
         subject: `parthpatva.com — message from ${name}`,
         text: `Name: ${name}\nEmail: ${email}\n\n${message}`,
         html: `
-          <div style="font-family:ui-sans-serif,system-ui,sans-serif;line-height:1.5">
+          <div style="font-family:ui-sans-serif,system-ui,sans-serif;line-height:1.5;color:#111">
             <p><strong>Name:</strong> ${escapeHtml(name)}</p>
-            <p><strong>Email:</strong> ${escapeHtml(email)}</p>
-            <p style="white-space:pre-wrap">${escapeHtml(message)}</p>
+            <p><strong>Email:</strong> <a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a></p>
+            <p style="white-space:pre-wrap;margin-top:16px">${escapeHtml(message)}</p>
           </div>
         `,
       });
 
       if (error) {
-        // Inquiry may already be stored — still offer mailto as backup
         return Response.json(
           {
             ok: false,
-            error: error.message || "Email provider rejected the message.",
+            error: error.message || "Could not send email. Please try again.",
             stored: Boolean(inquiryId),
-            inquiryId,
-            mailto: fallback,
           },
           { status: 502 },
         );
@@ -123,75 +117,51 @@ export async function POST(request: Request) {
         ok: true,
         to: CONTACT_TO,
         provider: "resend",
+        id: data?.id ?? null,
         stored: Boolean(inquiryId),
         inquiryId,
       });
     }
 
-    // Optional: Web3Forms if Resend is not set
-    const web3Key = process.env.WEB3FORMS_ACCESS_KEY?.trim();
-    if (web3Key) {
-      const upstream = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
+    // Fallback provider: Web3Forms
+    const upstream = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify({
+        access_key: web3Key,
+        subject: `parthpatva.com — message from ${name}`,
+        from_name: name,
+        email,
+        message,
+        to: CONTACT_TO,
+      }),
+    });
+
+    const payload = (await upstream.json().catch(() => null)) as {
+      success?: boolean;
+      message?: string;
+    } | null;
+
+    if (!upstream.ok || !payload?.success) {
+      return Response.json(
+        {
+          ok: false,
+          error: payload?.message || "Could not send email. Please try again.",
+          stored: Boolean(inquiryId),
         },
-        body: JSON.stringify({
-          access_key: web3Key,
-          subject: `parthpatva.com — message from ${name}`,
-          from_name: name,
-          email,
-          message,
-          to: CONTACT_TO,
-        }),
-      });
-
-      const payload = (await upstream.json().catch(() => null)) as {
-        success?: boolean;
-        message?: string;
-      } | null;
-
-      if (!upstream.ok || !payload?.success) {
-        return Response.json(
-          {
-            ok: false,
-            error: payload?.message || "Could not deliver the message.",
-            stored: Boolean(inquiryId),
-            inquiryId,
-            mailto: fallback,
-          },
-          { status: 502 },
-        );
-      }
-
-      return Response.json({
-        ok: true,
-        to: CONTACT_TO,
-        provider: "web3forms",
-        stored: Boolean(inquiryId),
-        inquiryId,
-      });
-    }
-
-    // Stored but no email provider — ask client to finish via mail app
-    if (inquiryId) {
-      return Response.json({
-        ok: true,
-        to: CONTACT_TO,
-        provider: "mailto",
-        stored: true,
-        inquiryId,
-        mailto: fallback,
-      });
+        { status: 502 },
+      );
     }
 
     return Response.json({
       ok: true,
       to: CONTACT_TO,
-      provider: "mailto",
-      stored: false,
-      mailto: fallback,
+      provider: "web3forms",
+      stored: Boolean(inquiryId),
+      inquiryId,
     });
   } catch {
     return Response.json(
