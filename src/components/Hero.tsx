@@ -80,10 +80,6 @@ export function Hero() {
               <ArrowRight className="size-4" aria-hidden />
             </button>
           </motion.div>
-
-          <motion.p variants={fadeUp} className="mt-8 text-sm text-muted">
-            {portfolio.focusLine}
-          </motion.p>
         </motion.div>
 
         <motion.div

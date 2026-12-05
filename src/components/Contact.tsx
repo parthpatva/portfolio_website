@@ -229,8 +229,6 @@ export function Contact() {
                 <dd className="font-medium text-foreground">{portfolio.role}</dd>
                 <dt className="text-muted">Base</dt>
                 <dd className="font-medium text-foreground">{portfolio.location}</dd>
-                <dt className="text-muted">Focus</dt>
-                <dd className="font-medium text-foreground">{portfolio.focusLine}</dd>
               </dl>
             </div>
 
