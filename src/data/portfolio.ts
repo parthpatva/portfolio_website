@@ -74,6 +74,9 @@ export interface PortfolioData {
   resumeUrl: string;
   focusLine: string;
   headline: string;
+  /** Longer SEO / AI-summary description */
+  seoDescription: string;
+  seoKeywords: string[];
   aboutStatement: string;
   bio: [string, string];
   navLinks: NavLink[];
@@ -97,6 +100,34 @@ export const portfolio: PortfolioData = {
   focusLine: "Software Engineer at Veefin · Mumbai",
   headline:
     "Software engineer working on banking software — backend services, web and mobile apps, with a background in AI.",
+  seoDescription:
+    "Parth Patva is a software engineer in Mumbai building FinTech and trade-finance platforms at Veefin. Experience across Spring Boot, Angular, Flutter, Kafka, and applied AI/ML. Former Technical Lead & Co-Founder at OneThrive. B.Tech in Artificial Intelligence and Machine Learning from DJ Sanghvi College of Engineering.",
+  seoKeywords: [
+    "Parth Patva",
+    "parthpatva.com",
+    "Parth Patva software engineer",
+    "Parth Patva Mumbai",
+    "Software Engineer Mumbai",
+    "FinTech software engineer India",
+    "Trade finance developer",
+    "Trade finance Spring Boot",
+    "Veefin engineer",
+    "Multi-tenant banking platforms",
+    "Java Spring Boot engineer",
+    "Angular developer FinTech",
+    "Flutter banking app developer",
+    "Kafka event-driven systems",
+    "AI ML engineer Mumbai",
+    "B.Tech Artificial Intelligence Machine Learning",
+    "Dwarkadas J Sanghvi College of Engineering",
+    "OneThrive co-founder",
+    "Technical Lead Co-Founder",
+    "Product engineer FinTech",
+    "KYC onboarding developer",
+    "Letter of credit LC software",
+    "Maker checker workflow",
+    "Full stack engineer Mumbai",
+  ],
   aboutStatement:
     "I work on backend services, web apps, and mobile apps used by banking and product teams.",
   bio: [
