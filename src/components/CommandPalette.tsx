@@ -84,19 +84,22 @@ export function CommandPalette() {
         run: navigate("skills"),
       },
       {
-        id: "games",
-        label: "Go to Play",
-        hint: "Games",
-        group: "Navigate",
-        keywords: "games play snake orbit pulse endless",
-        run: navigate("games"),
-      },
-      {
         id: "contact",
         label: "Go to Contact",
         group: "Navigate",
         keywords: "message form",
         run: navigate("contact"),
+      },
+      {
+        id: "arcade",
+        label: "Brain break",
+        hint: "Arcade",
+        group: "Actions",
+        keywords: "games play arcade cipher stack binary fun puzzle",
+        run: async () => {
+          const { openArcade } = await import("@/components/games/scores");
+          openArcade();
+        },
       },
       {
         id: "email",

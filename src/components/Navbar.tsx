@@ -14,7 +14,6 @@ const sectionIds = [
   "projects",
   "experience",
   "skills",
-  "games",
   "contact",
 ];
 
