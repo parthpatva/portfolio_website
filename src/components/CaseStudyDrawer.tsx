@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef } from "react";
+import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ExternalLink, X } from "lucide-react";
 import type { Project } from "@/data/portfolio";
@@ -26,23 +27,26 @@ export function CaseStudyDrawer({
     };
 
     document.addEventListener("keydown", onKey);
+    const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     closeRef.current?.focus();
 
     return () => {
       document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
+      document.body.style.overflow = prev;
     };
   }, [project, onClose]);
 
-  return (
+  if (typeof document === "undefined") return null;
+
+  return createPortal(
     <AnimatePresence>
       {project ? (
-        <div className="fixed inset-0 z-[70] grid place-items-center p-4 sm:p-6">
+        <div className="fixed inset-0 z-[100] isolate">
           <motion.button
             type="button"
             aria-label="Close project details overlay"
-            className="absolute inset-0 bg-black/50"
+            className="absolute inset-0 bg-black/55"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -50,143 +54,147 @@ export function CaseStudyDrawer({
             onClick={onClose}
           />
 
-          <motion.aside
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby={titleId}
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 8 }}
-            transition={
-              prefersReducedMotion
-                ? { duration: 0 }
-                : { duration: 0.22, ease: [0.22, 1, 0.36, 1] }
-            }
-            className="relative z-10 grid max-h-[min(90svh,800px)] w-full max-w-4xl overflow-hidden rounded-2xl border border-border bg-elevated shadow-[0_24px_80px_-24px_rgba(0,0,0,0.45)] md:grid-cols-2 md:h-[min(82svh,720px)]"
-          >
-            {/* Media — same aspect on mobile, full height beside text on desktop */}
-            <div className="relative aspect-[16/10] w-full md:aspect-auto md:h-full md:min-h-0">
-              <ProjectVisual
-                projectId={project.id}
-                title={project.title}
-                variant="sheet"
-                className="absolute inset-0 h-full w-full"
-              />
-            </div>
-
-            {/* Copy */}
-            <div className="flex min-h-0 min-w-0 flex-col border-t border-border md:border-t-0 md:border-l">
-              <header className="grid shrink-0 grid-cols-[1fr_auto] items-start gap-3 border-b border-border px-5 py-4 sm:px-6">
-                <div className="min-w-0">
-                  <p className="text-sm font-medium text-accent">
-                    {project.category}
-                  </p>
-                  <h3
-                    id={titleId}
-                    className="font-display mt-1 text-xl font-semibold tracking-tight text-foreground sm:text-2xl"
-                  >
-                    {project.title}
-                  </h3>
-                </div>
-                <button
-                  ref={closeRef}
-                  type="button"
-                  onClick={onClose}
-                  className="mt-0.5 inline-flex size-9 items-center justify-center rounded-full border border-border text-foreground hover:bg-background"
-                  aria-label="Close project details"
-                >
-                  <X className="size-4" />
-                </button>
-              </header>
-
-              <div className="sheet-scroll min-h-0 flex-1 overflow-y-auto px-5 py-5 sm:px-6">
-                <p className="text-[15px] leading-7 text-muted">
-                  {project.summary}
-                </p>
-
-                <div className="mt-7 space-y-6">
-                  <section>
-                    <h4 className="text-xs font-semibold tracking-[0.14em] text-muted uppercase">
-                      Challenge
-                    </h4>
-                    <p className="mt-2 text-[15px] leading-7 text-foreground">
-                      {project.caseStudy.challenge}
-                    </p>
-                  </section>
-
-                  <section>
-                    <h4 className="text-xs font-semibold tracking-[0.14em] text-muted uppercase">
-                      Approach
-                    </h4>
-                    <p className="mt-2 text-[15px] leading-7 text-foreground">
-                      {project.caseStudy.architecture}
-                    </p>
-                  </section>
-
-                  <section>
-                    <h4 className="text-xs font-semibold tracking-[0.14em] text-muted uppercase">
-                      Stack
-                    </h4>
-                    <ul className="mt-3 flex flex-wrap gap-2">
-                      {project.tech.map((tech) => (
-                        <li
-                          key={tech}
-                          className="rounded-full border border-border bg-background px-3 py-1.5 text-xs font-medium text-foreground"
-                        >
-                          {tech}
-                        </li>
-                      ))}
-                    </ul>
-                  </section>
-
-                  <section>
-                    <h4 className="text-xs font-semibold tracking-[0.14em] text-muted uppercase">
-                      Highlights
-                    </h4>
-                    <ul className="mt-3 space-y-2">
-                      {project.caseStudy.highlights.map((item) => (
-                        <li
-                          key={item}
-                          className="text-sm leading-relaxed text-foreground before:mr-2 before:text-accent before:content-['–']"
-                        >
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                  </section>
-                </div>
-
-                {(project.githubUrl || project.liveUrl) && (
-                  <div className="mt-7 flex flex-wrap gap-3 border-t border-border pt-5">
-                    {project.githubUrl ? (
-                      <a
-                        href={project.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex h-10 items-center gap-2 rounded-full bg-foreground px-4 text-sm font-semibold text-background"
-                      >
-                        <GitHubIcon className="size-4" />
-                        GitHub
-                      </a>
-                    ) : null}
-                    {project.liveUrl ? (
-                      <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex h-10 items-center gap-2 rounded-full border border-border px-4 text-sm font-semibold text-foreground hover:text-accent"
-                      >
-                        <ExternalLink className="size-4" aria-hidden />
-                        Live
-                      </a>
-                    ) : null}
-                  </div>
-                )}
+          <div className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-y-auto p-4 sm:p-6">
+            <motion.aside
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby={titleId}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={
+                prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 8 }
+              }
+              transition={
+                prefersReducedMotion
+                  ? { duration: 0 }
+                  : { duration: 0.2, ease: [0.22, 1, 0.36, 1] }
+              }
+              className="pointer-events-auto my-auto grid w-full max-w-4xl overflow-hidden rounded-2xl border border-border bg-elevated shadow-[0_24px_80px_-24px_rgba(0,0,0,0.45)] md:h-[min(80vh,680px)] md:grid-cols-2"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="relative aspect-[16/10] w-full shrink-0 md:aspect-auto md:h-full md:min-h-0">
+                <ProjectVisual
+                  projectId={project.id}
+                  title={project.title}
+                  variant="sheet"
+                  className="absolute inset-0 h-full w-full"
+                />
               </div>
-            </div>
-          </motion.aside>
+
+              <div className="flex max-h-[min(70vh,520px)] min-h-0 min-w-0 flex-col border-t border-border md:max-h-none md:border-t-0 md:border-l">
+                <header className="grid shrink-0 grid-cols-[minmax(0,1fr)_auto] items-start gap-3 border-b border-border px-5 py-4 sm:px-6">
+                  <div className="min-w-0">
+                    <p className="text-sm font-medium text-accent">
+                      {project.category}
+                    </p>
+                    <h3
+                      id={titleId}
+                      className="font-display mt-1 text-xl font-semibold tracking-tight text-foreground sm:text-2xl"
+                    >
+                      {project.title}
+                    </h3>
+                  </div>
+                  <button
+                    ref={closeRef}
+                    type="button"
+                    onClick={onClose}
+                    className="mt-0.5 inline-flex size-9 shrink-0 items-center justify-center rounded-full border border-border text-foreground hover:bg-background"
+                    aria-label="Close project details"
+                  >
+                    <X className="size-4" />
+                  </button>
+                </header>
+
+                <div className="sheet-scroll min-h-0 flex-1 overflow-y-auto px-5 py-5 sm:px-6">
+                  <p className="text-[15px] leading-7 text-muted">
+                    {project.summary}
+                  </p>
+
+                  <div className="mt-7 space-y-6">
+                    <section>
+                      <h4 className="text-xs font-semibold tracking-[0.14em] text-muted uppercase">
+                        Challenge
+                      </h4>
+                      <p className="mt-2 text-[15px] leading-7 text-foreground">
+                        {project.caseStudy.challenge}
+                      </p>
+                    </section>
+
+                    <section>
+                      <h4 className="text-xs font-semibold tracking-[0.14em] text-muted uppercase">
+                        Approach
+                      </h4>
+                      <p className="mt-2 text-[15px] leading-7 text-foreground">
+                        {project.caseStudy.architecture}
+                      </p>
+                    </section>
+
+                    <section>
+                      <h4 className="text-xs font-semibold tracking-[0.14em] text-muted uppercase">
+                        Stack
+                      </h4>
+                      <ul className="mt-3 flex flex-wrap gap-2">
+                        {project.tech.map((tech) => (
+                          <li
+                            key={tech}
+                            className="rounded-full border border-border bg-background px-3 py-1.5 text-xs font-medium text-foreground"
+                          >
+                            {tech}
+                          </li>
+                        ))}
+                      </ul>
+                    </section>
+
+                    <section>
+                      <h4 className="text-xs font-semibold tracking-[0.14em] text-muted uppercase">
+                        Highlights
+                      </h4>
+                      <ul className="mt-3 space-y-2">
+                        {project.caseStudy.highlights.map((item) => (
+                          <li
+                            key={item}
+                            className="text-sm leading-relaxed text-foreground before:mr-2 before:text-accent before:content-['–']"
+                          >
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                    </section>
+                  </div>
+
+                  {(project.githubUrl || project.liveUrl) && (
+                    <div className="mt-7 flex flex-wrap gap-3 border-t border-border pt-5">
+                      {project.githubUrl ? (
+                        <a
+                          href={project.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex h-10 items-center gap-2 rounded-full bg-foreground px-4 text-sm font-semibold text-background"
+                        >
+                          <GitHubIcon className="size-4" />
+                          GitHub
+                        </a>
+                      ) : null}
+                      {project.liveUrl ? (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex h-10 items-center gap-2 rounded-full border border-border px-4 text-sm font-semibold text-foreground hover:text-accent"
+                        >
+                          <ExternalLink className="size-4" aria-hidden />
+                          Live
+                        </a>
+                      ) : null}
+                    </div>
+                  )}
+                </div>
+              </div>
+            </motion.aside>
+          </div>
         </div>
       ) : null}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body,
   );
 }
