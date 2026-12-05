@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ArrowUpRight,
@@ -30,6 +30,7 @@ export function CommandPalette() {
   const { theme, toggleTheme } = useTheme();
   const { toast } = useToast();
   const pathname = usePathname();
+  const router = useRouter();
   const prefersReducedMotion = useReducedMotion();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -96,7 +97,10 @@ export function CommandPalette() {
         hint: "Weekly tech",
         group: "Navigate",
         keywords: "news tech weekly roundup",
-        run: navigate("roundup"),
+        run: () => {
+          close();
+          router.push("/roundup");
+        },
       },
       {
         id: "contact",
@@ -178,7 +182,7 @@ export function CommandPalette() {
         },
       },
     ];
-  }, [close, go, theme, toast, toggleTheme]);
+  }, [close, go, router, theme, toast, toggleTheme]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();

@@ -3,14 +3,14 @@
 @tailwind utilities;
 
 :root {
-  /* clean white base, quiet aqua accent */
+  /* clean white base, teal primary + sky secondary */
   --background: #fbfcfc;
   --elevated: #ffffff;
   --border: #e6ecee;
   --foreground: #12181c;
   --muted: #5f6d74;
   --accent: #0d9488;
-  --accent-2: #2dd4bf;
+  --accent-2: #0ea5e9;
   --accent-soft: rgba(13, 148, 136, 0.08);
   --glow: rgba(13, 148, 136, 0.1);
   --shell-max: 72rem;
@@ -28,7 +28,7 @@
   --foreground: #f2f7f8;
   --muted: #8fa3ab;
   --accent: #2dd4bf;
-  --accent-2: #67e8f9;
+  --accent-2: #38bdf8;
   --accent-soft: rgba(45, 212, 191, 0.12);
   --glow: rgba(45, 212, 191, 0.16);
   --glass: rgba(12, 18, 22, 0.78);

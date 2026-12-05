@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Menu, Moon, Sun, X } from "lucide-react";
 import { portfolio } from "@/data/portfolio";
@@ -15,13 +15,22 @@ const sectionIds = [
   "projects",
   "experience",
   "skills",
-  "roundup",
   "contact",
 ];
+
+function isPageLink(href: string) {
+  return href.startsWith("/") && !href.startsWith("/#");
+}
+
+function resolveHref(href: string, onHome: boolean) {
+  if (isPageLink(href)) return href;
+  return onHome ? href : `/${href}`;
+}
 
 export function Navbar() {
   const { theme, toggleTheme } = useTheme();
   const pathname = usePathname();
+  const router = useRouter();
   const onHome = pathname === "/";
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("hero");
@@ -32,10 +41,7 @@ export function Navbar() {
     const onScroll = () => {
       setScrolled(window.scrollY > 12);
 
-      if (!onHome) {
-        setActive("");
-        return;
-      }
+      if (!onHome) return;
 
       const offset = window.scrollY + 120;
       let current = "hero";
@@ -62,16 +68,29 @@ export function Navbar() {
 
   const handleNav = (href: string) => {
     setOpen(false);
+
+    if (isPageLink(href)) {
+      router.push(href);
+      return;
+    }
+
     const id = href.replace("#", "");
 
     if (!onHome) {
-      // Full navigation so the hash scroll lands after the home page mounts.
       window.location.assign(`/#${id}`);
       return;
     }
 
-    const el = document.getElementById(id);
-    el?.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
+    document
+      .getElementById(id)
+      ?.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
+  };
+
+  const linkIsActive = (href: string) => {
+    if (isPageLink(href)) {
+      return pathname === href || pathname.startsWith(`${href}/`);
+    }
+    return onHome && active === href.replace("#", "");
   };
 
   return (
@@ -101,9 +120,8 @@ export function Navbar() {
 
           <ul className="hidden items-center gap-1 md:flex">
             {portfolio.navLinks.map((link) => {
-              const id = link.href.replace("#", "");
-              const isActive = onHome && active === id;
-              const href = onHome ? link.href : `/${link.href}`;
+              const isActive = linkIsActive(link.href);
+              const href = resolveHref(link.href, onHome);
               return (
                 <li key={link.href} className="relative">
                   <a
@@ -177,9 +195,8 @@ export function Navbar() {
           >
             <ul className="site-shell flex flex-col gap-1 py-4">
               {portfolio.navLinks.map((link) => {
-                const id = link.href.replace("#", "");
-                const isActive = onHome && active === id;
-                const href = onHome ? link.href : `/${link.href}`;
+                const isActive = linkIsActive(link.href);
+                const href = resolveHref(link.href, onHome);
                 return (
                   <li key={link.href}>
                     <a
