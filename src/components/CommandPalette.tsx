@@ -84,6 +84,14 @@ export function CommandPalette() {
         run: navigate("skills"),
       },
       {
+        id: "games",
+        label: "Go to Play",
+        hint: "Games",
+        group: "Navigate",
+        keywords: "games play snake orbit pulse endless",
+        run: navigate("games"),
+      },
+      {
         id: "contact",
         label: "Go to Contact",
         group: "Navigate",
