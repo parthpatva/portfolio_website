@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Menu, Moon, Sun, X } from "lucide-react";
 import { portfolio } from "@/data/portfolio";
@@ -14,11 +15,14 @@ const sectionIds = [
   "projects",
   "experience",
   "skills",
+  "roundup",
   "contact",
 ];
 
 export function Navbar() {
   const { theme, toggleTheme } = useTheme();
+  const pathname = usePathname();
+  const onHome = pathname === "/";
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("hero");
   const [scrolled, setScrolled] = useState(false);
@@ -27,6 +31,11 @@ export function Navbar() {
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 12);
+
+      if (!onHome) {
+        setActive("");
+        return;
+      }
 
       const offset = window.scrollY + 120;
       let current = "hero";
@@ -42,7 +51,7 @@ export function Navbar() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [onHome]);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -54,6 +63,13 @@ export function Navbar() {
   const handleNav = (href: string) => {
     setOpen(false);
     const id = href.replace("#", "");
+
+    if (!onHome) {
+      // Full navigation so the hash scroll lands after the home page mounts.
+      window.location.assign(`/#${id}`);
+      return;
+    }
+
     const el = document.getElementById(id);
     el?.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
   };
@@ -72,7 +88,7 @@ export function Navbar() {
           aria-label="Primary"
         >
           <a
-            href="#hero"
+            href={onHome ? "#hero" : "/#hero"}
             onClick={(e) => {
               e.preventDefault();
               handleNav("#hero");
@@ -86,11 +102,12 @@ export function Navbar() {
           <ul className="hidden items-center gap-1 md:flex">
             {portfolio.navLinks.map((link) => {
               const id = link.href.replace("#", "");
-              const isActive = active === id;
+              const isActive = onHome && active === id;
+              const href = onHome ? link.href : `/${link.href}`;
               return (
                 <li key={link.href} className="relative">
                   <a
-                    href={link.href}
+                    href={href}
                     onClick={(e) => {
                       e.preventDefault();
                       handleNav(link.href);
@@ -161,11 +178,12 @@ export function Navbar() {
             <ul className="site-shell flex flex-col gap-1 py-4">
               {portfolio.navLinks.map((link) => {
                 const id = link.href.replace("#", "");
-                const isActive = active === id;
+                const isActive = onHome && active === id;
+                const href = onHome ? link.href : `/${link.href}`;
                 return (
                   <li key={link.href}>
                     <a
-                      href={link.href}
+                      href={href}
                       onClick={(e) => {
                         e.preventDefault();
                         handleNav(link.href);

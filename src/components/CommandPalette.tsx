@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ArrowUpRight,
@@ -8,6 +9,7 @@ import {
   FolderKanban,
   Mail,
   Moon,
+  Newspaper,
   Sun,
   UserRound,
 } from "lucide-react";
@@ -27,6 +29,7 @@ type Action = {
 export function CommandPalette() {
   const { theme, toggleTheme } = useTheme();
   const { toast } = useToast();
+  const pathname = usePathname();
   const prefersReducedMotion = useReducedMotion();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -42,13 +45,17 @@ export function CommandPalette() {
   const go = useCallback(
     (id: string) => {
       close();
+      if (pathname !== "/") {
+        window.location.assign(`/#${id}`);
+        return;
+      }
       document
         .getElementById(id)
         ?.scrollIntoView({
           behavior: prefersReducedMotion ? "auto" : "smooth",
         });
     },
-    [close, prefersReducedMotion],
+    [close, pathname, prefersReducedMotion],
   );
 
   const actions = useMemo<Action[]>(() => {
@@ -82,6 +89,14 @@ export function CommandPalette() {
         group: "Navigate",
         keywords: "stack capabilities",
         run: navigate("skills"),
+      },
+      {
+        id: "roundup",
+        label: "Go to Roundup",
+        hint: "Weekly tech",
+        group: "Navigate",
+        keywords: "news tech weekly roundup",
+        run: navigate("roundup"),
       },
       {
         id: "contact",
@@ -248,6 +263,8 @@ export function CommandPalette() {
         return ArrowUpRight;
       case "contact":
         return Mail;
+      case "roundup":
+        return Newspaper;
       default:
         return UserRound;
     }
