@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, FileText, Newspaper } from "lucide-react";
 import type { RoundupItem } from "@/data/roundups";
 import { appleTween } from "@/lib/motion";
 
@@ -22,7 +22,8 @@ export function RoundupStories({
   compact = false,
 }: RoundupStoriesProps) {
   const prefersReducedMotion = useReducedMotion();
-  const [lead, ...rest] = featured && items.length > 1 ? items : [null, ...items];
+  const [lead, ...rest] =
+    featured && items.length > 1 ? items : [null, ...items];
   const list = lead ? rest : items;
   const listOffset = lead ? 1 : 0;
 
@@ -52,18 +53,18 @@ export function RoundupStories({
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
               {lead.summary}
             </p>
-            <TagRow tags={lead.tags} className="mt-5" />
+            <MetaRow item={lead} className="mt-5" />
           </div>
         </motion.article>
       ) : null}
 
-      <ol className={compact ? "space-y-0" : "space-y-0"}>
+      <ol>
         {list.map((item, index) => {
           if (!item) return null;
           const n = index + listOffset;
           return (
             <motion.li
-              key={item.headline}
+              key={item.url}
               initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-32px" }}
@@ -80,9 +81,7 @@ export function RoundupStories({
                 <Headline
                   item={item}
                   className={
-                    compact
-                      ? "text-base sm:text-lg"
-                      : "text-lg sm:text-xl"
+                    compact ? "text-base sm:text-lg" : "text-lg sm:text-xl"
                   }
                 />
                 <p
@@ -92,7 +91,7 @@ export function RoundupStories({
                 >
                   {item.summary}
                 </p>
-                <TagRow tags={item.tags} className="mt-3" />
+                <MetaRow item={item} className="mt-3" />
               </div>
             </motion.li>
           );
@@ -109,53 +108,61 @@ function Headline({
   item: RoundupItem;
   className?: string;
 }) {
-  const classes = `font-display font-semibold tracking-tight text-foreground text-balance ${className}`;
-
-  if (item.url) {
-    return (
-      <h3 className={classes}>
-        <a
-          href={item.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-start gap-2 transition-colors hover:text-accent"
-        >
-          <span>{item.headline}</span>
-          <ArrowUpRight
-            className="mt-1 size-3.5 shrink-0 opacity-0 transition-opacity group-hover:opacity-70"
-            aria-hidden
-          />
-        </a>
-      </h3>
-    );
-  }
-
-  return <h3 className={classes}>{item.headline}</h3>;
+  return (
+    <h3
+      className={`font-display font-semibold tracking-tight text-foreground text-balance ${className}`}
+    >
+      <a
+        href={item.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline transition-colors hover:text-accent"
+      >
+        {item.headline}
+      </a>
+    </h3>
+  );
 }
 
-function TagRow({
-  tags,
+function MetaRow({
+  item,
   className = "",
 }: {
-  tags?: string[];
+  item: RoundupItem;
   className?: string;
 }) {
-  if (!tags?.length) return null;
+  const KindIcon = item.kind === "paper" ? FileText : Newspaper;
 
   return (
-    <ul className={`flex flex-wrap items-center gap-x-3 gap-y-1.5 ${className}`}>
-      {tags.map((tag) => (
-        <li
-          key={tag}
-          className="inline-flex items-center gap-1.5 text-xs font-medium tracking-wide text-muted"
-        >
-          <span
-            aria-hidden
-            className="size-1 rounded-full bg-accent-2"
-          />
-          {tag}
-        </li>
-      ))}
-    </ul>
+    <div
+      className={`flex flex-wrap items-center gap-x-4 gap-y-2 ${className}`}
+    >
+      <a
+        href={item.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:text-accent-2"
+      >
+        <KindIcon className="size-3.5 shrink-0" aria-hidden />
+        <span>
+          {item.kind === "paper" ? "Read paper" : "Read article"} · {item.source}
+        </span>
+        <ArrowUpRight className="size-3.5 shrink-0" aria-hidden />
+      </a>
+
+      {item.tags && item.tags.length > 0 ? (
+        <ul className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+          {item.tags.map((tag) => (
+            <li
+              key={tag}
+              className="inline-flex items-center gap-1.5 text-xs font-medium tracking-wide text-muted"
+            >
+              <span aria-hidden className="size-1 rounded-full bg-accent-2" />
+              {tag}
+            </li>
+          ))}
+        </ul>
+      ) : null}
+    </div>
   );
 }

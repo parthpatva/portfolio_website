@@ -65,8 +65,9 @@ export default function RoundupPage() {
                   Tech roundup
                 </h1>
                 <p className="mt-4 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-                  What stood out in FinTech, applied AI, and backend systems —
-                  filtered for people shipping products.
+                  Live articles and research papers from FinTech, applied AI,
+                  and backend systems — each note links out to the original
+                  source.
                 </p>
               </div>
 
@@ -79,7 +80,7 @@ export default function RoundupPage() {
                     {weekLabel}
                   </p>
                   <p className="mt-1 text-sm text-muted">
-                    {latest.items.length} notes
+                    {latest.items.length} linked sources
                   </p>
                 </div>
               ) : null}

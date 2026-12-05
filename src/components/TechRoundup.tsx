@@ -71,8 +71,11 @@ export function TechRoundup() {
             className="flex flex-wrap gap-x-8 gap-y-3 lg:col-span-5 lg:justify-end"
           >
             <Meta label="Week of" value={formatWeekLabel(latest.weekOf)} />
-            <Meta label="Notes" value={`${latest.items.length}`} />
-            <Meta label="Lens" value="FinTech · AI · Backend" />
+            <Meta label="Sources" value={`${latest.items.length} linked`} />
+            <Meta
+              label="Mix"
+              value={`${latest.items.filter((i) => i.kind === "news").length} news · ${latest.items.filter((i) => i.kind === "paper").length} papers`}
+            />
           </motion.aside>
         </div>
 
