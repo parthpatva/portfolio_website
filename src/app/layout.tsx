@@ -83,7 +83,7 @@ export const metadata: Metadata = {
     },
   },
   other: {
-    "ai-purpose":
+      "ai-purpose":
       "Personal portfolio of Parth Patva, Software Engineer specializing in FinTech, trade finance, Spring Boot, and AI/ML in Mumbai, India",
   },
 };

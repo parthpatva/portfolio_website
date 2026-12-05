@@ -19,9 +19,9 @@
 
 ## Key projects
 
-- Trade Finance Platform (Veefin) — Import LC, bills, rules, SWIFT correspondence
-- Retail 360 Banking Platform — Flutter + Spring Boot
-- Digital Banking Onboarding — KYC journeys and ops review
+- Trade Finance Platform — Spring Boot + Angular back-office workflows
+- Retail Banking App — Flutter + Spring Boot
+- Digital Onboarding — capture, review, handoff
 - OneThrive — AI-assisted engagement platform (Technical Lead & Co-Founder)
 
 ## Links

@@ -97,9 +97,9 @@ export const portfolio: PortfolioData = {
   location: "Mumbai",
   email: "parthpatva29@gmail.com",
   resumeUrl: "/resume.pdf",
-  focusLine: "Software Engineer at Veefin · Mumbai",
+  focusLine: "Software Engineer · Mumbai",
   headline:
-    "Software engineer working on banking software — backend services, web and mobile apps, with a background in AI.",
+    "Software engineer working on financial products — backend services, web and mobile apps, with a background in AI.",
   seoDescription:
     "Parth Patva is a software engineer in Mumbai building FinTech and trade-finance platforms at Veefin. Experience across Spring Boot, Angular, Flutter, Kafka, and applied AI/ML. Former Technical Lead & Co-Founder at OneThrive. B.Tech in Artificial Intelligence and Machine Learning from DJ Sanghvi College of Engineering.",
   seoKeywords: [
@@ -129,9 +129,9 @@ export const portfolio: PortfolioData = {
     "Full stack engineer Mumbai",
   ],
   aboutStatement:
-    "I work on backend services, web apps, and mobile apps used by banking and product teams.",
+    "I work on backend services, web apps, and mobile apps used by product and operations teams.",
   bio: [
-    "Software engineer at Veefin, on trade-finance platforms for banks. Earlier: Technical Lead & Co-Founder at OneThrive, and Founder at ShoutMedia.",
+    "Software engineer at Veefin, building platform features for financial products. Earlier: Technical Lead & Co-Founder at OneThrive, and Founder at ShoutMedia.",
     "B.Tech in Artificial Intelligence and Machine Learning from Dwarkadas J. Sanghvi College of Engineering. Usual tools: Spring Boot, Angular, Flutter, and Python.",
   ],
   navLinks: [
@@ -164,7 +164,7 @@ export const portfolio: PortfolioData = {
       id: "trade-finance",
       title: "Trade Finance Platform",
       summary:
-        "Trade-finance back office at Veefin — letters of credit, bills, guarantees, product setup, rules, and SWIFT messaging on Spring Boot and Angular.",
+        "Back-office platform for trade instruments — configurable products, approvals, and messaging on a Spring Boot and Angular stack.",
       category: "FinTech",
       tech: [
         "Java 21",
@@ -178,53 +178,53 @@ export const portfolio: PortfolioData = {
       thumbnail: "/projects/trade-finance.jpg",
       caseStudy: {
         challenge:
-          "Banks need one configurable platform for trade products — LC and bill flows, approvals, masters, and compliance messaging — instead of separate brittle flows for each product.",
+          "Operations teams need one configurable platform for trade products and approvals — instead of separate brittle flows per product.",
         architecture:
-          "Worked across TRADE-CORE: Spring Boot services, Angular UI, Nest BFF, product and customer configuration, data-entry workflows, rule evaluation, and event-driven correspondence.",
+          "Contributed across Spring Boot services, Angular UI, and a Nest BFF — configuration, data-entry workflows, rule evaluation, and event-driven integrations.",
         highlights: [
-          "Import LC and import-bill flows — from documents in to retirement",
-          "Product and customer configuration that drives runtime behaviour",
-          "Rule checks, maker–checker approvals, and SWIFT correspondence",
+          "End-to-end instrument workflows for day-to-day operations",
+          "Configurable product behaviour at runtime",
+          "Approvals and audit-friendly processing in a multi-tenant setup",
         ],
       },
     },
     {
       id: "retail360",
-      title: "Retail 360 Banking Platform",
+      title: "Retail Banking App",
       summary:
-        "Retail banking app with a Flutter client and Spring Boot services for accounts, transfers, cards, loans, investments, and statements.",
+        "Mobile retail banking experience with a Flutter client and Spring Boot services for everyday account and payment features.",
       category: "FinTech",
       tech: ["Flutter", "Dart", "Spring Boot", "Java", "MySQL", "REST"],
       thumbnail: "/projects/retail360.jpg",
       caseStudy: {
         challenge:
-          "Retail banking needs one clear mobile experience, backed by modular services, so accounts, transfers, KYC, cards, and investments stay consistent.",
+          "Retail users need one clear mobile experience, backed by modular services, so core banking actions stay consistent.",
         architecture:
-          "Built a Flutter client (BLoC, secure storage, typed networking) against Spring Boot retail services for dashboard, transfers, cards, loans, investments, and statements.",
+          "Built a Flutter client (BLoC, secure storage, typed networking) against Spring Boot services for dashboard and retail features.",
         highlights: [
-          "Cross-platform mobile banking UI with a clear client structure",
-          "Features across payments, cards, KYC, investments, and statements",
-          "Backend services split so features can ship independently",
+          "Cross-platform mobile UI with a clear client structure",
+          "Retail feature surface delivered through modular services",
+          "Backend split so features can ship independently",
         ],
       },
     },
     {
       id: "banking-onboarding",
-      title: "Digital Banking Onboarding",
+      title: "Digital Onboarding",
       summary:
-        "Retail and corporate onboarding — KYC journeys, checklist review for ops, and handoff to account opening.",
+        "Applicant onboarding — document capture, checklist review for ops, and handoff to the next step in the journey.",
       category: "FinTech",
-      tech: ["Flutter", "Spring Boot", "KYC Workflows", "REST", "MySQL"],
+      tech: ["Flutter", "Spring Boot", "Workflows", "REST", "MySQL"],
       thumbnail: "/projects/onboarding.jpg",
       caseStudy: {
         challenge:
-          "Onboarding breaks when KYC, documents, and ops approvals sit in separate tools with no shared status — nobody knows where an application stands.",
+          "Onboarding breaks when capture, documents, and ops approvals sit in separate tools with no shared status.",
         architecture:
-          "Built flows from client capture to back-office review: applicant profiles, document and checklist states, review decisions, and handoff to account opening.",
+          "Built flows from client capture to back-office review: profiles, document and checklist states, and review decisions.",
         highlights: [
-          "KYC progress tracked against one shared status model",
+          "Progress tracked against one shared status model",
           "Ops review with clear approve or refer-back actions",
-          "Mobile capture aligned with backend onboarding services",
+          "Mobile capture aligned with backend services",
         ],
       },
     },
@@ -323,9 +323,9 @@ export const portfolio: PortfolioData = {
       startDate: "Mar 2026",
       endDate: "Present",
       bullets: [
-        "Build trade-finance features for Import LC and bills, product configuration, and back-office workflows.",
-        "Ship work across Spring Boot services, Angular UI, and event-driven integrations for instrument processing.",
-        "Improve rule evaluation, maker–checker approvals, and audit trails in a multi-tenant setup.",
+        "Build platform features for financial products — configuration, workflows, and back-office screens.",
+        "Ship work across Spring Boot services, Angular UI, and event-driven integrations.",
+        "Improve rule evaluation, approvals, and auditability in a multi-tenant setup.",
       ],
     },
     {

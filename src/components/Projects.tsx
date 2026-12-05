@@ -37,7 +37,7 @@ export function Projects() {
         <SectionHeading
           eyebrow="Work"
           title="Selected projects"
-          description="Selected work across banking, AI, analytics, and earlier ventures."
+          description="Selected work across FinTech platforms, AI, analytics, and earlier ventures."
         />
         <h2 id="projects-heading" className="sr-only">
           Projects

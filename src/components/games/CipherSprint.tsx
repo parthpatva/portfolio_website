@@ -7,11 +7,11 @@ import { readBest, writeBest } from "@/components/games/scores";
 const ID = "cipher";
 
 const PHRASES = [
-  "spring boot serves the bank",
-  "trade finance needs clear rules",
+  "spring boot serves the product",
+  "clean workflows need clear rules",
   "machine learning finds patterns",
   "kafka moves events in order",
-  "maker checker keeps audit safe",
+  "approvals keep audit trails safe",
   "neural nets learn from data",
   "redis remembers hot keys fast",
   "apis connect product to users",

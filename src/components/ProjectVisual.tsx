@@ -56,11 +56,11 @@ export function ProjectVisual({
 function labelFor(id: string) {
   switch (id) {
     case "trade-finance":
-      return "Trade · LC / Bills / SWIFT";
+      return "Trade · Back office";
     case "retail360":
-      return "Retail banking · Mobile";
+      return "Retail · Mobile";
     case "banking-onboarding":
-      return "Onboarding · KYC";
+      return "Onboarding · Ops";
     case "onethrive":
       return "Engagement platform";
     case "geo-analytics":
@@ -122,11 +122,11 @@ function TradeFinanceScene({
   compact: boolean;
 }) {
   const steps = [
-    { label: "Import LC", meta: "Issuance", short: "LC" },
-    { label: "Lodgement", meta: "Documents presented", short: "Lodge" },
-    { label: "Examination", meta: "Document checks", short: "Examine" },
-    { label: "Acceptance", meta: "Approval to pay", short: "Accept" },
-    { label: "Settlement", meta: "Payment / retirement", short: "Settle" },
+    { label: "Intake", meta: "Request captured", short: "Intake" },
+    { label: "Review", meta: "Checks in progress", short: "Review" },
+    { label: "Approval", meta: "Decision recorded", short: "Approve" },
+    { label: "Processing", meta: "Work in flight", short: "Process" },
+    { label: "Complete", meta: "Case closed", short: "Done" },
   ];
   const [active, setActive] = useState(reduced ? 2 : 0);
 
@@ -160,7 +160,7 @@ function TradeFinanceScene({
       <div className="absolute inset-0 flex flex-col justify-center gap-5 px-5 py-6">
         <div className="flex items-center justify-between gap-3">
           <p className="text-[11px] font-medium tracking-[0.18em] text-sky-200/75 uppercase">
-            Instrument lifecycle
+            Workflow stages
           </p>
           <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] px-2.5 py-1 text-[10px] font-medium text-white/60">
             <span className="size-1.5 rounded-full bg-sky-300" />
@@ -210,8 +210,8 @@ function TradeFinanceScene({
         </div>
         <div className="grid grid-cols-3 gap-2">
           {[
-            { label: "Rule engine", value: "Policy checks" },
-            { label: "Correspondence", value: "SWIFT" },
+            { label: "Rules", value: "Policy checks" },
+            { label: "Messaging", value: "Event-driven" },
             { label: "Audit", value: "Traceable" },
           ].map((item) => (
             <div
@@ -260,7 +260,7 @@ function TradeFinanceSheet({
       <div className="absolute inset-0 flex flex-col p-5 pr-12 sm:p-6 sm:pr-14 md:p-8 md:pr-14">
         <div className="flex shrink-0 items-center justify-between gap-3">
           <p className="text-[11px] font-medium tracking-[0.2em] text-white/40 uppercase">
-            Instrument lifecycle
+            Workflow stages
           </p>
           <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-white/50">
             <span className="size-1.5 rounded-full bg-sky-300" />
@@ -290,7 +290,7 @@ function TradeFinanceSheet({
                   {current.label}
                 </p>
                 <p className="mt-3 max-w-[16rem] text-[15px] leading-relaxed text-white/50">
-                  {current.meta} · SWIFT correspondence throughout
+                  {current.meta} · illustrative ops flow
                 </p>
               </motion.div>
             </AnimatePresence>
@@ -378,11 +378,11 @@ function TradeFinanceSheet({
 
             <div className="mt-8 hidden border-t border-white/10 pt-5 md:block">
               <div className="flex flex-wrap gap-x-5 gap-y-2 text-[12px] text-white/45">
-                <span>Maker–checker</span>
+                <span>Approvals</span>
                 <span className="text-white/20">·</span>
                 <span>Rule engine</span>
                 <span className="text-white/20">·</span>
-                <span>SWIFT / correspondence</span>
+                <span>Audit trail</span>
               </div>
             </div>
           </div>
