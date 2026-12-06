@@ -815,15 +815,15 @@ body {
     border: 1px solid color-mix(in oklab, var(--sticker-sky) 16%, transparent);
   }
 
-  /* ——— Work folio (index + live preview) ——— */
-  .work-folio__filters {
+  /* ——— Work board (aligned project bands) ——— */
+  .work-board__filters {
     display: flex;
     flex-wrap: wrap;
     gap: 0.35rem 1.15rem;
-    margin-bottom: 1.15rem;
+    margin-bottom: 1.25rem;
   }
 
-  .work-folio__filter {
+  .work-board__filter {
     border-bottom: 2px solid transparent;
     padding-bottom: 0.2rem;
     font-size: var(--text-sm);
@@ -834,61 +834,65 @@ body {
       border-color var(--duration-fast) var(--ease-out);
   }
 
-  .work-folio__filter:hover {
+  .work-board__filter:hover {
     color: var(--foreground);
   }
 
-  .work-folio__filter.is-active {
+  .work-board__filter.is-active {
     border-color: var(--foreground);
     color: var(--foreground);
   }
 
-  .work-folio {
+  .work-board {
     display: grid;
-    gap: 1rem;
-    align-items: start;
+    gap: 1.15rem;
   }
 
-  @media (min-width: 960px) {
-    .work-folio {
-      grid-template-columns: minmax(16rem, 0.92fr) minmax(0, 1.28fr);
-      gap: 1.25rem 1.5rem;
+  .work-band {
+    display: grid;
+    gap: 1rem;
+    align-items: center;
+    padding-bottom: 1.15rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .work-band:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  @media (min-width: 860px) {
+    .work-band {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 1.35rem 1.75rem;
     }
   }
 
-  .work-folio__index {
-    display: grid;
-    gap: 0.2rem;
-    border-top: 1px solid var(--border);
-  }
-
-  .work-folio__item {
-    display: grid;
-    grid-template-columns: 2.4rem minmax(0, 1fr) auto;
-    gap: 0.65rem;
-    align-items: center;
+  .work-band__media {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
     width: 100%;
-    padding: 0.85rem 0.35rem 0.85rem 0;
-    border-bottom: 1px solid var(--border);
-    text-align: left;
-    color: var(--foreground);
-    transition:
-      background var(--duration-fast) var(--ease-out),
-      padding-left var(--duration-fast) var(--ease-out);
   }
 
-  .work-folio__item:hover,
-  .work-folio__item:focus-visible {
-    background: color-mix(in oklab, var(--wash-slate) 55%, transparent);
+  .work-band.is-lead .work-band__media {
+    aspect-ratio: 16 / 9;
   }
 
-  .work-folio__item.is-active {
-    padding-left: 0.55rem;
-    background: color-mix(in oklab, var(--wash-sky) 70%, transparent);
-    box-shadow: inset 3px 0 0 var(--sticker-sky);
+  .work-band__body {
+    display: grid;
+    grid-template-rows: auto auto auto 1fr auto;
+    align-content: center;
+    gap: 0.55rem;
+    min-width: 0;
   }
 
-  .work-folio__num {
+  .work-band__meta {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .work-band__num {
     font-family: var(--font-mono);
     font-size: 0.72rem;
     font-weight: 600;
@@ -896,100 +900,42 @@ body {
     color: var(--muted);
   }
 
-  .work-folio__item.is-active .work-folio__num {
-    color: var(--sticker-sky);
-  }
-
-  .work-folio__item-body {
-    display: grid;
-    gap: 0.2rem;
-    min-width: 0;
-  }
-
-  .work-folio__item-title {
-    font-size: 0.98rem;
-    font-weight: 650;
-    letter-spacing: -0.02em;
-    line-height: 1.25;
-  }
-
-  .work-folio__item-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.35rem;
-    font-size: 0.72rem;
-    font-weight: 550;
-    color: var(--muted);
-  }
-
-  .work-folio__item-arrow {
-    color: var(--muted);
-    opacity: 0;
-    transition: opacity var(--duration-fast) var(--ease-out);
-  }
-
-  .work-folio__item.is-active .work-folio__item-arrow,
-  .work-folio__item:hover .work-folio__item-arrow,
-  .work-folio__item:focus-visible .work-folio__item-arrow {
-    opacity: 1;
-    color: var(--sticker-sky);
-  }
-
-  .work-folio__stage {
-    min-width: 0;
-  }
-
-  @media (min-width: 960px) {
-    .work-folio__stage {
-      position: sticky;
-      top: calc(var(--nav-h) + 1rem);
-    }
-  }
-
-  .work-folio__preview {
-    display: grid;
-    gap: 1rem;
-  }
-
-  .work-folio__visual {
-    aspect-ratio: 16 / 10;
-    overflow: hidden;
-  }
-
-  .work-folio__detail {
-    display: grid;
-    gap: 0.55rem;
-    justify-items: start;
-  }
-
-  .work-folio__title {
+  .work-band__title {
     margin: 0;
     font-family: var(--font-display);
-    font-size: clamp(1.55rem, 2.8vw, 2.05rem);
+    font-size: clamp(1.35rem, 2.4vw, 1.85rem);
     font-weight: 700;
-    letter-spacing: -0.035em;
-    line-height: 1.12;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
     color: var(--foreground);
   }
 
-  .work-folio__summary {
-    margin: 0;
-    max-width: 38rem;
-    font-size: var(--text-md);
-    line-height: 1.55;
-    color: var(--muted);
+  .work-band.is-lead .work-band__title {
+    font-size: clamp(1.55rem, 2.8vw, 2.1rem);
   }
 
-  .work-folio__tech {
+  .work-band__summary {
+    margin: 0;
+    max-width: 36rem;
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: var(--muted);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .work-band__tech {
     display: flex;
     flex-wrap: wrap;
     gap: 0.35rem;
-    margin: 0.15rem 0 0;
+    margin: 0.1rem 0 0;
     padding: 0;
     list-style: none;
   }
 
-  .work-folio__tech li {
+  .work-band__tech li {
     border-radius: 0.4rem;
     border: 1px solid var(--border);
     background: color-mix(in oklab, var(--elevated) 88%, transparent);
@@ -999,15 +945,15 @@ body {
     color: var(--muted);
   }
 
-  .work-folio__actions {
+  .work-band__actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 0.55rem;
-    margin-top: 0.35rem;
+    margin-top: 0.25rem;
   }
 
-  .work-folio__link {
+  .work-band__link {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
@@ -1017,14 +963,8 @@ body {
     color: var(--muted);
   }
 
-  .work-folio__link:hover {
+  .work-band__link:hover {
     color: var(--foreground);
-  }
-
-  .work-folio__empty {
-    margin: 0;
-    padding: 2rem 0;
-    color: var(--muted);
   }
 
   .tone-block {
