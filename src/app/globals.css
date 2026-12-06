@@ -1887,6 +1887,75 @@ button {
   }
 }
 
+.skill-field__deck {
+  position: absolute;
+  z-index: 6;
+  left: 50%;
+  top: calc(50% + (var(--photo-size) * 0.58));
+  translate: -50% 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  max-width: min(17.5rem, 92%);
+  padding: 0.28rem 0.4rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: color-mix(in oklab, var(--elevated) 92%, transparent);
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(12px);
+}
+
+.skill-field__skip {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  color: var(--foreground);
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.2s var(--ease-out);
+}
+
+.skill-field__skip:hover {
+  background: color-mix(in oklab, var(--wash-slate) 80%, transparent);
+}
+
+.skill-field__skip:focus-visible {
+  outline: 2px solid var(--sticker-sky);
+  outline-offset: 2px;
+}
+
+.skill-field__now {
+  min-width: 0;
+  display: grid;
+  gap: 0.05rem;
+  text-align: center;
+  line-height: 1.15;
+}
+
+.skill-field__now-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--foreground);
+}
+
+.skill-field__now-artist {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.65rem;
+  color: var(--muted);
+}
+
 .skill-field__static {
   position: absolute;
   inset: auto 0 0;

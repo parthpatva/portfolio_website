@@ -20,20 +20,26 @@ type SkillNode = {
   tone: number;
 };
 
+type PreviewTrack = {
+  artist: string;
+  title: string;
+  src: string;
+};
+
 /**
  * Official Spotify 30s preview clips (p.scdn.co) — same snippets Spotify serves
- * on public track pages. Not full downloads / not a synth fallback.
+ * on public track pages.
  */
-const PREVIEW_TRACKS = [
+const PREVIEW_TRACKS: PreviewTrack[] = [
   {
     artist: "The Weeknd",
-    title: "Save Your Tears",
-    src: "https://p.scdn.co/mp3-preview/4bb5ee4441a2342502372f80f78a92cf3fe22549",
+    title: "Moth To A Flame",
+    src: "https://p.scdn.co/mp3-preview/1115f3c666a5ec714e6c3a29121c863720c4059c",
   },
   {
     artist: "Drake",
-    title: "Nice For What",
-    src: "https://p.scdn.co/mp3-preview/6cafe308e1bee1313826b475a40d39a3eb3204c2",
+    title: "Passionfruit",
+    src: "https://p.scdn.co/mp3-preview/be92130f4427d93764889a8f9b711cf32ada0d5e",
   },
   {
     artist: "Kendrick Lamar",
@@ -45,7 +51,7 @@ const PREVIEW_TRACKS = [
     title: "No Idea",
     src: "https://p.scdn.co/mp3-preview/f4ee5e6bf77ea5ac81de6a5b7de4b695aefe8ef1",
   },
-] as const;
+];
 
 const INNER = [
   "Java 21",
@@ -89,10 +95,10 @@ export function HeroSkillOrbit() {
   const prefersReducedMotion = useReducedMotion();
   const rootRef = useRef<HTMLDivElement>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
-  const indexRef = useRef(0);
   const [magnet, setMagnet] = useState({ x: 0, y: 0 });
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const [playing, setPlaying] = useState(false);
+  const [trackIndex, setTrackIndex] = useState(0);
 
   useEffect(() => {
     const audio = new Audio();
@@ -101,24 +107,50 @@ export function HeroSkillOrbit() {
 
     const onPlay = () => setPlaying(true);
     const onPause = () => setPlaying(false);
-    const onEnded = () => {
-      indexRef.current = (indexRef.current + 1) % PREVIEW_TRACKS.length;
-      audio.src = PREVIEW_TRACKS[indexRef.current].src;
-      void audio.play().catch(() => setPlaying(false));
-    };
 
     audio.addEventListener("play", onPlay);
     audio.addEventListener("pause", onPause);
-    audio.addEventListener("ended", onEnded);
 
     return () => {
       audio.removeEventListener("play", onPlay);
       audio.removeEventListener("pause", onPause);
-      audio.removeEventListener("ended", onEnded);
       audio.pause();
       audio.src = "";
       audioRef.current = null;
     };
+  }, []);
+
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    const onEnded = () => {
+      setTrackIndex((i) => {
+        const next = (i + 1) % PREVIEW_TRACKS.length;
+        audio.src = PREVIEW_TRACKS[next].src;
+        void audio.play().catch(() => setPlaying(false));
+        return next;
+      });
+    };
+
+    audio.addEventListener("ended", onEnded);
+    return () => audio.removeEventListener("ended", onEnded);
+  }, []);
+
+  const loadAndMaybePlay = useCallback(async (index: number, autoplay: boolean) => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    const track = PREVIEW_TRACKS[index];
+    const wasPlaying = !audio.paused || autoplay;
+    audio.src = track.src;
+    setTrackIndex(index);
+    if (wasPlaying || autoplay) {
+      try {
+        await audio.play();
+      } catch {
+        setPlaying(false);
+      }
+    }
   }, []);
 
   const toggleMusic = useCallback(async () => {
@@ -131,7 +163,7 @@ export function HeroSkillOrbit() {
     }
 
     if (!audio.src) {
-      audio.src = PREVIEW_TRACKS[indexRef.current].src;
+      audio.src = PREVIEW_TRACKS[trackIndex].src;
     }
 
     try {
@@ -139,7 +171,16 @@ export function HeroSkillOrbit() {
     } catch {
       setPlaying(false);
     }
-  }, []);
+  }, [trackIndex]);
+
+  const skipTrack = useCallback(
+    (delta: number) => {
+      const next =
+        (trackIndex + delta + PREVIEW_TRACKS.length) % PREVIEW_TRACKS.length;
+      void loadAndMaybePlay(next, playing);
+    },
+    [loadAndMaybePlay, playing, trackIndex],
+  );
 
   const onPointerMove = useCallback(
     (e: PointerEvent<HTMLDivElement>) => {
@@ -160,7 +201,7 @@ export function HeroSkillOrbit() {
     setTilt({ x: 0, y: 0 });
   }, []);
 
-  const track = PREVIEW_TRACKS[indexRef.current];
+  const track = PREVIEW_TRACKS[trackIndex];
 
   return (
     <div
@@ -260,6 +301,39 @@ export function HeroSkillOrbit() {
               sizes="(max-width: 1024px) 70vw, 22rem"
             />
           </span>
+        </button>
+      </div>
+
+      <div className="skill-field__deck">
+        <button
+          type="button"
+          className="skill-field__skip"
+          onClick={() => skipTrack(-1)}
+          aria-label="Previous track"
+        >
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden>
+            <path
+              fill="currentColor"
+              d="M3.5 2.5v11h1.5V8.9L12 13.5V2.5L5 7.1V2.5H3.5z"
+            />
+          </svg>
+        </button>
+        <div className="skill-field__now" aria-live="polite">
+          <span className="skill-field__now-title">{track.title}</span>
+          <span className="skill-field__now-artist">{track.artist}</span>
+        </div>
+        <button
+          type="button"
+          className="skill-field__skip"
+          onClick={() => skipTrack(1)}
+          aria-label="Next track"
+        >
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden>
+            <path
+              fill="currentColor"
+              d="M12.5 2.5v11H11V8.9L4 13.5V2.5l7 4.6V2.5h1.5z"
+            />
+          </svg>
         </button>
       </div>
     </div>
