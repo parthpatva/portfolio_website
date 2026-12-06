@@ -1414,7 +1414,7 @@ button {
   box-shadow: var(--shadow-lift);
 }
 
-/* ——— Landing: disc-first, minimal surround ——— */
+/* ——— Landing: wide split — copy left, orbit right ——— */
 .hero-landing {
   position: relative;
   isolation: isolate;
@@ -1432,17 +1432,65 @@ button {
   flex: 1;
   min-height: 0;
   display: grid;
-  grid-template-rows: 1fr auto;
-  align-items: center;
+  grid-template-rows: auto auto;
+  align-content: center;
   justify-items: center;
-  gap: 1.25rem;
+  gap: 1.75rem;
   width: 100%;
-  max-width: min(48rem, 100%);
+  max-width: min(96rem, 100%);
   margin-inline: auto;
   padding:
-    calc(var(--nav-h) + 0.5rem)
-    clamp(1rem, 4vw, 2.5rem)
+    calc(var(--nav-h) + 1rem)
+    clamp(1.15rem, 4.5vw, 3.5rem)
     1.5rem;
+}
+
+.hero-landing__copy {
+  display: grid;
+  gap: 0.9rem;
+  justify-items: start;
+  text-align: left;
+  max-width: 34rem;
+}
+
+.hero-landing__name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(3.1rem, 7.5vw, 5.6rem);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 0.92;
+  color: var(--foreground);
+}
+
+.hero-landing__lede {
+  margin: 0;
+  max-width: 28rem;
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  color: var(--foreground);
+}
+
+.hero-landing__focus {
+  display: inline-grid;
+  vertical-align: baseline;
+  min-width: 14ch;
+}
+
+.hero-landing__focus-word {
+  grid-area: 1 / 1;
+  color: var(--sticker-sky);
+  font-weight: 750;
+}
+
+.hero-landing__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 0.25rem;
 }
 
 .hero-landing__stage {
@@ -1450,25 +1498,31 @@ button {
   place-items: center;
   min-width: 0;
   width: 100%;
-  min-height: 0;
-  /* Keep orbit chips clear of the CTA floor */
-  padding-bottom: 0.5rem;
 }
 
-.hero-landing__floor {
-  position: relative;
-  z-index: 4;
-  display: grid;
-  justify-items: center;
-  width: min(36rem, 100%);
+@media (min-width: 960px) {
+  .hero-landing__frame {
+    grid-template-columns: minmax(22rem, 0.85fr) minmax(26rem, 1.25fr);
+    grid-template-rows: 1fr;
+    align-items: center;
+    gap: 1.5rem clamp(2rem, 5vw, 4rem);
+  }
+
+  .hero-landing__copy {
+    max-width: none;
+    align-self: center;
+  }
+
+  .hero-landing__stage {
+    justify-self: stretch;
+    place-items: center end;
+  }
 }
 
-.hero-landing__actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0.55rem;
+@media (min-width: 1280px) {
+  .hero-landing__frame {
+    grid-template-columns: minmax(24rem, 0.78fr) minmax(30rem, 1.32fr);
+  }
 }
 
 .arcade-chip {
@@ -1529,9 +1583,9 @@ button {
 
 /* ——— Bright circular skill field ——— */
 .skill-field {
-  --field-size: min(22rem, 78vw, 46vh);
+  --field-size: min(22rem, 82vw, 48vh);
   --ring-inner: calc(var(--field-size) * 0.4);
-  --ring-outer: calc(var(--field-size) * 0.54);
+  --ring-outer: calc(var(--field-size) * 0.55);
   --photo-size: calc(var(--field-size) * 0.52);
   position: relative;
   width: var(--field-size);
@@ -1543,13 +1597,19 @@ button {
 
 @media (min-width: 640px) {
   .skill-field {
-    --field-size: min(27rem, 62vw, 52vh);
+    --field-size: min(28rem, 64vw, 54vh);
   }
 }
 
 @media (min-width: 960px) {
   .skill-field {
-    --field-size: min(32rem, 48vw, 58vh);
+    --field-size: min(38rem, 46vw, 68vh);
+  }
+}
+
+@media (min-width: 1280px) {
+  .skill-field {
+    --field-size: min(42rem, 44vw, 72vh);
   }
 }
 

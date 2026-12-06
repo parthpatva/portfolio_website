@@ -1,7 +1,8 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
+  AnimatePresence,
   motion,
   useReducedMotion,
   useScroll,
@@ -13,9 +14,17 @@ import { fadeUp, fadeUpStagger } from "@/lib/motion";
 import { smoothScrollTo } from "@/components/SmoothScroll";
 import { HeroSkillOrbit } from "@/components/HeroSkillOrbit";
 
+const FOCUS = [
+  "FinTech platforms",
+  "event-driven systems",
+  "trade workflows",
+  "AI-backed products",
+] as const;
+
 export function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
   const prefersReducedMotion = useReducedMotion();
+  const [focusIndex, setFocusIndex] = useState(0);
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -23,7 +32,18 @@ export function Hero() {
   });
 
   const stageFade = useTransform(scrollYProgress, [0, 0.55], [1, 0]);
-  const orbitDrift = useTransform(scrollYProgress, [0, 1], [0, -10]);
+  const orbitDrift = useTransform(scrollYProgress, [0, 1], [0, -12]);
+
+  const first = portfolio.name.split(" ")[0] ?? portfolio.name;
+  const last = portfolio.name.split(" ").slice(1).join(" ");
+
+  useEffect(() => {
+    if (prefersReducedMotion) return;
+    const id = window.setInterval(() => {
+      setFocusIndex((i) => (i + 1) % FOCUS.length);
+    }, 3000);
+    return () => window.clearInterval(id);
+  }, [prefersReducedMotion]);
 
   return (
     <section
@@ -32,10 +52,6 @@ export function Hero() {
       aria-labelledby="hero-heading"
       className="hero-landing"
     >
-      <h1 id="hero-heading" className="sr-only">
-        {portfolio.name}
-      </h1>
-
       <motion.div
         className="hero-landing__frame"
         variants={fadeUpStagger}
@@ -43,15 +59,42 @@ export function Hero() {
         animate="show"
         style={prefersReducedMotion ? undefined : { opacity: stageFade }}
       >
-        <motion.div
-          className="hero-landing__stage"
-          variants={fadeUp}
-          style={prefersReducedMotion ? undefined : { y: orbitDrift }}
-        >
-          <HeroSkillOrbit />
-        </motion.div>
+        <motion.div variants={fadeUp} className="hero-landing__copy">
+          <h1 id="hero-heading" className="hero-landing__name">
+            {first}
+            {last ? (
+              <>
+                <br />
+                {last}
+              </>
+            ) : null}
+          </h1>
 
-        <motion.div variants={fadeUp} className="hero-landing__floor">
+          <p className="hero-landing__lede">
+            Builds the rails{" "}
+            <span className="hero-landing__focus">
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.span
+                  key={FOCUS[focusIndex]}
+                  initial={
+                    prefersReducedMotion ? false : { opacity: 0, y: 6 }
+                  }
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={
+                    prefersReducedMotion
+                      ? undefined
+                      : { opacity: 0, y: -6 }
+                  }
+                  transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                  className="hero-landing__focus-word"
+                >
+                  {FOCUS[focusIndex]}
+                </motion.span>
+              </AnimatePresence>
+            </span>{" "}
+            run on.
+          </p>
+
           <div className="hero-landing__actions">
             <button
               type="button"
@@ -73,6 +116,14 @@ export function Hero() {
               View work
             </button>
           </div>
+        </motion.div>
+
+        <motion.div
+          className="hero-landing__stage"
+          variants={fadeUp}
+          style={prefersReducedMotion ? undefined : { y: orbitDrift }}
+        >
+          <HeroSkillOrbit />
         </motion.div>
       </motion.div>
     </section>
