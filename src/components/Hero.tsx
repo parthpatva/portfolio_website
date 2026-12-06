@@ -33,17 +33,10 @@ export function Hero() {
           className="hero-landing__rail hero-landing__rail--name"
         >
           <span className="hero-landing__rule" aria-hidden />
-          <div className="hero-landing__name-stack">
-            <span className="hero-landing__mark" aria-hidden>
-              PP
-            </span>
-            <h1 id="hero-heading" className="hero-landing__side-text">
-              <span className="hero-landing__first">{first}</span>
-              {last ? (
-                <span className="hero-landing__last">{last}</span>
-              ) : null}
-            </h1>
-          </div>
+          <h1 id="hero-heading" className="hero-landing__identity">
+            <span className="hero-landing__first">{first}</span>
+            {last ? <span className="hero-landing__last">{last}</span> : null}
+          </h1>
         </motion.div>
 
         <motion.div className="hero-landing__center" variants={fadeUp}>
@@ -78,10 +71,8 @@ export function Hero() {
           variants={fadeUp}
           className="hero-landing__rail hero-landing__rail--meta"
         >
-          <div className="hero-landing__meta-stack">
-            <p className="hero-landing__side-text hero-landing__side-text--meta">
-              {portfolio.role}
-            </p>
+          <div className="hero-landing__meta">
+            <p className="hero-landing__role">{portfolio.role}</p>
             <p className="hero-landing__loc">{portfolio.location}</p>
           </div>
           <span className="hero-landing__rule" aria-hidden />

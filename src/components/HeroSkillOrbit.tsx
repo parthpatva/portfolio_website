@@ -1,9 +1,17 @@
 "use client";
 
-import { useCallback, useRef, useState, type PointerEvent } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type PointerEvent,
+} from "react";
 import Image from "next/image";
+import { Pause, Play } from "lucide-react";
 import { useReducedMotion } from "framer-motion";
 import { portfolio } from "@/data/portfolio";
+import { createDiscBeat } from "@/lib/discBeat";
 import { stickerDot, stickerWash } from "@/lib/stickers";
 
 type SkillNode = {
@@ -55,8 +63,30 @@ const NODES = buildNodes();
 export function HeroSkillOrbit() {
   const prefersReducedMotion = useReducedMotion();
   const rootRef = useRef<HTMLDivElement>(null);
+  const beatRef = useRef<ReturnType<typeof createDiscBeat> | null>(null);
   const [magnet, setMagnet] = useState({ x: 0, y: 0 });
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
+  const [playing, setPlaying] = useState(false);
+
+  useEffect(() => {
+    beatRef.current = createDiscBeat();
+    return () => {
+      beatRef.current?.dispose();
+      beatRef.current = null;
+    };
+  }, []);
+
+  const toggleBeat = useCallback(async () => {
+    const beat = beatRef.current;
+    if (!beat) return;
+    if (beat.isPlaying()) {
+      beat.stop();
+      setPlaying(false);
+      return;
+    }
+    await beat.start();
+    setPlaying(true);
+  }, []);
 
   const onPointerMove = useCallback(
     (e: PointerEvent<HTMLDivElement>) => {
@@ -80,9 +110,9 @@ export function HeroSkillOrbit() {
   return (
     <div
       ref={rootRef}
-      className={`skill-field${prefersReducedMotion ? " is-still" : ""}`}
-      role="img"
-      aria-label={`${portfolio.name} — skills: ${NODES.map((n) => n.label).join(", ")}`}
+      className={`skill-field${prefersReducedMotion ? " is-still" : ""}${
+        playing ? " is-playing" : ""
+      }`}
       onPointerMove={onPointerMove}
       onPointerLeave={onPointerLeave}
       style={
@@ -112,7 +142,7 @@ export function HeroSkillOrbit() {
                 key={node.id}
                 node={node}
                 radiusVar="--ring-inner"
-                duration={34}
+                duration={playing ? 22 : 34}
               />
             ))}
           </div>
@@ -122,7 +152,7 @@ export function HeroSkillOrbit() {
                 key={node.id}
                 node={node}
                 radiusVar="--ring-outer"
-                duration={48}
+                duration={playing ? 32 : 48}
               />
             ))}
           </div>
@@ -162,6 +192,22 @@ export function HeroSkillOrbit() {
             sizes="(max-width: 1024px) 70vw, 22rem"
           />
         </div>
+        <button
+          type="button"
+          className="skill-field__play"
+          onClick={toggleBeat}
+          aria-pressed={playing}
+          aria-label={
+            playing ? "Pause hip-hop beat" : "Play hip-hop beat on the disc"
+          }
+        >
+          {playing ? (
+            <Pause className="size-4" aria-hidden />
+          ) : (
+            <Play className="size-4" aria-hidden />
+          )}
+          <span>{playing ? "Pause" : "Play beat"}</span>
+        </button>
       </div>
     </div>
   );

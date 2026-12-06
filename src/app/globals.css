@@ -1412,88 +1412,73 @@ button {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.75rem;
+  gap: 0.85rem;
   min-width: 0;
 }
 
 .hero-landing__rule {
   display: none;
   width: 1px;
-  height: min(48vh, 18rem);
+  height: min(40vh, 14rem);
   background: linear-gradient(
     to bottom,
-    transparent 0%,
-    color-mix(in oklab, var(--sticker-sky) 70%, transparent) 35%,
-    color-mix(in oklab, var(--foreground) 35%, transparent) 65%,
-    transparent 100%
+    transparent,
+    color-mix(in oklab, var(--foreground) 14%, transparent),
+    transparent
   );
   flex-shrink: 0;
 }
 
-.hero-landing__name-stack,
-.hero-landing__meta-stack {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.55rem;
-}
-
-.hero-landing__mark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.55rem;
-  height: 1.55rem;
-  border-radius: 0.2rem;
-  background: #0a0a0b;
-  color: #f4f4f5;
-  font-family: var(--font-display);
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-}
-
-.hero-landing__side-text {
+.hero-landing__identity {
   margin: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.2rem;
   font-family: var(--font-display);
-  font-size: clamp(1.05rem, 2.4vw, 1.55rem);
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  line-height: 1;
-  text-transform: uppercase;
+  font-weight: 500;
+  line-height: 1.05;
   color: var(--foreground);
   white-space: nowrap;
 }
 
-.hero-landing__first {
-  letter-spacing: 0.22em;
+.hero-landing__first,
+.hero-landing__last {
+  font-size: clamp(1.15rem, 2.4vw, 1.65rem);
+  letter-spacing: -0.03em;
+  text-transform: none;
 }
 
 .hero-landing__last {
-  letter-spacing: 0.28em;
-  color: color-mix(in oklab, var(--foreground) 72%, var(--sticker-sky));
+  font-weight: 400;
+  color: var(--muted);
 }
 
-.hero-landing__side-text--meta {
-  font-family: var(--font-sans);
-  font-size: clamp(0.72rem, 1.5vw, 0.92rem);
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  color: var(--foreground);
+.hero-landing__meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  text-align: center;
 }
 
+.hero-landing__role,
 .hero-landing__loc {
   margin: 0;
   font-family: var(--font-sans);
-  font-size: clamp(0.68rem, 1.2vw, 0.8rem);
-  font-weight: 650;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  color: var(--sticker-sky);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.hero-landing__role {
+  font-size: clamp(0.82rem, 1.35vw, 0.95rem);
+  color: var(--muted);
+}
+
+.hero-landing__loc {
+  font-size: clamp(0.78rem, 1.2vw, 0.88rem);
+  color: color-mix(in oklab, var(--muted) 70%, var(--sticker-sky));
 }
 
 .hero-landing__center {
@@ -1552,36 +1537,35 @@ button {
     display: block;
   }
 
-  .hero-landing__name-stack,
-  .hero-landing__meta-stack {
+  .hero-landing__identity,
+  .hero-landing__meta {
     writing-mode: vertical-rl;
     transform: rotate(180deg);
     align-items: flex-start;
-    gap: 0.85rem;
   }
 
-  .hero-landing__side-text {
+  .hero-landing__identity {
     flex-direction: row;
     align-items: baseline;
-    gap: 0.85rem;
-    font-size: clamp(1.45rem, 2.8vw, 2.25rem);
+    gap: 0.65rem;
   }
 
-  .hero-landing__first {
-    letter-spacing: 0.24em;
-  }
-
+  .hero-landing__first,
   .hero-landing__last {
-    letter-spacing: 0.3em;
+    font-size: clamp(1.35rem, 2.5vw, 1.9rem);
+    letter-spacing: -0.035em;
   }
 
-  .hero-landing__side-text--meta {
-    font-size: clamp(0.8rem, 1.4vw, 1.02rem);
-    letter-spacing: 0.24em;
+  .hero-landing__meta {
+    gap: 0.75rem;
+  }
+
+  .hero-landing__role {
+    font-size: clamp(0.86rem, 1.3vw, 1rem);
   }
 
   .hero-landing__loc {
-    letter-spacing: 0.34em;
+    font-size: clamp(0.8rem, 1.15vw, 0.92rem);
   }
 
   .hero-landing__center {
@@ -1824,6 +1808,47 @@ button {
     0 14px 34px rgba(15, 15, 20, 0.12),
     inset 0 0 0 1px #ffffff;
   transition: transform 0.35s var(--ease-out);
+}
+
+.skill-field__play {
+  position: absolute;
+  left: 50%;
+  bottom: 0.7rem;
+  z-index: 4;
+  translate: -50% 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.42rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in oklab, #ffffff 35%, transparent);
+  background: color-mix(in oklab, #0a0a0b 72%, transparent);
+  color: #f5f5f7;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+}
+
+.skill-field__play:hover {
+  background: color-mix(in oklab, #0a0a0b 88%, transparent);
+}
+
+.skill-field.is-playing .skill-field__platter {
+  animation-duration: 18s;
+}
+
+.skill-field.is-playing .skill-field__sheen {
+  animation-duration: 18s;
+}
+
+.skill-field.is-playing .skill-field__ring--inner {
+  animation-duration: 22s;
+}
+
+.skill-field.is-playing .skill-field__ring--outer {
+  animation-duration: 32s;
 }
 
 .skill-field__photo {
