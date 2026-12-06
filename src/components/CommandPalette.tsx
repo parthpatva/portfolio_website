@@ -87,13 +87,6 @@ export function CommandPalette() {
         run: navigate("experience"),
       },
       {
-        id: "skills",
-        label: "Go to Skills",
-        group: "Navigate",
-        keywords: "stack capabilities",
-        run: navigate("skills"),
-      },
-      {
         id: "certificates",
         label: "Go to Certificates",
         group: "Navigate",

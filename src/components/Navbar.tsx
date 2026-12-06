@@ -15,7 +15,6 @@ const sectionIds = [
   "about",
   "projects",
   "experience",
-  "skills",
   "certificates",
   "blog",
   "roundup",
