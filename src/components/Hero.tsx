@@ -8,36 +8,54 @@ import {
   useScroll,
   useTransform,
 } from "framer-motion";
-import { ArrowDown, ArrowDownRight, MapPin, Sparkles } from "lucide-react";
+import { ArrowDownRight, MapPin } from "lucide-react";
 import { portfolio } from "@/data/portfolio";
 import { fadeUp, fadeUpStagger } from "@/lib/motion";
 import { smoothScrollTo } from "@/components/SmoothScroll";
 import { HeroSkillOrbit } from "@/components/HeroSkillOrbit";
 
-const ROTATING = ["FinTech platforms", "event-driven systems", "trade workflows", "AI-backed products"] as const;
+const FOCUS = [
+  "FinTech platforms",
+  "event-driven systems",
+  "trade workflows",
+  "AI-backed products",
+] as const;
+
+const TICKER = [
+  "Spring Boot",
+  "Kafka",
+  "Angular",
+  "Flutter",
+  "NestJS",
+  "Java 21",
+  "PostgreSQL",
+  "Systems Design",
+  "Veefin",
+  "OneThrive",
+] as const;
 
 export function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
   const prefersReducedMotion = useReducedMotion();
-  const [wordIndex, setWordIndex] = useState(0);
+  const [focusIndex, setFocusIndex] = useState(0);
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start start", "end start"],
   });
 
-  const textY = useTransform(scrollYProgress, [0, 1], [0, 18]);
-  const visualY = useTransform(scrollYProgress, [0, 1], [0, -14]);
-  const fadeOut = useTransform(scrollYProgress, [0, 0.55], [1, 0]);
+  const stageFade = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
+  const orbitDrift = useTransform(scrollYProgress, [0, 1], [0, -28]);
+  const wordmarkShift = useTransform(scrollYProgress, [0, 1], [0, 40]);
 
   const first = portfolio.name.split(" ")[0] ?? portfolio.name;
-  const last = portfolio.name.split(" ").slice(1).join(" ");
+  const last = portfolio.name.split(" ").slice(1).join(" ") || first;
 
   useEffect(() => {
     if (prefersReducedMotion) return;
     const id = window.setInterval(() => {
-      setWordIndex((i) => (i + 1) % ROTATING.length);
-    }, 2600);
+      setFocusIndex((i) => (i + 1) % FOCUS.length);
+    }, 2800);
     return () => window.clearInterval(id);
   }, [prefersReducedMotion]);
 
@@ -46,144 +64,154 @@ export function Hero() {
       ref={sectionRef}
       id="hero"
       aria-labelledby="hero-heading"
-      className="hero-landing relative overflow-x-clip"
+      className="hero-landing"
     >
-      <div className="hero-landing__glow hero-landing__glow--a" aria-hidden />
-      <div className="hero-landing__glow hero-landing__glow--b" aria-hidden />
-      <div className="hero-landing__glow hero-landing__glow--c" aria-hidden />
-      <p className="hero-landing__watermark" aria-hidden>
-        ENGINEER
-      </p>
+      <div className="hero-landing__atmosphere" aria-hidden>
+        <span className="hero-landing__wash hero-landing__wash--teal" />
+        <span className="hero-landing__wash hero-landing__wash--sky" />
+        <span className="hero-landing__wash hero-landing__wash--amber" />
+        <span className="hero-landing__plane" />
+        <span className="hero-landing__grain" />
+      </div>
 
-      <div className="site-shell relative z-10 flex h-full flex-col">
-        <div className="hero-stage">
-          <motion.div
-            variants={fadeUpStagger}
-            initial={prefersReducedMotion ? false : "hidden"}
-            animate="show"
-            style={prefersReducedMotion ? undefined : { y: textY, opacity: fadeOut }}
-            className="hero-stage__copy"
+      <motion.div
+        className="hero-landing__frame"
+        style={prefersReducedMotion ? undefined : { opacity: stageFade }}
+      >
+        <header className="hero-landing__rail">
+          <p className="hero-landing__index">
+            <span>01</span>
+            <span aria-hidden>/</span>
+            <span>Signal</span>
+          </p>
+          <p className="hero-landing__role">{portfolio.role}</p>
+          <p className="hero-landing__live">
+            <span className="hero-landing__live-dot" aria-hidden />
+            Open for product work
+          </p>
+        </header>
+
+        <div className="hero-landing__stage">
+          <motion.p
+            className="hero-landing__spine"
+            aria-hidden
+            style={prefersReducedMotion ? undefined : { y: wordmarkShift }}
           >
-            <motion.div variants={fadeUp} className="hero-status">
-              <span className="hero-status__pulse" aria-hidden />
-              Open to sharp product work
-              <span className="hero-status__sep" aria-hidden />
-              <MapPin className="size-3.5" aria-hidden />
-              {portfolio.location}
-            </motion.div>
+            {first}
+          </motion.p>
 
-            <motion.p
-              variants={fadeUp}
-              className="mt-4 text-[length:var(--text-sm)] font-semibold tracking-wide text-muted"
-            >
-              {portfolio.role}
-            </motion.p>
+          <motion.h1
+            id="hero-heading"
+            className="hero-landing__ghost"
+            style={prefersReducedMotion ? undefined : { y: wordmarkShift }}
+          >
+            <span className="sr-only">{portfolio.name}</span>
+            <span aria-hidden>{last}</span>
+          </motion.h1>
 
-            <motion.h1
-              id="hero-heading"
-              variants={fadeUp}
-              className="font-display mt-2 text-[length:var(--text-hero)] font-bold leading-[0.94] tracking-tightest text-foreground"
-            >
-              {first}
-              {last ? (
-                <>
-                  <br />
-                  {last}
-                </>
-              ) : null}
-            </motion.h1>
+          <motion.div
+            className="hero-landing__orbit"
+            initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.92 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            style={prefersReducedMotion ? undefined : { y: orbitDrift }}
+          >
+            <HeroSkillOrbit />
+          </motion.div>
 
-            <motion.p
-              variants={fadeUp}
-              className="mt-4 max-w-[24rem] text-[length:var(--text-xl)] font-medium leading-snug text-foreground"
-            >
+          <aside className="hero-landing__meta" aria-label="Location">
+            <MapPin className="size-3.5" aria-hidden />
+            <span>{portfolio.location}</span>
+            <span aria-hidden className="hero-landing__meta-rule" />
+            <span>’26</span>
+          </aside>
+        </div>
+
+        <motion.div
+          className="hero-landing__dock"
+          variants={fadeUpStagger}
+          initial={prefersReducedMotion ? false : "hidden"}
+          animate="show"
+        >
+          <motion.div variants={fadeUp} className="hero-landing__manifesto">
+            <p className="hero-landing__lede">
               Builds the rails{" "}
-              <span className="hero-rotate">
+              <span className="hero-landing__focus">
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.span
-                    key={ROTATING[wordIndex]}
+                    key={FOCUS[focusIndex]}
                     initial={
                       prefersReducedMotion
                         ? false
-                        : { opacity: 0, y: 8, filter: "blur(4px)" }
+                        : { opacity: 0, y: 10, filter: "blur(5px)" }
                     }
                     animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                     exit={
                       prefersReducedMotion
                         ? undefined
-                        : { opacity: 0, y: -8, filter: "blur(4px)" }
+                        : { opacity: 0, y: -10, filter: "blur(5px)" }
                     }
-                    transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                    className="hero-rotate__word"
+                    transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                    className="hero-landing__focus-word"
                   >
-                    {ROTATING[wordIndex]}
+                    {FOCUS[focusIndex]}
                   </motion.span>
                 </AnimatePresence>
               </span>{" "}
               run on.
-            </motion.p>
+            </p>
+          </motion.div>
 
-            <motion.div
-              variants={fadeUp}
-              className="mt-6 flex flex-wrap items-center gap-3"
+          <motion.div variants={fadeUp} className="hero-landing__actions">
+            <button
+              type="button"
+              onClick={() =>
+                smoothScrollTo("projects", Boolean(prefersReducedMotion))
+              }
+              className="btn-primary"
             >
-              <button
-                type="button"
-                onClick={() =>
-                  smoothScrollTo("projects", Boolean(prefersReducedMotion))
-                }
-                className="btn-primary"
-              >
-                View work
-                <ArrowDownRight className="size-4" aria-hidden />
-              </button>
-              <button
-                type="button"
-                onClick={() =>
-                  smoothScrollTo("contact", Boolean(prefersReducedMotion))
-                }
-                className="btn-secondary"
-              >
-                Get in touch
-              </button>
-            </motion.div>
-
-            <motion.ul variants={fadeUp} className="hero-metrics">
-              <li>
-                <Sparkles className="size-3.5" aria-hidden />
-                Spring · Angular · Flutter
-              </li>
-              <li>Kafka · AI/ML</li>
-              <li>Veefin · OneThrive</li>
-            </motion.ul>
+              View work
+              <ArrowDownRight className="size-4" aria-hidden />
+            </button>
+            <button
+              type="button"
+              onClick={() =>
+                smoothScrollTo("contact", Boolean(prefersReducedMotion))
+              }
+              className="btn-secondary"
+            >
+              Get in touch
+            </button>
           </motion.div>
+        </motion.div>
 
-          <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.94 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{
-              duration: 0.4,
-              ease: [0.22, 1, 0.36, 1],
-              delay: 0.06,
-            }}
-            style={prefersReducedMotion ? undefined : { y: visualY }}
-            className="hero-stage__visual"
+        <div className="hero-landing__ticker" aria-hidden>
+          <div
+            className={`hero-landing__ticker-track${
+              prefersReducedMotion ? " is-static" : ""
+            }`}
           >
-            <HeroSkillOrbit />
-          </motion.div>
+            {[...TICKER, ...TICKER].map((item, i) => (
+              <span key={`${item}-${i}`}>
+                {item}
+                <span className="hero-landing__ticker-dot" />
+              </span>
+            ))}
+          </div>
         </div>
 
-        <motion.button
+        <button
           type="button"
-          className="hero-scroll"
-          style={prefersReducedMotion ? undefined : { opacity: fadeOut }}
-          onClick={() => smoothScrollTo("about", Boolean(prefersReducedMotion))}
+          className="hero-landing__scroll"
+          onClick={() =>
+            smoothScrollTo("about", Boolean(prefersReducedMotion))
+          }
           aria-label="Scroll to about"
         >
-          <span>Scroll</span>
-          <ArrowDown className="size-3.5" aria-hidden />
-        </motion.button>
-      </div>
+          <span className="hero-landing__scroll-line" aria-hidden />
+          <span>Enter</span>
+        </button>
+      </motion.div>
     </section>
   );
 }
