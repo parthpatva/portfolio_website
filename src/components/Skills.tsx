@@ -22,8 +22,9 @@ export function Skills() {
           headingId="skills-heading"
         />
 
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="space-y-10 lg:col-span-7">
+        {/* One 12-col grid: skills | certs share the same top edge */}
+        <div className="grid items-start gap-x-10 gap-y-12 lg:grid-cols-12">
+          <div className="grid gap-0 lg:col-span-7">
             {portfolio.skillGroups.map((group, index) => (
               <motion.article
                 key={group.id}
@@ -34,18 +35,22 @@ export function Skills() {
                   ...calmTween(0.35),
                   delay: prefersReducedMotion ? 0 : index * 0.03,
                 }}
+                className={`border-border py-8 first:pt-0 last:pb-0 ${
+                  index > 0 ? "border-t" : ""
+                }`}
               >
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h3 className="font-display text-lg font-bold tracking-tight text-foreground">
+                {/* Always stacked — never side-by-side wrap */}
+                <div className="grid gap-2">
+                  <h3 className="font-display text-lg font-bold leading-snug tracking-tight text-foreground">
                     {group.title}
                   </h3>
-                  <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
+                  <p className="text-sm leading-relaxed text-muted">
                     {group.description}
                   </p>
                 </div>
-                <ul className="mt-4 flex flex-wrap gap-2">
+                <ul className="mt-5 flex flex-wrap gap-2">
                   {group.skills.map((skill) => (
-                    <li key={skill} className="chip text-sm text-foreground">
+                    <li key={skill} className="chip">
                       {skill}
                     </li>
                   ))}
@@ -61,10 +66,11 @@ export function Skills() {
             transition={calmTween(0.35)}
             className="lg:col-span-5"
           >
-            <h3 className="font-display text-lg font-bold tracking-tight text-foreground">
+            {/* Same h3 size / weight as skill group titles for shared baseline */}
+            <h3 className="font-display text-lg font-bold leading-snug tracking-tight text-foreground">
               Certificates
             </h3>
-            <ul className="mt-5 divide-y divide-dashed divide-border border-t border-dashed border-border">
+            <ul className="mt-5 border-t border-border">
               {portfolio.certifications.map((item, index) => (
                 <motion.li
                   key={item}
@@ -77,7 +83,7 @@ export function Skills() {
                     ...calmTween(0.35),
                     delay: prefersReducedMotion ? 0 : index * 0.03,
                   }}
-                  className="py-3.5 text-sm leading-relaxed text-foreground"
+                  className="border-b border-border py-3.5 text-sm leading-relaxed text-foreground"
                 >
                   {item}
                 </motion.li>

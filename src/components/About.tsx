@@ -63,13 +63,15 @@ export function About() {
         <ScrollZoom
           from={0.97}
           to={1}
-          className="mt-14 grid gap-0 border-t border-dashed border-border sm:grid-cols-3"
+          className="mt-14 grid grid-cols-1 border-t border-border sm:grid-cols-3"
         >
           {facts.map((fact, i) => (
             <article
               key={fact.label}
-              className={`border-dashed border-border py-6 sm:border-r sm:px-6 sm:py-8 first:sm:pl-0 last:sm:border-r-0 last:sm:pr-0 ${
-                i > 0 ? "border-t sm:border-t-0" : ""
+              className={`border-border py-7 sm:px-6 sm:py-8 ${
+                i > 0 ? "border-t sm:border-t-0 sm:border-l" : ""
+              } ${i === 0 ? "sm:pl-0" : ""} ${
+                i === facts.length - 1 ? "sm:pr-0" : ""
               }`}
             >
               <p className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-accent">

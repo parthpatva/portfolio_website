@@ -128,15 +128,13 @@ body {
     align-items: center;
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    background: color-mix(in oklab, var(--background) 55%, transparent);
-    padding: 0.2rem 0.55rem;
-    font-family: var(--font-mono);
-    font-size: 0.6875rem;
+    background: color-mix(in oklab, var(--elevated) 80%, transparent);
+    padding: 0.35rem 0.65rem;
+    font-size: 0.8125rem;
     font-weight: 500;
-    letter-spacing: 0.04em;
-    line-height: 1.4;
-    text-transform: uppercase;
-    color: var(--muted);
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+    color: var(--foreground);
   }
 
   .btn-primary {
