@@ -102,7 +102,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <JsonLd />
         <link rel="author" href={siteUrl} />
       </head>
-      <body className="site-atmosphere min-h-full bg-background font-sans text-foreground">
+      <body className="site-atmosphere min-h-full font-sans text-foreground">
         <Providers>{children}</Providers>
         <Analytics />
       </body>
