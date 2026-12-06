@@ -35,7 +35,7 @@ export default function RoundupPage() {
       <Navbar />
       <main id="main-content" className="pt-[var(--nav-h)]">
         <header className="border-b border-border">
-          <div className="site-shell max-w-3xl pb-12 pt-10 sm:pb-14 sm:pt-12">
+          <div className="site-shell max-w-3xl pb-7 pt-6 sm:pb-8 sm:pt-7">
             <a
               href="/"
               className="inline-flex items-center gap-2 text-sm text-muted hover:text-foreground"
@@ -44,36 +44,44 @@ export default function RoundupPage() {
               Home
             </a>
 
-            <p className="mt-10 text-sm font-semibold text-muted">Weekly</p>
-            <h1 className="font-display mt-2 text-[clamp(2rem,5vw,3rem)] font-semibold leading-[1.05] tracking-tightest text-foreground text-balance">
-              Tech roundup
-            </h1>
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-muted sm:text-[1.05rem]">
-              Linked stories from the broader tech feed. Each note says why it
-              matters to me as an engineer — not a project brief.
-            </p>
+            <div className="mt-5 flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+              <div className="min-w-0">
+                <p className="text-sm font-semibold text-muted">Weekly</p>
+                <h1 className="font-display mt-1 text-[clamp(1.75rem,4vw,2.35rem)] font-semibold leading-[1.05] tracking-tightest text-foreground text-balance">
+                  Tech roundup
+                </h1>
+              </div>
+              <p className="max-w-md text-sm leading-relaxed text-muted sm:text-[0.95rem]">
+                Linked stories from the broader tech feed. Each note says why it
+                matters to me as an engineer — not a project brief.
+              </p>
+            </div>
 
             {weekLabel && latest ? (
-              <dl className="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-sm">
-                <div>
-                  <dt className="text-muted">Edition</dt>
-                  <dd className="mt-0.5 font-medium text-foreground">
-                    {weekLabel}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-muted">Sources</dt>
-                  <dd className="mt-0.5 font-medium text-foreground">
+              <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted">
+                <span>
+                  <span className="text-foreground/70">Edition</span>{" "}
+                  <span className="font-medium text-foreground">{weekLabel}</span>
+                </span>
+                <span aria-hidden className="text-border">
+                  ·
+                </span>
+                <span>
+                  <span className="text-foreground/70">Sources</span>{" "}
+                  <span className="font-medium text-foreground">
                     {latest.items.length}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-muted">Format</dt>
-                  <dd className="mt-0.5 font-medium text-foreground">
+                  </span>
+                </span>
+                <span aria-hidden className="text-border">
+                  ·
+                </span>
+                <span>
+                  <span className="text-foreground/70">Format</span>{" "}
+                  <span className="font-medium text-foreground">
                     News + papers
-                  </dd>
-                </div>
-              </dl>
+                  </span>
+                </span>
+              </p>
             ) : null}
           </div>
         </header>

@@ -33,19 +33,19 @@ export function RoundupStories({
             ...calmTween(0.35),
             delay: prefersReducedMotion ? 0 : Math.min(index, 6) * 0.03,
           }}
-          className={`roundup-story grid gap-3 sm:grid-cols-[3rem_minmax(0,1fr)] sm:gap-6 ${
-            compact ? "py-5" : "py-7 sm:py-8"
+          className={`roundup-story grid gap-2 sm:grid-cols-[2.5rem_minmax(0,1fr)] sm:gap-4 ${
+            compact ? "py-3.5" : "py-4 sm:py-5"
           }`}
         >
           <span
-            className="font-display pt-0.5 text-sm tabular-nums tracking-wide text-muted"
+            className="font-display pt-0.5 text-xs tabular-nums tracking-wide text-muted"
             aria-hidden
           >
             {padIndex(index)}
           </span>
 
           <article className="min-w-0">
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium tracking-wide text-muted">
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[0.7rem] font-medium tracking-wide text-muted">
               <span className="uppercase">
                 {item.kind === "paper" ? "Paper" : "News"}
               </span>
@@ -64,10 +64,10 @@ export function RoundupStories({
             </div>
 
             <h3
-              className={`font-display mt-2 font-semibold tracking-tight text-foreground text-balance ${
+              className={`font-display mt-1.5 font-semibold tracking-tight text-foreground text-balance ${
                 compact
-                  ? "text-base sm:text-lg"
-                  : "text-lg leading-snug sm:text-xl"
+                  ? "text-sm sm:text-base"
+                  : "text-base leading-snug sm:text-lg"
               }`}
             >
               <a
@@ -80,19 +80,11 @@ export function RoundupStories({
               </a>
             </h3>
 
-            <p
-              className={`mt-2 max-w-2xl leading-relaxed text-muted ${
-                compact ? "text-sm" : "text-sm sm:text-base"
-              }`}
-            >
+            <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-muted">
               {item.summary}
             </p>
 
-            <p
-              className={`mt-3 max-w-2xl leading-relaxed text-foreground/80 ${
-                compact ? "text-sm" : "text-sm"
-              }`}
-            >
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-foreground/80">
               <span className="font-medium text-muted">Why it matters — </span>
               {item.whyMe}
             </p>
@@ -101,7 +93,7 @@ export function RoundupStories({
               href={item.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:opacity-80"
+              className="mt-2.5 inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:opacity-80"
             >
               {item.kind === "paper" ? "Open paper" : "Open article"}
               <ArrowUpRight className="size-3.5" aria-hidden />

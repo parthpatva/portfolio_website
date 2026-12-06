@@ -38,7 +38,7 @@ export default function BlogIndexPage() {
       <Navbar />
       <main id="main-content" className="pt-[var(--nav-h)]">
         <header className="border-b border-border">
-          <div className="site-shell max-w-3xl pb-12 pt-10 sm:pb-14 sm:pt-12">
+          <div className="site-shell max-w-3xl pb-7 pt-6 sm:pb-8 sm:pt-7">
             <Link
               href="/"
               className="inline-flex items-center gap-2 text-sm text-muted hover:text-foreground"
@@ -47,18 +47,22 @@ export default function BlogIndexPage() {
               Home
             </Link>
 
-            <p className="mt-10 text-sm font-semibold text-muted">Writing</p>
-            <h1 className="font-display mt-2 text-[clamp(2rem,5vw,3rem)] font-semibold leading-[1.05] tracking-tightest text-foreground text-balance">
-              Blog
-            </h1>
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-muted sm:text-[1.05rem]">
-              Notes on FinTech platforms, backend services, and applied AI/ML —
-              written for engineers shipping real product surfaces.
-            </p>
+            <div className="mt-5 flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+              <div className="min-w-0">
+                <p className="text-sm font-semibold text-muted">Writing</p>
+                <h1 className="font-display mt-1 text-[clamp(1.75rem,4vw,2.35rem)] font-semibold leading-[1.05] tracking-tightest text-foreground text-balance">
+                  Blog
+                </h1>
+              </div>
+              <p className="max-w-md text-sm leading-relaxed text-muted sm:text-[0.95rem]">
+                Notes on FinTech platforms, backend services, and applied AI/ML —
+                written for engineers shipping real product surfaces.
+              </p>
+            </div>
           </div>
         </header>
 
-        <section className="site-section">
+        <section className="site-section site-section--tight">
           <div className="site-shell max-w-3xl">
             {posts.length === 0 ? (
               <p className="text-muted">No posts yet. Check back soon.</p>
@@ -79,13 +83,13 @@ export default function BlogIndexPage() {
                             {estimateReadingMinutes(post.body)} min read
                           </span>
                         </div>
-                        <h2 className="font-display mt-2 text-lg font-semibold tracking-tight text-foreground text-balance sm:text-xl">
+                        <h2 className="font-display mt-1.5 text-base font-semibold tracking-tight text-foreground text-balance sm:text-lg">
                           {post.title}
                         </h2>
-                        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+                        <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-muted">
                           {post.description}
                         </p>
-                        <ul className="mt-4 flex flex-wrap gap-2">
+                        <ul className="mt-3 flex flex-wrap gap-1.5">
                           {post.tags.map((tag) => (
                             <li key={tag} className="chip">
                               {tag}

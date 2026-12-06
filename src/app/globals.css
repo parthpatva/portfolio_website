@@ -273,6 +273,10 @@ body {
     contain-intrinsic-size: auto 360px;
   }
 
+  .site-section--tight {
+    padding-block: clamp(1.5rem, 3vw, 2.25rem);
+  }
+
   .section-heading {
     margin-bottom: var(--board-gap);
     max-width: 40rem;
@@ -2345,8 +2349,8 @@ button {
 
 .blog-index__item {
   display: block;
-  padding: 1.65rem 0.85rem;
-  margin-inline: -0.85rem;
+  padding: 1.1rem 0.7rem;
+  margin-inline: -0.7rem;
   border-bottom: 1px solid var(--border);
   border-radius: var(--radius-md);
   transition:
