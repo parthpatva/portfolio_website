@@ -1887,24 +1887,6 @@ button {
   }
 }
 
-/* Licensed Spotify stream — under the photo (opacity 1; opacity:0 mutes audio) */
-.skill-field__spotify {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  overflow: hidden;
-  opacity: 1;
-  pointer-events: none;
-}
-
-.skill-field__spotify iframe {
-  position: absolute;
-  inset: 0;
-  width: 100% !important;
-  height: 100% !important;
-  border: 0;
-}
-
 .skill-field__static {
   position: absolute;
   inset: auto 0 0;

@@ -10,7 +10,6 @@ import {
 import Image from "next/image";
 import { useReducedMotion } from "framer-motion";
 import { portfolio } from "@/data/portfolio";
-import { createDiscBeat } from "@/lib/discBeat";
 import { stickerDot, stickerWash } from "@/lib/stickers";
 
 type SkillNode = {
@@ -21,45 +20,32 @@ type SkillNode = {
   tone: number;
 };
 
-/** Official Spotify embeds — Weeknd / Drake / Kendrick / Don Toliver */
-const SPOTIFY_TRACKS = [
-  "spotify:track:0VjIjW4GlUZGOJdwBsbYMG", // The Weeknd — Blinding Lights
-  "spotify:track:6DCZcSspjsZt7btrH8brjZ", // Drake — God's Plan
-  "spotify:track:7KXjTSCq5nL1LoYtL7XAwS", // Kendrick Lamar — HUMBLE.
-  "spotify:track:3VyjsVV24RmBIbWJAeUJNu", // Don Toliver — No Idea
+/**
+ * Official Spotify 30s preview clips (p.scdn.co) — same snippets Spotify serves
+ * on public track pages. Not full downloads / not a synth fallback.
+ */
+const PREVIEW_TRACKS = [
+  {
+    artist: "The Weeknd",
+    title: "Save Your Tears",
+    src: "https://p.scdn.co/mp3-preview/4bb5ee4441a2342502372f80f78a92cf3fe22549",
+  },
+  {
+    artist: "Drake",
+    title: "Nice For What",
+    src: "https://p.scdn.co/mp3-preview/6cafe308e1bee1313826b475a40d39a3eb3204c2",
+  },
+  {
+    artist: "Kendrick Lamar",
+    title: "HUMBLE.",
+    src: "https://p.scdn.co/mp3-preview/4e6df1ccb505e0d8a8f79086c321762a2b84bfd8",
+  },
+  {
+    artist: "Don Toliver",
+    title: "No Idea",
+    src: "https://p.scdn.co/mp3-preview/f4ee5e6bf77ea5ac81de6a5b7de4b695aefe8ef1",
+  },
 ] as const;
-
-type SpotifyEmbedController = {
-  loadUri: (uri: string) => void;
-  play: () => void;
-  pause: () => void;
-  resume: () => void;
-  togglePlay: () => void;
-  addListener: (
-    event: "ready" | "playback_update",
-    cb: (e: {
-      data: {
-        isPaused: boolean;
-        isBuffering: boolean;
-        duration: number;
-        position: number;
-      };
-    }) => void,
-  ) => void;
-};
-
-type SpotifyIFrameAPI = {
-  createController: (
-    element: HTMLElement,
-    options: { uri: string; width?: number; height?: number },
-    callback: (controller: SpotifyEmbedController) => void,
-  ) => void;
-};
-
-type SpotifyWindow = Window & {
-  onSpotifyIframeApiReady?: (api: SpotifyIFrameAPI) => void;
-  __spotifyIFrameAPI?: SpotifyIFrameAPI;
-};
 
 const INNER = [
   "Java 21",
@@ -99,156 +85,61 @@ function buildNodes(): SkillNode[] {
 
 const NODES = buildNodes();
 
-function loadSpotifyApi(): Promise<SpotifyIFrameAPI> {
-  const win = window as SpotifyWindow;
-  if (win.__spotifyIFrameAPI) return Promise.resolve(win.__spotifyIFrameAPI);
-
-  return new Promise((resolve) => {
-    const prev = win.onSpotifyIframeApiReady;
-    win.onSpotifyIframeApiReady = (api) => {
-      win.__spotifyIFrameAPI = api;
-      prev?.(api);
-      resolve(api);
-    };
-
-    if (!document.querySelector('script[data-spotify-iframe-api="1"]')) {
-      const script = document.createElement("script");
-      script.src = "https://open.spotify.com/embed/iframe-api/v1";
-      script.async = true;
-      script.dataset.spotifyIframeApi = "1";
-      document.body.appendChild(script);
-    }
-  });
-}
-
 export function HeroSkillOrbit() {
   const prefersReducedMotion = useReducedMotion();
   const rootRef = useRef<HTMLDivElement>(null);
-  const spotifyMountRef = useRef<HTMLDivElement>(null);
-  const controllerRef = useRef<SpotifyEmbedController | null>(null);
-  const beatRef = useRef<ReturnType<typeof createDiscBeat> | null>(null);
-  const startedRef = useRef(false);
-  const spotifyAudibleRef = useRef(false);
-  const wantPlayingRef = useRef(false);
-  const fallbackTimerRef = useRef<number | null>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const indexRef = useRef(0);
   const [magnet, setMagnet] = useState({ x: 0, y: 0 });
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const [playing, setPlaying] = useState(false);
 
   useEffect(() => {
-    beatRef.current = createDiscBeat();
-    return () => {
-      beatRef.current?.dispose();
-      beatRef.current = null;
+    const audio = new Audio();
+    audio.preload = "metadata";
+    audioRef.current = audio;
+
+    const onPlay = () => setPlaying(true);
+    const onPause = () => setPlaying(false);
+    const onEnded = () => {
+      indexRef.current = (indexRef.current + 1) % PREVIEW_TRACKS.length;
+      audio.src = PREVIEW_TRACKS[indexRef.current].src;
+      void audio.play().catch(() => setPlaying(false));
     };
-  }, []);
 
-  useEffect(() => {
-    const mount = spotifyMountRef.current;
-    if (!mount) return;
-    let cancelled = false;
-
-    // Imperative host so React re-renders never wipe Spotify's iframe.
-    const host = document.createElement("div");
-    mount.replaceChildren(host);
-
-    void loadSpotifyApi().then((api) => {
-      if (cancelled || !host.isConnected) return;
-
-      api.createController(
-        host,
-        {
-          uri: SPOTIFY_TRACKS[0],
-          width: 300,
-          height: 152,
-        },
-        (controller) => {
-          if (cancelled) return;
-          controllerRef.current = controller;
-
-          controller.addListener("playback_update", (e) => {
-            const audible = !e.data.isPaused && !e.data.isBuffering;
-            spotifyAudibleRef.current = audible;
-
-            if (audible) {
-              // Spotify won — stop local fallback if it was running.
-              beatRef.current?.stop();
-              setPlaying(true);
-              return;
-            }
-
-            if (
-              wantPlayingRef.current &&
-              beatRef.current?.isPlaying()
-            ) {
-              setPlaying(true);
-              return;
-            }
-
-            if (!wantPlayingRef.current) {
-              setPlaying(false);
-            }
-          });
-        },
-      );
-    });
+    audio.addEventListener("play", onPlay);
+    audio.addEventListener("pause", onPause);
+    audio.addEventListener("ended", onEnded);
 
     return () => {
-      cancelled = true;
-      controllerRef.current?.pause();
-      controllerRef.current = null;
-      mount.replaceChildren();
+      audio.removeEventListener("play", onPlay);
+      audio.removeEventListener("pause", onPause);
+      audio.removeEventListener("ended", onEnded);
+      audio.pause();
+      audio.src = "";
+      audioRef.current = null;
     };
   }, []);
-
-  const clearFallbackTimer = () => {
-    if (fallbackTimerRef.current != null) {
-      window.clearTimeout(fallbackTimerRef.current);
-      fallbackTimerRef.current = null;
-    }
-  };
 
   const toggleMusic = useCallback(async () => {
-    const controller = controllerRef.current;
-    const beat = beatRef.current;
+    const audio = audioRef.current;
+    if (!audio) return;
 
-    if (playing || wantPlayingRef.current) {
-      wantPlayingRef.current = false;
-      clearFallbackTimer();
-      controller?.pause();
-      beat?.stop();
-      spotifyAudibleRef.current = false;
+    if (!audio.paused) {
+      audio.pause();
+      return;
+    }
+
+    if (!audio.src) {
+      audio.src = PREVIEW_TRACKS[indexRef.current].src;
+    }
+
+    try {
+      await audio.play();
+    } catch {
       setPlaying(false);
-      return;
     }
-
-    wantPlayingRef.current = true;
-    setPlaying(true);
-
-    // Unlock AudioContext in this click so a silent Spotify path can still fall back.
-    void beat?.prepare();
-
-    if (controller) {
-      // Do NOT loadUri here — it drops the user-gesture and Chrome mutes play().
-      if (startedRef.current) {
-        controller.resume();
-      } else {
-        startedRef.current = true;
-        controller.play();
-      }
-
-      clearFallbackTimer();
-      fallbackTimerRef.current = window.setTimeout(() => {
-        if (!wantPlayingRef.current || spotifyAudibleRef.current) return;
-        // Spotify stayed silent (login wall / blocked) — play local beat.
-        void beat?.start();
-        setPlaying(true);
-      }, 700);
-      return;
-    }
-
-    await beat?.start();
-  }, [playing]);
+  }, []);
 
   const onPointerMove = useCallback(
     (e: PointerEvent<HTMLDivElement>) => {
@@ -268,6 +159,8 @@ export function HeroSkillOrbit() {
     setMagnet({ x: 0, y: 0 });
     setTilt({ x: 0, y: 0 });
   }, []);
+
+  const track = PREVIEW_TRACKS[indexRef.current];
 
   return (
     <div
@@ -343,13 +236,6 @@ export function HeroSkillOrbit() {
           transform: `translate(${magnet.x}px, ${magnet.y}px)`,
         }}
       >
-        {/* Opacity 1, covered by the photo — browsers mute opacity:0 media */}
-        <div
-          ref={spotifyMountRef}
-          className="skill-field__spotify"
-          aria-hidden
-        />
-
         <button
           type="button"
           className="skill-field__photo-hit"
@@ -357,7 +243,11 @@ export function HeroSkillOrbit() {
             void toggleMusic();
           }}
           aria-pressed={playing}
-          aria-label={playing ? "Pause track" : "Play track"}
+          aria-label={
+            playing
+              ? `Pause ${track.title} by ${track.artist}`
+              : `Play ${track.title} by ${track.artist}`
+          }
         >
           <span className="skill-field__photo">
             <Image
