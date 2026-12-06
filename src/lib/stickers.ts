@@ -27,12 +27,12 @@ export function stickerDot(index: number) {
   return stickerDots[index % stickerDots.length];
 }
 
-/** Inline style for a bold toned surface with colored rail */
+/** Sparse accent — thin ink rail on a neutral surface */
 export function tonePanel(index: number): CSSProperties {
   const ink = stickerDot(index);
   return {
-    background: stickerWash(index),
-    borderColor: `color-mix(in oklab, ${ink} 22%, transparent)`,
-    boxShadow: `inset 4px 0 0 ${ink}`,
+    background: "var(--elevated)",
+    borderColor: "var(--border)",
+    boxShadow: `inset 3px 0 0 ${ink}`,
   };
 }

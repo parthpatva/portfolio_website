@@ -3,7 +3,6 @@
 import { portfolio } from "@/data/portfolio";
 import { SectionHeading } from "@/components/SectionHeading";
 import { ScrollZoom } from "@/components/ScrollZoom";
-import { stickerDot, tonePanel } from "@/lib/stickers";
 
 export function About() {
   const degree = portfolio.education.find((item) => item.id === "djsce");
@@ -17,7 +16,6 @@ export function About() {
       label: "Now",
       value: portfolio.role,
       detail: portfolio.location,
-      tone: 0,
     },
     {
       label: "Background",
@@ -27,7 +25,6 @@ export function About() {
       detail: shoutMedia
         ? `Also founded ${shoutMedia.company}`
         : undefined,
-      tone: 1,
     },
     {
       label: "Education",
@@ -36,7 +33,6 @@ export function About() {
         degree?.startYear && degree?.endYear
           ? `${degree.startYear} — ${degree.endYear}`
           : undefined,
-      tone: 2,
     },
   ];
 
@@ -51,36 +47,26 @@ export function About() {
           eyebrow="About"
           title={portfolio.aboutStatement}
           headingId="about-heading"
-          tone={1}
         />
 
         <ScrollZoom from={0.98} to={1}>
           <div className="site-grid">
-            <div className="col-span-12 space-y-3 text-base leading-relaxed text-foreground/75 lg:col-span-7 sm:text-lg">
+            <div className="col-span-12 space-y-3 text-base leading-relaxed text-muted lg:col-span-7 sm:text-lg">
               <p>{portfolio.bio[0]}</p>
               <p>{portfolio.bio[1]}</p>
             </div>
 
-            <div className="col-span-12 grid gap-3 sm:grid-cols-3 lg:col-span-5 lg:grid-cols-1">
+            <div className="col-span-12 divide-y divide-border border-y border-border lg:col-span-5">
               {facts.map((fact) => (
-                <article
-                  key={fact.label}
-                  className="tone-block rounded-soft-md px-4 py-3.5"
-                  style={tonePanel(fact.tone)}
-                >
-                  <p
-                    className="text-[0.7rem] font-bold tracking-[0.14em] uppercase"
-                    style={{ color: stickerDot(fact.tone) }}
-                  >
+                <article key={fact.label} className="py-3.5 first:pt-0 last:pb-0">
+                  <p className="text-[0.7rem] font-semibold tracking-[0.14em] text-muted uppercase">
                     {fact.label}
                   </p>
                   <p className="font-display mt-1.5 text-lg font-semibold leading-snug tracking-tight text-foreground">
                     {fact.value}
                   </p>
                   {fact.detail ? (
-                    <p className="mt-1 text-sm font-medium text-foreground/65">
-                      {fact.detail}
-                    </p>
+                    <p className="mt-1 text-sm text-muted">{fact.detail}</p>
                   ) : null}
                 </article>
               ))}

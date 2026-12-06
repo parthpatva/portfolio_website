@@ -1,7 +1,6 @@
 "use client";
 
 import { ScrollZoom } from "@/components/ScrollZoom";
-import { stickerDot, stickerWash } from "@/lib/stickers";
 
 interface SectionHeadingProps {
   eyebrow: string;
@@ -16,32 +15,15 @@ export function SectionHeading({
   title,
   description,
   headingId,
-  tone = 0,
 }: SectionHeadingProps) {
-  const ink = stickerDot(tone);
-
   return (
     <ScrollZoom className="mb-6 max-w-3xl sm:mb-7" from={0.985} to={1}>
-      <div className="flex items-center gap-3">
-        <span
-          className="inline-flex h-7 items-center rounded-md px-2.5 text-[0.7rem] font-bold tracking-[0.14em] text-foreground uppercase"
-          style={{
-            background: stickerWash(tone),
-            color: ink,
-            boxShadow: `inset 0 0 0 1px color-mix(in oklab, ${ink} 18%, transparent)`,
-          }}
-        >
-          {eyebrow}
-        </span>
-        <span
-          className="h-px flex-1 max-w-[4.5rem]"
-          style={{ background: `color-mix(in oklab, ${ink} 45%, transparent)` }}
-          aria-hidden
-        />
-      </div>
+      <p className="text-[0.7rem] font-semibold tracking-[0.16em] text-muted uppercase">
+        {eyebrow}
+      </p>
       <h2
         id={headingId}
-        className="font-display mt-3 text-[length:var(--text-3xl)] font-semibold leading-[1.05] tracking-tight text-foreground text-balance sm:mt-3.5"
+        className="font-display mt-2.5 text-[length:var(--text-3xl)] font-semibold leading-[1.05] tracking-tight text-foreground text-balance"
       >
         {title}
       </h2>

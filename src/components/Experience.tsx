@@ -5,7 +5,6 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { portfolio } from "@/data/portfolio";
 import { SectionHeading } from "@/components/SectionHeading";
 import { calmTween, instantTween } from "@/lib/motion";
-import { stickerDot, stickerWash, tonePanel } from "@/lib/stickers";
 
 const MONTH_INDEX: Record<string, number> = {
   Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5,
@@ -52,10 +51,9 @@ export function Experience() {
           title="Experience"
           description="Roles and education — most recent first."
           headingId="experience-heading"
-          tone={0}
         />
 
-        <ol className="space-y-3 sm:space-y-3.5">
+        <ol className="divide-y divide-border border-y border-border">
           {roles.map((role, index) => (
             <RoleRow
               key={role.id}
@@ -68,27 +66,10 @@ export function Experience() {
         </ol>
 
         <div className="mt-8">
-          <div className="mb-3 flex items-center gap-3">
-            <span
-              className="inline-flex h-7 items-center rounded-md px-2.5 text-[0.7rem] font-bold tracking-[0.14em] uppercase"
-              style={{
-                background: stickerWash(2),
-                color: stickerDot(2),
-                boxShadow: `inset 0 0 0 1px color-mix(in oklab, ${stickerDot(2)} 18%, transparent)`,
-              }}
-            >
-              Education
-            </span>
-            <span
-              className="h-px flex-1 max-w-[3.5rem]"
-              style={{
-                background: `color-mix(in oklab, ${stickerDot(2)} 40%, transparent)`,
-              }}
-              aria-hidden
-            />
-          </div>
-
-          <ul className="space-y-2.5">
+          <p className="text-[0.7rem] font-semibold tracking-[0.16em] text-muted uppercase">
+            Education
+          </p>
+          <ul className="mt-3 divide-y divide-border border-y border-border">
             {education.map((item, index) => (
               <motion.li
                 key={item.id}
@@ -99,21 +80,20 @@ export function Experience() {
                   ...calmTween(0.2),
                   delay: prefersReducedMotion ? 0 : index * 0.015,
                 }}
-                className="tone-block site-grid items-baseline rounded-soft-md px-4 py-3.5 sm:px-5"
-                style={tonePanel(index + 2)}
+                className="site-grid items-baseline py-4"
               >
                 <div className="col-span-12 min-w-0 lg:col-span-5">
                   <p className="font-display text-lg font-semibold tracking-tight text-foreground sm:text-xl">
                     {item.school}
                   </p>
-                  <p className="mt-0.5 text-[length:var(--text-sm)] font-medium text-foreground/75">
+                  <p className="mt-0.5 text-[length:var(--text-sm)] text-muted">
                     {item.credential}
                   </p>
                 </div>
-                <p className="col-span-12 mt-1 text-[length:var(--text-sm)] text-foreground/65 lg:col-span-4 lg:mt-0">
+                <p className="col-span-12 mt-1 text-[length:var(--text-sm)] text-muted lg:col-span-4 lg:mt-0">
                   {educationMeta(item)}
                 </p>
-                <p className="col-span-12 mt-1 text-[length:var(--text-sm)] font-semibold tabular-nums text-foreground lg:col-span-3 lg:mt-0 lg:text-right">
+                <p className="col-span-12 mt-1 text-[length:var(--text-sm)] font-medium tabular-nums text-foreground lg:col-span-3 lg:mt-0 lg:text-right">
                   {item.score ?? ""}
                 </p>
               </motion.li>
@@ -138,7 +118,6 @@ function RoleRow({
 }) {
   const [open, setOpen] = useState(defaultOpen);
   const [first, ...rest] = role.bullets;
-  const ink = stickerDot(index);
 
   return (
     <motion.li
@@ -149,26 +128,22 @@ function RoleRow({
         ...calmTween(0.22),
         delay: prefersReducedMotion ? 0 : index * 0.015,
       }}
-      className="tone-block site-grid rounded-soft-md px-4 py-4 sm:px-5 sm:py-5"
-      style={tonePanel(index)}
+      className="site-grid py-5 sm:py-6"
     >
       <div className="col-span-12 min-w-0 lg:col-span-4">
-        <p
-          className="text-[0.7rem] font-bold tracking-[0.12em] uppercase"
-          style={{ color: ink }}
-        >
+        <p className="text-[0.7rem] font-semibold tracking-[0.14em] text-muted uppercase">
           {role.company}
         </p>
         <h3 className="font-display mt-1 text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
           {role.role}
         </h3>
-        <p className="mt-1 text-[length:var(--text-sm)] font-medium text-foreground/65">
+        <p className="mt-1 text-[length:var(--text-sm)] text-muted">
           {role.location}
         </p>
       </div>
 
       <div className="col-span-12 mt-3 lg:col-span-5 lg:mt-0">
-        <p className="text-[length:var(--text-sm)] leading-relaxed text-foreground/80 sm:text-[0.95rem]">
+        <p className="text-[length:var(--text-sm)] leading-relaxed text-muted sm:text-[0.95rem]">
           {first}
         </p>
         <AnimatePresence initial={false}>
@@ -188,7 +163,7 @@ function RoleRow({
               {rest.map((bullet) => (
                 <li
                   key={bullet}
-                  className="text-[length:var(--text-sm)] leading-relaxed text-foreground/75 sm:text-[0.95rem]"
+                  className="text-[length:var(--text-sm)] leading-relaxed text-muted sm:text-[0.95rem]"
                 >
                   {bullet}
                 </li>
@@ -199,8 +174,7 @@ function RoleRow({
         {rest.length > 0 ? (
           <button
             type="button"
-            className="mt-2.5 text-[length:var(--text-sm)] font-bold"
-            style={{ color: ink }}
+            className="link-quiet mt-2.5"
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
           >
@@ -209,7 +183,7 @@ function RoleRow({
         ) : null}
       </div>
 
-      <p className="col-span-12 mt-3 text-[length:var(--text-sm)] font-semibold tabular-nums text-foreground lg:col-span-3 lg:mt-0 lg:text-right">
+      <p className="col-span-12 mt-3 text-[length:var(--text-sm)] tabular-nums text-muted lg:col-span-3 lg:mt-0 lg:text-right">
         {role.startDate} — {role.endDate}
       </p>
     </motion.li>
