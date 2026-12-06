@@ -8,7 +8,7 @@ import {
   useScroll,
   useTransform,
 } from "framer-motion";
-import { ArrowDownRight, ArrowRight } from "lucide-react";
+import { ArrowDownRight } from "lucide-react";
 import { portfolio } from "@/data/portfolio";
 import { fadeUp, fadeUpStagger } from "@/lib/motion";
 import { smoothScrollTo } from "@/components/SmoothScroll";
@@ -23,15 +23,11 @@ export function Hero() {
     offset: ["start start", "end start"],
   });
 
-  const textY = useTransform(scrollYProgress, [0, 1], [0, 24]);
-  const imageY = useTransform(scrollYProgress, [0, 1], [0, -16]);
+  const textY = useTransform(scrollYProgress, [0, 1], [0, 20]);
+  const imageY = useTransform(scrollYProgress, [0, 1], [0, -12]);
 
   const first = portfolio.name.split(" ")[0] ?? portfolio.name;
   const last = portfolio.name.split(" ").slice(1).join(" ");
-
-  const scrollTo = (id: string) => {
-    smoothScrollTo(id, Boolean(prefersReducedMotion));
-  };
 
   return (
     <section
@@ -40,7 +36,7 @@ export function Hero() {
       aria-labelledby="hero-heading"
       className="relative overflow-hidden"
     >
-      <div className="site-shell relative z-10 pt-[calc(var(--nav-h)+1.5rem)] pb-8 sm:pb-10">
+      <div className="site-shell relative z-10 pt-[calc(var(--nav-h)+var(--space-6))] pb-[var(--space-7)]">
         <div className="site-grid items-center">
           <motion.div
             variants={fadeUpStagger}
@@ -51,7 +47,7 @@ export function Hero() {
           >
             <motion.p
               variants={fadeUp}
-              className="inline-flex items-center gap-2 text-sm font-medium text-muted"
+              className="inline-flex items-center gap-2 text-[length:var(--text-sm)] font-medium text-muted"
             >
               <span
                 className="size-1.5 rounded-full"
@@ -64,7 +60,7 @@ export function Hero() {
             <motion.h1
               id="hero-heading"
               variants={fadeUp}
-              className="font-display mt-3 text-[clamp(2.75rem,7vw,4.25rem)] font-semibold leading-[1.02] tracking-tightest text-foreground"
+              className="font-display mt-3 text-[length:var(--text-hero)] font-semibold leading-[1.02] tracking-tightest text-foreground"
             >
               {first}
               {last ? (
@@ -77,49 +73,32 @@ export function Hero() {
 
             <motion.p
               variants={fadeUp}
-              className="mt-4 max-w-md text-lg font-medium leading-snug text-foreground sm:text-xl"
+              className="mt-4 max-w-md text-[length:var(--text-xl)] font-medium leading-snug text-foreground"
             >
               Builds the rails financial products run on.
             </motion.p>
 
-            <motion.p
-              variants={fadeUp}
-              className="mt-3 max-w-md text-base leading-relaxed text-muted"
-            >
-              Platforms, workflows, and event-driven systems —{" "}
-              {portfolio.location}.
-            </motion.p>
-
-            <motion.div
-              variants={fadeUp}
-              className="mt-6 flex flex-wrap items-center gap-3"
-            >
+            <motion.div variants={fadeUp} className="mt-6">
               <button
                 type="button"
-                onClick={() => scrollTo("projects")}
+                onClick={() =>
+                  smoothScrollTo("projects", Boolean(prefersReducedMotion))
+                }
                 className="btn-primary"
               >
                 View work
                 <ArrowDownRight className="size-4" aria-hidden />
               </button>
-              <button
-                type="button"
-                onClick={() => scrollTo("contact")}
-                className="btn-secondary"
-              >
-                Get in touch
-                <ArrowRight className="size-4" aria-hidden />
-              </button>
             </motion.div>
           </motion.div>
 
           <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{
-              duration: 0.5,
+              duration: 0.28,
               ease: [0.22, 1, 0.36, 1],
-              delay: 0.05,
+              delay: 0.04,
             }}
             style={prefersReducedMotion ? undefined : { y: imageY }}
             className="col-span-12 lg:col-span-6"

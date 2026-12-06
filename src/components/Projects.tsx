@@ -1,6 +1,7 @@
 ﻿"use client";
 
 import { useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ExternalLink } from "lucide-react";
 import {
   portfolio,
@@ -13,18 +14,26 @@ import { ProjectVisual } from "@/components/ProjectVisual";
 import { GitHubIcon } from "@/components/SocialIcons";
 import { ScrollZoom } from "@/components/ScrollZoom";
 import { stickerWash } from "@/lib/stickers";
+import { calmTween, instantTween } from "@/lib/motion";
 
 type Filter = "All" | ProjectCategory;
+
+const PREVIEW_COUNT = 3;
 
 export function Projects() {
   const [filter, setFilter] = useState<Filter>("All");
   const [active, setActive] = useState<Project | null>(null);
+  const [showAll, setShowAll] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
 
   const filtered = portfolio.projects
     .map((project, index) => ({ project, index }))
     .filter(
       ({ project }) => filter === "All" || project.category === filter,
     );
+
+  const visible = showAll ? filtered : filtered.slice(0, PREVIEW_COUNT);
+  const hiddenCount = Math.max(0, filtered.length - PREVIEW_COUNT);
 
   return (
     <section
@@ -41,7 +50,7 @@ export function Projects() {
         />
 
         <div
-          className="mb-7 flex flex-wrap gap-x-4 gap-y-2"
+          className="mb-5 flex flex-wrap gap-x-4 gap-y-2"
           role="tablist"
           aria-label="Project filters"
         >
@@ -53,8 +62,11 @@ export function Projects() {
                 type="button"
                 role="tab"
                 aria-selected={selected}
-                onClick={() => setFilter(item)}
-                className={`text-sm transition ${
+                onClick={() => {
+                  setFilter(item);
+                  setShowAll(false);
+                }}
+                className={`text-[length:var(--text-sm)] transition ${
                   selected
                     ? "font-semibold text-foreground"
                     : "font-medium text-muted hover:text-foreground"
@@ -66,16 +78,45 @@ export function Projects() {
           })}
         </div>
 
-        <div className="space-y-10 sm:space-y-12">
-          {filtered.map(({ project, index }) => (
-            <ProjectRow
-              key={project.id}
-              project={project}
-              index={index}
-              onOpen={() => setActive(project)}
-            />
-          ))}
+        <div className="space-y-8 sm:space-y-10">
+          <AnimatePresence mode="popLayout" initial={false}>
+            {visible.map(({ project, index }) => (
+              <motion.div
+                key={project.id}
+                layout={!prefersReducedMotion}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={prefersReducedMotion ? undefined : { opacity: 0, y: -6 }}
+                transition={prefersReducedMotion ? instantTween : calmTween(0.2)}
+              >
+                <ProjectRow
+                  project={project}
+                  index={index}
+                  onOpen={() => setActive(project)}
+                />
+              </motion.div>
+            ))}
+          </AnimatePresence>
         </div>
+
+        {hiddenCount > 0 && !showAll ? (
+          <button
+            type="button"
+            className="link-quiet mt-5"
+            onClick={() => setShowAll(true)}
+          >
+            Show {hiddenCount} more project{hiddenCount === 1 ? "" : "s"}
+          </button>
+        ) : null}
+        {showAll && filtered.length > PREVIEW_COUNT ? (
+          <button
+            type="button"
+            className="link-quiet mt-5"
+            onClick={() => setShowAll(false)}
+          >
+            Show fewer
+          </button>
+        ) : null}
       </div>
 
       <CaseStudyDrawer project={active} onClose={() => setActive(null)} />
@@ -109,23 +150,13 @@ function ProjectRow({
         >
           {project.category}
         </span>
-        <h3 className="font-display mt-1.5 text-[clamp(1.35rem,2.5vw,1.85rem)] font-semibold tracking-tight text-foreground">
+        <h3 className="font-display mt-1.5 text-[length:var(--text-2xl)] font-semibold tracking-tight text-foreground">
           {project.title}
         </h3>
-        <p className="mt-2.5 text-base leading-relaxed text-muted">
+        <p className="mt-2 text-[length:var(--text-md)] leading-relaxed text-muted">
           {project.summary}
         </p>
-        <ul className="mt-4 flex flex-wrap gap-x-3 gap-y-1">
-          {project.tech.map((tech) => (
-            <li
-              key={tech}
-              className="text-sm font-medium tracking-tight text-muted"
-            >
-              {tech}
-            </li>
-          ))}
-        </ul>
-        <div className="mt-5 flex flex-wrap items-center gap-3">
+        <div className="mt-4 flex flex-wrap items-center gap-3">
           <button type="button" onClick={onOpen} className="btn-primary">
             View details
           </button>
@@ -134,7 +165,7 @@ function ProjectRow({
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-2 py-2 text-sm text-muted hover:text-foreground"
+              className="inline-flex items-center gap-1.5 px-2 py-2 text-[length:var(--text-sm)] text-muted hover:text-foreground"
             >
               <GitHubIcon className="size-4" />
               GitHub
@@ -145,7 +176,7 @@ function ProjectRow({
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-2 py-2 text-sm text-muted hover:text-foreground"
+              className="inline-flex items-center gap-1.5 px-2 py-2 text-[length:var(--text-sm)] text-muted hover:text-foreground"
             >
               <ExternalLink className="size-4" aria-hidden />
               Live

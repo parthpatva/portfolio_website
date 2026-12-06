@@ -4,9 +4,8 @@
 
 :root {
   /*
-   * Equilibrium system
-   * Apple: white canvas, black CTAs, glass nav, calm hierarchy
-   * Notion: soft surfaces, quiet accent hints — never loud playfulness
+   * Design tokens — Apple structure + Notion soft color
+   * Progressive disclosure · token consistency · perceived performance
    */
   --background: #ffffff;
   --elevated: #ffffff;
@@ -16,7 +15,6 @@
   --accent: #1d1d1f;
   --accent-2: #6f5ef5;
   --accent-soft: rgba(111, 94, 245, 0.1);
-  /* Soft Notion sticker colors — color without carnival */
   --sticker-coral: #e86a55;
   --sticker-amber: #e8a317;
   --sticker-violet: #6f5ef5;
@@ -29,12 +27,40 @@
   --wash-mint: #ddf7ea;
   --wash-sky: #e2f1fc;
   --wash-rose: #ffe6f0;
+
+  /* Space scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-7: 2rem;
+  --space-8: 2.5rem;
+  --space-9: 3rem;
+
+  /* Type scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: clamp(1.5rem, 3vw, 1.85rem);
+  --text-3xl: clamp(1.85rem, 4vw, 2.65rem);
+  --text-hero: clamp(2.75rem, 7vw, 4.25rem);
+
+  /* Motion */
+  --duration-instant: 120ms;
+  --duration-fast: 180ms;
+  --duration-base: 240ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
   --shell-max: 72rem;
-  --shell-pad: 1.25rem;
-  --section-y: 2.5rem;
+  --shell-pad: var(--space-5);
+  --section-y: var(--space-8);
   --nav-h: 3rem;
-  --grid-gap: 1.25rem;
-  --stack-gap: 0.85rem;
+  --grid-gap: var(--space-5);
+  --stack-gap: var(--space-3);
   --measure: 52rem;
   --dot-col: 0.85rem;
   --radius: 980px;
@@ -71,17 +97,16 @@
 
 @media (min-width: 640px) {
   :root {
-    --section-y: 3rem;
+    --section-y: var(--space-9);
     --shell-pad: 1.75rem;
-    --grid-gap: 1.5rem;
-    --stack-gap: 1rem;
+    --grid-gap: var(--space-6);
+    --stack-gap: var(--space-4);
   }
 }
 
 @media (min-width: 1024px) {
   :root {
-    --grid-gap: 2rem;
-    --section-y: 3.25rem;
+    --grid-gap: var(--space-7);
   }
 }
 
@@ -146,6 +171,30 @@ body {
   .site-section {
     scroll-margin-top: calc(var(--nav-h) + 0.75rem);
     padding-block: var(--section-y);
+    content-visibility: auto;
+    contain-intrinsic-size: auto 480px;
+  }
+
+  .skeleton {
+    background: linear-gradient(
+      90deg,
+      color-mix(in oklab, var(--foreground) 5%, transparent) 0%,
+      color-mix(in oklab, var(--foreground) 9%, transparent) 50%,
+      color-mix(in oklab, var(--foreground) 5%, transparent) 100%
+    );
+    background-size: 200% 100%;
+    animation: skeleton-shimmer 1.1s ease-in-out infinite;
+    border-radius: var(--radius-md);
+  }
+
+  .link-quiet {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--accent-2);
+  }
+
+  .link-quiet:hover {
+    opacity: 0.85;
   }
 
   .site-grid {
@@ -339,18 +388,27 @@ body {
 a,
 button {
   transition:
-    color 180ms ease,
-    background-color 180ms ease,
-    border-color 180ms ease,
-    opacity 180ms ease,
-    filter 180ms ease,
-    box-shadow 180ms ease;
+    color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    opacity var(--duration-instant) var(--ease-out),
+    filter var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
 }
 
 @media (prefers-reduced-motion: reduce) {
   a,
   button {
     transition: none;
+  }
+}
+
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
   }
 }
 

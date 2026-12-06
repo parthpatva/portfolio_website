@@ -25,6 +25,7 @@ export default function Home() {
           Co-Founder at OneThrive. B.Tech in Artificial Intelligence and Machine
           Learning from Dwarkadas J. Sanghvi College of Engineering.
         </p>
+        {/* Progressive disclosure: hero first, then ambient skills, then depth on scroll */}
         <Hero />
         <SkillsMarquee />
         <About />

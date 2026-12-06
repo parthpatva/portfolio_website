@@ -21,10 +21,17 @@ export function ProjectVisual({
 }) {
   const prefersReducedMotion = useReducedMotion();
   const rootRef = useRef<HTMLDivElement>(null);
-  const inView = useInView(rootRef, { margin: "80px 0px", amount: 0.2 });
+  const inView = useInView(rootRef, { margin: "120px 0px", amount: 0.15 });
+  const [ready, setReady] = useState(false);
   const showCaption = variant === "card";
   // Pause looping visuals when off-screen — big win for scroll smoothness
   const reduced = Boolean(prefersReducedMotion) || !inView;
+
+  useEffect(() => {
+    if (!inView || ready) return;
+    const id = window.requestAnimationFrame(() => setReady(true));
+    return () => window.cancelAnimationFrame(id);
+  }, [inView, ready]);
 
   return (
     <div
@@ -32,13 +39,17 @@ export function ProjectVisual({
       className={`relative isolate overflow-hidden bg-[#16141f] ${className}`}
       aria-hidden
     >
-      <Scene
-        id={projectId}
-        reduced={reduced}
-        // Always use the card scene — the old "sheet" compact layout
-        // clipped badly inside the details panel.
-        compact={false}
-      />
+      {!ready ? (
+        <div className="absolute inset-0 skeleton opacity-40" />
+      ) : (
+        <Scene
+          id={projectId}
+          reduced={reduced}
+          // Always use the card scene — the old "sheet" compact layout
+          // clipped badly inside the details panel.
+          compact={false}
+        />
+      )}
       {showCaption ? (
         <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent px-5 pb-5 pt-14">
           <p className="text-[11px] font-medium tracking-[0.16em] text-white/50 uppercase">

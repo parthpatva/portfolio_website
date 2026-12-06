@@ -1,9 +1,10 @@
 ﻿"use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { portfolio } from "@/data/portfolio";
 import { SectionHeading } from "@/components/SectionHeading";
-import { calmTween } from "@/lib/motion";
+import { calmTween, instantTween } from "@/lib/motion";
 import { stickerDot } from "@/lib/stickers";
 
 const MONTH_INDEX: Record<string, number> = {
@@ -56,52 +57,17 @@ export function Experience() {
 
         <ol className="divide-y divide-border border-y border-border">
           {roles.map((role, index) => (
-            <motion.li
+            <RoleRow
               key={role.id}
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-32px" }}
-              transition={{
-                ...calmTween(0.35),
-                delay: prefersReducedMotion ? 0 : index * 0.02,
-              }}
-              className="site-grid py-5 sm:py-6"
-            >
-              <div className="col-span-12 flex items-center gap-2 lg:col-span-4">
-                <span
-                  className="size-2 shrink-0 rounded-full"
-                  style={{ background: stickerDot(index) }}
-                  aria-hidden
-                />
-                <div className="min-w-0">
-                  <h3 className="font-display text-lg font-semibold tracking-tight text-foreground sm:text-xl">
-                    {role.role}
-                  </h3>
-                  <p className="mt-0.5 text-sm text-muted">
-                    {role.company} · {role.location}
-                  </p>
-                </div>
-              </div>
-
-              <ul className="col-span-12 mt-3 space-y-1.5 lg:col-span-5 lg:mt-0">
-                {role.bullets.map((bullet) => (
-                  <li
-                    key={bullet}
-                    className="text-sm leading-relaxed text-muted sm:text-[0.95rem]"
-                  >
-                    {bullet}
-                  </li>
-                ))}
-              </ul>
-
-              <p className="col-span-12 mt-2 text-sm tabular-nums text-muted lg:col-span-3 lg:mt-0 lg:text-right">
-                {role.startDate} — {role.endDate}
-              </p>
-            </motion.li>
+              role={role}
+              index={index}
+              prefersReducedMotion={Boolean(prefersReducedMotion)}
+              defaultOpen={index === 0}
+            />
           ))}
         </ol>
 
-        <div className="mt-8">
+        <div className="mt-7">
           <p className="rail-label">
             <span
               className="rail-dot"
@@ -110,7 +76,7 @@ export function Experience() {
             />
             Education
           </p>
-          <ul className="mt-4 divide-y divide-border border-y border-border">
+          <ul className="mt-3 divide-y divide-border border-y border-border">
             {education.map((item, index) => (
               <motion.li
                 key={item.id}
@@ -118,21 +84,23 @@ export function Experience() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{
-                  ...calmTween(0.3),
-                  delay: prefersReducedMotion ? 0 : index * 0.02,
+                  ...calmTween(0.2),
+                  delay: prefersReducedMotion ? 0 : index * 0.015,
                 }}
-                className="site-grid items-baseline py-4"
+                className="site-grid items-baseline py-3.5"
               >
                 <div className="col-span-12 min-w-0 lg:col-span-5">
-                  <p className="font-display text-base font-semibold tracking-tight text-foreground sm:text-lg">
+                  <p className="font-display text-[length:var(--text-md)] font-semibold tracking-tight text-foreground sm:text-lg">
                     {item.school}
                   </p>
-                  <p className="mt-0.5 text-sm text-muted">{item.credential}</p>
+                  <p className="mt-0.5 text-[length:var(--text-sm)] text-muted">
+                    {item.credential}
+                  </p>
                 </div>
-                <p className="col-span-12 mt-1 text-sm text-muted lg:col-span-4 lg:mt-0">
+                <p className="col-span-12 mt-1 text-[length:var(--text-sm)] text-muted lg:col-span-4 lg:mt-0">
                   {educationMeta(item)}
                 </p>
-                <p className="col-span-12 mt-1 text-sm tabular-nums text-muted lg:col-span-3 lg:mt-0 lg:text-right">
+                <p className="col-span-12 mt-1 text-[length:var(--text-sm)] tabular-nums text-muted lg:col-span-3 lg:mt-0 lg:text-right">
                   {item.score ?? ""}
                 </p>
               </motion.li>
@@ -141,5 +109,94 @@ export function Experience() {
         </div>
       </div>
     </section>
+  );
+}
+
+function RoleRow({
+  role,
+  index,
+  prefersReducedMotion,
+  defaultOpen,
+}: {
+  role: (typeof portfolio.experience)[number];
+  index: number;
+  prefersReducedMotion: boolean;
+  defaultOpen: boolean;
+}) {
+  const [open, setOpen] = useState(defaultOpen);
+  const [first, ...rest] = role.bullets;
+
+  return (
+    <motion.li
+      initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-32px" }}
+      transition={{
+        ...calmTween(0.22),
+        delay: prefersReducedMotion ? 0 : index * 0.015,
+      }}
+      className="site-grid py-4 sm:py-5"
+    >
+      <div className="col-span-12 flex items-start gap-2 lg:col-span-4">
+        <span
+          className="mt-2 size-2 shrink-0 rounded-full"
+          style={{ background: stickerDot(index) }}
+          aria-hidden
+        />
+        <div className="min-w-0">
+          <h3 className="font-display text-lg font-semibold tracking-tight text-foreground sm:text-xl">
+            {role.role}
+          </h3>
+          <p className="mt-0.5 text-[length:var(--text-sm)] text-muted">
+            {role.company} · {role.location}
+          </p>
+        </div>
+      </div>
+
+      <div className="col-span-12 mt-2 lg:col-span-5 lg:mt-0">
+        <p className="text-[length:var(--text-sm)] leading-relaxed text-muted sm:text-[0.95rem]">
+          {first}
+        </p>
+        <AnimatePresence initial={false}>
+          {open && rest.length > 0 ? (
+            <motion.ul
+              key="more"
+              initial={prefersReducedMotion ? false : { opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={
+                prefersReducedMotion
+                  ? { opacity: 0 }
+                  : { opacity: 0, height: 0 }
+              }
+              transition={prefersReducedMotion ? instantTween : calmTween(0.2)}
+              className="mt-1.5 space-y-1.5 overflow-hidden"
+            >
+              {rest.map((bullet) => (
+                <li
+                  key={bullet}
+                  className="text-[length:var(--text-sm)] leading-relaxed text-muted sm:text-[0.95rem]"
+                >
+                  {bullet}
+                </li>
+              ))}
+            </motion.ul>
+          ) : null}
+        </AnimatePresence>
+        {rest.length > 0 ? (
+          <button
+            type="button"
+            className="link-quiet mt-2"
+            aria-expanded={open}
+            onClick={() => setOpen((v) => !v)}
+          >
+            {open ? "Hide details" : "Show details"}
+          </button>
+        ) : null}
+      </div>
+
+      <p className="col-span-12 mt-2 text-[length:var(--text-sm)] tabular-nums text-muted lg:col-span-3 lg:mt-0 lg:text-right">
+        {role.startDate} — {role.endDate}
+      </p>
+    </motion.li>
   );
 }
