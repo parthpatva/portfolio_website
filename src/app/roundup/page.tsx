@@ -44,7 +44,7 @@ export default function RoundupPage() {
               Home
             </a>
 
-            <p className="mt-10 text-sm font-semibold text-accent">Weekly</p>
+            <p className="mt-10 text-sm font-semibold text-muted">Weekly</p>
             <h1 className="font-display mt-2 text-[clamp(2rem,5vw,3rem)] font-semibold leading-[1.05] tracking-tightest text-foreground text-balance">
               Tech roundup
             </h1>

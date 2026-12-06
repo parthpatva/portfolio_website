@@ -64,7 +64,7 @@ export function Hero() {
           style={prefersReducedMotion ? undefined : { y: textY }}
           className="lg:col-span-6 xl:col-span-5"
         >
-          <motion.p variants={fadeUp} className="text-sm font-semibold text-accent">
+          <motion.p variants={fadeUp} className="text-sm font-semibold text-muted">
             {portfolio.role}
           </motion.p>
 

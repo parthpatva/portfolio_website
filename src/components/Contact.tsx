@@ -208,7 +208,7 @@ export function Contact() {
               delay: prefersReducedMotion ? 0 : 0.06,
             }}
           >
-            <p className="text-sm font-semibold text-accent">At a glance</p>
+            <p className="text-sm font-semibold text-muted">At a glance</p>
             <dl className="mt-6 space-y-5">
               <div>
                 <dt className="text-sm text-muted">Current role</dt>
@@ -224,7 +224,7 @@ export function Contact() {
               </div>
             </dl>
 
-            <p className="mt-12 text-sm font-semibold text-accent">
+            <p className="mt-12 text-sm font-semibold text-muted">
               Direct links
             </p>
             <ul className="mt-6 space-y-4">

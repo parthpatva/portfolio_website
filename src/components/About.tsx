@@ -58,7 +58,7 @@ export function About() {
           <div className="mt-14 grid gap-10 sm:grid-cols-3 sm:gap-8">
             {facts.map((fact) => (
               <article key={fact.label}>
-                <p className="text-sm font-semibold text-accent">{fact.label}</p>
+                <p className="text-sm font-semibold text-muted">{fact.label}</p>
                 <p className="font-display mt-2 text-lg font-semibold leading-snug tracking-tight text-foreground">
                   {fact.value}
                 </p>

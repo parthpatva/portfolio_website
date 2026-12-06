@@ -90,7 +90,7 @@ export function Experience() {
         </ol>
 
         <div className="mt-20">
-          <p className="text-sm font-semibold text-accent">Education</p>
+          <p className="text-sm font-semibold text-muted">Education</p>
           <ul className="mt-8 max-w-3xl space-y-8">
             {education.map((item, index) => (
               <motion.li
@@ -108,7 +108,7 @@ export function Experience() {
                     {item.school}
                   </p>
                   {item.score ? (
-                    <p className="shrink-0 text-sm tabular-nums text-accent">
+                    <p className="shrink-0 text-sm tabular-nums text-muted">
                       {item.score}
                     </p>
                   ) : null}

@@ -43,7 +43,7 @@ export function RoundupPageClient({
             transition={calmTween(0.35)}
             className="mb-10"
           >
-            <p className="text-sm font-semibold text-accent">
+            <p className="text-sm font-semibold text-muted">
               {formatWeekLabel(latest.weekOf)} · {latest.items.length} sources
             </p>
             <h2

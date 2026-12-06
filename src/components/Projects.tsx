@@ -106,7 +106,7 @@ function ProjectRow({
       </div>
 
       <div className="min-w-0 lg:col-span-5">
-        <p className="text-sm font-semibold text-accent">{project.category}</p>
+        <p className="text-sm font-semibold text-muted">{project.category}</p>
         <h3 className="font-display mt-2 text-[clamp(1.5rem,3vw,2rem)] font-semibold tracking-tight text-foreground">
           {project.title}
         </h3>

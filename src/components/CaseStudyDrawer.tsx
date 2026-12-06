@@ -89,7 +89,7 @@ export function CaseStudyDrawer({
               <div className="flex max-h-[min(70vh,520px)] min-h-0 min-w-0 flex-col border-t border-border md:max-h-none md:border-t-0 md:border-l">
                 <header className="grid shrink-0 grid-cols-[minmax(0,1fr)_auto] items-start gap-3 border-b border-border px-5 py-4 sm:px-6">
                   <div className="min-w-0">
-                    <p className="text-sm font-semibold text-accent">
+                    <p className="text-sm font-semibold text-muted">
                       {project.category}
                     </p>
                     <h3

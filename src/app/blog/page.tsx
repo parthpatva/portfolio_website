@@ -47,7 +47,7 @@ export default function BlogIndexPage() {
               Home
             </Link>
 
-            <p className="mt-10 text-sm font-semibold text-accent">Writing</p>
+            <p className="mt-10 text-sm font-semibold text-muted">Writing</p>
             <h1 className="font-display mt-2 text-[clamp(2rem,5vw,3rem)] font-semibold leading-[1.05] tracking-tightest text-foreground text-balance">
               Blog
             </h1>
