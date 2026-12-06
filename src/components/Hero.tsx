@@ -15,9 +15,11 @@ import { smoothScrollTo } from "@/components/SmoothScroll";
 import { stickerDot, stickerWash } from "@/lib/stickers";
 
 const floatingStickers = [
-  { label: "FinTech", tone: 0, x: "-6%", y: "14%", rotate: -6 },
-  { label: "AI / ML", tone: 2, x: "78%", y: "10%", rotate: 5 },
-  { label: "Mumbai", tone: 3, x: "70%", y: "78%", rotate: -4 },
+  { label: "FinTech", tone: 0, x: "-8%", y: "12%", rotate: -8, float: "" },
+  { label: "Spring Boot", tone: 1, x: "76%", y: "6%", rotate: 7, float: "sticker-float-delay" },
+  { label: "AI / ML", tone: 2, x: "82%", y: "52%", rotate: -5, float: "sticker-float-delay-2" },
+  { label: "Kafka", tone: 4, x: "-4%", y: "58%", rotate: 6, float: "sticker-float-delay" },
+  { label: "Mumbai", tone: 3, x: "68%", y: "82%", rotate: -4, float: "" },
 ];
 
 export function Hero() {
@@ -29,8 +31,8 @@ export function Hero() {
     offset: ["start start", "end start"],
   });
 
-  const textY = useTransform(scrollYProgress, [0, 1], [0, 32]);
-  const imageY = useTransform(scrollYProgress, [0, 1], [0, -20]);
+  const textY = useTransform(scrollYProgress, [0, 1], [0, 40]);
+  const imageY = useTransform(scrollYProgress, [0, 1], [0, -28]);
 
   const first = portfolio.name.split(" ")[0] ?? portfolio.name;
   const last = portfolio.name.split(" ").slice(1).join(" ");
@@ -46,7 +48,7 @@ export function Hero() {
       aria-labelledby="hero-heading"
       className="relative min-h-[100svh] overflow-hidden"
     >
-      <div className="site-shell relative z-10 grid min-h-[100svh] content-center gap-12 pt-[calc(var(--nav-h)+2.75rem)] pb-16 lg:grid-cols-12 lg:items-center lg:gap-12">
+      <div className="site-shell relative z-10 grid min-h-[100svh] content-center gap-12 pt-[calc(var(--nav-h)+2.75rem)] pb-16 lg:grid-cols-12 lg:items-center lg:gap-10">
         <motion.div
           variants={fadeUpStagger}
           initial={prefersReducedMotion ? false : "hidden"}
@@ -54,22 +56,23 @@ export function Hero() {
           style={prefersReducedMotion ? undefined : { y: textY }}
           className="lg:col-span-6 xl:col-span-5"
         >
-          <motion.p
+          <motion.div
             variants={fadeUp}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-muted"
+            className="sticker inline-flex"
+            style={{ background: stickerWash(3) }}
           >
             <span
-              className="size-1.5 rounded-full"
-              style={{ background: stickerDot(0) }}
+              className="mr-2 size-2 rounded-full"
+              style={{ background: stickerDot(3) }}
               aria-hidden
             />
             {portfolio.role}
-          </motion.p>
+          </motion.div>
 
           <motion.h1
             id="hero-heading"
             variants={fadeUp}
-            className="font-display mt-5 text-[clamp(3rem,7.5vw,4.75rem)] font-semibold leading-[1.04] tracking-tightest text-foreground"
+            className="font-display mt-6 text-[clamp(3.4rem,9vw,5.75rem)] font-bold leading-[0.98] tracking-tightest text-foreground"
           >
             {first}
             {last ? (
@@ -79,7 +82,7 @@ export function Hero() {
                   {last}
                   <span
                     aria-hidden
-                    className="absolute bottom-[0.12em] left-0 h-[0.18em] w-full rounded-full opacity-70"
+                    className="absolute bottom-[0.08em] left-0 h-[0.22em] w-full rounded-full"
                     style={{ background: "var(--sticker-coral)" }}
                   />
                 </span>
@@ -89,7 +92,7 @@ export function Hero() {
 
           <motion.p
             variants={fadeUp}
-            className="mt-6 max-w-md text-xl leading-snug text-foreground sm:text-[1.35rem]"
+            className="mt-7 max-w-lg text-[1.35rem] font-medium leading-snug text-foreground sm:text-[1.6rem]"
           >
             Builds the rails financial products run on.
           </motion.p>
@@ -104,7 +107,7 @@ export function Hero() {
 
           <motion.div
             variants={fadeUp}
-            className="mt-9 flex flex-wrap items-center gap-3"
+            className="mt-10 flex flex-wrap items-center gap-3"
           >
             <button
               type="button"
@@ -123,16 +126,31 @@ export function Hero() {
               <ArrowRight className="size-4" aria-hidden />
             </button>
           </motion.div>
+
+          <motion.ul
+            variants={fadeUp}
+            className="mt-8 flex flex-wrap gap-2 lg:hidden"
+          >
+            {["FinTech", "AI / ML", "Spring Boot", "Mumbai"].map((label, i) => (
+              <li
+                key={label}
+                className="sticker"
+                style={{ background: stickerWash(i) }}
+              >
+                {label}
+              </li>
+            ))}
+          </motion.ul>
         </motion.div>
 
         <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1], delay: 0.05 }}
+          initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.97, y: 18 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 0.05 }}
           style={prefersReducedMotion ? undefined : { y: imageY }}
           className="relative mx-auto w-full max-w-md lg:col-span-6 lg:mx-0 lg:max-w-none xl:col-span-7"
         >
-          <div className="relative mx-auto aspect-[4/5] w-full max-w-[24rem] lg:ml-auto lg:max-w-[26rem]">
+          <div className="relative mx-auto aspect-[4/5] w-full max-w-[26rem] lg:ml-auto lg:max-w-[28rem]">
             <div className="relative h-full overflow-hidden rounded-soft-md border border-border bg-elevated shadow-soft">
               <Image
                 src="/profile.jpg"
@@ -141,26 +159,27 @@ export function Hero() {
                 priority
                 unoptimized
                 className="object-cover object-[center_18%]"
-                sizes="(max-width: 1024px) 80vw, 26rem"
+                sizes="(max-width: 1024px) 80vw, 28rem"
               />
             </div>
 
             {floatingStickers.map((sticker, i) => (
               <motion.span
                 key={sticker.label}
-                aria-hidden
-                className="pointer-events-none absolute z-10 hidden sticker lg:inline-flex"
+                className={`pointer-events-none absolute z-10 hidden sticker lg:inline-flex ${
+                  prefersReducedMotion ? "" : `sticker-float ${sticker.float}`
+                }`}
                 style={{
                   left: sticker.x,
                   top: sticker.y,
                   rotate: sticker.rotate,
                   background: stickerWash(sticker.tone),
                 }}
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{
-                  delay: prefersReducedMotion ? 0 : 0.28 + i * 0.07,
-                  duration: 0.4,
+                  delay: prefersReducedMotion ? 0 : 0.3 + i * 0.06,
+                  duration: 0.45,
                   ease: [0.22, 1, 0.36, 1],
                 }}
               >

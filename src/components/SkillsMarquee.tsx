@@ -16,19 +16,18 @@ function flattenSkills() {
 function MarqueeRow({
   items,
   reverse = false,
-  duration = 42,
+  duration = 36,
 }: {
   items: { skill: string; group: string }[];
   reverse?: boolean;
   duration?: number;
 }) {
-  // Duplicate for seamless loop
   const track = [...items, ...items];
 
   return (
     <div className="flex overflow-hidden">
       <ul
-        className={`flex w-max gap-3 py-1 ${
+        className={`flex w-max gap-3 py-1.5 ${
           reverse ? "animate-marquee-reverse" : "animate-marquee"
         }`}
         style={{ animationDuration: `${duration}s` }}
@@ -36,7 +35,7 @@ function MarqueeRow({
         {track.map((item, index) => (
           <li
             key={`${item.skill}-${index}`}
-            className="sticker shrink-0 whitespace-nowrap"
+            className="sticker shrink-0 whitespace-nowrap text-[0.95rem]"
             style={{ background: stickerWash(index) }}
           >
             <span className="sr-only">{item.group}: </span>
@@ -59,10 +58,10 @@ export function SkillsMarquee() {
     return (
       <section
         aria-label="Skills"
-        className="border-y border-border bg-background py-6"
+        className="border-y border-border bg-background py-7"
       >
         <div className="site-shell">
-          <ul className="flex flex-wrap justify-center gap-2">
+          <ul className="flex flex-wrap justify-center gap-2.5">
             {skills.map((item, index) => (
               <li
                 key={item.skill}
@@ -81,20 +80,20 @@ export function SkillsMarquee() {
   return (
     <section
       aria-label="Skills"
-      className="relative overflow-hidden border-y border-border bg-background py-7"
+      className="relative overflow-hidden border-y border-border bg-background py-8"
     >
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-white to-transparent dark:from-background sm:w-24"
+        className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-white to-transparent dark:from-background sm:w-28"
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-white to-transparent dark:from-background sm:w-24"
+        className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-white to-transparent dark:from-background sm:w-28"
       />
 
-      <div className="space-y-3">
-        <MarqueeRow items={rowA} duration={38} />
-        <MarqueeRow items={rowB} reverse duration={46} />
+      <div className="space-y-3.5">
+        <MarqueeRow items={rowA} duration={34} />
+        <MarqueeRow items={rowB} reverse duration={40} />
       </div>
     </section>
   );

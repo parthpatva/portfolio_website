@@ -1,4 +1,4 @@
-/** Soft sticker washes — Notion-style personality colors */
+/** Saturated sticker washes — playful accents on a white canvas */
 export const stickerWashes = [
   "var(--wash-coral)",
   "var(--wash-violet)",
