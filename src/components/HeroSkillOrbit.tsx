@@ -55,6 +55,11 @@ type SpotifyIFrameAPI = {
   ) => void;
 };
 
+type SpotifyWindow = Window & {
+  onSpotifyIframeApiReady?: (api: SpotifyIFrameAPI) => void;
+  __spotifyIFrameAPI?: SpotifyIFrameAPI;
+};
+
 const INNER = [
   "Java 21",
   "Spring Boot",
@@ -93,13 +98,34 @@ function buildNodes(): SkillNode[] {
 
 const NODES = buildNodes();
 
+function loadSpotifyApi(): Promise<SpotifyIFrameAPI> {
+  const win = window as SpotifyWindow;
+  if (win.__spotifyIFrameAPI) return Promise.resolve(win.__spotifyIFrameAPI);
+
+  return new Promise((resolve) => {
+    const prev = win.onSpotifyIframeApiReady;
+    win.onSpotifyIframeApiReady = (api) => {
+      win.__spotifyIFrameAPI = api;
+      prev?.(api);
+      resolve(api);
+    };
+
+    if (!document.querySelector('script[data-spotify-iframe-api="1"]')) {
+      const script = document.createElement("script");
+      script.src = "https://open.spotify.com/embed/iframe-api/v1";
+      script.async = true;
+      script.dataset.spotifyIframeApi = "1";
+      document.body.appendChild(script);
+    }
+  });
+}
+
 export function HeroSkillOrbit() {
   const prefersReducedMotion = useReducedMotion();
   const rootRef = useRef<HTMLDivElement>(null);
-  const embedHostRef = useRef<HTMLDivElement>(null);
+  const spotifyMountRef = useRef<HTMLDivElement>(null);
   const controllerRef = useRef<SpotifyEmbedController | null>(null);
   const trackIndexRef = useRef(0);
-  const readyRef = useRef(false);
   const startedRef = useRef(false);
   const [magnet, setMagnet] = useState({ x: 0, y: 0 });
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
@@ -107,21 +133,18 @@ export function HeroSkillOrbit() {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    const host = embedHostRef.current;
-    if (!host) return;
+    const mount = spotifyMountRef.current;
+    if (!mount) return;
     let cancelled = false;
 
-    type Win = Window & {
-      onSpotifyIframeApiReady?: (api: SpotifyIFrameAPI) => void;
-      __spotifyIFrameAPI?: SpotifyIFrameAPI;
-    };
-    const win = window as Win;
+    // Imperative host so React re-renders never wipe Spotify's iframe.
+    const host = document.createElement("div");
+    mount.replaceChildren(host);
 
-    const boot = (IFrameAPI: SpotifyIFrameAPI) => {
-      win.__spotifyIFrameAPI = IFrameAPI;
+    void loadSpotifyApi().then((api) => {
       if (cancelled || !host.isConnected) return;
 
-      IFrameAPI.createController(
+      api.createController(
         host,
         {
           uri: SPOTIFY_TRACKS[0],
@@ -131,10 +154,9 @@ export function HeroSkillOrbit() {
         (controller) => {
           if (cancelled) return;
           controllerRef.current = controller;
-          controller.addListener("ready", () => {
-            readyRef.current = true;
-            setReady(true);
-          });
+          // Unlock immediately — don't wait on the ready event (can stall off-canvas).
+          setReady(true);
+
           controller.addListener("playback_update", (e) => {
             const { isPaused, duration, position } = e.data;
             setPlaying(!isPaused);
@@ -152,36 +174,19 @@ export function HeroSkillOrbit() {
           });
         },
       );
-    };
-
-    if (win.__spotifyIFrameAPI) {
-      boot(win.__spotifyIFrameAPI);
-    } else {
-      const prev = win.onSpotifyIframeApiReady;
-      win.onSpotifyIframeApiReady = (api) => {
-        prev?.(api);
-        boot(api);
-      };
-      if (!document.querySelector('script[data-spotify-iframe-api="1"]')) {
-        const script = document.createElement("script");
-        script.src = "https://open.spotify.com/embed/iframe-api/v1";
-        script.async = true;
-        script.dataset.spotifyIframeApi = "1";
-        document.body.appendChild(script);
-      }
-    }
+    });
 
     return () => {
       cancelled = true;
       controllerRef.current?.pause();
       controllerRef.current = null;
-      readyRef.current = false;
+      mount.replaceChildren();
     };
   }, []);
 
   const toggleMusic = useCallback(() => {
     const controller = controllerRef.current;
-    if (!controller || !readyRef.current) return;
+    if (!controller) return;
 
     if (playing) {
       controller.pause();
@@ -195,12 +200,12 @@ export function HeroSkillOrbit() {
       return;
     }
 
-    controller.loadUri(SPOTIFY_TRACKS[trackIndexRef.current]);
+    const uri = SPOTIFY_TRACKS[trackIndexRef.current % SPOTIFY_TRACKS.length];
+    controller.loadUri(uri);
     startedRef.current = true;
-    window.setTimeout(() => {
-      controller.play();
-      setPlaying(true);
-    }, 120);
+    // Keep play() inside the user-gesture turn as much as possible.
+    controller.play();
+    setPlaying(true);
   }, [playing]);
 
   const onPointerMove = useCallback(
@@ -238,10 +243,12 @@ export function HeroSkillOrbit() {
             }
       }
     >
-      {/* Off-screen Spotify embed — licensed stream, no visible chrome / no new tab */}
-      <div className="skill-field__spotify" aria-hidden>
-        <div ref={embedHostRef} />
-      </div>
+      {/* In-layout but invisible — keeps Spotify from throttling an off-tab embed */}
+      <div
+        ref={spotifyMountRef}
+        className="skill-field__spotify"
+        aria-hidden
+      />
 
       <div className="skill-field__aura" aria-hidden />
 
