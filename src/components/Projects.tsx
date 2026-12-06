@@ -42,7 +42,7 @@ export function Projects() {
       aria-labelledby="projects-heading"
       className="site-section"
     >
-      <div className="site-shell">
+      <div className="site-shell site-shell--wide">
         <SectionHeading
           eyebrow="Work"
           title="Selected projects"
@@ -84,10 +84,10 @@ export function Projects() {
             {featured ? (
               <motion.article
                 key={`feature-${featured.id}`}
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={calmTween(0.24)}
+                transition={calmTween(0.28)}
                 className="work-feature"
               >
                 <button
@@ -99,8 +99,13 @@ export function Projects() {
                   <ProjectVisual
                     projectId={featured.id}
                     title={featured.title}
+                    variant="sheet"
                     className="h-full w-full"
                   />
+                  <span className="work-feature__peek">
+                    Open case
+                    <ArrowUpRight className="size-4" aria-hidden />
+                  </span>
                 </button>
 
                 <div className="work-feature__body">
@@ -112,6 +117,9 @@ export function Projects() {
                   </div>
                   <h3 className="work-feature__title">{featured.title}</h3>
                   <p className="work-feature__summary">{featured.summary}</p>
+                  <p className="work-feature__highlight">
+                    {featured.caseStudy.highlights[0]}
+                  </p>
                   <ul className="work-feature__tech">
                     {featured.tech.slice(0, 6).map((item) => (
                       <li key={item}>{item}</li>
@@ -144,7 +152,7 @@ export function Projects() {
                         rel="noopener noreferrer"
                         className="work-feature__link"
                       >
-                        <ExternalLink className="size-4" aria-hidden />
+                        <ExternalLink className="size-4" />
                         Live
                       </a>
                     ) : null}
@@ -155,64 +163,72 @@ export function Projects() {
 
             {rest.length > 0 ? (
               <div className="work-grid">
-                {rest.map((project, index) => (
-                  <motion.article
-                    key={project.id}
-                    initial={
-                      prefersReducedMotion ? false : { opacity: 0, y: 10 }
-                    }
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{
-                      ...calmTween(0.22),
-                      delay: prefersReducedMotion ? 0 : index * 0.04,
-                    }}
-                    className="work-card"
-                  >
-                    <button
-                      type="button"
-                      className="work-card__media project-media"
-                      onClick={() => setDrawerProject(project)}
-                      aria-label={`Open case study: ${project.title}`}
+                {rest.map((project, index) => {
+                  const span =
+                    index % 4 === 0
+                      ? "work-card--wide"
+                      : index % 4 === 1
+                        ? "work-card--tall"
+                        : "work-card--standard";
+                  return (
+                    <motion.article
+                      key={project.id}
+                      initial={
+                        prefersReducedMotion ? false : { opacity: 0, y: 12 }
+                      }
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }}
+                      transition={{
+                        ...calmTween(0.22),
+                        delay: prefersReducedMotion ? 0 : index * 0.04,
+                      }}
+                      className={`work-card ${span}`}
                     >
-                      <ProjectVisual
-                        projectId={project.id}
-                        title={project.title}
-                        className="h-full w-full"
-                      />
-                    </button>
-                    <div className="work-card__body">
-                      <div className="work-card__meta">
-                        <span className="work-card__num" aria-hidden>
-                          {String(index + 2).padStart(2, "0")}
-                        </span>
-                        <span className="project-cat">{project.category}</span>
-                      </div>
-                      <h3 className="work-card__title">
-                        <button
-                          type="button"
-                          onClick={() => setDrawerProject(project)}
-                        >
-                          {project.title}
-                        </button>
-                      </h3>
-                      <p className="work-card__summary">{project.summary}</p>
-                      <ul className="work-card__tech">
-                        {project.tech.slice(0, 4).map((item) => (
-                          <li key={item}>{item}</li>
-                        ))}
-                      </ul>
                       <button
                         type="button"
-                        className="work-card__cta"
+                        className="work-card__media project-media"
                         onClick={() => setDrawerProject(project)}
+                        aria-label={`Open case study: ${project.title}`}
                       >
-                        View case study
-                        <ArrowUpRight className="size-3.5" aria-hidden />
+                        <ProjectVisual
+                          projectId={project.id}
+                          title={project.title}
+                          className="h-full w-full"
+                        />
                       </button>
-                    </div>
-                  </motion.article>
-                ))}
+                      <div className="work-card__body">
+                        <div className="work-card__meta">
+                          <span className="work-card__num" aria-hidden>
+                            {String(index + 2).padStart(2, "0")}
+                          </span>
+                          <span className="project-cat">{project.category}</span>
+                        </div>
+                        <h3 className="work-card__title">
+                          <button
+                            type="button"
+                            onClick={() => setDrawerProject(project)}
+                          >
+                            {project.title}
+                          </button>
+                        </h3>
+                        <p className="work-card__summary">{project.summary}</p>
+                        <ul className="work-card__tech">
+                          {project.tech.slice(0, 4).map((item) => (
+                            <li key={item}>{item}</li>
+                          ))}
+                        </ul>
+                        <button
+                          type="button"
+                          className="work-card__cta"
+                          onClick={() => setDrawerProject(project)}
+                        >
+                          View case study
+                          <ArrowUpRight className="size-3.5" aria-hidden />
+                        </button>
+                      </div>
+                    </motion.article>
+                  );
+                })}
               </div>
             ) : null}
           </div>
