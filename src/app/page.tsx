@@ -1,6 +1,5 @@
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
-import { SkillsMarquee } from "@/components/SkillsMarquee";
 import { About } from "@/components/About";
 import { Projects } from "@/components/Projects";
 import { Experience } from "@/components/Experience";
@@ -25,9 +24,7 @@ export default function Home() {
           Co-Founder at OneThrive. B.Tech in Artificial Intelligence and Machine
           Learning from Dwarkadas J. Sanghvi College of Engineering.
         </p>
-        {/* Progressive disclosure: hero first, then ambient skills, then depth on scroll */}
         <Hero />
-        <SkillsMarquee />
         <About />
         <Projects />
         <Experience />

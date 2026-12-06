@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef } from "react";
-import Image from "next/image";
 import {
   motion,
   useReducedMotion,
@@ -13,6 +12,7 @@ import { portfolio } from "@/data/portfolio";
 import { fadeUp, fadeUpStagger } from "@/lib/motion";
 import { smoothScrollTo } from "@/components/SmoothScroll";
 import { stickerDot } from "@/lib/stickers";
+import { HeroSkillOrbit } from "@/components/HeroSkillOrbit";
 
 export function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -23,8 +23,8 @@ export function Hero() {
     offset: ["start start", "end start"],
   });
 
-  const textY = useTransform(scrollYProgress, [0, 1], [0, 20]);
-  const imageY = useTransform(scrollYProgress, [0, 1], [0, -12]);
+  const textY = useTransform(scrollYProgress, [0, 1], [0, 16]);
+  const visualY = useTransform(scrollYProgress, [0, 1], [0, -10]);
 
   const first = portfolio.name.split(" ")[0] ?? portfolio.name;
   const last = portfolio.name.split(" ").slice(1).join(" ");
@@ -34,16 +34,16 @@ export function Hero() {
       ref={sectionRef}
       id="hero"
       aria-labelledby="hero-heading"
-      className="relative overflow-hidden"
+      className="relative overflow-x-clip"
     >
-      <div className="site-shell relative z-10 pt-[calc(var(--nav-h)+var(--space-6))] pb-[var(--space-7)]">
-        <div className="site-grid items-center">
+      <div className="site-shell relative z-10 pt-[calc(var(--nav-h)+var(--space-5))] pb-[var(--space-6)] sm:pb-[var(--space-7)]">
+        <div className="site-grid items-center gap-y-8 lg:gap-y-0">
           <motion.div
             variants={fadeUpStagger}
             initial={prefersReducedMotion ? false : "hidden"}
             animate="show"
             style={prefersReducedMotion ? undefined : { y: textY }}
-            className="col-span-12 lg:col-span-6"
+            className="col-span-12 flex flex-col justify-center lg:col-span-5"
           >
             <motion.p
               variants={fadeUp}
@@ -73,7 +73,7 @@ export function Hero() {
 
             <motion.p
               variants={fadeUp}
-              className="mt-4 max-w-md text-[length:var(--text-xl)] font-medium leading-snug text-foreground"
+              className="mt-4 max-w-[22rem] text-[length:var(--text-xl)] font-medium leading-snug text-foreground"
             >
               Builds the rails financial products run on.
             </motion.p>
@@ -93,27 +93,17 @@ export function Hero() {
           </motion.div>
 
           <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.97 }}
+            animate={{ opacity: 1, scale: 1 }}
             transition={{
-              duration: 0.28,
+              duration: 0.32,
               ease: [0.22, 1, 0.36, 1],
-              delay: 0.04,
+              delay: 0.05,
             }}
-            style={prefersReducedMotion ? undefined : { y: imageY }}
-            className="col-span-12 lg:col-span-6"
+            style={prefersReducedMotion ? undefined : { y: visualY }}
+            className="col-span-12 flex justify-center lg:col-span-7 lg:justify-end"
           >
-            <div className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-soft-md border border-border bg-elevated lg:ml-auto lg:mr-0 lg:max-w-md">
-              <Image
-                src="/profile.jpg"
-                alt={portfolio.name}
-                fill
-                priority
-                unoptimized
-                className="object-cover object-[center_18%]"
-                sizes="(max-width: 1024px) 80vw, 28rem"
-              />
-            </div>
+            <HeroSkillOrbit />
           </motion.div>
         </div>
       </div>
