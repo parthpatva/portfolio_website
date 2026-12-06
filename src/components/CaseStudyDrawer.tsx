@@ -7,6 +7,7 @@ import { ExternalLink, X } from "lucide-react";
 import type { Project } from "@/data/portfolio";
 import { ProjectVisual } from "@/components/ProjectVisual";
 import { GitHubIcon } from "@/components/SocialIcons";
+import { lockPageScroll, unlockPageScroll } from "@/components/SmoothScroll";
 
 export function CaseStudyDrawer({
   project,
@@ -27,13 +28,12 @@ export function CaseStudyDrawer({
     };
 
     document.addEventListener("keydown", onKey);
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    lockPageScroll();
     closeRef.current?.focus();
 
     return () => {
       document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = prev;
+      unlockPageScroll();
     };
   }, [project, onClose]);
 
@@ -42,7 +42,12 @@ export function CaseStudyDrawer({
   return createPortal(
     <AnimatePresence>
       {project ? (
-        <div className="fixed inset-0 z-[100] isolate">
+        <div
+          className="fixed inset-0 z-[100] isolate"
+          data-lenis-prevent
+          onWheel={(e) => e.stopPropagation()}
+          onTouchMove={(e) => e.stopPropagation()}
+        >
           <motion.button
             type="button"
             aria-label="Close project details overlay"
@@ -54,7 +59,7 @@ export function CaseStudyDrawer({
             onClick={onClose}
           />
 
-          <div className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-y-auto p-4 sm:p-6">
+          <div className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-y-auto overscroll-contain p-4 sm:p-6">
             <motion.aside
               role="dialog"
               aria-modal="true"
@@ -105,7 +110,10 @@ export function CaseStudyDrawer({
                   </button>
                 </header>
 
-                <div className="sheet-scroll min-h-0 flex-1 overflow-y-auto px-5 py-5 sm:px-6">
+                <div
+                  className="sheet-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-5 sm:px-6"
+                  data-lenis-prevent
+                >
                   <p className="text-[15px] leading-7 text-muted">
                     {project.summary}
                   </p>

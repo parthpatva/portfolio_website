@@ -16,6 +16,7 @@ import {
 import { portfolio } from "@/data/portfolio";
 import { useTheme } from "@/components/ThemeProvider";
 import { useToast } from "@/components/Toast";
+import { lockPageScroll, unlockPageScroll } from "@/components/SmoothScroll";
 
 type Action = {
   id: string;
@@ -243,15 +244,10 @@ export function CommandPalette() {
   }, [activeIndex, close, filtered, open]);
 
   useEffect(() => {
-    if (open) {
-      document.body.style.overflow = "hidden";
-      window.setTimeout(() => inputRef.current?.focus(), 20);
-    } else {
-      document.body.style.overflow = "";
-    }
-    return () => {
-      document.body.style.overflow = "";
-    };
+    if (!open) return;
+    lockPageScroll();
+    window.setTimeout(() => inputRef.current?.focus(), 20);
+    return () => unlockPageScroll();
   }, [open]);
 
   const iconFor = (id: string) => {

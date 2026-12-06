@@ -11,6 +11,7 @@ import {
   openArcade,
   readBest,
 } from "@/components/games/scores";
+import { lockPageScroll, unlockPageScroll } from "@/components/SmoothScroll";
 
 type Screen = "lobby" | "cipher" | "stack" | "binary";
 
@@ -73,10 +74,10 @@ export function ArcadePortal() {
       }
     };
     window.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
+    lockPageScroll();
     return () => {
       window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
+      unlockPageScroll();
     };
   }, [open, screen]);
 
