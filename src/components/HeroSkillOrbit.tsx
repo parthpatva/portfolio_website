@@ -10,6 +10,7 @@ import {
 import Image from "next/image";
 import { useReducedMotion } from "framer-motion";
 import { portfolio } from "@/data/portfolio";
+import { createDiscBeat } from "@/lib/discBeat";
 import { stickerDot, stickerWash } from "@/lib/stickers";
 
 type SkillNode = {
@@ -125,12 +126,22 @@ export function HeroSkillOrbit() {
   const rootRef = useRef<HTMLDivElement>(null);
   const spotifyMountRef = useRef<HTMLDivElement>(null);
   const controllerRef = useRef<SpotifyEmbedController | null>(null);
-  const trackIndexRef = useRef(0);
+  const beatRef = useRef<ReturnType<typeof createDiscBeat> | null>(null);
   const startedRef = useRef(false);
+  const spotifyAudibleRef = useRef(false);
+  const wantPlayingRef = useRef(false);
+  const fallbackTimerRef = useRef<number | null>(null);
   const [magnet, setMagnet] = useState({ x: 0, y: 0 });
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const [playing, setPlaying] = useState(false);
-  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    beatRef.current = createDiscBeat();
+    return () => {
+      beatRef.current?.dispose();
+      beatRef.current = null;
+    };
+  }, []);
 
   useEffect(() => {
     const mount = spotifyMountRef.current;
@@ -149,27 +160,33 @@ export function HeroSkillOrbit() {
         {
           uri: SPOTIFY_TRACKS[0],
           width: 300,
-          height: 80,
+          height: 152,
         },
         (controller) => {
           if (cancelled) return;
           controllerRef.current = controller;
-          // Unlock immediately — don't wait on the ready event (can stall off-canvas).
-          setReady(true);
 
           controller.addListener("playback_update", (e) => {
-            const { isPaused, duration, position } = e.data;
-            setPlaying(!isPaused);
+            const audible = !e.data.isPaused && !e.data.isBuffering;
+            spotifyAudibleRef.current = audible;
+
+            if (audible) {
+              // Spotify won — stop local fallback if it was running.
+              beatRef.current?.stop();
+              setPlaying(true);
+              return;
+            }
+
             if (
-              !isPaused &&
-              duration > 0 &&
-              position > 0 &&
-              position >= duration - 800
+              wantPlayingRef.current &&
+              beatRef.current?.isPlaying()
             ) {
-              const next = (trackIndexRef.current + 1) % SPOTIFY_TRACKS.length;
-              trackIndexRef.current = next;
-              controller.loadUri(SPOTIFY_TRACKS[next]);
-              window.setTimeout(() => controller.play(), 200);
+              setPlaying(true);
+              return;
+            }
+
+            if (!wantPlayingRef.current) {
+              setPlaying(false);
             }
           });
         },
@@ -184,28 +201,53 @@ export function HeroSkillOrbit() {
     };
   }, []);
 
-  const toggleMusic = useCallback(() => {
-    const controller = controllerRef.current;
-    if (!controller) return;
+  const clearFallbackTimer = () => {
+    if (fallbackTimerRef.current != null) {
+      window.clearTimeout(fallbackTimerRef.current);
+      fallbackTimerRef.current = null;
+    }
+  };
 
-    if (playing) {
-      controller.pause();
+  const toggleMusic = useCallback(async () => {
+    const controller = controllerRef.current;
+    const beat = beatRef.current;
+
+    if (playing || wantPlayingRef.current) {
+      wantPlayingRef.current = false;
+      clearFallbackTimer();
+      controller?.pause();
+      beat?.stop();
+      spotifyAudibleRef.current = false;
       setPlaying(false);
       return;
     }
 
-    if (startedRef.current) {
-      controller.resume();
-      setPlaying(true);
+    wantPlayingRef.current = true;
+    setPlaying(true);
+
+    // Unlock AudioContext in this click so a silent Spotify path can still fall back.
+    void beat?.prepare();
+
+    if (controller) {
+      // Do NOT loadUri here — it drops the user-gesture and Chrome mutes play().
+      if (startedRef.current) {
+        controller.resume();
+      } else {
+        startedRef.current = true;
+        controller.play();
+      }
+
+      clearFallbackTimer();
+      fallbackTimerRef.current = window.setTimeout(() => {
+        if (!wantPlayingRef.current || spotifyAudibleRef.current) return;
+        // Spotify stayed silent (login wall / blocked) — play local beat.
+        void beat?.start();
+        setPlaying(true);
+      }, 700);
       return;
     }
 
-    const uri = SPOTIFY_TRACKS[trackIndexRef.current % SPOTIFY_TRACKS.length];
-    controller.loadUri(uri);
-    startedRef.current = true;
-    // Keep play() inside the user-gesture turn as much as possible.
-    controller.play();
-    setPlaying(true);
+    await beat?.start();
   }, [playing]);
 
   const onPointerMove = useCallback(
@@ -243,13 +285,6 @@ export function HeroSkillOrbit() {
             }
       }
     >
-      {/* In-layout but invisible — keeps Spotify from throttling an off-tab embed */}
-      <div
-        ref={spotifyMountRef}
-        className="skill-field__spotify"
-        aria-hidden
-      />
-
       <div className="skill-field__aura" aria-hidden />
 
       <div className="skill-field__platter" aria-hidden>
@@ -308,11 +343,19 @@ export function HeroSkillOrbit() {
           transform: `translate(${magnet.x}px, ${magnet.y}px)`,
         }}
       >
+        {/* Opacity 1, covered by the photo — browsers mute opacity:0 media */}
+        <div
+          ref={spotifyMountRef}
+          className="skill-field__spotify"
+          aria-hidden
+        />
+
         <button
           type="button"
           className="skill-field__photo-hit"
-          onClick={toggleMusic}
-          disabled={!ready}
+          onClick={() => {
+            void toggleMusic();
+          }}
           aria-pressed={playing}
           aria-label={playing ? "Pause track" : "Play track"}
         >

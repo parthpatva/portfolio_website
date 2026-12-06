@@ -1808,6 +1808,7 @@ button {
   height: var(--photo-size);
   border-radius: 999px;
   padding: 0.42rem;
+  overflow: hidden;
   background: var(--elevated);
   border: 1px solid var(--border);
   box-shadow:
@@ -1818,6 +1819,8 @@ button {
 }
 
 .skill-field__photo-hit {
+  position: relative;
+  z-index: 2;
   display: block;
   width: 100%;
   height: 100%;
@@ -1882,17 +1885,22 @@ button {
   }
 }
 
-/* Licensed Spotify stream — in-layout but invisible, never opens a tab */
+/* Licensed Spotify stream — under the photo (opacity 1; opacity:0 mutes audio) */
 .skill-field__spotify {
   position: absolute;
-  left: 0;
-  bottom: 0;
-  z-index: 0;
-  width: 300px;
-  height: 80px;
+  inset: 0;
+  z-index: 1;
   overflow: hidden;
-  opacity: 0;
+  opacity: 1;
   pointer-events: none;
+}
+
+.skill-field__spotify iframe {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  border: 0;
 }
 
 .skill-field__static {
