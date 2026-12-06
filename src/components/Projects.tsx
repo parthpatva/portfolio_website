@@ -40,7 +40,7 @@ export function Projects() {
         />
 
         <div
-          className="mb-10 flex flex-wrap gap-x-1 gap-y-1 border-b border-border"
+          className="mb-10 flex gap-0 border-b border-border"
           role="tablist"
           aria-label="Project filters"
         >
@@ -53,7 +53,7 @@ export function Projects() {
                 role="tab"
                 aria-selected={selected}
                 onClick={() => setFilter(item)}
-                className={`-mb-px border-b-2 px-3 py-2.5 font-mono text-xs uppercase tracking-[0.08em] transition ${
+                className={`-mb-px border-b-2 px-3 py-2.5 text-sm transition first:pl-0 last:pr-0 ${
                   selected
                     ? "border-foreground font-semibold text-foreground"
                     : "border-transparent font-medium text-muted hover:text-foreground"
@@ -65,7 +65,7 @@ export function Projects() {
           })}
         </div>
 
-        <div className="space-y-10 lg:space-y-14">
+        <div>
           {filtered.map(({ project, index }) => (
             <ProjectRow
               key={project.id}
@@ -95,16 +95,18 @@ function ProjectRow({
     <ScrollZoom
       from={0.95}
       to={1}
-      className="group grid items-stretch gap-6 border-b border-border pb-10 last:border-b-0 last:pb-0 lg:grid-cols-12 lg:gap-10 lg:pb-14"
+      className={`group grid items-center gap-6 py-10 lg:grid-cols-12 lg:gap-10 lg:py-12 ${
+        index > 0 ? "border-t border-border" : ""
+      }`}
     >
-      <div className="relative aspect-[16/10] overflow-hidden rounded-sm border border-border bg-elevated lg:col-span-7">
+      <div className="relative aspect-[16/10] overflow-hidden border border-border bg-elevated lg:col-span-7">
         <ProjectVisual
           projectId={project.id}
           title={project.title}
           className="h-full w-full"
         />
-        <span className="pointer-events-none absolute left-3 top-3 z-10 rounded-sm bg-background/70 px-2 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-accent backdrop-blur-sm">
-          MSG-{String(index + 1).padStart(2, "0")}
+        <span className="pointer-events-none absolute left-3 top-3 z-10 bg-background/85 px-2 py-1 font-mono text-[11px] font-medium tabular-nums text-muted">
+          {String(index + 1).padStart(2, "0")}
         </span>
       </div>
 
@@ -112,15 +114,18 @@ function ProjectRow({
         <p className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-accent">
           {project.category}
         </p>
-        <h3 className="font-display mt-2 text-2xl font-bold tracking-[-0.02em] text-foreground sm:text-3xl">
+        <h3 className="font-display mt-2 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
           {project.title}
         </h3>
         <p className="mt-3 text-base leading-relaxed text-muted">
           {project.summary}
         </p>
-        <ul className="mt-5 flex flex-wrap gap-2">
+        <ul className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-3">
           {project.tech.map((tech) => (
-            <li key={tech} className="chip">
+            <li
+              key={tech}
+              className="flex min-h-8 items-center border border-border bg-elevated px-2.5 text-xs font-medium text-foreground"
+            >
               {tech}
             </li>
           ))}

@@ -47,7 +47,7 @@ export default function BlogIndexPage() {
               Home
             </Link>
 
-            <p className="rail-label mt-10">Dispatch · Writing</p>
+            <p className="rail-label mt-10">Writing</p>
             <h1 className="font-display mt-2 text-[clamp(2rem,5vw,3rem)] font-extrabold leading-[1.05] tracking-tightest text-foreground text-balance">
               Blog
             </h1>

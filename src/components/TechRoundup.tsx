@@ -20,15 +20,15 @@ export function TechRoundup() {
         <ScrollZoom
           from={0.97}
           to={1}
-          className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between"
+          className="grid items-end gap-6 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-10"
         >
-          <div className="max-w-lg">
+          <div className="min-w-0 max-w-xl">
             <p className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-accent">
-              Dispatch · Weekly · {formatWeekLabel(latest.weekOf)}
+              Weekly · {formatWeekLabel(latest.weekOf)}
             </p>
             <h2
               id="roundup-heading"
-              className="font-display mt-2 text-[clamp(1.5rem,3vw,1.85rem)] font-bold tracking-[-0.02em] text-foreground"
+              className="font-display mt-2 text-[clamp(1.5rem,3vw,1.85rem)] font-bold tracking-tight text-foreground"
             >
               This week’s tech briefing
             </h2>
@@ -39,7 +39,7 @@ export function TechRoundup() {
 
           <Link
             href="/roundup"
-            className="btn-secondary h-10 shrink-0 self-start sm:self-auto"
+            className="btn-secondary h-10 shrink-0 justify-self-start sm:justify-self-end"
           >
             Open roundup
             <ArrowRight className="size-3.5" aria-hidden />

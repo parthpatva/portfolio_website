@@ -44,7 +44,7 @@ export default function RoundupPage() {
               Home
             </a>
 
-            <p className="rail-label mt-10">Dispatch · Weekly</p>
+            <p className="rail-label mt-10">Weekly</p>
             <h1 className="font-display mt-2 text-[clamp(2rem,5vw,3rem)] font-extrabold leading-[1.05] tracking-tightest text-foreground text-balance">
               Tech roundup
             </h1>

@@ -211,16 +211,16 @@ export function Contact() {
               ...calmTween(0.4),
               delay: prefersReducedMotion ? 0 : 0.06,
             }}
-            className="flex min-w-0 flex-col justify-between border-t border-dashed border-border pt-8 lg:border-t-0 lg:border-l lg:pl-12 lg:pt-0"
+            className="flex min-w-0 flex-col justify-between border-t border-border pt-8 lg:border-t-0 lg:border-l lg:pl-12 lg:pt-0"
           >
             <div>
               <h3 className="font-display text-lg font-bold tracking-tight text-foreground">
                 At a glance
               </h3>
-              <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
-                <dt className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">Current role</dt>
+              <dl className="mt-4 grid grid-cols-[7.5rem_minmax(0,1fr)] gap-x-4 gap-y-3 text-sm">
+                <dt className="text-muted">Current role</dt>
                 <dd className="font-medium text-foreground">{portfolio.role}</dd>
-                <dt className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">Base</dt>
+                <dt className="text-muted">Base</dt>
                 <dd className="font-medium text-foreground">{portfolio.location}</dd>
               </dl>
             </div>
