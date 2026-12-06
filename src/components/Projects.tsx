@@ -72,7 +72,7 @@ export function Projects() {
           })}
         </div>
 
-        <div className="space-y-16 sm:space-y-20">
+        <div className="space-y-20 sm:space-y-28">
           {filtered.map(({ project, index }) => (
             <ProjectRow
               key={project.id}
@@ -104,7 +104,7 @@ function ProjectRow({
       to={1}
       className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12"
     >
-      <div className="relative aspect-[16/10] overflow-hidden rounded-soft-lg border border-border bg-elevated shadow-soft lg:col-span-7">
+      <div className="relative aspect-[16/10] overflow-hidden rounded-soft-md border border-border bg-elevated shadow-soft lg:col-span-7">
         <ProjectVisual
           projectId={project.id}
           title={project.title}
@@ -125,12 +125,11 @@ function ProjectRow({
         <p className="mt-3 text-base leading-relaxed text-muted sm:text-lg">
           {project.summary}
         </p>
-        <ul className="mt-5 flex flex-wrap gap-2">
-          {project.tech.map((tech, techIndex) => (
+        <ul className="mt-5 flex flex-wrap gap-x-3 gap-y-1.5">
+          {project.tech.map((tech) => (
             <li
               key={tech}
-              className="sticker text-[0.8rem]"
-              style={{ background: stickerWash(index + techIndex + 1) }}
+              className="text-sm font-medium tracking-tight text-muted"
             >
               {tech}
             </li>

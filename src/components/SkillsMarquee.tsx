@@ -36,7 +36,7 @@ function MarqueeRow({
         {track.map((item, index) => (
           <li
             key={`${item.skill}-${index}`}
-            className="sticker shrink-0 whitespace-nowrap shadow-soft"
+            className="sticker shrink-0 whitespace-nowrap"
             style={{ background: stickerWash(index) }}
           >
             <span className="sr-only">{item.group}: </span>

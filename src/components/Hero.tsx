@@ -15,11 +15,9 @@ import { smoothScrollTo } from "@/components/SmoothScroll";
 import { stickerDot, stickerWash } from "@/lib/stickers";
 
 const floatingStickers = [
-  { label: "FinTech", tone: 0, x: "8%", y: "12%", rotate: -8 },
-  { label: "Spring Boot", tone: 1, x: "72%", y: "8%", rotate: 6 },
-  { label: "AI / ML", tone: 2, x: "78%", y: "58%", rotate: -5 },
-  { label: "Mumbai", tone: 3, x: "4%", y: "62%", rotate: 7 },
-  { label: "Kafka", tone: 4, x: "62%", y: "78%", rotate: -3 },
+  { label: "FinTech", tone: 0, x: "-6%", y: "14%", rotate: -6 },
+  { label: "AI / ML", tone: 2, x: "78%", y: "10%", rotate: 5 },
+  { label: "Mumbai", tone: 3, x: "70%", y: "78%", rotate: -4 },
 ];
 
 export function Hero() {
@@ -31,8 +29,8 @@ export function Hero() {
     offset: ["start start", "end start"],
   });
 
-  const textY = useTransform(scrollYProgress, [0, 1], [0, 36]);
-  const imageY = useTransform(scrollYProgress, [0, 1], [0, -24]);
+  const textY = useTransform(scrollYProgress, [0, 1], [0, 32]);
+  const imageY = useTransform(scrollYProgress, [0, 1], [0, -20]);
 
   const first = portfolio.name.split(" ")[0] ?? portfolio.name;
   const last = portfolio.name.split(" ").slice(1).join(" ");
@@ -48,7 +46,7 @@ export function Hero() {
       aria-labelledby="hero-heading"
       className="relative min-h-[100svh] overflow-hidden"
     >
-      <div className="site-shell relative z-10 grid min-h-[100svh] content-center gap-12 pt-[calc(var(--nav-h)+2.5rem)] pb-16 lg:grid-cols-12 lg:items-center lg:gap-10">
+      <div className="site-shell relative z-10 grid min-h-[100svh] content-center gap-12 pt-[calc(var(--nav-h)+2.75rem)] pb-16 lg:grid-cols-12 lg:items-center lg:gap-12">
         <motion.div
           variants={fadeUpStagger}
           initial={prefersReducedMotion ? false : "hidden"}
@@ -56,22 +54,22 @@ export function Hero() {
           style={prefersReducedMotion ? undefined : { y: textY }}
           className="lg:col-span-6 xl:col-span-5"
         >
-          <motion.div
+          <motion.p
             variants={fadeUp}
             className="inline-flex items-center gap-2 text-sm font-semibold text-muted"
           >
             <span
-              className="size-2 rounded-full"
-              style={{ background: stickerDot(3) }}
+              className="size-1.5 rounded-full"
+              style={{ background: stickerDot(0) }}
               aria-hidden
             />
             {portfolio.role}
-          </motion.div>
+          </motion.p>
 
           <motion.h1
             id="hero-heading"
             variants={fadeUp}
-            className="font-display mt-5 text-[clamp(3.1rem,8vw,5.25rem)] font-semibold leading-[1.02] tracking-tightest text-foreground"
+            className="font-display mt-5 text-[clamp(3rem,7.5vw,4.75rem)] font-semibold leading-[1.04] tracking-tightest text-foreground"
           >
             {first}
             {last ? (
@@ -81,7 +79,7 @@ export function Hero() {
                   {last}
                   <span
                     aria-hidden
-                    className="absolute bottom-1 left-0 h-1 w-full rounded-full opacity-80 sm:bottom-1.5 sm:h-1.5"
+                    className="absolute bottom-[0.12em] left-0 h-[0.18em] w-full rounded-full opacity-70"
                     style={{ background: "var(--sticker-coral)" }}
                   />
                 </span>
@@ -91,7 +89,7 @@ export function Hero() {
 
           <motion.p
             variants={fadeUp}
-            className="mt-7 max-w-md text-xl leading-snug text-foreground sm:text-2xl"
+            className="mt-6 max-w-md text-xl leading-snug text-foreground sm:text-[1.35rem]"
           >
             Builds the rails financial products run on.
           </motion.p>
@@ -125,32 +123,17 @@ export function Hero() {
               <ArrowRight className="size-4" aria-hidden />
             </button>
           </motion.div>
-
-          <motion.ul
-            variants={fadeUp}
-            className="mt-8 flex flex-wrap gap-2 lg:hidden"
-          >
-            {["FinTech", "AI / ML", "Spring Boot", "Mumbai"].map((label, i) => (
-              <li
-                key={label}
-                className="sticker"
-                style={{ background: stickerWash(i) }}
-              >
-                {label}
-              </li>
-            ))}
-          </motion.ul>
         </motion.div>
 
         <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1], delay: 0.06 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1], delay: 0.05 }}
           style={prefersReducedMotion ? undefined : { y: imageY }}
           className="relative mx-auto w-full max-w-md lg:col-span-6 lg:mx-0 lg:max-w-none xl:col-span-7"
         >
-          <div className="relative mx-auto aspect-[4/5] w-full max-w-[26rem] lg:ml-auto lg:max-w-[28rem]">
-            <div className="relative h-full overflow-hidden rounded-[1.5rem] border border-border bg-elevated shadow-soft">
+          <div className="relative mx-auto aspect-[4/5] w-full max-w-[24rem] lg:ml-auto lg:max-w-[26rem]">
+            <div className="relative h-full overflow-hidden rounded-soft-md border border-border bg-elevated shadow-soft">
               <Image
                 src="/profile.jpg"
                 alt={portfolio.name}
@@ -158,7 +141,7 @@ export function Hero() {
                 priority
                 unoptimized
                 className="object-cover object-[center_18%]"
-                sizes="(max-width: 1024px) 80vw, 28rem"
+                sizes="(max-width: 1024px) 80vw, 26rem"
               />
             </div>
 
@@ -166,18 +149,18 @@ export function Hero() {
               <motion.span
                 key={sticker.label}
                 aria-hidden
-                className="pointer-events-none absolute z-10 hidden sticker shadow-soft lg:inline-flex"
+                className="pointer-events-none absolute z-10 hidden sticker lg:inline-flex"
                 style={{
                   left: sticker.x,
                   top: sticker.y,
                   rotate: sticker.rotate,
                   background: stickerWash(sticker.tone),
                 }}
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{
-                  delay: prefersReducedMotion ? 0 : 0.25 + i * 0.06,
-                  duration: 0.45,
+                  delay: prefersReducedMotion ? 0 : 0.28 + i * 0.07,
+                  duration: 0.4,
                   ease: [0.22, 1, 0.36, 1],
                 }}
               >

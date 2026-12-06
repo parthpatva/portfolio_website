@@ -4,11 +4,7 @@ export function BrandMark() {
   return (
     <span
       aria-hidden
-      className="font-display flex size-7 shrink-0 items-center justify-center rounded-[0.55rem] text-[13px] font-semibold text-white"
-      style={{
-        background:
-          "linear-gradient(135deg, var(--sticker-coral) 0%, var(--sticker-violet) 55%, var(--sticker-sky) 100%)",
-      }}
+      className="font-display flex size-7 shrink-0 items-center justify-center rounded-full bg-foreground text-[12px] font-semibold text-background"
     >
       {portfolio.name.charAt(0)}
     </span>
