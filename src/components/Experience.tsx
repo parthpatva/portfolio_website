@@ -53,7 +53,7 @@ export function Experience() {
           headingId="experience-heading"
         />
 
-        <ol className="divide-y divide-border border-y border-border">
+        <ol className="timeline">
           {roles.map((role, index) => (
             <RoleRow
               key={role.id}
@@ -65,11 +65,12 @@ export function Experience() {
           ))}
         </ol>
 
-        <div className="mt-5">
-          <p className="text-[0.7rem] font-semibold tracking-[0.16em] text-muted uppercase">
-            Education
+        <div className="mt-6">
+          <p className="section-kicker">
+            <span className="section-kicker__mark" aria-hidden />
+            <span>Education</span>
           </p>
-          <ul className="mt-2 divide-y divide-border border-y border-border">
+          <ul className="mt-3 space-y-2">
             {education.map((item, index) => (
               <motion.li
                 key={item.id}
@@ -80,10 +81,10 @@ export function Experience() {
                   ...calmTween(0.2),
                   delay: prefersReducedMotion ? 0 : index * 0.015,
                 }}
-                className="site-grid items-baseline py-3"
+                className="surface-lift site-grid items-baseline px-4 py-3.5"
               >
                 <div className="col-span-12 min-w-0 lg:col-span-5">
-                  <p className="font-display text-lg font-semibold tracking-tight text-foreground sm:text-xl">
+                  <p className="text-[1.05rem] font-semibold tracking-tight text-foreground sm:text-lg">
                     {item.school}
                   </p>
                   <p className="mt-0.5 text-[length:var(--text-sm)] text-muted">
@@ -128,64 +129,71 @@ function RoleRow({
         ...calmTween(0.22),
         delay: prefersReducedMotion ? 0 : index * 0.015,
       }}
-      className="site-grid py-3.5 sm:py-4"
+      className="timeline__item"
     >
-      <div className="col-span-12 min-w-0 lg:col-span-4">
-        <p className="text-[0.7rem] font-semibold tracking-[0.14em] text-muted uppercase">
-          {role.company}
-        </p>
-        <h3 className="font-display mt-1 text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
-          {role.role}
-        </h3>
-        <p className="mt-1 text-[length:var(--text-sm)] text-muted">
-          {role.location}
-        </p>
-      </div>
+      <span className="timeline__dot" aria-hidden />
+      <div className="surface-lift site-grid px-4 py-4 sm:px-5">
+        <div className="col-span-12 min-w-0 lg:col-span-4">
+          <p className="text-[0.7rem] font-semibold tracking-[0.14em] text-[color:var(--accent-2)] uppercase">
+            {role.company}
+          </p>
+          <h3 className="mt-1 text-xl font-semibold tracking-tight text-foreground sm:text-[1.35rem]">
+            {role.role}
+          </h3>
+          <p className="mt-1 text-[length:var(--text-sm)] text-muted">
+            {role.location}
+          </p>
+        </div>
 
-      <div className="col-span-12 mt-3 lg:col-span-5 lg:mt-0">
-        <p className="text-[length:var(--text-sm)] leading-relaxed text-muted sm:text-[0.95rem]">
-          {first}
-        </p>
-        <AnimatePresence initial={false}>
-          {open && rest.length > 0 ? (
-            <motion.ul
-              key="more"
-              initial={prefersReducedMotion ? false : { opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: "auto" }}
-              exit={
-                prefersReducedMotion
-                  ? { opacity: 0 }
-                  : { opacity: 0, height: 0 }
-              }
-              transition={prefersReducedMotion ? instantTween : calmTween(0.2)}
-              className="mt-2 space-y-1.5 overflow-hidden"
+        <div className="col-span-12 mt-3 lg:col-span-5 lg:mt-0">
+          <p className="text-[length:var(--text-sm)] leading-relaxed text-muted sm:text-[0.95rem]">
+            {first}
+          </p>
+          <AnimatePresence initial={false}>
+            {open && rest.length > 0 ? (
+              <motion.ul
+                key="more"
+                initial={
+                  prefersReducedMotion ? false : { opacity: 0, height: 0 }
+                }
+                animate={{ opacity: 1, height: "auto" }}
+                exit={
+                  prefersReducedMotion
+                    ? { opacity: 0 }
+                    : { opacity: 0, height: 0 }
+                }
+                transition={
+                  prefersReducedMotion ? instantTween : calmTween(0.2)
+                }
+                className="mt-2 space-y-1.5 overflow-hidden"
+              >
+                {rest.map((bullet) => (
+                  <li
+                    key={bullet}
+                    className="text-[length:var(--text-sm)] leading-relaxed text-muted sm:text-[0.95rem]"
+                  >
+                    {bullet}
+                  </li>
+                ))}
+              </motion.ul>
+            ) : null}
+          </AnimatePresence>
+          {rest.length > 0 ? (
+            <button
+              type="button"
+              className="link-quiet mt-2.5"
+              aria-expanded={open}
+              onClick={() => setOpen((v) => !v)}
             >
-              {rest.map((bullet) => (
-                <li
-                  key={bullet}
-                  className="text-[length:var(--text-sm)] leading-relaxed text-muted sm:text-[0.95rem]"
-                >
-                  {bullet}
-                </li>
-              ))}
-            </motion.ul>
+              {open ? "Hide details" : "Show details"}
+            </button>
           ) : null}
-        </AnimatePresence>
-        {rest.length > 0 ? (
-          <button
-            type="button"
-            className="link-quiet mt-2.5"
-            aria-expanded={open}
-            onClick={() => setOpen((v) => !v)}
-          >
-            {open ? "Hide details" : "Show details"}
-          </button>
-        ) : null}
-      </div>
+        </div>
 
-      <p className="col-span-12 mt-3 text-[length:var(--text-sm)] tabular-nums text-muted lg:col-span-3 lg:mt-0 lg:text-right">
-        {role.startDate} — {role.endDate}
-      </p>
+        <p className="col-span-12 mt-3 text-[length:var(--text-sm)] tabular-nums text-muted lg:col-span-3 lg:mt-0 lg:text-right">
+          {role.startDate} — {role.endDate}
+        </p>
+      </div>
     </motion.li>
   );
 }

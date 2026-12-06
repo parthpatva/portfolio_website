@@ -134,7 +134,7 @@ function ProjectRow({
 }) {
   return (
     <ScrollZoom from={0.98} to={1} className="site-grid items-center">
-      <div className="relative col-span-12 aspect-[16/10] overflow-hidden rounded-soft-md border border-border bg-elevated lg:col-span-7">
+      <div className="project-media relative col-span-12 aspect-[16/10] overflow-hidden lg:col-span-7">
         <ProjectVisual
           projectId={project.id}
           title={project.title}
@@ -143,7 +143,7 @@ function ProjectRow({
       </div>
 
       <div className="col-span-12 min-w-0 lg:col-span-5">
-        <span className="text-[0.7rem] font-semibold tracking-[0.14em] text-muted uppercase">
+        <span className="text-[0.7rem] font-semibold tracking-[0.14em] text-[color:var(--accent-2)] uppercase">
           {project.category}
         </span>
         <h3 className="font-display mt-2 text-[length:var(--text-2xl)] font-semibold tracking-tight text-foreground sm:text-[1.85rem]">

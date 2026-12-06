@@ -56,13 +56,13 @@ export function About() {
               <p>{portfolio.bio[1]}</p>
             </div>
 
-            <div className="col-span-12 divide-y divide-border border-y border-border lg:col-span-5">
+            <div className="col-span-12 space-y-2 lg:col-span-5">
               {facts.map((fact) => (
-                <article key={fact.label} className="py-2.5 first:pt-0 last:pb-0">
-                  <p className="text-[0.7rem] font-semibold tracking-[0.14em] text-muted uppercase">
+                <article key={fact.label} className="surface-lift px-4 py-3.5">
+                  <p className="text-[0.7rem] font-semibold tracking-[0.14em] text-[color:var(--accent-2)] uppercase">
                     {fact.label}
                   </p>
-                  <p className="font-display mt-1.5 text-lg font-semibold leading-snug tracking-tight text-foreground">
+                  <p className="mt-1.5 text-[1.05rem] font-semibold leading-snug tracking-tight text-foreground">
                     {fact.value}
                   </p>
                   {fact.detail ? (

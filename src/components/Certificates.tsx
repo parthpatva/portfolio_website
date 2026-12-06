@@ -8,14 +8,13 @@ import { SectionHeading } from "@/components/SectionHeading";
 export function Certificates() {
   const prefersReducedMotion = useReducedMotion();
   const items = portfolio.certifications;
-  // Duplicate for seamless infinite loop
   const loop = [...items, ...items];
 
   return (
     <section
       id="certificates"
       aria-labelledby="certificates-heading"
-      className="site-section"
+      className="site-section cert-section"
     >
       <div className="site-shell">
         <SectionHeading
@@ -61,18 +60,16 @@ function CertCard({
   ariaHidden?: boolean;
 }) {
   return (
-    <article
-      className="cert-card"
-      aria-hidden={ariaHidden || undefined}
-    >
+    <article className="cert-card" aria-hidden={ariaHidden || undefined}>
+      <div className="cert-card__glow" aria-hidden />
       <div className="cert-card__frame">
         <Image
           src={cert.image}
           alt={ariaHidden ? "" : `${cert.title} — ${cert.issuer}`}
           fill
           unoptimized
-          className="object-contain object-center p-2.5 sm:p-3"
-          sizes="(max-width: 640px) 78vw, 320px"
+          className="object-contain object-center p-3"
+          sizes="(max-width: 640px) 80vw, 340px"
           draggable={false}
         />
       </div>
