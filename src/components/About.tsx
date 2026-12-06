@@ -1,7 +1,7 @@
 "use client";
 
 import { portfolio } from "@/data/portfolio";
-import { SectionHeading } from "@/components/SectionHeading";
+import { ScrollInkText } from "@/components/ScrollInkText";
 import { ScrollZoom } from "@/components/ScrollZoom";
 
 export function About() {
@@ -16,6 +16,7 @@ export function About() {
       label: "Now",
       value: portfolio.role,
       detail: portfolio.location,
+      tone: "sky" as const,
     },
     {
       label: "Background",
@@ -25,6 +26,7 @@ export function About() {
       detail: shoutMedia
         ? `Also founded ${shoutMedia.company}`
         : undefined,
+      tone: "teal" as const,
     },
     {
       label: "Education",
@@ -33,6 +35,7 @@ export function About() {
         degree?.startYear && degree?.endYear
           ? `${degree.startYear} — ${degree.endYear}`
           : undefined,
+      tone: "amber" as const,
     },
   ];
 
@@ -40,37 +43,48 @@ export function About() {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="site-section"
+      className="site-section about-section"
     >
-      <div className="site-shell">
-        <SectionHeading
-          eyebrow="About"
-          title={portfolio.aboutStatement}
-          headingId="about-heading"
-        />
+      <div className="site-shell site-shell--wide">
+        <header className="about-hero">
+          <p className="section-kicker">About</p>
+          <ScrollInkText
+            as="h2"
+            id="about-heading"
+            text={portfolio.aboutStatement}
+            className="about-hero__title"
+            offset={["start 0.95", "start 0.22"]}
+          />
+        </header>
 
-        <ScrollZoom from={0.98} to={1}>
-          <div className="site-grid">
-            <div className="col-span-12 space-y-3 text-base leading-relaxed text-muted lg:col-span-7 sm:text-lg">
-              <p>{portfolio.bio[0]}</p>
-              <p>{portfolio.bio[1]}</p>
-            </div>
-
-            <div className="col-span-12 space-y-2 lg:col-span-5">
-              {facts.map((fact) => (
-                <article key={fact.label} className="about-tile">
-                  <p className="about-tile__label">{fact.label}</p>
-                  <p className="mt-1.5 text-[1.1rem] font-semibold leading-snug tracking-tight text-foreground">
-                    {fact.value}
-                  </p>
-                  {fact.detail ? (
-                    <p className="mt-1 text-sm text-muted">{fact.detail}</p>
-                  ) : null}
-                </article>
-              ))}
-            </div>
+        <div className="about-body">
+          <div className="about-body__copy">
+            {portfolio.bio.map((paragraph) => (
+              <ScrollInkText
+                key={paragraph}
+                as="p"
+                text={paragraph}
+                className="about-body__line"
+                offset={["start 0.92", "start 0.4"]}
+              />
+            ))}
           </div>
-        </ScrollZoom>
+
+          <ScrollZoom from={0.98} to={1} className="about-body__facts">
+            {facts.map((fact) => (
+              <article
+                key={fact.label}
+                className={`about-tile about-tile--${fact.tone}`}
+              >
+                <p className="about-tile__label">{fact.label}</p>
+                <p className="about-tile__value">{fact.value}</p>
+                {fact.detail ? (
+                  <p className="about-tile__detail">{fact.detail}</p>
+                ) : null}
+              </article>
+            ))}
+          </ScrollZoom>
+        </div>
       </div>
     </section>
   );
