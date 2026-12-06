@@ -119,6 +119,7 @@ export function Contact() {
           title="Get in touch"
           description={portfolio.contactBlurb}
           headingId="contact-heading"
+          tone={3}
         />
 
         <div className="site-grid">

@@ -5,7 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { portfolio } from "@/data/portfolio";
 import { SectionHeading } from "@/components/SectionHeading";
 import { calmTween, instantTween } from "@/lib/motion";
-import { stickerWash } from "@/lib/stickers";
+import { stickerDot, tonePanel } from "@/lib/stickers";
 
 const PREVIEW_COUNT = 6;
 
@@ -32,7 +32,7 @@ export function Certificates() {
           tone={4}
         />
 
-        <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
           <AnimatePresence initial={false}>
             {items.map((item, index) => (
               <motion.li
@@ -49,9 +49,15 @@ export function Certificates() {
                         delay: prefersReducedMotion ? 0 : index * 0.01,
                       }
                 }
-                className="rounded-soft-md px-4 py-3 text-[length:var(--text-sm)] font-medium leading-snug text-foreground sm:text-[0.95rem]"
-                style={{ background: stickerWash(index) }}
+                className="tone-block rounded-soft-md px-4 py-3.5 text-[length:var(--text-sm)] font-semibold leading-snug text-foreground sm:text-[0.95rem]"
+                style={tonePanel(index)}
               >
+                <span
+                  className="mb-1.5 block text-[0.65rem] font-bold tracking-[0.12em] uppercase"
+                  style={{ color: stickerDot(index) }}
+                >
+                  Cert {String(index + 1).padStart(2, "0")}
+                </span>
                 {item}
               </motion.li>
             ))}

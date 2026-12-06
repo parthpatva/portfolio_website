@@ -13,7 +13,7 @@ import { SectionHeading } from "@/components/SectionHeading";
 import { ProjectVisual } from "@/components/ProjectVisual";
 import { GitHubIcon } from "@/components/SocialIcons";
 import { ScrollZoom } from "@/components/ScrollZoom";
-import { stickerWash } from "@/lib/stickers";
+import { stickerDot, stickerWash } from "@/lib/stickers";
 import { calmTween, instantTween } from "@/lib/motion";
 
 type Filter = "All" | ProjectCategory;
@@ -47,15 +47,17 @@ export function Projects() {
           title="Selected projects"
           description="Selected work across FinTech platforms, AI, analytics, and earlier ventures."
           headingId="projects-heading"
+          tone={5}
         />
 
         <div
-          className="mb-5 flex flex-wrap gap-x-4 gap-y-2"
+          className="mb-6 flex flex-wrap gap-2"
           role="tablist"
           aria-label="Project filters"
         >
-          {portfolio.projectFilters.map((item) => {
+          {portfolio.projectFilters.map((item, i) => {
             const selected = filter === item;
+            const ink = stickerDot(i);
             return (
               <button
                 key={item}
@@ -66,11 +68,20 @@ export function Projects() {
                   setFilter(item);
                   setShowAll(false);
                 }}
-                className={`text-[length:var(--text-sm)] transition ${
+                className="rounded-full px-3.5 py-1.5 text-[length:var(--text-sm)] font-semibold transition"
+                style={
                   selected
-                    ? "font-semibold text-foreground"
-                    : "font-medium text-muted hover:text-foreground"
-                }`}
+                    ? {
+                        background: stickerWash(i),
+                        color: ink,
+                        boxShadow: `inset 0 0 0 1.5px color-mix(in oklab, ${ink} 35%, transparent)`,
+                      }
+                    : {
+                        background: "transparent",
+                        color: "var(--muted)",
+                        boxShadow: "inset 0 0 0 1px var(--border)",
+                      }
+                }
               >
                 {item}
               </button>
@@ -145,15 +156,19 @@ function ProjectRow({
 
       <div className="col-span-12 min-w-0 lg:col-span-5">
         <span
-          className="sticker text-xs"
-          style={{ background: stickerWash(index) }}
+          className="inline-flex items-center rounded-md px-2.5 py-1 text-[0.7rem] font-bold tracking-[0.12em] uppercase"
+          style={{
+            background: stickerWash(index),
+            color: stickerDot(index),
+            boxShadow: `inset 0 0 0 1px color-mix(in oklab, ${stickerDot(index)} 20%, transparent)`,
+          }}
         >
           {project.category}
         </span>
-        <h3 className="font-display mt-1.5 text-[length:var(--text-2xl)] font-semibold tracking-tight text-foreground">
+        <h3 className="font-display mt-2.5 text-[length:var(--text-2xl)] font-semibold tracking-tight text-foreground sm:text-[1.85rem]">
           {project.title}
         </h3>
-        <p className="mt-2 text-[length:var(--text-md)] leading-relaxed text-muted">
+        <p className="mt-2.5 text-[length:var(--text-md)] leading-relaxed text-foreground/70">
           {project.summary}
         </p>
         <div className="mt-4 flex flex-wrap items-center gap-3">

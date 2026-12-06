@@ -1,4 +1,6 @@
-/** Saturated sticker washes — playful accents on a white canvas */
+import type { CSSProperties } from "react";
+
+/** Soft washes + saturated inks — color with authority, not carnival */
 export const stickerWashes = [
   "var(--wash-coral)",
   "var(--wash-violet)",
@@ -23,4 +25,14 @@ export function stickerWash(index: number) {
 
 export function stickerDot(index: number) {
   return stickerDots[index % stickerDots.length];
+}
+
+/** Inline style for a bold toned surface with colored rail */
+export function tonePanel(index: number): CSSProperties {
+  const ink = stickerDot(index);
+  return {
+    background: stickerWash(index),
+    borderColor: `color-mix(in oklab, ${ink} 22%, transparent)`,
+    boxShadow: `inset 4px 0 0 ${ink}`,
+  };
 }

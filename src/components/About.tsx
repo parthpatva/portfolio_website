@@ -3,7 +3,7 @@
 import { portfolio } from "@/data/portfolio";
 import { SectionHeading } from "@/components/SectionHeading";
 import { ScrollZoom } from "@/components/ScrollZoom";
-import { stickerDot, stickerWash } from "@/lib/stickers";
+import { stickerDot, tonePanel } from "@/lib/stickers";
 
 export function About() {
   const degree = portfolio.education.find((item) => item.id === "djsce");
@@ -56,7 +56,7 @@ export function About() {
 
         <ScrollZoom from={0.98} to={1}>
           <div className="site-grid">
-            <div className="col-span-12 space-y-3 text-base leading-relaxed text-muted lg:col-span-7 sm:text-lg">
+            <div className="col-span-12 space-y-3 text-base leading-relaxed text-foreground/75 lg:col-span-7 sm:text-lg">
               <p>{portfolio.bio[0]}</p>
               <p>{portfolio.bio[1]}</p>
             </div>
@@ -65,22 +65,20 @@ export function About() {
               {facts.map((fact) => (
                 <article
                   key={fact.label}
-                  className="rounded-soft-md px-4 py-3"
-                  style={{ background: stickerWash(fact.tone) }}
+                  className="tone-block rounded-soft-md px-4 py-3.5"
+                  style={tonePanel(fact.tone)}
                 >
-                  <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-foreground/70">
-                    <span
-                      className="size-1.5 rounded-full"
-                      style={{ background: stickerDot(fact.tone) }}
-                      aria-hidden
-                    />
+                  <p
+                    className="text-[0.7rem] font-bold tracking-[0.14em] uppercase"
+                    style={{ color: stickerDot(fact.tone) }}
+                  >
                     {fact.label}
                   </p>
-                  <p className="font-display mt-1.5 text-base font-semibold leading-snug tracking-tight text-foreground">
+                  <p className="font-display mt-1.5 text-lg font-semibold leading-snug tracking-tight text-foreground">
                     {fact.value}
                   </p>
                   {fact.detail ? (
-                    <p className="mt-1 text-sm text-foreground/65">
+                    <p className="mt-1 text-sm font-medium text-foreground/65">
                       {fact.detail}
                     </p>
                   ) : null}
