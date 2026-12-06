@@ -134,6 +134,22 @@ export function CommandPalette() {
         },
       },
       {
+        id: "lab",
+        label: "Open Lab",
+        hint: "Konami toys",
+        group: "Actions",
+        keywords: "lab konami terminal hash ping secret experiment",
+        run: () => {
+          try {
+            sessionStorage.setItem("lab-unlocked", "1");
+          } catch {
+            /* ignore */
+          }
+          close();
+          router.push("/lab");
+        },
+      },
+      {
         id: "email",
         label: "Copy email",
         hint: portfolio.email,

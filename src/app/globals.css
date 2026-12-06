@@ -2419,3 +2419,230 @@ button {
   border: 2px solid transparent;
   background-clip: padding-box;
 }
+
+/* ——— Secret lab ——— */
+.lab-page__eyebrow {
+  margin-top: 1.25rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.lab-page__title {
+  margin-top: 0.25rem;
+  font-size: clamp(1.75rem, 4vw, 2.35rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.lab-page__lede {
+  margin-top: 0.65rem;
+  max-width: 34rem;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.lab-grid {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+@media (min-width: 900px) {
+  .lab-grid {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.lab-grid__side {
+  display: grid;
+  gap: 1rem;
+}
+
+.lab-panel {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--elevated);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+}
+
+.lab-panel__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in oklab, var(--wash-slate) 55%, var(--elevated));
+}
+
+.lab-panel__title {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.lab-panel__meta {
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.lab-panel__action {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.28rem 0.7rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--foreground);
+  background: color-mix(in oklab, var(--wash-sky) 70%, var(--elevated));
+  cursor: pointer;
+}
+
+.lab-panel__action:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.lab-panel__dots {
+  display: inline-flex;
+  gap: 0.28rem;
+}
+
+.lab-panel__dots i {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--muted) 45%, transparent);
+}
+
+.lab-terminal {
+  min-height: 22rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.lab-terminal__body {
+  flex: 1;
+  padding: 0.85rem 0.9rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  overflow: auto;
+  max-height: min(28rem, 55vh);
+}
+
+.lab-line {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.lab-line.is-in {
+  color: var(--sticker-sky);
+}
+
+.lab-line.is-out {
+  color: var(--foreground);
+}
+
+.lab-line.is-dim {
+  color: var(--muted);
+}
+
+.lab-terminal__form {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.65rem 0.9rem;
+  border-top: 1px solid var(--border);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.lab-terminal__prompt {
+  color: var(--sticker-sky);
+  font-size: 0.9rem;
+}
+
+.lab-terminal__input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--foreground);
+  font: inherit;
+  outline: none;
+}
+
+.lab-hash__label {
+  display: block;
+  padding: 0.75rem 0.85rem 0;
+}
+
+.lab-hash__input {
+  width: 100%;
+  resize: vertical;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm, 0.5rem);
+  padding: 0.65rem 0.7rem;
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.lab-hash__out {
+  margin: 0.65rem 0.85rem 0;
+  padding: 0.7rem 0.75rem;
+  border-radius: var(--radius-sm, 0.5rem);
+  background: color-mix(in oklab, var(--wash-slate) 60%, var(--elevated));
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+  line-height: 1.45;
+  word-break: break-all;
+  color: var(--foreground);
+}
+
+.lab-hash__note {
+  margin: 0.65rem 0.85rem 0.85rem;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.lab-ping__empty {
+  margin: 0;
+  padding: 0.9rem 0.85rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.lab-ping__list {
+  list-style: none;
+  margin: 0;
+  padding: 0.35rem 0;
+}
+
+.lab-ping__list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.55rem 0.85rem;
+  font-size: 0.88rem;
+  border-top: 1px solid var(--border);
+}
+
+.lab-ping__list li:first-child {
+  border-top: 0;
+}
+
+.lab-ping__ms {
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
