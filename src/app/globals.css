@@ -3,36 +3,42 @@
 @tailwind utilities;
 
 :root {
-  /* Calm editorial: cool neutrals, single quiet teal */
-  --background: #f7f8f8;
+  /* Sky-blue scheme + Apple SF Pro stacks */
+  --background: #f4f8fc;
   --elevated: #ffffff;
-  --border: #e2e7e8;
-  --foreground: #141a1c;
-  --muted: #5c6a70;
-  --accent: #0f766e;
-  --accent-2: #0e7490;
-  --accent-soft: rgba(15, 118, 110, 0.07);
+  --border: #d7e4ef;
+  --foreground: #0c1929;
+  --muted: #5a6f85;
+  --accent: #0284c7;
+  --accent-2: #38bdf8;
+  --accent-soft: rgba(2, 132, 199, 0.08);
   --shell-max: 72rem;
   --shell-pad: 1.5rem;
   --section-y: 5.5rem;
   --nav-h: 3.5rem;
   --radius: 0.5rem;
   --radius-md: 0.75rem;
-  --glass: rgba(247, 248, 248, 0.88);
-  --glass-border: rgba(20, 26, 28, 0.08);
+  --glass: rgba(244, 248, 252, 0.88);
+  --glass-border: rgba(12, 25, 41, 0.08);
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+    "Helvetica Neue", "Segoe UI", sans-serif;
+  --font-display:
+    -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+    "Helvetica Neue", "Segoe UI", sans-serif;
 }
 
 .dark {
-  --background: #0a0e10;
-  --elevated: #12181b;
-  --border: #1e282c;
-  --foreground: #eef3f4;
-  --muted: #8a9ba2;
-  --accent: #2dd4bf;
-  --accent-2: #22d3ee;
-  --accent-soft: rgba(45, 212, 191, 0.1);
-  --glass: rgba(10, 14, 16, 0.86);
-  --glass-border: rgba(238, 243, 244, 0.08);
+  --background: #070d14;
+  --elevated: #0f1822;
+  --border: #1c2a3a;
+  --foreground: #e8f1fa;
+  --muted: #8aa0b5;
+  --accent: #38bdf8;
+  --accent-2: #7dd3fc;
+  --accent-soft: rgba(56, 189, 248, 0.12);
+  --glass: rgba(7, 13, 20, 0.86);
+  --glass-border: rgba(232, 241, 250, 0.08);
 }
 
 @media (min-width: 640px) {
@@ -65,7 +71,7 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-sans), "Segoe UI", sans-serif;
+  font-family: var(--font-sans);
   letter-spacing: -0.011em;
   line-height: 1.55;
   text-rendering: optimizeLegibility;
@@ -75,7 +81,7 @@ body {
 }
 
 .font-display {
-  font-family: var(--font-display), var(--font-sans), "Segoe UI", sans-serif;
+  font-family: var(--font-display);
   letter-spacing: -0.03em;
   font-weight: 700;
 }
@@ -192,6 +198,26 @@ body {
 .site-atmosphere {
   position: relative;
   isolation: isolate;
+}
+
+.site-atmosphere::before {
+  content: "";
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(
+      ellipse 48% 36% at 88% -4%,
+      color-mix(in oklab, var(--accent) 10%, transparent),
+      transparent 68%
+    ),
+    radial-gradient(
+      ellipse 36% 28% at 8% 18%,
+      color-mix(in oklab, var(--accent-2) 7%, transparent),
+      transparent 70%
+    ),
+    var(--background);
 }
 
 ::selection {
