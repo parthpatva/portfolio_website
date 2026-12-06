@@ -141,9 +141,12 @@ export function CaseStudyDrawer({
                       <h4 className="text-xs font-semibold tracking-[0.14em] text-muted uppercase">
                         Stack
                       </h4>
-                      <ul className="mt-3 flex flex-wrap gap-2">
+                      <ul className="mt-3 flex flex-wrap gap-x-3 gap-y-2">
                         {project.tech.map((tech) => (
-                          <li key={tech} className="chip text-foreground">
+                          <li
+                            key={tech}
+                            className="text-[0.95rem] font-medium tracking-tight text-foreground/75"
+                          >
                             {tech}
                           </li>
                         ))}

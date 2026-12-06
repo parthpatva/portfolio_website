@@ -137,8 +137,8 @@ body {
     display: inline-flex;
     align-items: center;
     border-radius: var(--radius);
-    background: color-mix(in oklab, var(--foreground) 5%, transparent);
-    padding: 0.4rem 0.85rem;
+    background: color-mix(in oklab, var(--pastel-sky) 55%, transparent);
+    padding: 0.35rem 0.8rem;
     font-size: 0.8125rem;
     font-weight: 500;
     line-height: 1.3;

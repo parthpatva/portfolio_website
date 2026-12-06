@@ -40,7 +40,7 @@ export function Projects() {
         />
 
         <div
-          className="mb-12 flex flex-wrap gap-2"
+          className="mb-14 flex flex-wrap gap-x-5 gap-y-2"
           role="tablist"
           aria-label="Project filters"
         >
@@ -53,10 +53,10 @@ export function Projects() {
                 role="tab"
                 aria-selected={selected}
                 onClick={() => setFilter(item)}
-                className={`rounded-soft px-4 py-2 text-sm transition ${
+                className={`text-[0.95rem] transition ${
                   selected
-                    ? "bg-foreground font-medium text-background"
-                    : "bg-elevated font-medium text-muted hover:text-foreground"
+                    ? "font-semibold text-foreground"
+                    : "font-medium text-muted hover:text-foreground"
                 }`}
               >
                 {item}
@@ -113,9 +113,12 @@ function ProjectRow({
         <p className="mt-3 text-base leading-relaxed text-muted sm:text-lg">
           {project.summary}
         </p>
-        <ul className="mt-5 flex flex-wrap gap-2">
+        <ul className="mt-5 flex flex-wrap gap-x-3 gap-y-2">
           {project.tech.map((tech) => (
-            <li key={tech} className="chip">
+            <li
+              key={tech}
+              className="text-[0.95rem] font-medium tracking-tight text-foreground/70"
+            >
               {tech}
             </li>
           ))}

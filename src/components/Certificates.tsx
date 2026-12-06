@@ -22,7 +22,7 @@ export function Certificates() {
           headingId="certificates-heading"
         />
 
-        <ul className="max-w-3xl space-y-1">
+        <ul className="max-w-3xl space-y-6">
           {portfolio.certifications.map((item, index) => (
             <motion.li
               key={item}
@@ -33,7 +33,7 @@ export function Certificates() {
                 ...calmTween(0.35),
                 delay: prefersReducedMotion ? 0 : index * 0.02,
               }}
-              className="border-b border-border py-4 text-base leading-relaxed text-foreground last:border-b-0"
+              className="font-display text-lg font-medium leading-snug tracking-tight text-foreground sm:text-xl"
             >
               {item}
             </motion.li>
