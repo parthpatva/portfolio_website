@@ -12,7 +12,6 @@ import { SectionHeading } from "@/components/SectionHeading";
 import { ProjectVisual } from "@/components/ProjectVisual";
 import { GitHubIcon } from "@/components/SocialIcons";
 import { ScrollZoom } from "@/components/ScrollZoom";
-import { stickerWash } from "@/lib/stickers";
 
 type Filter = "All" | ProjectCategory;
 
@@ -38,15 +37,14 @@ export function Projects() {
           title="Selected projects"
           description="Selected work across FinTech platforms, AI, analytics, and earlier ventures."
           headingId="projects-heading"
-          tone={0}
         />
 
         <div
-          className="mb-8 flex flex-wrap gap-2"
+          className="mb-7 flex flex-wrap gap-x-4 gap-y-2"
           role="tablist"
           aria-label="Project filters"
         >
-          {portfolio.projectFilters.map((item, i) => {
+          {portfolio.projectFilters.map((item) => {
             const selected = filter === item;
             return (
               <button
@@ -55,12 +53,11 @@ export function Projects() {
                 role="tab"
                 aria-selected={selected}
                 onClick={() => setFilter(item)}
-                className={`rounded-[0.65rem] px-3.5 py-2 text-sm font-semibold transition ${
+                className={`text-sm transition ${
                   selected
-                    ? "text-foreground"
-                    : "text-muted hover:text-foreground"
+                    ? "font-semibold text-foreground"
+                    : "font-medium text-muted hover:text-foreground"
                 }`}
-                style={selected ? { background: stickerWash(i) } : undefined}
               >
                 {item}
               </button>
@@ -68,7 +65,7 @@ export function Projects() {
           })}
         </div>
 
-        <div className="space-y-12 sm:space-y-16">
+        <div className="space-y-10 sm:space-y-12">
           {filtered.map(({ project, index }) => (
             <ProjectRow
               key={project.id}
@@ -87,7 +84,6 @@ export function Projects() {
 
 function ProjectRow({
   project,
-  index,
   onOpen,
 }: {
   project: Project;
@@ -96,7 +92,7 @@ function ProjectRow({
 }) {
   return (
     <ScrollZoom from={0.98} to={1} className="site-grid items-center">
-      <div className="relative col-span-12 aspect-[16/10] overflow-hidden rounded-soft-md border border-border bg-elevated shadow-soft lg:col-span-7">
+      <div className="relative col-span-12 aspect-[16/10] overflow-hidden rounded-soft-md border border-border bg-elevated lg:col-span-7">
         <ProjectVisual
           projectId={project.id}
           title={project.title}
@@ -105,19 +101,16 @@ function ProjectRow({
       </div>
 
       <div className="col-span-12 min-w-0 lg:col-span-5">
-        <span
-          className="sticker text-xs"
-          style={{ background: stickerWash(index) }}
-        >
+        <p className="text-xs font-semibold uppercase tracking-wide text-muted">
           {project.category}
-        </span>
-        <h3 className="font-display mt-3 text-[clamp(1.5rem,3vw,2.1rem)] font-semibold tracking-tight text-foreground">
+        </p>
+        <h3 className="font-display mt-1.5 text-[clamp(1.35rem,2.5vw,1.85rem)] font-semibold tracking-tight text-foreground">
           {project.title}
         </h3>
-        <p className="mt-3 text-base leading-relaxed text-muted sm:text-lg">
+        <p className="mt-2.5 text-base leading-relaxed text-muted">
           {project.summary}
         </p>
-        <ul className="mt-5 flex flex-wrap gap-x-3 gap-y-1.5">
+        <ul className="mt-4 flex flex-wrap gap-x-3 gap-y-1">
           {project.tech.map((tech) => (
             <li
               key={tech}
@@ -127,7 +120,7 @@ function ProjectRow({
             </li>
           ))}
         </ul>
-        <div className="mt-6 flex flex-wrap items-center gap-3">
+        <div className="mt-5 flex flex-wrap items-center gap-3">
           <button type="button" onClick={onOpen} className="btn-primary">
             View details
           </button>
@@ -136,7 +129,7 @@ function ProjectRow({
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-2 py-2 text-sm text-muted hover:text-accent"
+              className="inline-flex items-center gap-1.5 px-2 py-2 text-sm text-muted hover:text-foreground"
             >
               <GitHubIcon className="size-4" />
               GitHub
@@ -147,7 +140,7 @@ function ProjectRow({
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-2 py-2 text-sm text-muted hover:text-accent"
+              className="inline-flex items-center gap-1.5 px-2 py-2 text-sm text-muted hover:text-foreground"
             >
               <ExternalLink className="size-4" aria-hidden />
               Live

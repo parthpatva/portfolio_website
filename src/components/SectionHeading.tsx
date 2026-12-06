@@ -1,7 +1,6 @@
 "use client";
 
 import { ScrollZoom } from "@/components/ScrollZoom";
-import { stickerDot } from "@/lib/stickers";
 
 interface SectionHeadingProps {
   eyebrow: string;
@@ -16,26 +15,18 @@ export function SectionHeading({
   title,
   description,
   headingId,
-  tone = 0,
 }: SectionHeadingProps) {
   return (
-    <ScrollZoom className="site-measure mb-7 sm:mb-9" from={0.985} to={1}>
-      <p className="rail-label">
-        <span
-          className="rail-dot"
-          style={{ background: stickerDot(tone) }}
-          aria-hidden
-        />
-        {eyebrow}
-      </p>
+    <ScrollZoom className="site-measure mb-6 sm:mb-7" from={0.985} to={1}>
+      <p className="rail-label">{eyebrow}</p>
       <h2
         id={headingId}
-        className="font-display mt-2 text-[clamp(2rem,4.5vw,3rem)] font-bold leading-[1.05] tracking-tight text-foreground text-balance"
+        className="font-display mt-2 text-[clamp(1.75rem,3.8vw,2.5rem)] font-semibold leading-[1.08] tracking-tight text-foreground text-balance"
       >
         {title}
       </h2>
       {description ? (
-        <p className="mt-3 text-base leading-relaxed text-muted sm:text-lg">
+        <p className="mt-2.5 text-base leading-relaxed text-muted sm:text-[1.05rem]">
           {description}
         </p>
       ) : null}

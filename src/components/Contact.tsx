@@ -119,7 +119,6 @@ export function Contact() {
           title="Get in touch"
           description={portfolio.contactBlurb}
           headingId="contact-heading"
-          tone={5}
         />
 
         <div className="site-grid">
@@ -130,7 +129,7 @@ export function Contact() {
             whileInView={{ y: 0, opacity: 1 }}
             viewport={{ once: true }}
             transition={calmTween(0.4)}
-            className="surface col-span-12 space-y-5 p-6 sm:p-8 lg:col-span-6"
+            className="col-span-12 space-y-4 lg:col-span-6"
           >
             <input
               type="text"
@@ -208,10 +207,12 @@ export function Contact() {
               ...calmTween(0.4),
               delay: prefersReducedMotion ? 0 : 0.06,
             }}
-            className="surface col-span-12 p-6 sm:p-8 lg:col-span-6"
+            className="col-span-12 lg:col-span-6 lg:border-l lg:border-border lg:pl-8"
           >
-            <p className="text-sm font-semibold text-muted">At a glance</p>
-            <dl className="mt-6 space-y-5">
+            <p className="text-xs font-semibold uppercase tracking-wide text-muted">
+              At a glance
+            </p>
+            <dl className="mt-4 space-y-4">
               <div>
                 <dt className="text-sm text-muted">Current role</dt>
                 <dd className="mt-1 text-base font-medium text-foreground">
@@ -226,10 +227,10 @@ export function Contact() {
               </div>
             </dl>
 
-            <p className="mt-8 text-sm font-semibold text-muted">
+            <p className="mt-7 text-xs font-semibold uppercase tracking-wide text-muted">
               Direct links
             </p>
-            <ul className="mt-6 space-y-4">
+            <ul className="mt-4 space-y-3">
               {portfolio.socials.map((social) => (
                 <SocialItem key={social.href} social={social} />
               ))}

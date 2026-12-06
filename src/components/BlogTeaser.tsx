@@ -23,7 +23,6 @@ export function BlogTeaser() {
           title="Notes on building software"
           description={`${all.length} ${all.length === 1 ? "post" : "posts"} on FinTech, Spring Boot, and applied AI/ML — latest: ${latest.title}.`}
           headingId="blog-heading"
-          tone={1}
         />
 
         <Link href="/blog" className="btn-secondary w-fit">

@@ -4,7 +4,6 @@ import { motion, useReducedMotion } from "framer-motion";
 import { portfolio } from "@/data/portfolio";
 import { SectionHeading } from "@/components/SectionHeading";
 import { calmTween } from "@/lib/motion";
-import { stickerDot } from "@/lib/stickers";
 
 export function Certificates() {
   const prefersReducedMotion = useReducedMotion();
@@ -21,29 +20,22 @@ export function Certificates() {
           title="Certificates"
           description="Courses and programs I’ve completed."
           headingId="certificates-heading"
-          tone={4}
         />
 
-        <ul className="site-measure space-y-3">
+        <ul className="site-measure divide-y divide-border border-y border-border">
           {portfolio.certifications.map((item, index) => (
             <motion.li
               key={item}
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 6 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}
               transition={{
-                ...calmTween(0.35),
-                delay: prefersReducedMotion ? 0 : index * 0.02,
+                ...calmTween(0.3),
+                delay: prefersReducedMotion ? 0 : index * 0.015,
               }}
-              className="align-dot-row text-base font-medium leading-snug text-foreground sm:text-lg"
+              className="py-3 text-base font-medium leading-snug text-foreground"
             >
-              <span
-                data-dot
-                className="size-2 rounded-full"
-                style={{ background: stickerDot(index) }}
-                aria-hidden
-              />
-              <span>{item}</span>
+              {item}
             </motion.li>
           ))}
         </ul>

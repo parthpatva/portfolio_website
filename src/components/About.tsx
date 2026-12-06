@@ -3,7 +3,6 @@
 import { portfolio } from "@/data/portfolio";
 import { SectionHeading } from "@/components/SectionHeading";
 import { ScrollZoom } from "@/components/ScrollZoom";
-import { stickerDot } from "@/lib/stickers";
 
 export function About() {
   const degree = portfolio.education.find((item) => item.id === "djsce");
@@ -17,7 +16,6 @@ export function About() {
       label: "Now",
       value: portfolio.role,
       detail: portfolio.location,
-      tone: 0,
     },
     {
       label: "Background",
@@ -27,7 +25,6 @@ export function About() {
       detail: shoutMedia
         ? `Also founded ${shoutMedia.company}`
         : undefined,
-      tone: 1,
     },
     {
       label: "Education",
@@ -36,7 +33,6 @@ export function About() {
         degree?.startYear && degree?.endYear
           ? `${degree.startYear} — ${degree.endYear}`
           : undefined,
-      tone: 2,
     },
   ];
 
@@ -51,32 +47,25 @@ export function About() {
           eyebrow="About"
           title={portfolio.aboutStatement}
           headingId="about-heading"
-          tone={1}
         />
 
         <ScrollZoom from={0.98} to={1}>
-          <div className="site-measure space-y-4 text-lg leading-relaxed text-muted">
+          <div className="site-measure space-y-3 text-base leading-relaxed text-muted sm:text-lg">
             <p>{portfolio.bio[0]}</p>
             <p>{portfolio.bio[1]}</p>
           </div>
 
-          <div className="mt-8 grid gap-6 sm:grid-cols-3 sm:gap-[var(--grid-gap)]">
+          <div className="mt-7 grid gap-5 sm:grid-cols-3 sm:gap-[var(--grid-gap)]">
             {facts.map((fact) => (
               <article key={fact.label} className="min-w-0">
-                <p className="align-dot-row text-sm font-semibold text-muted">
-                  <span
-                    data-dot
-                    className="size-2 rounded-full"
-                    style={{ background: stickerDot(fact.tone) }}
-                    aria-hidden
-                  />
-                  <span>{fact.label}</span>
+                <p className="text-xs font-semibold uppercase tracking-wide text-muted">
+                  {fact.label}
                 </p>
-                <p className="font-display mt-2 text-lg font-semibold leading-snug tracking-tight text-foreground">
+                <p className="font-display mt-1.5 text-base font-semibold leading-snug tracking-tight text-foreground sm:text-lg">
                   {fact.value}
                 </p>
                 {fact.detail ? (
-                  <p className="mt-1.5 text-sm text-muted">{fact.detail}</p>
+                  <p className="mt-1 text-sm text-muted">{fact.detail}</p>
                 ) : null}
               </article>
             ))}

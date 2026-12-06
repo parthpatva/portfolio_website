@@ -2,7 +2,6 @@
 
 import { useReducedMotion } from "framer-motion";
 import { portfolio } from "@/data/portfolio";
-import { stickerWash } from "@/lib/stickers";
 
 function flattenSkills() {
   return portfolio.skillGroups.flatMap((group) =>
@@ -16,7 +15,7 @@ function flattenSkills() {
 function MarqueeRow({
   items,
   reverse = false,
-  duration = 36,
+  duration = 48,
 }: {
   items: { skill: string; group: string }[];
   reverse?: boolean;
@@ -27,17 +26,13 @@ function MarqueeRow({
   return (
     <div className="flex overflow-hidden">
       <ul
-        className={`flex w-max gap-3 py-1.5 ${
+        className={`flex w-max gap-2 py-1 ${
           reverse ? "animate-marquee-reverse" : "animate-marquee"
         }`}
         style={{ animationDuration: `${duration}s` }}
       >
         {track.map((item, index) => (
-          <li
-            key={`${item.skill}-${index}`}
-            className="sticker shrink-0 whitespace-nowrap text-[0.95rem]"
-            style={{ background: stickerWash(index) }}
-          >
+          <li key={`${item.skill}-${index}`} className="sticker shrink-0 whitespace-nowrap">
             <span className="sr-only">{item.group}: </span>
             {item.skill}
           </li>
@@ -58,16 +53,12 @@ export function SkillsMarquee() {
     return (
       <section
         aria-label="Skills"
-        className="border-y border-border bg-background py-5"
+        className="border-y border-border bg-background py-4"
       >
         <div className="site-shell">
-          <ul className="flex flex-wrap gap-2.5">
-            {skills.map((item, index) => (
-              <li
-                key={item.skill}
-                className="sticker"
-                style={{ background: stickerWash(index) }}
-              >
+          <ul className="flex flex-wrap gap-2">
+            {skills.map((item) => (
+              <li key={item.skill} className="sticker">
                 {item.skill}
               </li>
             ))}
@@ -80,20 +71,20 @@ export function SkillsMarquee() {
   return (
     <section
       aria-label="Skills"
-      className="relative overflow-hidden border-y border-border bg-background py-5"
+      className="relative overflow-hidden border-y border-border bg-background py-4"
     >
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-y-0 left-0 z-10 w-[var(--shell-pad)] bg-gradient-to-r from-white to-transparent dark:from-background sm:w-20"
+        className="pointer-events-none absolute inset-y-0 left-0 z-10 w-[var(--shell-pad)] bg-gradient-to-r from-white to-transparent dark:from-background sm:w-16"
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-y-0 right-0 z-10 w-[var(--shell-pad)] bg-gradient-to-l from-white to-transparent dark:from-background sm:w-20"
+        className="pointer-events-none absolute inset-y-0 right-0 z-10 w-[var(--shell-pad)] bg-gradient-to-l from-white to-transparent dark:from-background sm:w-16"
       />
 
-      <div className="space-y-2.5">
-        <MarqueeRow items={rowA} duration={34} />
-        <MarqueeRow items={rowB} reverse duration={40} />
+      <div className="space-y-2">
+        <MarqueeRow items={rowA} duration={46} />
+        <MarqueeRow items={rowB} reverse duration={54} />
       </div>
     </section>
   );

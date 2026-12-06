@@ -4,7 +4,6 @@ import { motion, useReducedMotion } from "framer-motion";
 import { portfolio } from "@/data/portfolio";
 import { SectionHeading } from "@/components/SectionHeading";
 import { calmTween } from "@/lib/motion";
-import { stickerDot } from "@/lib/stickers";
 
 const MONTH_INDEX: Record<string, number> = {
   Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5,
@@ -51,43 +50,36 @@ export function Experience() {
           title="Experience"
           description="Roles and education — most recent first."
           headingId="experience-heading"
-          tone={3}
         />
 
-        <ol className="site-measure space-y-8">
+        <ol className="site-measure space-y-7">
           {roles.map((role, index) => (
             <motion.li
               key={role.id}
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-32px" }}
               transition={{
-                ...calmTween(0.4),
-                delay: prefersReducedMotion ? 0 : index * 0.03,
+                ...calmTween(0.35),
+                delay: prefersReducedMotion ? 0 : index * 0.02,
               }}
             >
               <div className="align-meta">
-                <h3 className="align-dot-row font-display text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
-                  <span
-                    data-dot
-                    className="size-2.5 rounded-full"
-                    style={{ background: stickerDot(index) }}
-                    aria-hidden
-                  />
-                  <span>{role.role}</span>
+                <h3 className="font-display text-lg font-semibold tracking-tight text-foreground sm:text-xl">
+                  {role.role}
                 </h3>
-                <p className="shrink-0 pt-1 text-right text-sm tabular-nums text-muted sm:pt-1.5">
+                <p className="shrink-0 text-sm tabular-nums text-muted">
                   {role.startDate} — {role.endDate}
                 </p>
               </div>
-              <p className="mt-1 pl-[calc(var(--dot-col)+0.75rem)] text-base text-muted">
+              <p className="mt-1 text-sm text-muted sm:text-base">
                 {role.company} · {role.location}
               </p>
-              <ul className="mt-4 space-y-2 pl-[calc(var(--dot-col)+0.75rem)]">
+              <ul className="mt-3 space-y-1.5">
                 {role.bullets.map((bullet) => (
                   <li
                     key={bullet}
-                    className="text-base leading-relaxed text-muted"
+                    className="text-sm leading-relaxed text-muted sm:text-base"
                   >
                     {bullet}
                   </li>
@@ -97,43 +89,36 @@ export function Experience() {
           ))}
         </ol>
 
-        <div className="mt-12">
-          <p className="rail-label">
-            <span
-              className="rail-dot"
-              style={{ background: "var(--sticker-mint)" }}
-              aria-hidden
-            />
-            Education
-          </p>
-          <ul className="site-measure mt-5 space-y-5">
+        <div className="mt-10">
+          <p className="rail-label">Education</p>
+          <ul className="site-measure mt-4 space-y-4">
             {education.map((item, index) => (
               <motion.li
                 key={item.id}
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 6 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{
-                  ...calmTween(0.35),
-                  delay: prefersReducedMotion ? 0 : index * 0.03,
+                  ...calmTween(0.3),
+                  delay: prefersReducedMotion ? 0 : index * 0.02,
                 }}
               >
                 <div className="align-meta">
-                  <p className="font-display text-lg font-semibold tracking-tight text-foreground">
+                  <p className="font-display text-base font-semibold tracking-tight text-foreground sm:text-lg">
                     {item.school}
                   </p>
                   {item.score ? (
-                    <p className="shrink-0 text-right text-sm tabular-nums text-muted">
+                    <p className="shrink-0 text-sm tabular-nums text-muted">
                       {item.score}
                     </p>
                   ) : (
                     <span aria-hidden />
                   )}
                 </div>
-                <p className="mt-1 text-base text-muted">{item.credential}</p>
-                <p className="mt-1.5 text-sm text-muted">
-                  {educationMeta(item)}
+                <p className="mt-1 text-sm text-muted sm:text-base">
+                  {item.credential}
                 </p>
+                <p className="mt-1 text-sm text-muted">{educationMeta(item)}</p>
               </motion.li>
             ))}
           </ul>
