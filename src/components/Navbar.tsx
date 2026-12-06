@@ -143,7 +143,7 @@ export function Navbar() {
             className="hover:opacity-85"
             aria-label={portfolio.name}
           >
-            <BrandWordmark />
+            <BrandWordmark showName={false} />
           </a>
 
           <ul className="hidden items-center gap-0.5 md:flex">

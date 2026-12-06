@@ -15,15 +15,23 @@ export function BrandMark() {
   );
 }
 
-export function BrandWordmark({ className = "" }: { className?: string }) {
+export function BrandWordmark({
+  className = "",
+  showName = true,
+}: {
+  className?: string;
+  showName?: boolean;
+}) {
   return (
     <span
       className={`inline-flex items-center gap-2.5 text-[15px] font-semibold tracking-tight text-foreground ${className}`}
     >
       <BrandMark />
-      <span className="font-display text-[1.05rem] font-semibold tracking-tight">
-        {portfolio.name}
-      </span>
+      {showName ? (
+        <span className="font-display text-[1.05rem] font-semibold tracking-tight">
+          {portfolio.name}
+        </span>
+      ) : null}
     </span>
   );
 }
