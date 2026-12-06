@@ -126,14 +126,14 @@ export function CipherSprint({ onExit }: { onExit: () => void }) {
         onExit={onExit}
       />
       <div className="flex min-h-0 flex-1 flex-col justify-center gap-6 px-5 py-6 sm:px-8">
-        <p className="text-sm text-teal-200/70">{tip}</p>
+        <p className="text-sm text-sky-200/70">{tip}</p>
         <div
           className={`rounded-2xl border px-4 py-5 font-mono text-lg tracking-wide sm:text-xl ${
             flash === "ok"
-              ? "border-teal-300/50 bg-teal-400/10 text-teal-100"
+              ? "border-sky-300/50 bg-sky-400/10 text-sky-100"
               : flash === "bad"
                 ? "border-rose-400/40 bg-rose-500/10 text-rose-100"
-                : "border-white/10 bg-white/[0.03] text-teal-50"
+                : "border-white/10 bg-white/[0.03] text-sky-50"
           }`}
         >
           {round.cipher}
@@ -149,7 +149,7 @@ export function CipherSprint({ onExit }: { onExit: () => void }) {
               if (e.key === "Enter") submit();
             }}
             autoFocus
-            className="mt-2 w-full rounded-xl border border-white/15 bg-black/30 px-4 py-3 text-base text-white outline-none placeholder:text-white/30 focus:border-teal-300/50"
+            className="mt-2 w-full rounded-xl border border-white/15 bg-black/30 px-4 py-3 text-base text-white outline-none placeholder:text-white/30 focus:border-sky-300/50"
             placeholder="type the plain English…"
             spellCheck={false}
             autoCapitalize="off"
@@ -159,7 +159,7 @@ export function CipherSprint({ onExit }: { onExit: () => void }) {
         <button
           type="button"
           onClick={submit}
-          className="inline-flex h-11 w-fit items-center rounded-full bg-teal-400 px-5 text-sm font-semibold text-slate-950"
+          className="inline-flex h-11 w-fit items-center rounded-full bg-sky-400 px-5 text-sm font-semibold text-slate-950"
         >
           Decode
         </button>

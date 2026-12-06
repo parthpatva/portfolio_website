@@ -154,7 +154,7 @@ function Lobby({
     <div className="flex h-full flex-col">
       <div className="flex items-start justify-between gap-4 border-b border-white/10 px-5 py-4 sm:px-7 sm:py-5">
         <div>
-          <p className="text-xs font-medium tracking-[0.18em] text-teal-300/80 uppercase">
+          <p className="text-xs font-medium tracking-[0.18em] text-sky-300/80 uppercase">
             Hidden arcade
           </p>
           <h2 className="font-display mt-1 text-2xl tracking-tight text-white sm:text-3xl">
@@ -181,9 +181,9 @@ function Lobby({
             key={door.id}
             type="button"
             onClick={() => onPick(door.id)}
-            className="group flex flex-col rounded-soft-md border border-white/10 bg-white/[0.04] p-4 text-left transition hover:border-teal-300/35 hover:bg-teal-400/[0.06]"
+            className="group flex flex-col rounded-soft-md border border-white/10 bg-white/[0.04] p-4 text-left transition hover:border-sky-300/35 hover:bg-sky-400/[0.06]"
           >
-            <span className="text-[11px] font-medium tracking-wide text-teal-300/70 uppercase">
+            <span className="text-[11px] font-medium tracking-wide text-sky-300/70 uppercase">
               {door.learn}
             </span>
             <span className="font-display mt-2 text-lg text-white">
@@ -195,7 +195,7 @@ function Lobby({
             <span className="mt-4 text-xs tabular-nums text-white/40">
               Best {bests[door.scoreId] ?? 0}
             </span>
-            <span className="mt-3 text-sm font-medium text-teal-300 opacity-80 transition group-hover:opacity-100">
+            <span className="mt-3 text-sm font-medium text-sky-300 opacity-80 transition group-hover:opacity-100">
               Enter →
             </span>
           </button>

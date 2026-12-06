@@ -147,19 +147,19 @@ export function StackGuard({ onExit }: { onExit: () => void }) {
         onExit={onExit}
       />
       <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-6 px-5 py-6">
-        <p className="max-w-md text-center text-sm text-teal-200/70">
+        <p className="max-w-md text-center text-sm text-sky-200/70">
           Incoming instruction must keep the stack safe. Match it before the
           bar empties — speed ramps forever.
         </p>
 
         <div className="h-1.5 w-full max-w-sm overflow-hidden rounded-full bg-white/10">
           <div
-            className="h-full rounded-full bg-gradient-to-r from-teal-300 to-cyan-400 transition-[width] duration-75"
+            className="h-full rounded-full bg-gradient-to-r from-sky-300 to-cyan-400 transition-[width] duration-75"
             style={{ width: `${ratio * 100}%` }}
           />
         </div>
 
-        <div className="rounded-2xl border border-white/10 bg-white/[0.04] px-8 py-4 font-mono text-2xl font-semibold tracking-[0.2em] text-teal-100">
+        <div className="rounded-2xl border border-white/10 bg-white/[0.04] px-8 py-4 font-mono text-2xl font-semibold tracking-[0.2em] text-sky-100">
           {op}
         </div>
 
@@ -171,7 +171,7 @@ export function StackGuard({ onExit }: { onExit: () => void }) {
                 key={i}
                 className={`flex-1 rounded-md ${
                   filled
-                    ? "bg-gradient-to-r from-teal-500 to-cyan-400"
+                    ? "bg-gradient-to-r from-sky-500 to-cyan-400"
                     : "bg-white/[0.04]"
                 }`}
               />
@@ -184,7 +184,7 @@ export function StackGuard({ onExit }: { onExit: () => void }) {
           <button
             type="button"
             onClick={() => apply("PUSH")}
-            className="inline-flex h-11 min-w-[7rem] items-center justify-center rounded-full bg-teal-400 text-sm font-semibold text-slate-950"
+            className="inline-flex h-11 min-w-[7rem] items-center justify-center rounded-full bg-sky-400 text-sm font-semibold text-slate-950"
           >
             PUSH ↑
           </button>

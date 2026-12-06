@@ -587,10 +587,10 @@ function VisionScene({ reduced }: { reduced: boolean }) {
     <>
       <Backdrop from="#4338ca4d" to="#818cf822" />
       <div className="absolute inset-[14%] rounded-2xl border border-white/12 bg-black/20">
-        <div className="absolute left-3 top-3 size-3.5 border-l border-t border-teal-200/60" />
-        <div className="absolute right-3 top-3 size-3.5 border-r border-t border-teal-200/60" />
-        <div className="absolute bottom-3 left-3 size-3.5 border-b border-l border-teal-200/60" />
-        <div className="absolute right-3 bottom-3 size-3.5 border-b border-r border-teal-200/60" />
+        <div className="absolute left-3 top-3 size-3.5 border-l border-t border-sky-200/60" />
+        <div className="absolute right-3 top-3 size-3.5 border-r border-t border-sky-200/60" />
+        <div className="absolute bottom-3 left-3 size-3.5 border-b border-l border-sky-200/60" />
+        <div className="absolute right-3 bottom-3 size-3.5 border-b border-r border-sky-200/60" />
 
         <motion.div
           className="absolute left-[16%] top-[26%] h-14 w-[5.5rem] rounded-md border border-sky-300/70"
@@ -603,7 +603,7 @@ function VisionScene({ reduced }: { reduced: boolean }) {
         </motion.div>
 
         <motion.div
-          className="absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-teal-200/80 to-transparent"
+          className="absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-sky-200/80 to-transparent"
           animate={reduced ? undefined : { y: [8, 140, 8] }}
           transition={{ duration: 4.2, repeat: Infinity, ease: "linear" }}
         />

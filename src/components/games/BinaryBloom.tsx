@@ -112,7 +112,7 @@ export function BinaryBloom({ onExit }: { onExit: () => void }) {
         onExit={onExit}
       />
       <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-6 px-5 py-6">
-        <p className="max-w-md text-center text-sm text-teal-200/70">
+        <p className="max-w-md text-center text-sm text-sky-200/70">
           Flip bits until the value matches the target. More bits unlock as you
           streak — there is no final level.
         </p>
@@ -136,7 +136,7 @@ export function BinaryBloom({ onExit }: { onExit: () => void }) {
                 onClick={() => toggle(i)}
                 className={`flex h-20 w-[3.4rem] flex-col items-center justify-center rounded-2xl border transition sm:h-24 sm:w-16 ${
                   on
-                    ? "border-teal-300/50 bg-teal-400/20 text-teal-50"
+                    ? "border-sky-300/50 bg-sky-400/20 text-sky-50"
                     : "border-white/12 bg-white/[0.03] text-white/45"
                 }`}
               >
@@ -150,7 +150,7 @@ export function BinaryBloom({ onExit }: { onExit: () => void }) {
         </div>
 
         <p className="font-mono text-sm text-white/55">
-          value = <span className="text-teal-200">{value}</span>
+          value = <span className="text-sky-200">{value}</span>
         </p>
       </div>
     </div>

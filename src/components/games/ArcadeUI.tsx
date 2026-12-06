@@ -30,7 +30,7 @@ export function Hud({
           <p className="text-[10px] tracking-wide text-white/40 uppercase">
             Best
           </p>
-          <p className="font-semibold text-teal-300">{best}</p>
+          <p className="font-semibold text-sky-300">{best}</p>
         </div>
         <button
           type="button"
@@ -61,7 +61,7 @@ export function EndCard({
 }) {
   return (
     <div className="flex h-full flex-col items-center justify-center gap-5 px-6 text-center">
-      <p className="text-sm tracking-wide text-teal-300/80 uppercase">{title}</p>
+      <p className="text-sm tracking-wide text-sky-300/80 uppercase">{title}</p>
       <p className="font-display text-3xl text-white">
         Score {score}
       </p>
@@ -71,7 +71,7 @@ export function EndCard({
         <button
           type="button"
           onClick={onAgain}
-          className="inline-flex h-11 items-center rounded-soft bg-teal-400 px-5 text-sm font-semibold text-slate-950"
+          className="inline-flex h-11 items-center rounded-soft bg-sky-400 px-5 text-sm font-semibold text-slate-950"
         >
           Run it back
         </button>
