@@ -4,14 +4,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { portfolio } from "@/data/portfolio";
 import { SectionHeading } from "@/components/SectionHeading";
 import { calmTween } from "@/lib/motion";
-
-const wash = [
-  "var(--pastel-sky)",
-  "var(--pastel-lavender)",
-  "var(--pastel-mint)",
-  "var(--pastel-peach)",
-  "var(--pastel-rose)",
-];
+import { stickerDot, stickerWash } from "@/lib/stickers";
 
 export function Skills() {
   const prefersReducedMotion = useReducedMotion();
@@ -28,41 +21,44 @@ export function Skills() {
           title="Skills"
           description="Tools and areas I use in day-to-day work."
           headingId="skills-heading"
+          tone={2}
         />
 
-        <div className="space-y-16 sm:space-y-20">
+        <div className="space-y-10 sm:space-y-12">
           {portfolio.skillGroups.map((group, index) => (
             <motion.article
               key={group.id}
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-48px" }}
               transition={{
-                ...calmTween(0.45),
+                ...calmTween(0.4),
                 delay: prefersReducedMotion ? 0 : index * 0.04,
               }}
-              className="relative"
+              className="surface p-6 sm:p-8"
             >
-              <div
-                aria-hidden
-                className="pointer-events-none absolute -inset-x-4 -inset-y-6 -z-10 rounded-[2rem] opacity-50 sm:-inset-x-8"
-                style={{
-                  background: `radial-gradient(ellipse 80% 70% at 12% 40%, ${wash[index % wash.length]}, transparent 70%)`,
-                }}
-              />
-
-              <h3 className="font-display text-[clamp(1.35rem,2.6vw,1.75rem)] font-semibold tracking-tight text-foreground">
-                {group.title}
-              </h3>
-              <p className="mt-2 max-w-xl text-base text-muted sm:text-lg">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span
+                  className="size-2.5 rounded-full"
+                  style={{ background: stickerDot(index) }}
+                  aria-hidden
+                />
+                <h3 className="font-display text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
+                  {group.title}
+                </h3>
+              </div>
+              <p className="mt-2 max-w-2xl text-base text-muted">
                 {group.description}
               </p>
 
-              <ul className="mt-7 flex flex-wrap gap-x-4 gap-y-3 sm:gap-x-5 sm:gap-y-3.5">
-                {group.skills.map((skill) => (
+              <ul className="mt-6 flex flex-wrap gap-2">
+                {group.skills.map((skill, skillIndex) => (
                   <li
                     key={skill}
-                    className="font-display text-[1.05rem] font-medium tracking-tight text-foreground/80 sm:text-[1.2rem]"
+                    className="sticker"
+                    style={{
+                      background: stickerWash(index + skillIndex),
+                    }}
                   >
                     {skill}
                   </li>

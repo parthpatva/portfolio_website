@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { Providers } from "@/components/Providers";
 import { JsonLd } from "@/components/JsonLd";
@@ -6,12 +7,24 @@ import { portfolio } from "@/data/portfolio";
 import { absoluteUrl, siteUrl } from "@/lib/seo";
 import "./globals.css";
 
+const sans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-sans-loaded",
+  display: "swap",
+});
+
+const display = Fraunces({
+  subsets: ["latin"],
+  variable: "--font-display-loaded",
+  display: "swap",
+});
+
 const titleDefault = `${portfolio.name} — Software Engineer · FinTech · AI/ML · Mumbai`;
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#000000" },
+    { media: "(prefers-color-scheme: light)", color: "#f7f5f2" },
+    { media: "(prefers-color-scheme: dark)", color: "#141312" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -77,7 +90,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en-IN"
-      className="light h-full antialiased"
+      className={`light h-full antialiased ${sans.variable} ${display.variable}`}
       suppressHydrationWarning
     >
       <head>

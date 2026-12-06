@@ -19,31 +19,9 @@ const config: Config = {
         "accent-2": "var(--accent-2)",
       },
       fontFamily: {
-        sans: [
-          "-apple-system",
-          "BlinkMacSystemFont",
-          "'SF Pro Text'",
-          "'SF Pro Display'",
-          "'Helvetica Neue'",
-          "'Segoe UI'",
-          "sans-serif",
-        ],
-        display: [
-          "-apple-system",
-          "BlinkMacSystemFont",
-          "'SF Pro Display'",
-          "'SF Pro Text'",
-          "'Helvetica Neue'",
-          "'Segoe UI'",
-          "sans-serif",
-        ],
-        mono: [
-          "ui-monospace",
-          "'SF Mono'",
-          "SFMono-Regular",
-          "Menlo",
-          "monospace",
-        ],
+        sans: ["var(--font-sans-loaded)", "Segoe UI", "sans-serif"],
+        display: ["var(--font-display-loaded)", "Georgia", "serif"],
+        mono: ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
       },
       letterSpacing: {
         tightest: "-0.04em",
@@ -51,6 +29,10 @@ const config: Config = {
       borderRadius: {
         soft: "var(--radius)",
         "soft-md": "var(--radius-md)",
+        "soft-lg": "var(--radius-lg)",
+      },
+      boxShadow: {
+        soft: "var(--shadow-soft)",
       },
       transitionTimingFunction: {
         calm: "cubic-bezier(0.22, 1, 0.36, 1)",

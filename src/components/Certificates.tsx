@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { portfolio } from "@/data/portfolio";
 import { SectionHeading } from "@/components/SectionHeading";
 import { calmTween } from "@/lib/motion";
+import { stickerWash } from "@/lib/stickers";
 
 export function Certificates() {
   const prefersReducedMotion = useReducedMotion();
@@ -20,9 +21,10 @@ export function Certificates() {
           title="Certificates"
           description="Courses and programs I’ve completed."
           headingId="certificates-heading"
+          tone={4}
         />
 
-        <ul className="max-w-3xl space-y-6">
+        <ul className="grid gap-3 sm:grid-cols-2">
           {portfolio.certifications.map((item, index) => (
             <motion.li
               key={item}
@@ -33,7 +35,8 @@ export function Certificates() {
                 ...calmTween(0.35),
                 delay: prefersReducedMotion ? 0 : index * 0.02,
               }}
-              className="font-display text-lg font-medium leading-snug tracking-tight text-foreground sm:text-xl"
+              className="rounded-soft-lg px-5 py-4 text-base font-medium leading-snug text-foreground sm:text-[1.05rem]"
+              style={{ background: stickerWash(index) }}
             >
               {item}
             </motion.li>

@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { portfolio } from "@/data/portfolio";
 import { SectionHeading } from "@/components/SectionHeading";
 import { calmTween } from "@/lib/motion";
+import { stickerDot } from "@/lib/stickers";
 
 const MONTH_INDEX: Record<string, number> = {
   Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5,
@@ -50,6 +51,7 @@ export function Experience() {
           title="Experience"
           description="Roles and education — most recent first."
           headingId="experience-heading"
+          tone={3}
         />
 
         <ol className="max-w-3xl space-y-12">
@@ -65,7 +67,12 @@ export function Experience() {
               }}
             >
               <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
-                <h3 className="font-display text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
+                <h3 className="font-display flex items-center gap-2.5 text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
+                  <span
+                    className="mt-1 size-2.5 shrink-0 rounded-full"
+                    style={{ background: stickerDot(index) }}
+                    aria-hidden
+                  />
                   {role.role}
                 </h3>
                 <p className="shrink-0 text-sm text-muted">

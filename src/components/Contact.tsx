@@ -119,9 +119,10 @@ export function Contact() {
           title="Get in touch"
           description={portfolio.contactBlurb}
           headingId="contact-heading"
+          tone={5}
         />
 
-        <div className="grid gap-14 lg:grid-cols-2 lg:gap-20">
+        <div className="grid gap-8 lg:grid-cols-2 lg:gap-10">
           <motion.form
             onSubmit={onSubmit}
             noValidate
@@ -129,7 +130,7 @@ export function Contact() {
             whileInView={{ y: 0, opacity: 1 }}
             viewport={{ once: true }}
             transition={calmTween(0.4)}
-            className="space-y-5"
+            className="surface space-y-5 p-6 sm:p-8"
           >
             <input
               type="text"
@@ -207,6 +208,8 @@ export function Contact() {
               ...calmTween(0.4),
               delay: prefersReducedMotion ? 0 : 0.06,
             }}
+            className="rounded-soft-lg p-6 sm:p-8"
+            style={{ background: "var(--wash-violet)" }}
           >
             <p className="text-sm font-semibold text-muted">At a glance</p>
             <dl className="mt-6 space-y-5">

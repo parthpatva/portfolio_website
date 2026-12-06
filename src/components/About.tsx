@@ -3,6 +3,7 @@
 import { portfolio } from "@/data/portfolio";
 import { SectionHeading } from "@/components/SectionHeading";
 import { ScrollZoom } from "@/components/ScrollZoom";
+import { stickerWash } from "@/lib/stickers";
 
 export function About() {
   const degree = portfolio.education.find((item) => item.id === "djsce");
@@ -16,6 +17,7 @@ export function About() {
       label: "Now",
       value: portfolio.role,
       detail: portfolio.location,
+      tone: 0,
     },
     {
       label: "Background",
@@ -25,6 +27,7 @@ export function About() {
       detail: shoutMedia
         ? `Also founded ${shoutMedia.company}`
         : undefined,
+      tone: 1,
     },
     {
       label: "Education",
@@ -33,6 +36,7 @@ export function About() {
         degree?.startYear && degree?.endYear
           ? `${degree.startYear} — ${degree.endYear}`
           : undefined,
+      tone: 2,
     },
   ];
 
@@ -47,6 +51,7 @@ export function About() {
           eyebrow="About"
           title={portfolio.aboutStatement}
           headingId="about-heading"
+          tone={1}
         />
 
         <ScrollZoom from={0.98} to={1}>
@@ -55,15 +60,23 @@ export function About() {
             <p>{portfolio.bio[1]}</p>
           </div>
 
-          <div className="mt-14 grid gap-10 sm:grid-cols-3 sm:gap-8">
+          <div className="mt-12 grid gap-4 sm:grid-cols-3 sm:gap-5">
             {facts.map((fact) => (
-              <article key={fact.label}>
-                <p className="text-sm font-semibold text-muted">{fact.label}</p>
+              <article
+                key={fact.label}
+                className="rounded-soft-lg p-5 sm:p-6"
+                style={{ background: stickerWash(fact.tone) }}
+              >
+                <p className="text-sm font-semibold text-foreground/70">
+                  {fact.label}
+                </p>
                 <p className="font-display mt-2 text-lg font-semibold leading-snug tracking-tight text-foreground">
                   {fact.value}
                 </p>
                 {fact.detail ? (
-                  <p className="mt-1.5 text-sm text-muted">{fact.detail}</p>
+                  <p className="mt-1.5 text-sm text-foreground/65">
+                    {fact.detail}
+                  </p>
                 ) : null}
               </article>
             ))}

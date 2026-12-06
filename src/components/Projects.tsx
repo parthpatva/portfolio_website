@@ -12,6 +12,7 @@ import { SectionHeading } from "@/components/SectionHeading";
 import { ProjectVisual } from "@/components/ProjectVisual";
 import { GitHubIcon } from "@/components/SocialIcons";
 import { ScrollZoom } from "@/components/ScrollZoom";
+import { stickerWash } from "@/lib/stickers";
 
 type Filter = "All" | ProjectCategory;
 
@@ -37,14 +38,15 @@ export function Projects() {
           title="Selected projects"
           description="Selected work across FinTech platforms, AI, analytics, and earlier ventures."
           headingId="projects-heading"
+          tone={0}
         />
 
         <div
-          className="mb-14 flex flex-wrap gap-x-5 gap-y-2"
+          className="mb-14 flex flex-wrap gap-2"
           role="tablist"
           aria-label="Project filters"
         >
-          {portfolio.projectFilters.map((item) => {
+          {portfolio.projectFilters.map((item, i) => {
             const selected = filter === item;
             return (
               <button
@@ -53,11 +55,16 @@ export function Projects() {
                 role="tab"
                 aria-selected={selected}
                 onClick={() => setFilter(item)}
-                className={`text-[0.95rem] transition ${
+                className={`rounded-[0.65rem] px-3.5 py-2 text-sm font-semibold transition ${
                   selected
-                    ? "font-semibold text-foreground"
-                    : "font-medium text-muted hover:text-foreground"
+                    ? "text-foreground shadow-soft"
+                    : "text-muted hover:text-foreground"
                 }`}
+                style={
+                  selected
+                    ? { background: stickerWash(i) }
+                    : { background: "transparent" }
+                }
               >
                 {item}
               </button>
@@ -65,7 +72,7 @@ export function Projects() {
           })}
         </div>
 
-        <div className="space-y-20 sm:space-y-24">
+        <div className="space-y-16 sm:space-y-20">
           {filtered.map(({ project, index }) => (
             <ProjectRow
               key={project.id}
@@ -95,9 +102,9 @@ function ProjectRow({
     <ScrollZoom
       from={0.98}
       to={1}
-      className="grid items-center gap-8 lg:grid-cols-12 lg:gap-14"
+      className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12"
     >
-      <div className="relative aspect-[16/10] overflow-hidden rounded-soft-md bg-elevated lg:col-span-7">
+      <div className="relative aspect-[16/10] overflow-hidden rounded-soft-lg border border-border bg-elevated shadow-soft lg:col-span-7">
         <ProjectVisual
           projectId={project.id}
           title={project.title}
@@ -106,18 +113,24 @@ function ProjectRow({
       </div>
 
       <div className="min-w-0 lg:col-span-5">
-        <p className="text-sm font-semibold text-muted">{project.category}</p>
-        <h3 className="font-display mt-2 text-[clamp(1.5rem,3vw,2rem)] font-semibold tracking-tight text-foreground">
+        <span
+          className="sticker text-xs"
+          style={{ background: stickerWash(index) }}
+        >
+          {project.category}
+        </span>
+        <h3 className="font-display mt-3 text-[clamp(1.5rem,3vw,2.1rem)] font-semibold tracking-tight text-foreground">
           {project.title}
         </h3>
         <p className="mt-3 text-base leading-relaxed text-muted sm:text-lg">
           {project.summary}
         </p>
-        <ul className="mt-5 flex flex-wrap gap-x-3 gap-y-2">
-          {project.tech.map((tech) => (
+        <ul className="mt-5 flex flex-wrap gap-2">
+          {project.tech.map((tech, techIndex) => (
             <li
               key={tech}
-              className="text-[0.95rem] font-medium tracking-tight text-foreground/70"
+              className="sticker text-[0.8rem]"
+              style={{ background: stickerWash(index + techIndex + 1) }}
             >
               {tech}
             </li>
@@ -150,9 +163,6 @@ function ProjectRow({
             </a>
           ) : null}
         </div>
-        <p className="mt-6 text-xs tabular-nums text-muted">
-          {String(index + 1).padStart(2, "0")}
-        </p>
       </div>
     </ScrollZoom>
   );

@@ -8,6 +8,7 @@ import type { Project } from "@/data/portfolio";
 import { ProjectVisual } from "@/components/ProjectVisual";
 import { GitHubIcon } from "@/components/SocialIcons";
 import { lockPageScroll, unlockPageScroll } from "@/components/SmoothScroll";
+import { stickerWash } from "@/lib/stickers";
 
 export function CaseStudyDrawer({
   project,
@@ -141,11 +142,12 @@ export function CaseStudyDrawer({
                       <h4 className="text-xs font-semibold tracking-[0.14em] text-muted uppercase">
                         Stack
                       </h4>
-                      <ul className="mt-3 flex flex-wrap gap-x-3 gap-y-2">
-                        {project.tech.map((tech) => (
+                      <ul className="mt-3 flex flex-wrap gap-2">
+                        {project.tech.map((tech, i) => (
                           <li
                             key={tech}
-                            className="text-[0.95rem] font-medium tracking-tight text-foreground/75"
+                            className="sticker text-[0.8rem]"
+                            style={{ background: stickerWash(i) }}
                           >
                             {tech}
                           </li>
