@@ -48,7 +48,7 @@
   --text-xl: 1.25rem;
   --text-2xl: clamp(1.5rem, 3vw, 1.85rem);
   --text-3xl: clamp(2.15rem, 4.6vw, 3.15rem);
-  --text-hero: clamp(2.75rem, 7vw, 4.25rem);
+  --text-hero: clamp(2.6rem, 6.2vw, 3.85rem);
 
   /* Motion */
   --duration-instant: 120ms;
@@ -58,9 +58,9 @@
 
   --shell-max: 72rem;
   --shell-pad: var(--space-5);
-  --section-y: var(--space-8);
+  --section-y: var(--space-7);
   --nav-h: 3rem;
-  --grid-gap: var(--space-5);
+  --grid-gap: var(--space-4);
   --stack-gap: var(--space-3);
   --measure: 52rem;
   --dot-col: 0.85rem;
@@ -109,16 +109,16 @@
 
 @media (min-width: 640px) {
   :root {
-    --section-y: var(--space-9);
+    --section-y: var(--space-8);
     --shell-pad: 1.75rem;
-    --grid-gap: var(--space-6);
-    --stack-gap: var(--space-4);
+    --grid-gap: var(--space-5);
+    --stack-gap: var(--space-3);
   }
 }
 
 @media (min-width: 1024px) {
   :root {
-    --grid-gap: var(--space-7);
+    --grid-gap: var(--space-5);
   }
 }
 
@@ -582,9 +582,59 @@ button {
     0 0 0 1px color-mix(in oklab, var(--glass-edge) 60%, transparent);
 }
 
+/* ——— Hero tight composition ——— */
+.hero-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.hero-layout__copy {
+  min-width: 0;
+}
+
+.hero-layout__visual {
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+
+@media (min-width: 1024px) {
+  .hero-layout {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    gap: 0.75rem 1.25rem;
+  }
+
+  .hero-layout__visual {
+    justify-content: flex-end;
+  }
+}
+
+.brand-mark {
+  display: inline-flex;
+  width: 1.85rem;
+  height: 1.85rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.28rem;
+  background: #111113;
+  color: #f4f4f5;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 1px 2px rgba(0, 0, 0, 0.28);
+}
+
+.dark .brand-mark {
+  background: #f4f4f5;
+  color: #111113;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
 /* ——— Skill signal field (dual-ring constellation) ——— */
 .skill-field {
-  --field-size: min(23rem, 84vw);
+  --field-size: min(21rem, 86vw);
   --ring-inner: calc(var(--field-size) * 0.38);
   --ring-outer: calc(var(--field-size) * 0.5);
   --photo-size: calc(var(--field-size) * 0.56);
@@ -598,13 +648,13 @@ button {
 
 @media (min-width: 640px) {
   .skill-field {
-    --field-size: min(27rem, 52vw);
+    --field-size: min(24rem, 46vw);
   }
 }
 
 @media (min-width: 1024px) {
   .skill-field {
-    --field-size: min(30rem, 40vw);
+    --field-size: min(26.5rem, 34vw);
   }
 }
 

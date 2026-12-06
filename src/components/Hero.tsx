@@ -23,8 +23,8 @@ export function Hero() {
     offset: ["start start", "end start"],
   });
 
-  const textY = useTransform(scrollYProgress, [0, 1], [0, 16]);
-  const visualY = useTransform(scrollYProgress, [0, 1], [0, -10]);
+  const textY = useTransform(scrollYProgress, [0, 1], [0, 12]);
+  const visualY = useTransform(scrollYProgress, [0, 1], [0, -8]);
 
   const first = portfolio.name.split(" ")[0] ?? portfolio.name;
   const last = portfolio.name.split(" ").slice(1).join(" ");
@@ -36,14 +36,14 @@ export function Hero() {
       aria-labelledby="hero-heading"
       className="relative overflow-x-clip"
     >
-      <div className="site-shell relative z-10 pt-[calc(var(--nav-h)+var(--space-5))] pb-[var(--space-6)] sm:pb-[var(--space-7)]">
-        <div className="site-grid items-center gap-y-8 lg:gap-y-0">
+      <div className="site-shell relative z-10 pt-[calc(var(--nav-h)+var(--space-4))] pb-[var(--space-5)] sm:pb-[var(--space-6)]">
+        <div className="hero-layout">
           <motion.div
             variants={fadeUpStagger}
             initial={prefersReducedMotion ? false : "hidden"}
             animate="show"
             style={prefersReducedMotion ? undefined : { y: textY }}
-            className="col-span-12 flex flex-col justify-center lg:col-span-5"
+            className="hero-layout__copy"
           >
             <motion.p
               variants={fadeUp}
@@ -60,7 +60,7 @@ export function Hero() {
             <motion.h1
               id="hero-heading"
               variants={fadeUp}
-              className="font-display mt-3 text-[length:var(--text-hero)] font-semibold leading-[1.02] tracking-tightest text-foreground"
+              className="font-display mt-2.5 text-[length:var(--text-hero)] font-semibold leading-[1.02] tracking-tightest text-foreground"
             >
               {first}
               {last ? (
@@ -73,12 +73,12 @@ export function Hero() {
 
             <motion.p
               variants={fadeUp}
-              className="mt-4 max-w-[22rem] text-[length:var(--text-xl)] font-medium leading-snug text-foreground"
+              className="mt-3 max-w-[22rem] text-[length:var(--text-lg)] font-medium leading-snug text-foreground sm:text-[length:var(--text-xl)]"
             >
               Builds the rails financial products run on.
             </motion.p>
 
-            <motion.div variants={fadeUp} className="mt-6">
+            <motion.div variants={fadeUp} className="mt-5">
               <button
                 type="button"
                 onClick={() =>
@@ -101,7 +101,7 @@ export function Hero() {
               delay: 0.05,
             }}
             style={prefersReducedMotion ? undefined : { y: visualY }}
-            className="col-span-12 flex justify-center lg:col-span-7 lg:justify-end"
+            className="hero-layout__visual"
           >
             <HeroSkillOrbit />
           </motion.div>
