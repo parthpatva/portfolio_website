@@ -1,22 +1,22 @@
 import type { CSSProperties } from "react";
 
-/** Soft washes + saturated inks — color with authority, not carnival */
+/** Cool steel inks — masculine restraint, not pastel carnival */
 export const stickerWashes = [
-  "var(--wash-coral)",
-  "var(--wash-violet)",
-  "var(--wash-mint)",
-  "var(--wash-amber)",
-  "var(--wash-sky)",
-  "var(--wash-rose)",
+  "rgba(17, 17, 19, 0.06)",
+  "rgba(40, 55, 75, 0.08)",
+  "rgba(17, 17, 19, 0.05)",
+  "rgba(55, 65, 80, 0.08)",
+  "rgba(17, 17, 19, 0.07)",
+  "rgba(30, 45, 65, 0.08)",
 ] as const;
 
 export const stickerDots = [
-  "var(--sticker-coral)",
-  "var(--sticker-violet)",
-  "var(--sticker-mint)",
-  "var(--sticker-amber)",
-  "var(--sticker-sky)",
-  "var(--sticker-rose)",
+  "#111113",
+  "#3a4a5c",
+  "#1a1a1c",
+  "#4a5a6c",
+  "#222226",
+  "#2f4054",
 ] as const;
 
 export function stickerWash(index: number) {
@@ -27,7 +27,6 @@ export function stickerDot(index: number) {
   return stickerDots[index % stickerDots.length];
 }
 
-/** Sparse accent — thin ink rail on a neutral surface */
 export function tonePanel(index: number): CSSProperties {
   const ink = stickerDot(index);
   return {
