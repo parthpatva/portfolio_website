@@ -58,7 +58,7 @@ export function Hero() {
         >
           <motion.div
             variants={fadeUp}
-            className="inline-flex items-center gap-2 rounded-soft-lg bg-[var(--wash-amber)] px-3 py-1.5 text-sm font-semibold text-foreground"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-muted"
           >
             <span
               className="size-2 rounded-full"
@@ -81,8 +81,8 @@ export function Hero() {
                   {last}
                   <span
                     aria-hidden
-                    className="absolute -bottom-1 left-0 h-3 w-full rounded-full opacity-70 sm:h-3.5"
-                    style={{ background: stickerWash(0) }}
+                    className="absolute bottom-1 left-0 h-1 w-full rounded-full opacity-80 sm:bottom-1.5 sm:h-1.5"
+                    style={{ background: "var(--sticker-coral)" }}
                   />
                 </span>
               </>
@@ -150,14 +150,6 @@ export function Hero() {
           className="relative mx-auto w-full max-w-md lg:col-span-6 lg:mx-0 lg:max-w-none xl:col-span-7"
         >
           <div className="relative mx-auto aspect-[4/5] w-full max-w-[26rem] lg:ml-auto lg:max-w-[28rem]">
-            <div
-              aria-hidden
-              className="absolute -inset-6 rounded-[2rem] opacity-80 blur-2xl sm:-inset-8"
-              style={{
-                background: `conic-gradient(from 210deg, ${stickerWash(0)}, ${stickerWash(1)}, ${stickerWash(2)}, ${stickerWash(3)}, ${stickerWash(0)})`,
-              }}
-            />
-
             <div className="relative h-full overflow-hidden rounded-[1.5rem] border border-border bg-elevated shadow-soft">
               <Image
                 src="/profile.jpg"

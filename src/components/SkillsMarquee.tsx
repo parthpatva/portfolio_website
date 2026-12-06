@@ -59,7 +59,7 @@ export function SkillsMarquee() {
     return (
       <section
         aria-label="Skills"
-        className="border-y border-border bg-elevated/60 py-6"
+        className="border-y border-border bg-background py-6"
       >
         <div className="site-shell">
           <ul className="flex flex-wrap justify-center gap-2">
@@ -81,15 +81,15 @@ export function SkillsMarquee() {
   return (
     <section
       aria-label="Skills"
-      className="relative overflow-hidden border-y border-border bg-elevated/50 py-7"
+      className="relative overflow-hidden border-y border-border bg-background py-7"
     >
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-background to-transparent sm:w-24"
+        className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-white to-transparent dark:from-background sm:w-24"
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-background to-transparent sm:w-24"
+        className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-white to-transparent dark:from-background sm:w-24"
       />
 
       <div className="space-y-3">

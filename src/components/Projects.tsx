@@ -57,13 +57,13 @@ export function Projects() {
                 onClick={() => setFilter(item)}
                 className={`rounded-[0.65rem] px-3.5 py-2 text-sm font-semibold transition ${
                   selected
-                    ? "text-foreground shadow-soft"
+                    ? "text-foreground"
                     : "text-muted hover:text-foreground"
                 }`}
                 style={
                   selected
                     ? { background: stickerWash(i) }
-                    : { background: "transparent" }
+                    : undefined
                 }
               >
                 {item}

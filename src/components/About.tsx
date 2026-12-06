@@ -3,7 +3,7 @@
 import { portfolio } from "@/data/portfolio";
 import { SectionHeading } from "@/components/SectionHeading";
 import { ScrollZoom } from "@/components/ScrollZoom";
-import { stickerWash } from "@/lib/stickers";
+import { stickerDot } from "@/lib/stickers";
 
 export function About() {
   const degree = portfolio.education.find((item) => item.id === "djsce");
@@ -60,23 +60,22 @@ export function About() {
             <p>{portfolio.bio[1]}</p>
           </div>
 
-          <div className="mt-12 grid gap-4 sm:grid-cols-3 sm:gap-5">
+          <div className="mt-12 grid gap-8 sm:grid-cols-3 sm:gap-10">
             {facts.map((fact) => (
-              <article
-                key={fact.label}
-                className="rounded-soft-lg p-5 sm:p-6"
-                style={{ background: stickerWash(fact.tone) }}
-              >
-                <p className="text-sm font-semibold text-foreground/70">
+              <article key={fact.label}>
+                <p className="flex items-center gap-2 text-sm font-semibold text-muted">
+                  <span
+                    className="size-2 rounded-full"
+                    style={{ background: stickerDot(fact.tone) }}
+                    aria-hidden
+                  />
                   {fact.label}
                 </p>
                 <p className="font-display mt-2 text-lg font-semibold leading-snug tracking-tight text-foreground">
                   {fact.value}
                 </p>
                 {fact.detail ? (
-                  <p className="mt-1.5 text-sm text-foreground/65">
-                    {fact.detail}
-                  </p>
+                  <p className="mt-1.5 text-sm text-muted">{fact.detail}</p>
                 ) : null}
               </article>
             ))}

@@ -3,16 +3,16 @@
 @tailwind utilities;
 
 :root {
-  /* Warm paper canvas — Notion-inspired, not Apple sterile */
-  --background: #f7f5f2;
+  /* Constant white canvas — color only on small accents */
+  --background: #ffffff;
   --elevated: #ffffff;
   --border: rgba(25, 25, 24, 0.1);
   --foreground: #191918;
   --muted: #615d59;
   --accent: #e24c3b;
   --accent-2: #5b5bd6;
-  --accent-soft: rgba(226, 76, 59, 0.12);
-  /* Sticker palette — personality, used everywhere */
+  --accent-soft: rgba(226, 76, 59, 0.1);
+  /* Accent colors for dots, pills, stickers — not page fills */
   --sticker-coral: #ff7a66;
   --sticker-amber: #ffb020;
   --sticker-violet: #8b7cf6;
@@ -20,12 +20,12 @@
   --sticker-sky: #5bb8f5;
   --sticker-rose: #ff6aad;
   --sticker-peach: #ff9f6b;
-  --wash-coral: #ffe3de;
-  --wash-amber: #fff1cc;
-  --wash-violet: #ebe6ff;
-  --wash-mint: #d9f8e9;
-  --wash-sky: #dcedfb;
-  --wash-rose: #ffe0ef;
+  --wash-coral: #fff1ee;
+  --wash-amber: #fff8e8;
+  --wash-violet: #f5f2ff;
+  --wash-mint: #eefaf4;
+  --wash-sky: #eef6fc;
+  --wash-rose: #fff0f6;
   --shell-max: 70rem;
   --shell-pad: 1.5rem;
   --section-y: 5rem;
@@ -35,7 +35,7 @@
   --radius-lg: 1.25rem;
   --shadow-soft: 0 1px 2px rgba(25, 25, 24, 0.04),
     0 8px 24px rgba(25, 25, 24, 0.06);
-  --glass: rgba(247, 245, 242, 0.8);
+  --glass: rgba(255, 255, 255, 0.82);
   --glass-border: rgba(25, 25, 24, 0.08);
   --font-sans: var(--font-sans-loaded), "Segoe UI", sans-serif;
   --font-display: var(--font-display-loaded), Georgia, serif;
@@ -256,54 +256,7 @@ body {
 .site-atmosphere {
   position: relative;
   isolation: isolate;
-}
-
-.site-atmosphere::before {
-  content: "";
-  pointer-events: none;
-  position: fixed;
-  inset: 0;
-  z-index: -2;
   background: var(--background);
-}
-
-.site-atmosphere::after {
-  content: "";
-  pointer-events: none;
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  opacity: 0.7;
-  background:
-    radial-gradient(
-      ellipse 45% 35% at 5% 8%,
-      color-mix(in oklab, var(--wash-coral) 80%, transparent),
-      transparent 70%
-    ),
-    radial-gradient(
-      ellipse 40% 32% at 95% 12%,
-      color-mix(in oklab, var(--wash-violet) 85%, transparent),
-      transparent 68%
-    ),
-    radial-gradient(
-      ellipse 38% 30% at 85% 90%,
-      color-mix(in oklab, var(--wash-mint) 80%, transparent),
-      transparent 70%
-    ),
-    radial-gradient(
-      ellipse 36% 28% at 10% 85%,
-      color-mix(in oklab, var(--wash-amber) 75%, transparent),
-      transparent 68%
-    ),
-    radial-gradient(
-      ellipse 30% 24% at 55% 45%,
-      color-mix(in oklab, var(--wash-sky) 55%, transparent),
-      transparent 72%
-    );
-}
-
-.dark .site-atmosphere::after {
-  opacity: 0.85;
 }
 
 ::selection {

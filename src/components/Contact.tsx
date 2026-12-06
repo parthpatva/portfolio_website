@@ -208,8 +208,7 @@ export function Contact() {
               ...calmTween(0.4),
               delay: prefersReducedMotion ? 0 : 0.06,
             }}
-            className="rounded-soft-lg p-6 sm:p-8"
-            style={{ background: "var(--wash-violet)" }}
+            className="surface p-6 sm:p-8"
           >
             <p className="text-sm font-semibold text-muted">At a glance</p>
             <dl className="mt-6 space-y-5">
