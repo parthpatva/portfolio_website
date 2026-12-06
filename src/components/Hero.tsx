@@ -56,8 +56,8 @@ export function Hero() {
         className="hero-landing__frame"
         style={prefersReducedMotion ? undefined : { opacity: stageFade }}
       >
-        <motion.header
-          className="hero-landing__intro"
+        <motion.div
+          className="hero-landing__copy"
           variants={fadeUpStagger}
           initial={prefersReducedMotion ? false : "hidden"}
           animate="show"
@@ -67,6 +67,7 @@ export function Hero() {
             <span aria-hidden>·</span>
             {portfolio.location}
           </motion.p>
+
           <motion.h1
             id="hero-heading"
             variants={fadeUp}
@@ -75,31 +76,12 @@ export function Hero() {
             {first}
             {last ? (
               <>
-                {" "}
-                <span>{last}</span>
+                <br />
+                {last}
               </>
             ) : null}
           </motion.h1>
-        </motion.header>
 
-        <div className="hero-landing__stage">
-          <motion.div
-            className="hero-landing__orbit"
-            initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-            style={prefersReducedMotion ? undefined : { y: orbitDrift }}
-          >
-            <HeroSkillOrbit />
-          </motion.div>
-        </div>
-
-        <motion.div
-          className="hero-landing__dock"
-          variants={fadeUpStagger}
-          initial={prefersReducedMotion ? false : "hidden"}
-          animate="show"
-        >
           <motion.p variants={fadeUp} className="hero-landing__lede">
             Builds the rails{" "}
             <span className="hero-landing__focus">
@@ -146,6 +128,16 @@ export function Hero() {
               View work
             </button>
           </motion.div>
+        </motion.div>
+
+        <motion.div
+          className="hero-landing__stage"
+          initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.96 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1], delay: 0.04 }}
+          style={prefersReducedMotion ? undefined : { y: orbitDrift }}
+        >
+          <HeroSkillOrbit />
         </motion.div>
       </motion.div>
     </section>
