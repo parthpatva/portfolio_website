@@ -208,11 +208,9 @@ export function Contact() {
               ...calmTween(0.4),
               delay: prefersReducedMotion ? 0 : 0.06,
             }}
-            className="col-span-12 lg:col-span-6 lg:border-l lg:border-border lg:pl-8"
+            className="contact-aside col-span-12 lg:col-span-6"
           >
-            <p className="text-xs font-semibold uppercase tracking-wide text-muted">
-              At a glance
-            </p>
+            <p className="section-kicker">At a glance</p>
             <dl className="mt-3 space-y-3">
               <div>
                 <dt className="text-sm text-muted">Current role</dt>
@@ -228,9 +226,7 @@ export function Contact() {
               </div>
             </dl>
 
-            <p className="mt-5 text-xs font-semibold uppercase tracking-wide text-muted">
-              Direct links
-            </p>
+            <p className="section-kicker mt-5">Direct links</p>
             <ul className="mt-2.5 space-y-2">
               {portfolio.socials.map((social) => (
                 <SocialItem key={social.href} social={social} />

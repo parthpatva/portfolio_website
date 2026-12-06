@@ -22,7 +22,7 @@ export function TechRoundup() {
           title="This week’s tech briefing"
           description={`${latest.items.length} linked stories from the wider tech feed.`}
           headingId="roundup-heading"
-          tone={4}
+          dense
         />
 
         <Link href="/roundup" className="btn-secondary w-fit">

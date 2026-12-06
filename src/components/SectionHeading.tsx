@@ -8,6 +8,7 @@ interface SectionHeadingProps {
   description?: string;
   headingId?: string;
   tone?: number;
+  dense?: boolean;
 }
 
 export function SectionHeading({
@@ -15,9 +16,14 @@ export function SectionHeading({
   title,
   description,
   headingId,
+  dense = false,
 }: SectionHeadingProps) {
   return (
-    <ScrollZoom className="mb-5 max-w-3xl" from={0.985} to={1}>
+    <ScrollZoom
+      className={`section-heading${dense ? " is-dense" : ""}`}
+      from={0.985}
+      to={1}
+    >
       <p className="section-kicker">{eyebrow}</p>
       <h2
         id={headingId}

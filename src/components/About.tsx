@@ -58,7 +58,7 @@ export function About() {
 
             <div className="col-span-12 space-y-2 lg:col-span-5">
               {facts.map((fact) => (
-                <article key={fact.label} className="about-tile px-4 py-3.5">
+                <article key={fact.label} className="about-tile">
                   <p className="about-tile__label">{fact.label}</p>
                   <p className="mt-1.5 text-[1.1rem] font-semibold leading-snug tracking-tight text-foreground">
                     {fact.value}
