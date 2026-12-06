@@ -1817,29 +1817,57 @@ button {
   transition: transform 0.35s var(--ease-out);
 }
 
-.skill-field__play {
-  position: absolute;
-  left: 50%;
-  bottom: 0.7rem;
-  z-index: 4;
-  translate: -50% 0;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.42rem 0.7rem;
-  border-radius: 999px;
-  border: 1px solid color-mix(in oklab, #ffffff 35%, transparent);
-  background: color-mix(in oklab, #0a0a0b 72%, transparent);
-  color: #f5f5f7;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  backdrop-filter: blur(10px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+.skill-field-wrap {
+  display: grid;
+  justify-items: center;
+  gap: 0.85rem;
+  width: 100%;
 }
 
-.skill-field__play:hover {
-  background: color-mix(in oklab, #0a0a0b 88%, transparent);
+.skill-field__photo-hit {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  background: transparent;
+}
+
+.skill-field__photo-hit:focus-visible {
+  outline: 2px solid var(--sticker-sky);
+  outline-offset: 3px;
+}
+
+.skill-field__photo-hit:hover .skill-field__photo {
+  transform: scale(1.02);
+}
+
+.skill-field__spotify {
+  width: min(22rem, 90vw);
+  height: 0;
+  overflow: hidden;
+  opacity: 0;
+  border-radius: 0.75rem;
+  transition:
+    height 0.28s var(--ease-out),
+    opacity 0.28s var(--ease-out);
+}
+
+.skill-field__spotify.is-visible {
+  height: 80px;
+  opacity: 1;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+}
+
+.skill-field__spotify-host,
+.skill-field__spotify-host iframe {
+  width: 100%;
+  height: 80px;
+  border: 0;
+  border-radius: 0.75rem;
 }
 
 .skill-field.is-playing .skill-field__platter {
@@ -1860,11 +1888,13 @@ button {
 
 .skill-field__photo {
   position: relative;
+  display: block;
   width: 100%;
   height: 100%;
   overflow: hidden;
   border-radius: 999px;
   background: var(--background-soft);
+  transition: transform 0.35s var(--ease-out);
 }
 
 .skill-field__static {
@@ -2244,6 +2274,63 @@ button {
   .animate-marquee,
   .animate-marquee-reverse {
     animation: none;
+  }
+}
+
+/* Blog + roundup hover surfaces */
+.blog-index {
+  display: grid;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.blog-index__item {
+  display: block;
+  padding: 1.65rem 0.85rem;
+  margin-inline: -0.85rem;
+  border-bottom: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.blog-index > li:last-child .blog-index__item {
+  border-bottom: 0;
+}
+
+@media (hover: hover) {
+  .blog-index__item:hover {
+    background: color-mix(in oklab, var(--wash-sky) 70%, var(--elevated));
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .blog-index__item:hover h2 {
+    color: var(--sticker-sky);
+  }
+}
+
+.roundup-story {
+  margin-inline: -0.85rem;
+  padding-inline: 0.85rem;
+  border-radius: var(--radius-md);
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .roundup-story:hover {
+    background: color-mix(in oklab, var(--wash-slate) 65%, var(--elevated));
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .roundup-story:hover h3 a {
+    color: var(--sticker-sky);
   }
 }
 

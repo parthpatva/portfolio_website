@@ -63,40 +63,37 @@ export default function BlogIndexPage() {
             {posts.length === 0 ? (
               <p className="text-muted">No posts yet. Check back soon.</p>
             ) : (
-              <ol className="divide-y divide-border border-y border-border">
+              <ol className="blog-index">
                 {posts.map((post) => (
-                  <li key={post.slug} className="py-7 sm:py-8">
-                    <article>
-                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium tracking-wide text-muted">
-                        <time dateTime={post.publishedAt}>
-                          {formatPostDate(post.publishedAt)}
-                        </time>
-                        <span aria-hidden className="text-border">
-                          /
-                        </span>
-                        <span>
-                          {estimateReadingMinutes(post.body)} min read
-                        </span>
-                      </div>
-                      <h2 className="font-display mt-2 text-lg font-semibold tracking-tight text-foreground text-balance sm:text-xl">
-                        <Link
-                          href={`/blog/${post.slug}`}
-                          className="transition-colors hover:text-accent"
-                        >
+                  <li key={post.slug}>
+                    <Link href={`/blog/${post.slug}`} className="blog-index__item">
+                      <article>
+                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium tracking-wide text-muted">
+                          <time dateTime={post.publishedAt}>
+                            {formatPostDate(post.publishedAt)}
+                          </time>
+                          <span aria-hidden className="text-border">
+                            /
+                          </span>
+                          <span>
+                            {estimateReadingMinutes(post.body)} min read
+                          </span>
+                        </div>
+                        <h2 className="font-display mt-2 text-lg font-semibold tracking-tight text-foreground text-balance sm:text-xl">
                           {post.title}
-                        </Link>
-                      </h2>
-                      <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
-                        {post.description}
-                      </p>
-                      <ul className="mt-4 flex flex-wrap gap-2">
-                        {post.tags.map((tag) => (
-                          <li key={tag} className="chip">
-                            {tag}
-                          </li>
-                        ))}
-                      </ul>
-                    </article>
+                        </h2>
+                        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+                          {post.description}
+                        </p>
+                        <ul className="mt-4 flex flex-wrap gap-2">
+                          {post.tags.map((tag) => (
+                            <li key={tag} className="chip">
+                              {tag}
+                            </li>
+                          ))}
+                        </ul>
+                      </article>
+                    </Link>
                   </li>
                 ))}
               </ol>

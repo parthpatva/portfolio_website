@@ -33,7 +33,7 @@ export function RoundupStories({
             ...calmTween(0.35),
             delay: prefersReducedMotion ? 0 : Math.min(index, 6) * 0.03,
           }}
-          className={`grid gap-3 sm:grid-cols-[3rem_minmax(0,1fr)] sm:gap-6 ${
+          className={`roundup-story grid gap-3 sm:grid-cols-[3rem_minmax(0,1fr)] sm:gap-6 ${
             compact ? "py-5" : "py-7 sm:py-8"
           }`}
         >
