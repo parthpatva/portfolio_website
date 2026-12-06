@@ -94,6 +94,13 @@ export function CommandPalette() {
         run: navigate("skills"),
       },
       {
+        id: "certificates",
+        label: "Go to Certificates",
+        group: "Navigate",
+        keywords: "credentials courses certs",
+        run: navigate("certificates"),
+      },
+      {
         id: "blog",
         label: "Go to Blog",
         hint: "Writing",
