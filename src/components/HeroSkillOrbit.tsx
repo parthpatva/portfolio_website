@@ -28,28 +28,166 @@ type PreviewTrack = {
 
 /**
  * Official Spotify 30s preview clips (p.scdn.co) — same snippets Spotify serves
- * on public track pages.
+ * on public track pages. Titles verified against embed metadata.
  */
 const PREVIEW_TRACKS: PreviewTrack[] = [
+  // The Weeknd
   {
     artist: "The Weeknd",
     title: "Moth To A Flame",
     src: "https://p.scdn.co/mp3-preview/1115f3c666a5ec714e6c3a29121c863720c4059c",
   },
   {
+    artist: "The Weeknd",
+    title: "Starboy",
+    src: "https://p.scdn.co/mp3-preview/57c1238d183c40da3157c2892346f58445b1377c",
+  },
+  {
+    artist: "The Weeknd",
+    title: "Save Your Tears",
+    src: "https://p.scdn.co/mp3-preview/4bb5ee4441a2342502372f80f78a92cf3fe22549",
+  },
+  {
+    artist: "The Weeknd",
+    title: "Popular",
+    src: "https://p.scdn.co/mp3-preview/3bb12d1f2bdfd7eaf80d8502fe28806a422d8e5c",
+  },
+  // Drake
+  {
     artist: "Drake",
     title: "Passionfruit",
-    src: "https://p.scdn.co/mp3-preview/be92130f4427d93764889a8f9b711cf32ada0d5e",
+    src: "https://p.scdn.co/mp3-preview/f54450b33a17422d771eb9c70f171cb015273dc9",
   },
+  {
+    artist: "Drake",
+    title: "Hotline Bling",
+    src: "https://p.scdn.co/mp3-preview/2541ea8f31c87a3bda268b2b7a25bde73530e07d",
+  },
+  {
+    artist: "Drake",
+    title: "Nice For What",
+    src: "https://p.scdn.co/mp3-preview/6cafe308e1bee1313826b475a40d39a3eb3204c2",
+  },
+  {
+    artist: "Drake",
+    title: "In My Feelings",
+    src: "https://p.scdn.co/mp3-preview/4199bf3a56612f4fbdbd13da55d380af4c11e319",
+  },
+  {
+    artist: "Drake",
+    title: "Laugh Now Cry Later",
+    src: "https://p.scdn.co/mp3-preview/3467950d22bbb494c39ef3283d8e60e64080495c",
+  },
+  // Kendrick
   {
     artist: "Kendrick Lamar",
     title: "HUMBLE.",
     src: "https://p.scdn.co/mp3-preview/4e6df1ccb505e0d8a8f79086c321762a2b84bfd8",
   },
   {
+    artist: "Kendrick Lamar",
+    title: "DNA.",
+    src: "https://p.scdn.co/mp3-preview/107655a6c41a8d0f62a53b5573e1d9288a498e68",
+  },
+  {
+    artist: "Kendrick Lamar",
+    title: "Alright",
+    src: "https://p.scdn.co/mp3-preview/4b5c9d0de5c6c7643ca1d7a488e8b1d8afec1b4e",
+  },
+  {
+    artist: "Kendrick Lamar",
+    title: "King Kunta",
+    src: "https://p.scdn.co/mp3-preview/8da67ed9ab87b1bce93a71f11c50e022f4ed4b9e",
+  },
+  // Don Toliver
+  {
     artist: "Don Toliver",
     title: "No Idea",
     src: "https://p.scdn.co/mp3-preview/f4ee5e6bf77ea5ac81de6a5b7de4b695aefe8ef1",
+  },
+  {
+    artist: "Don Toliver",
+    title: "After Party",
+    src: "https://p.scdn.co/mp3-preview/aa5c75b892ac13349826248a278f295377a59264",
+  },
+  // Kanye
+  {
+    artist: "Kanye West",
+    title: "Stronger",
+    src: "https://p.scdn.co/mp3-preview/8cfe8a244e465b63018716cd675a09782ff5f931",
+  },
+  {
+    artist: "Kanye West",
+    title: "POWER",
+    src: "https://p.scdn.co/mp3-preview/0d5423c5f4d41582149e1ebcf13279964fa76428",
+  },
+  {
+    artist: "Kanye West",
+    title: "Flashing Lights",
+    src: "https://p.scdn.co/mp3-preview/fbd46f2d5b764a86a8e883530054fb346d4c2d07",
+  },
+  {
+    artist: "Kanye West",
+    title: "All Of The Lights",
+    src: "https://p.scdn.co/mp3-preview/5225c99f6301a3fbe3bdd9f8af1579ad5416828c",
+  },
+  // Jay-Z
+  {
+    artist: "JAY-Z & Kanye West",
+    title: "Ni**as In Paris",
+    src: "https://p.scdn.co/mp3-preview/74a43f4b201a974603ad47f3917d0388e60d28f4",
+  },
+  {
+    artist: "JAY-Z",
+    title: "Empire State of Mind",
+    src: "https://p.scdn.co/mp3-preview/cfa4fdeeb114b731f020502ac19361de282cbbae",
+  },
+  // Eminem
+  {
+    artist: "Eminem",
+    title: "Lose Yourself",
+    src: "https://p.scdn.co/mp3-preview/cd71f88115b968e4885599849c45f5a20965f4f4",
+  },
+  {
+    artist: "Eminem",
+    title: "Without Me",
+    src: "https://p.scdn.co/mp3-preview/35fc7456c892c11867fe1513b92dc44e9664eaba",
+  },
+  {
+    artist: "Eminem",
+    title: "Mockingbird",
+    src: "https://p.scdn.co/mp3-preview/08091a79bc2152166fafc77960fcd2bf2342eb1a",
+  },
+  {
+    artist: "Eminem",
+    title: "Stan",
+    src: "https://p.scdn.co/mp3-preview/966406ecff01a973669e1457b17fdd7e7089d454",
+  },
+  // Same lane
+  {
+    artist: "Travis Scott",
+    title: "goosebumps",
+    src: "https://p.scdn.co/mp3-preview/be92130f4427d93764889a8f9b711cf32ada0d5e",
+  },
+  {
+    artist: "Future",
+    title: "Mask Off",
+    src: "https://p.scdn.co/mp3-preview/e0b0055e0d5d4c6513741b840028c0c5579af7f2",
+  },
+  {
+    artist: "J. Cole",
+    title: "No Role Modelz",
+    src: "https://p.scdn.co/mp3-preview/062b69c85ad8361d6d7e484aa798b3596d174306",
+  },
+  {
+    artist: "Tyler, The Creator",
+    title: "See You Again",
+    src: "https://p.scdn.co/mp3-preview/c703198293891e3b276800ea6b187cf7951d3d7d",
+  },
+  {
+    artist: "Outkast",
+    title: "Hey Ya!",
+    src: "https://p.scdn.co/mp3-preview/d24b3c4135ced9157b0ea3015a6bcc048e0c2e3a",
   },
 ];
 
