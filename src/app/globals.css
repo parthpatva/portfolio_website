@@ -1327,16 +1327,14 @@ button {
   background:
     linear-gradient(
       160deg,
-      color-mix(in oklab, var(--glass-shine) 55%, transparent),
-      color-mix(in oklab, var(--glass) 35%, transparent) 55%,
-      color-mix(in oklab, var(--wash-violet) 40%, transparent)
+      color-mix(in oklab, var(--glass-shine) 70%, transparent),
+      color-mix(in oklab, var(--glass) 40%, transparent) 60%,
+      color-mix(in oklab, var(--elevated) 55%, transparent)
     );
-  backdrop-filter: blur(22px) saturate(1.4);
-  -webkit-backdrop-filter: blur(22px) saturate(1.4);
-  border: 1px solid var(--glass-border);
-  box-shadow:
-    var(--glass-shadow),
-    0 0 0 1px color-mix(in oklab, var(--glass-edge) 60%, transparent);
+  backdrop-filter: blur(18px) saturate(1.2);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-lift);
 }
 
 /* ——— Full-viewport landing hero ——— */
@@ -1556,171 +1554,88 @@ button {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
-/* ——— Hero prism (angled identity slab + skill graph) ——— */
-.hero-prism {
-  --prism-w: min(22rem, 78vw);
-  --prism-h: min(28rem, 64vh);
+/* ——— Hero studio card + bright skill stickers ——— */
+.hero-studio {
+  --card-w: min(18rem, 62vw);
+  --card-h: min(23rem, 52vh);
   position: relative;
-  width: min(34rem, 92vw);
-  height: var(--prism-h);
+  width: min(32rem, 90vw);
+  height: min(28rem, 58vh);
   display: grid;
   place-items: center;
   isolation: isolate;
-  perspective: 1000px;
 }
 
 @media (min-width: 640px) {
-  .hero-prism {
-    --prism-w: min(24rem, 48vw);
-    --prism-h: min(32rem, 66vh);
-    width: min(40rem, 88vw);
+  .hero-studio {
+    --card-w: min(20rem, 40vw);
+    --card-h: min(26rem, 56vh);
+    width: min(36rem, 80vw);
+    height: min(30rem, 60vh);
   }
 }
 
 @media (min-width: 1024px) {
-  .hero-prism {
-    --prism-w: min(26rem, 36vw);
-    --prism-h: min(34rem, 68vh);
-    width: min(44rem, 56vw);
+  .hero-studio {
+    --card-w: min(22rem, 30vw);
+    --card-h: min(28rem, 58vh);
+    width: min(40rem, 50vw);
+    height: min(32rem, 62vh);
   }
 }
 
-.hero-prism__plane {
+.hero-studio__glow {
   position: absolute;
-  inset: 8% 12%;
+  inset: 18% 22%;
   z-index: 0;
+  border-radius: 2rem;
   background:
     radial-gradient(
-      ellipse 55% 45% at 30% 25%,
-      color-mix(in oklab, var(--wash-sky) 55%, transparent),
-      transparent 70%
+      circle at 30% 20%,
+      color-mix(in oklab, var(--wash-sky) 70%, transparent),
+      transparent 60%
     ),
     radial-gradient(
-      ellipse 50% 40% at 78% 70%,
-      color-mix(in oklab, var(--wash-teal) 45%, transparent),
-      transparent 72%
+      circle at 70% 80%,
+      color-mix(in oklab, var(--wash-teal) 55%, transparent),
+      transparent 58%
     );
-  filter: blur(2px);
-  pointer-events: none;
-}
-
-.hero-prism__grid {
-  position: absolute;
-  inset: 6% 4%;
-  z-index: 0;
-  pointer-events: none;
-  opacity: 0.45;
-  background-image:
-    linear-gradient(
-      to right,
-      color-mix(in oklab, var(--foreground) 7%, transparent) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      to bottom,
-      color-mix(in oklab, var(--foreground) 7%, transparent) 1px,
-      transparent 1px
-    );
-  background-size: 2.2rem 2.2rem;
-  transform: perspective(700px) rotateX(58deg) scale(1.15);
-  transform-origin: center 70%;
-  mask-image: radial-gradient(ellipse 70% 55% at 50% 40%, #000 20%, transparent 75%);
-  -webkit-mask-image: radial-gradient(
-    ellipse 70% 55% at 50% 40%,
-    #000 20%,
-    transparent 75%
-  );
-}
-
-.hero-prism__links {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 1;
-  pointer-events: none;
-  opacity: 0.75;
-}
-
-.hero-prism__link {
-  animation: prism-dash 7s linear infinite;
-}
-
-.hero-prism__slab {
-  position: relative;
-  z-index: 2;
-  width: var(--prism-w);
-  height: calc(var(--prism-h) * 0.92);
-  padding: 0.45rem;
-  border-radius: 1.35rem 1.35rem 2.8rem 1.35rem;
-  transition: transform 0.45s var(--ease-out);
-  transform-style: preserve-3d;
-  box-shadow:
-    var(--glass-shadow),
-    0 28px 50px color-mix(in oklab, var(--foreground) 12%, transparent);
-}
-
-.hero-prism__photo {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  border-radius: 1.05rem 1.05rem 2.35rem 1.05rem;
-  background: #121218;
-  clip-path: polygon(0 0, 100% 0, 100% 86%, 82% 100%, 0 100%);
-}
-
-.hero-prism__scan {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  background: linear-gradient(
-    to bottom,
-    transparent 0%,
-    color-mix(in oklab, var(--sticker-sky) 28%, transparent) 48%,
-    transparent 52%
-  );
-  mix-blend-mode: soft-light;
-  animation: prism-scan 3.8s var(--ease-out) infinite;
-}
-
-.hero-prism__notch {
-  position: absolute;
-  right: 0.85rem;
-  bottom: 1.1rem;
-  z-index: 3;
-  width: 2.4rem;
-  height: 2.4rem;
-  border-right: 2px solid color-mix(in oklab, white 55%, transparent);
-  border-bottom: 2px solid color-mix(in oklab, white 55%, transparent);
+  filter: blur(18px);
   opacity: 0.7;
   pointer-events: none;
 }
 
-.hero-prism__mark {
-  position: absolute;
-  left: 1rem;
-  top: 1rem;
-  z-index: 3;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  color: rgba(255, 255, 255, 0.72);
-  pointer-events: none;
-  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
+.hero-studio__card {
+  position: relative;
+  z-index: 2;
+  width: var(--card-w);
+  height: var(--card-h);
+  padding: 0.4rem;
+  border-radius: 1.35rem;
+  background: var(--elevated);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-lift);
+  transition: transform 0.4s var(--ease-out);
 }
 
-.hero-prism__node {
+.hero-studio__photo {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 1.05rem;
+  background: var(--background-soft);
+}
+
+.hero-studio__sticker {
   z-index: 4;
   animation:
-    skill-beacon 9s linear infinite,
-    prism-float 5.5s var(--ease-out) infinite;
+    skill-beacon 10s linear infinite,
+    studio-float 5.8s var(--ease-out) infinite;
   animation-delay: var(--float-delay, 0s), var(--float-delay, 0s);
 }
 
-.hero-prism__static {
+.hero-studio__static {
   position: absolute;
   inset: auto 0 0;
   z-index: 4;
@@ -1732,7 +1647,7 @@ button {
   padding: 0 0.25rem;
 }
 
-.hero-prism__static .skill-chip {
+.hero-studio__static .skill-chip {
   position: static;
   translate: none;
   max-width: none;
@@ -1740,7 +1655,7 @@ button {
   animation: none;
 }
 
-.hero-prism__static .skill-chip__label {
+.hero-studio__static .skill-chip__label {
   opacity: 1;
   transform: none;
   animation: none;
@@ -1779,9 +1694,9 @@ button {
   height: 0.48rem;
   flex-shrink: 0;
   border-radius: 999px;
-  background: var(--chip-ink, var(--sticker-violet));
+  background: var(--chip-ink, var(--sticker-sky));
   box-shadow: 0 0 0 3px
-    color-mix(in oklab, var(--chip-ink, var(--sticker-violet)) 22%, transparent);
+    color-mix(in oklab, var(--chip-ink, var(--sticker-sky)) 22%, transparent);
 }
 
 .skill-chip__label {
@@ -1829,7 +1744,7 @@ button {
     box-shadow:
       var(--glass-shadow),
       0 0 0 1px
-        color-mix(in oklab, var(--chip-ink, var(--sticker-violet)) 22%, transparent);
+        color-mix(in oklab, var(--chip-ink, var(--sticker-sky)) 22%, transparent);
   }
 }
 
@@ -1851,53 +1766,28 @@ button {
   animation-name: skill-beacon-label;
   animation-timing-function: linear;
   animation-iteration-count: infinite;
-  animation-duration: 9s;
+  animation-duration: 10s;
   animation-delay: inherit;
 }
 
-@keyframes prism-scan {
-  0% {
-    transform: translateY(-110%);
-    opacity: 0;
-  }
-  12% {
-    opacity: 0.9;
-  }
-  88% {
-    opacity: 0.9;
-  }
-  100% {
-    transform: translateY(110%);
-    opacity: 0;
-  }
-}
-
-@keyframes prism-float {
+@keyframes studio-float {
   0%,
   100% {
     transform: translate(-50%, -50%) translateY(0);
   }
   50% {
-    transform: translate(-50%, -50%) translateY(-5px);
-  }
-}
-
-@keyframes prism-dash {
-  to {
-    stroke-dashoffset: -18;
+    transform: translate(-50%, -50%) translateY(-4px);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-prism__scan,
-  .hero-prism__link,
-  .hero-prism__node,
+  .hero-studio__sticker,
   .skill-chip,
   .skill-chip__label {
     animation: none !important;
   }
 
-  .hero-prism__slab {
+  .hero-studio__card {
     transform: none !important;
   }
 }
