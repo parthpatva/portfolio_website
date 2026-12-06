@@ -1,8 +1,8 @@
 ﻿"use client";
 
 import { useMemo, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
-import { ExternalLink } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ChevronDown, ExternalLink } from "lucide-react";
 import {
   portfolio,
   type Project,
@@ -15,12 +15,13 @@ import { calmTween } from "@/lib/motion";
 
 type Filter = "All" | ProjectCategory;
 
-const PREVIEW_COUNT = 4;
+const PREVIEW_COUNT = 5;
 
 export function Projects() {
   const prefersReducedMotion = useReducedMotion();
   const [filter, setFilter] = useState<Filter>("All");
   const [showAll, setShowAll] = useState(false);
+  const [openId, setOpenId] = useState<string | null>(null);
 
   const filtered = useMemo(
     () =>
@@ -39,12 +40,13 @@ export function Projects() {
       aria-labelledby="projects-heading"
       className="site-section"
     >
-      <div className="site-shell site-shell--wide">
+      <div className="site-shell">
         <SectionHeading
           eyebrow="Work"
           title="Selected projects"
-          description="Each project below includes the problem, what was built, and the stack — no separate detail page."
+          description="Compact list — expand a project for problem, build notes, and stack."
           headingId="projects-heading"
+          dense
         />
 
         <div
@@ -63,6 +65,7 @@ export function Projects() {
                 onClick={() => {
                   setFilter(item);
                   setShowAll(false);
+                  setOpenId(null);
                 }}
                 className={`work-showcase__filter${
                   isActive ? " is-active" : ""
@@ -77,31 +80,97 @@ export function Projects() {
         {filtered.length === 0 ? (
           <p className="work-showcase__empty">No projects in this filter.</p>
         ) : (
-          <div className="work-stack">
-            {visible.map((project, index) => (
-              <ProjectEntry
-                key={project.id}
-                project={project}
-                index={index}
-                prefersReducedMotion={Boolean(prefersReducedMotion)}
-              />
-            ))}
+          <div className="work-list">
+            {visible.map((project, index) => {
+              const isOpen = openId === project.id;
+              return (
+                <motion.article
+                  key={project.id}
+                  initial={
+                    prefersReducedMotion ? false : { opacity: 0, y: 8 }
+                  }
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{
+                    ...calmTween(0.2),
+                    delay: prefersReducedMotion ? 0 : index * 0.03,
+                  }}
+                  className={`work-row${isOpen ? " is-open" : ""}`}
+                >
+                  <button
+                    type="button"
+                    className="work-row__toggle"
+                    aria-expanded={isOpen}
+                    onClick={() =>
+                      setOpenId((current) =>
+                        current === project.id ? null : project.id,
+                      )
+                    }
+                  >
+                    <span className="work-row__num" aria-hidden>
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span className="work-row__main">
+                      <span className="work-row__title-line">
+                        <span className="work-row__title">{project.title}</span>
+                        <span className="project-cat">{project.category}</span>
+                      </span>
+                      <span className="work-row__summary">
+                        {project.summary}
+                      </span>
+                      <ul className="work-row__tech">
+                        {project.tech.slice(0, 4).map((item) => (
+                          <li key={item}>{item}</li>
+                        ))}
+                      </ul>
+                    </span>
+                    <ChevronDown
+                      className="work-row__chevron"
+                      aria-hidden
+                    />
+                  </button>
+
+                  <AnimatePresence initial={false}>
+                    {isOpen ? (
+                      <motion.div
+                        key="details"
+                        initial={
+                          prefersReducedMotion
+                            ? false
+                            : { height: 0, opacity: 0 }
+                        }
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={
+                          prefersReducedMotion
+                            ? { opacity: 0 }
+                            : { height: 0, opacity: 0 }
+                        }
+                        transition={calmTween(0.22)}
+                        className="work-row__panel"
+                      >
+                        <ProjectDetails project={project} />
+                      </motion.div>
+                    ) : null}
+                  </AnimatePresence>
+                </motion.article>
+              );
+            })}
           </div>
         )}
 
         {hiddenCount > 0 && !showAll ? (
           <button
             type="button"
-            className="link-quiet mt-6"
+            className="link-quiet mt-4"
             onClick={() => setShowAll(true)}
           >
-            Show {hiddenCount} more project{hiddenCount === 1 ? "" : "s"}
+            Show {hiddenCount} more
           </button>
         ) : null}
         {showAll && filtered.length > PREVIEW_COUNT ? (
           <button
             type="button"
-            className="link-quiet mt-6"
+            className="link-quiet mt-4"
             onClick={() => setShowAll(false)}
           >
             Show fewer
@@ -112,100 +181,59 @@ export function Projects() {
   );
 }
 
-function ProjectEntry({
-  project,
-  index,
-  prefersReducedMotion,
-}: {
-  project: Project;
-  index: number;
-  prefersReducedMotion: boolean;
-}) {
+function ProjectDetails({ project }: { project: Project }) {
   return (
-    <motion.article
-      initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{
-        ...calmTween(0.26),
-        delay: prefersReducedMotion ? 0 : Math.min(index, 3) * 0.04,
-      }}
-      className="work-entry"
-    >
-      <header className="work-entry__header">
-        <div className="work-entry__meta">
-          <span className="work-entry__num" aria-hidden>
-            {String(index + 1).padStart(2, "0")}
-          </span>
-          <span className="project-cat">{project.category}</span>
-        </div>
-        <h3 className="work-entry__title">{project.title}</h3>
-        <p className="work-entry__summary">{project.summary}</p>
-      </header>
-
-      <div className="work-entry__layout">
-        <div className="work-entry__media project-media">
-          <ProjectVisual
-            projectId={project.id}
-            title={project.title}
-            variant="sheet"
-            className="h-full w-full"
-          />
-        </div>
-
-        <div className="work-entry__details">
-          <div className="work-entry__block">
-            <h4 className="work-entry__label">Problem</h4>
-            <p>{project.caseStudy.challenge}</p>
-          </div>
-          <div className="work-entry__block">
-            <h4 className="work-entry__label">What I built</h4>
-            <p>{project.caseStudy.architecture}</p>
-          </div>
-          <div className="work-entry__block">
-            <h4 className="work-entry__label">Highlights</h4>
-            <ul className="work-entry__list">
-              {project.caseStudy.highlights.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </div>
-          <div className="work-entry__block">
-            <h4 className="work-entry__label">Stack</h4>
-            <ul className="work-entry__tech">
-              {project.tech.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </div>
-          {project.githubUrl || project.liveUrl ? (
-            <div className="work-entry__links">
-              {project.githubUrl ? (
-                <a
-                  href={project.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="work-entry__link"
-                >
-                  <GitHubIcon className="size-4" />
-                  GitHub
-                </a>
-              ) : null}
-              {project.liveUrl ? (
-                <a
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="work-entry__link"
-                >
-                  <ExternalLink className="size-4" aria-hidden />
-                  Live
-                </a>
-              ) : null}
-            </div>
-          ) : null}
-        </div>
+    <div className="work-row__details">
+      <div className="work-row__media project-media">
+        <ProjectVisual
+          projectId={project.id}
+          title={project.title}
+          variant="sheet"
+          className="h-full w-full"
+        />
       </div>
-    </motion.article>
+      <div className="work-row__copy">
+        <div className="work-row__block">
+          <h4>Problem</h4>
+          <p>{project.caseStudy.challenge}</p>
+        </div>
+        <div className="work-row__block">
+          <h4>What I built</h4>
+          <p>{project.caseStudy.architecture}</p>
+        </div>
+        <div className="work-row__block">
+          <h4>Highlights</h4>
+          <ul>
+            {project.caseStudy.highlights.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </div>
+        {(project.githubUrl || project.liveUrl) && (
+          <div className="work-row__links">
+            {project.githubUrl ? (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <GitHubIcon className="size-4" />
+                GitHub
+              </a>
+            ) : null}
+            {project.liveUrl ? (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <ExternalLink className="size-4" aria-hidden />
+                Live
+              </a>
+            ) : null}
+          </div>
+        )}
+      </div>
+    </div>
   );
 }

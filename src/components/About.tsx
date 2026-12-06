@@ -60,13 +60,9 @@ export function About() {
         <div className="about-body">
           <div className="about-body__copy">
             {portfolio.bio.map((paragraph) => (
-              <ScrollInkText
-                key={paragraph}
-                as="p"
-                text={paragraph}
-                className="about-body__line"
-                offset={["start 0.92", "start 0.4"]}
-              />
+              <p key={paragraph} className="about-body__line">
+                {paragraph}
+              </p>
             ))}
           </div>
 
