@@ -32,7 +32,10 @@ export function Hero() {
   });
 
   const stageFade = useTransform(scrollYProgress, [0, 0.55], [1, 0]);
-  const orbitDrift = useTransform(scrollYProgress, [0, 1], [0, -16]);
+  const orbitDrift = useTransform(scrollYProgress, [0, 1], [0, -12]);
+
+  const first = portfolio.name.split(" ")[0] ?? portfolio.name;
+  const last = portfolio.name.split(" ").slice(1).join(" ");
 
   useEffect(() => {
     if (prefersReducedMotion) return;
@@ -58,24 +61,36 @@ export function Hero() {
         className="hero-landing__frame"
         style={prefersReducedMotion ? undefined : { opacity: stageFade }}
       >
-        <header className="hero-landing__top">
-          <p className="hero-landing__role">{portfolio.role}</p>
-          <p className="hero-landing__status">
-            <span className="hero-landing__live-dot" aria-hidden />
-            Open for product work
+        <motion.header
+          className="hero-landing__intro"
+          variants={fadeUpStagger}
+          initial={prefersReducedMotion ? false : "hidden"}
+          animate="show"
+        >
+          <motion.p variants={fadeUp} className="hero-landing__role">
+            {portfolio.role}
             <span aria-hidden>·</span>
             {portfolio.location}
-          </p>
-        </header>
+          </motion.p>
+          <motion.h1
+            id="hero-heading"
+            variants={fadeUp}
+            className="hero-landing__name"
+          >
+            {first}
+            {last ? (
+              <>
+                {" "}
+                <span>{last}</span>
+              </>
+            ) : null}
+          </motion.h1>
+        </motion.header>
 
         <div className="hero-landing__stage">
-          <h1 id="hero-heading" className="hero-landing__name">
-            {portfolio.name}
-          </h1>
-
           <motion.div
             className="hero-landing__orbit"
-            initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.95 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
             style={prefersReducedMotion ? undefined : { y: orbitDrift }}
