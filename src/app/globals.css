@@ -181,17 +181,11 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Apple-like luminous white — light wells, not flat paper */
+/* Bright white canvas — crisp, not hazy */
 .site-atmosphere {
   position: relative;
   isolation: isolate;
-  background:
-    linear-gradient(
-      180deg,
-      #ffffff 0%,
-      var(--background-soft) 40%,
-      #ffffff 100%
-    );
+  background: #ffffff;
 }
 
 .site-atmosphere::before {
@@ -202,51 +196,24 @@ body {
   pointer-events: none;
   background:
     radial-gradient(
-      ellipse 90% 50% at 50% -8%,
-      rgba(255, 255, 255, 1) 0%,
+      ellipse 70% 40% at 50% -5%,
+      color-mix(in oklab, var(--wash-sky) 35%, transparent) 0%,
       transparent 55%
     ),
     radial-gradient(
-      ellipse 48% 36% at 12% 18%,
-      color-mix(in oklab, var(--wash-sky) 70%, transparent) 0%,
+      ellipse 36% 28% at 90% 20%,
+      color-mix(in oklab, var(--wash-teal) 28%, transparent) 0%,
       transparent 60%
     ),
     radial-gradient(
-      ellipse 42% 32% at 88% 14%,
-      color-mix(in oklab, var(--wash-amber) 55%, transparent) 0%,
-      transparent 58%
-    ),
-    radial-gradient(
-      ellipse 48% 38% at 75% 78%,
-      color-mix(in oklab, var(--wash-teal) 50%, transparent) 0%,
-      transparent 62%
-    ),
-    radial-gradient(
-      ellipse 44% 34% at 18% 72%,
-      color-mix(in oklab, var(--wash-coral) 45%, transparent) 0%,
+      ellipse 34% 26% at 8% 75%,
+      color-mix(in oklab, var(--wash-amber) 24%, transparent) 0%,
       transparent 60%
     );
 }
 
 .site-atmosphere::after {
-  content: "";
-  position: fixed;
-  inset: -10%;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(
-      circle at 30% 20%,
-      rgba(255, 255, 255, 0.85) 0%,
-      transparent 35%
-    ),
-    radial-gradient(
-      circle at 70% 60%,
-      rgba(245, 248, 255, 0.5) 0%,
-      transparent 40%
-    );
-  animation: atmosphere-drift 28s ease-in-out infinite alternate;
-  will-change: transform;
+  content: none;
 }
 
 .dark .site-atmosphere {
@@ -1311,16 +1278,9 @@ button {
 
 /* ——— Liquid glass ——— */
 .liquid-glass {
-  background:
-    linear-gradient(
-      145deg,
-      color-mix(in oklab, var(--glass-strong) 88%, transparent) 0%,
-      color-mix(in oklab, var(--glass) 70%, transparent) 100%
-    );
-  backdrop-filter: blur(18px) saturate(1.55);
-  -webkit-backdrop-filter: blur(18px) saturate(1.55);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-shadow);
+  background: #ffffff;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
 }
 
 .liquid-glass-frame {
@@ -1349,37 +1309,6 @@ button {
   overflow: clip;
   display: flex;
   flex-direction: column;
-}
-
-.hero-landing__atmosphere {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-.hero-landing__wash {
-  position: absolute;
-  border-radius: 999px;
-  filter: blur(48px);
-  opacity: 0.38;
-}
-
-.hero-landing__wash--a {
-  width: min(36vw, 22rem);
-  height: min(36vw, 22rem);
-  top: 18%;
-  right: 4%;
-  background: color-mix(in oklab, var(--wash-teal) 70%, transparent);
-}
-
-.hero-landing__wash--b {
-  width: min(32vw, 18rem);
-  height: min(32vw, 18rem);
-  left: 2%;
-  bottom: 22%;
-  background: color-mix(in oklab, var(--wash-sky) 65%, transparent);
 }
 
 .hero-landing__frame {
@@ -1453,9 +1382,9 @@ button {
   width: min(100%, 52rem);
   padding: 0.95rem 1.15rem;
   border-radius: 0.85rem;
-  border: 1px solid color-mix(in oklab, var(--foreground) 14%, transparent);
-  background: var(--elevated);
-  box-shadow: var(--shadow-lift);
+  border: 1px solid var(--border);
+  background: #ffffff;
+  box-shadow: var(--shadow-soft);
 }
 
 .hero-landing__lede {
@@ -1554,88 +1483,94 @@ button {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
-/* ——— Hero studio card + bright skill stickers ——— */
-.hero-studio {
-  --card-w: min(18rem, 62vw);
-  --card-h: min(23rem, 52vh);
+/* ——— Bright circular skill field ——— */
+.skill-field {
+  --field-size: min(22rem, 84vw, 52vh);
+  --ring-inner: calc(var(--field-size) * 0.38);
+  --ring-outer: calc(var(--field-size) * 0.5);
+  --photo-size: calc(var(--field-size) * 0.56);
   position: relative;
-  width: min(32rem, 90vw);
-  height: min(28rem, 58vh);
+  width: var(--field-size);
+  height: var(--field-size);
   display: grid;
   place-items: center;
   isolation: isolate;
 }
 
 @media (min-width: 640px) {
-  .hero-studio {
-    --card-w: min(20rem, 40vw);
-    --card-h: min(26rem, 56vh);
-    width: min(36rem, 80vw);
-    height: min(30rem, 60vh);
+  .skill-field {
+    --field-size: min(26rem, 54vw, 56vh);
   }
 }
 
 @media (min-width: 1024px) {
-  .hero-studio {
-    --card-w: min(22rem, 30vw);
-    --card-h: min(28rem, 58vh);
-    width: min(40rem, 50vw);
-    height: min(32rem, 62vh);
+  .skill-field {
+    --field-size: min(30rem, 42vw, 58vh);
   }
 }
 
-.hero-studio__glow {
+.skill-field__ring {
   position: absolute;
-  inset: 18% 22%;
-  z-index: 0;
-  border-radius: 2rem;
-  background:
-    radial-gradient(
-      circle at 30% 20%,
-      color-mix(in oklab, var(--wash-sky) 70%, transparent),
-      transparent 60%
-    ),
-    radial-gradient(
-      circle at 70% 80%,
-      color-mix(in oklab, var(--wash-teal) 55%, transparent),
-      transparent 58%
-    );
-  filter: blur(18px);
-  opacity: 0.7;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.skill-field__ring--inner {
+  animation: orbit-spin 42s linear infinite;
+}
+
+.skill-field__ring--outer {
+  animation: orbit-spin-reverse 58s linear infinite;
+}
+
+.skill-field__slot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform: rotate(var(--orbit-a)) translateY(calc(-1 * var(--orbit-r)));
   pointer-events: none;
 }
 
-.hero-studio__card {
+.skill-field__keeper {
+  position: absolute;
+  left: 0;
+  top: 0;
+  animation: orbit-counter 42s linear infinite;
+  will-change: transform;
+  pointer-events: auto;
+}
+
+.skill-field__ring--outer .skill-field__keeper {
+  animation-name: orbit-counter-reverse;
+  animation-duration: 58s;
+}
+
+.skill-field__core {
   position: relative;
-  z-index: 2;
-  width: var(--card-w);
-  height: var(--card-h);
-  padding: 0.4rem;
-  border-radius: 1.35rem;
-  background: var(--elevated);
+  z-index: 3;
+  width: var(--photo-size);
+  height: var(--photo-size);
+  border-radius: 999px;
+  padding: 0.35rem;
+  background: #ffffff;
   border: 1px solid var(--border);
   box-shadow: var(--shadow-lift);
   transition: transform 0.4s var(--ease-out);
 }
 
-.hero-studio__photo {
+.skill-field__photo {
   position: relative;
   width: 100%;
   height: 100%;
   overflow: hidden;
-  border-radius: 1.05rem;
+  border-radius: 999px;
   background: var(--background-soft);
 }
 
-.hero-studio__sticker {
-  z-index: 4;
-  animation:
-    skill-beacon 10s linear infinite,
-    studio-float 5.8s var(--ease-out) infinite;
-  animation-delay: var(--float-delay, 0s), var(--float-delay, 0s);
-}
-
-.hero-studio__static {
+.skill-field__static {
   position: absolute;
   inset: auto 0 0;
   z-index: 4;
@@ -1647,15 +1582,16 @@ button {
   padding: 0 0.25rem;
 }
 
-.hero-studio__static .skill-chip {
+.skill-field__static .skill-chip {
   position: static;
   translate: none;
   max-width: none;
   padding: 0.36rem 0.72rem;
   animation: none;
+  background: var(--chip-wash, var(--wash-slate));
 }
 
-.hero-studio__static .skill-chip__label {
+.skill-field__static .skill-chip__label {
   opacity: 1;
   transform: none;
   animation: none;
@@ -1682,6 +1618,12 @@ button {
   text-transform: none;
   color: var(--foreground);
   cursor: default;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+  animation-name: skill-beacon;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
   transition:
     max-width 0.32s var(--ease-out),
     padding 0.28s var(--ease-out),
@@ -1696,7 +1638,7 @@ button {
   border-radius: 999px;
   background: var(--chip-ink, var(--sticker-sky));
   box-shadow: 0 0 0 3px
-    color-mix(in oklab, var(--chip-ink, var(--sticker-sky)) 22%, transparent);
+    color-mix(in oklab, var(--chip-ink, var(--sticker-sky)) 18%, transparent);
 }
 
 .skill-chip__label {
@@ -1714,8 +1656,8 @@ button {
   padding: 0.36rem 0.72rem 0.36rem 0.42rem;
   background: var(--chip-wash, var(--wash-slate));
   box-shadow:
-    var(--glass-shadow),
-    0 0 0 1px color-mix(in oklab, var(--chip-ink, var(--sticker-slate)) 24%, transparent);
+    var(--shadow-soft),
+    0 0 0 1px color-mix(in oklab, var(--chip-ink, var(--sticker-slate)) 20%, transparent);
   animation: none;
   z-index: 5;
 }
@@ -1729,33 +1671,33 @@ button {
 
 @keyframes skill-beacon {
   0%,
-  90%,
+  88%,
   100% {
     max-width: 0.9rem;
     padding: 0.3rem;
-    background: var(--glass);
-    box-shadow: var(--glass-shadow);
+    background: #ffffff;
+    box-shadow: var(--shadow-soft);
   }
-  92%,
+  90%,
   96% {
     max-width: 11rem;
     padding: 0.36rem 0.72rem 0.36rem 0.42rem;
-    background: var(--chip-wash, var(--glass-strong));
+    background: var(--chip-wash, var(--wash-sky));
     box-shadow:
-      var(--glass-shadow),
+      var(--shadow-soft),
       0 0 0 1px
-        color-mix(in oklab, var(--chip-ink, var(--sticker-sky)) 22%, transparent);
+        color-mix(in oklab, var(--chip-ink, var(--sticker-sky)) 18%, transparent);
   }
 }
 
 @keyframes skill-beacon-label {
   0%,
-  90%,
+  88%,
   100% {
     opacity: 0;
     transform: translateX(-4px);
   }
-  92%,
+  90%,
   96% {
     opacity: 1;
     transform: translateX(0);
@@ -1766,29 +1708,52 @@ button {
   animation-name: skill-beacon-label;
   animation-timing-function: linear;
   animation-iteration-count: infinite;
-  animation-duration: 10s;
+  animation-duration: inherit;
   animation-delay: inherit;
 }
 
-@keyframes studio-float {
-  0%,
-  100% {
-    transform: translate(-50%, -50%) translateY(0);
+@keyframes orbit-spin {
+  from {
+    transform: rotate(0deg);
   }
-  50% {
-    transform: translate(-50%, -50%) translateY(-4px);
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-spin-reverse {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes orbit-counter {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes orbit-counter-reverse {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-studio__sticker,
+  .skill-field__ring,
+  .skill-field__keeper,
   .skill-chip,
   .skill-chip__label {
     animation: none !important;
-  }
-
-  .hero-studio__card {
-    transform: none !important;
   }
 }
 

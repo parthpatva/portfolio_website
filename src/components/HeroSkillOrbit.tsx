@@ -9,38 +9,53 @@ import { stickerDot, stickerWash } from "@/lib/stickers";
 type SkillNode = {
   id: string;
   label: string;
-  x: number;
-  y: number;
+  ring: 0 | 1;
+  angle: number;
   tone: number;
-  delay: number;
 };
 
-/** Bright sticker field around a studio card — never over the face */
-const SKILLS: Omit<SkillNode, "id">[] = [
-  { label: "Java 21", x: 8, y: 12, tone: 1, delay: 0 },
-  { label: "Spring Boot", x: 92, y: 10, tone: 2, delay: 0.8 },
-  { label: "Kafka", x: 4, y: 38, tone: 4, delay: 1.6 },
-  { label: "Angular", x: 96, y: 36, tone: 0, delay: 0.4 },
-  { label: "Flutter", x: 6, y: 68, tone: 3, delay: 1.2 },
-  { label: "NestJS", x: 94, y: 64, tone: 5, delay: 2 },
-  { label: "PostgreSQL", x: 18, y: 90, tone: 2, delay: 2.4 },
-  { label: "Systems Design", x: 78, y: 88, tone: 4, delay: 0.6 },
-  { label: "ML", x: 42, y: 6, tone: 1, delay: 1.8 },
-  { label: "Redis", x: 58, y: 94, tone: 0, delay: 2.8 },
-  { label: "Docker", x: 88, y: 78, tone: 3, delay: 1.4 },
-  { label: "Python", x: 12, y: 82, tone: 5, delay: 2.2 },
-];
+const INNER = [
+  "Java 21",
+  "Spring Boot",
+  "Kafka",
+  "Angular",
+  "NestJS",
+  "Flutter",
+] as const;
 
-const NODES: SkillNode[] = SKILLS.map((skill) => ({
-  ...skill,
-  id: skill.label,
-}));
+const OUTER = [
+  "Python",
+  "ML",
+  "PostgreSQL",
+  "Redis",
+  "Docker",
+  "Systems Design",
+] as const;
+
+function buildNodes(): SkillNode[] {
+  const inner = INNER.map((label, i) => ({
+    id: `in-${label}`,
+    label,
+    ring: 0 as const,
+    angle: (360 / INNER.length) * i,
+    tone: i,
+  }));
+  const outer = OUTER.map((label, i) => ({
+    id: `out-${label}`,
+    label,
+    ring: 1 as const,
+    angle: (360 / OUTER.length) * i + 180 / OUTER.length,
+    tone: i + 2,
+  }));
+  return [...inner, ...outer];
+}
+
+const NODES = buildNodes();
 
 export function HeroSkillOrbit() {
   const prefersReducedMotion = useReducedMotion();
   const rootRef = useRef<HTMLDivElement>(null);
-  const [shift, setShift] = useState({ x: 0, y: 0 });
-  const [active, setActive] = useState<string | null>(null);
+  const [magnet, setMagnet] = useState({ x: 0, y: 0 });
 
   const onPointerMove = useCallback((e: PointerEvent<HTMLDivElement>) => {
     const el = rootRef.current;
@@ -48,53 +63,52 @@ export function HeroSkillOrbit() {
     const rect = el.getBoundingClientRect();
     const x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
     const y = ((e.clientY - rect.top) / rect.height) * 2 - 1;
-    setShift({ x: x * 10, y: y * 8 });
+    setMagnet({ x: x * 8, y: y * 6 });
   }, []);
 
   const onPointerLeave = useCallback(() => {
-    setShift({ x: 0, y: 0 });
+    setMagnet({ x: 0, y: 0 });
   }, []);
 
   return (
     <div
       ref={rootRef}
-      className="hero-studio"
+      className="skill-field"
       role="img"
       aria-label={`${portfolio.name} — skills: ${NODES.map((n) => n.label).join(", ")}`}
       onPointerMove={prefersReducedMotion ? undefined : onPointerMove}
       onPointerLeave={prefersReducedMotion ? undefined : onPointerLeave}
     >
-      <div className="hero-studio__glow" aria-hidden />
-
-      <div
-        className="hero-studio__card"
-        style={
-          prefersReducedMotion
-            ? undefined
-            : {
-                transform: `translate(${shift.x}px, ${shift.y}px)`,
-              }
-        }
-      >
-        <div className="hero-studio__photo">
-          <Image
-            src="/profile.jpg"
-            alt={portfolio.name}
-            fill
-            priority
-            unoptimized
-            className="object-cover object-[center_18%]"
-            sizes="(max-width: 1024px) 70vw, 24rem"
-          />
-        </div>
-      </div>
-
-      {prefersReducedMotion ? (
-        <ul className="hero-studio__static">
+      {!prefersReducedMotion ? (
+        <>
+          <div className="skill-field__ring skill-field__ring--inner">
+            {NODES.filter((n) => n.ring === 0).map((node) => (
+              <SkillChip
+                key={node.id}
+                node={node}
+                radiusVar="--ring-inner"
+                duration={42}
+              />
+            ))}
+          </div>
+          <div className="skill-field__ring skill-field__ring--outer">
+            {NODES.filter((n) => n.ring === 1).map((node) => (
+              <SkillChip
+                key={node.id}
+                node={node}
+                radiusVar="--ring-outer"
+                duration={58}
+                reverse
+              />
+            ))}
+          </div>
+        </>
+      ) : (
+        <ul className="skill-field__static">
           {NODES.slice(0, 8).map((node) => (
             <li
               key={node.id}
-              className="skill-chip is-open liquid-glass"
+              className="skill-chip is-open"
               style={{
                 ["--chip-ink" as string]: stickerDot(node.tone),
                 background: stickerWash(node.tone),
@@ -105,35 +119,69 @@ export function HeroSkillOrbit() {
             </li>
           ))}
         </ul>
-      ) : (
-        NODES.map((node) => {
-          const open = active === node.id;
-          return (
-            <button
-              key={node.id}
-              type="button"
-              className={`hero-studio__sticker skill-chip liquid-glass${
-                open ? " is-open" : ""
-              }`}
-              style={{
-                left: `${node.x}%`,
-                top: `${node.y}%`,
-                ["--chip-ink" as string]: stickerDot(node.tone),
-                ["--chip-wash" as string]: stickerWash(node.tone),
-                ["--float-delay" as string]: `${node.delay}s`,
-              }}
-              aria-label={node.label}
-              onMouseEnter={() => setActive(node.id)}
-              onFocus={() => setActive(node.id)}
-              onMouseLeave={() => setActive(null)}
-              onBlur={() => setActive(null)}
-            >
-              <span className="skill-chip__dot" aria-hidden />
-              <span className="skill-chip__label">{node.label}</span>
-            </button>
-          );
-        })
       )}
+
+      <div
+        className="skill-field__core"
+        style={{
+          transform: `translate(${magnet.x}px, ${magnet.y}px)`,
+        }}
+      >
+        <div className="skill-field__photo">
+          <Image
+            src="/profile.jpg"
+            alt={portfolio.name}
+            fill
+            priority
+            unoptimized
+            className="object-cover object-[center_18%]"
+            sizes="(max-width: 1024px) 70vw, 22rem"
+          />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function SkillChip({
+  node,
+  radiusVar,
+  duration,
+  reverse = false,
+}: {
+  node: SkillNode;
+  radiusVar: string;
+  duration: number;
+  reverse?: boolean;
+}) {
+  const delay = `${(-(node.angle / 360) * duration).toFixed(3)}s`;
+
+  return (
+    <div
+      className={`skill-field__slot${reverse ? " is-reverse" : ""}`}
+      style={{
+        ["--orbit-a" as string]: `${node.angle}deg`,
+        ["--orbit-r" as string]: `var(${radiusVar})`,
+        ["--orbit-duration" as string]: `${duration}s`,
+      }}
+    >
+      <div className="skill-field__keeper">
+        <button
+          type="button"
+          className="skill-chip"
+          style={{
+            transform: `rotate(calc(-1 * var(--orbit-a)))`,
+            ["--chip-ink" as string]: stickerDot(node.tone),
+            ["--chip-wash" as string]: stickerWash(node.tone),
+            animationDuration: `${duration}s`,
+            animationDelay: delay,
+          }}
+          aria-label={node.label}
+        >
+          <span className="skill-chip__dot" aria-hidden />
+          <span className="skill-chip__label">{node.label}</span>
+        </button>
+      </div>
     </div>
   );
 }

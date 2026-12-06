@@ -52,11 +52,6 @@ export function Hero() {
       aria-labelledby="hero-heading"
       className="hero-landing"
     >
-      <div className="hero-landing__atmosphere" aria-hidden>
-        <span className="hero-landing__wash hero-landing__wash--a" />
-        <span className="hero-landing__wash hero-landing__wash--b" />
-      </div>
-
       <motion.div
         className="hero-landing__frame"
         style={prefersReducedMotion ? undefined : { opacity: stageFade }}
@@ -112,15 +107,13 @@ export function Hero() {
                 <motion.span
                   key={FOCUS[focusIndex]}
                   initial={
-                    prefersReducedMotion
-                      ? false
-                      : { opacity: 0, y: 8, filter: "blur(4px)" }
+                    prefersReducedMotion ? false : { opacity: 0, y: 6 }
                   }
-                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                  animate={{ opacity: 1, y: 0 }}
                   exit={
                     prefersReducedMotion
                       ? undefined
-                      : { opacity: 0, y: -8, filter: "blur(4px)" }
+                      : { opacity: 0, y: -6 }
                   }
                   transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                   className="hero-landing__focus-word"
