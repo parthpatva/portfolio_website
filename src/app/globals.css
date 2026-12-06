@@ -1386,7 +1386,7 @@ button {
   box-shadow: var(--shadow-lift);
 }
 
-/* ——— Landing: centered disc, minimal surround ——— */
+/* ——— Landing: disc-first, minimal surround ——— */
 .hero-landing {
   position: relative;
   isolation: isolate;
@@ -1404,48 +1404,17 @@ button {
   flex: 1;
   min-height: 0;
   display: grid;
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: 1fr auto;
   align-items: center;
   justify-items: center;
-  gap: 0.85rem;
+  gap: 1.25rem;
   width: 100%;
-  max-width: min(56rem, 100%);
+  max-width: min(48rem, 100%);
   margin-inline: auto;
   padding:
-    calc(var(--nav-h) + 0.85rem)
+    calc(var(--nav-h) + 0.5rem)
     clamp(1rem, 4vw, 2.5rem)
-    1.15rem;
-  text-align: center;
-}
-
-.hero-landing__top {
-  display: grid;
-  gap: 0.35rem;
-  justify-items: center;
-}
-
-.hero-landing__role {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  margin: 0;
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.hero-landing__name {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(2.4rem, 5.5vw, 3.6rem);
-  font-weight: 700;
-  letter-spacing: -0.045em;
-  line-height: 1;
-  color: var(--foreground);
+    1.5rem;
 }
 
 .hero-landing__stage {
@@ -1454,35 +1423,16 @@ button {
   min-width: 0;
   width: 100%;
   min-height: 0;
+  /* Keep orbit chips clear of the CTA floor */
+  padding-bottom: 0.5rem;
 }
 
 .hero-landing__floor {
+  position: relative;
+  z-index: 4;
   display: grid;
-  gap: 0.75rem;
   justify-items: center;
   width: min(36rem, 100%);
-}
-
-.hero-landing__lede {
-  margin: 0;
-  font-size: clamp(1rem, 2vw, 1.2rem);
-  font-weight: 600;
-  line-height: 1.4;
-  letter-spacing: -0.02em;
-  color: var(--foreground);
-}
-
-.hero-landing__focus {
-  display: inline-grid;
-  vertical-align: baseline;
-  min-width: 14ch;
-  text-align: left;
-}
-
-.hero-landing__focus-word {
-  grid-area: 1 / 1;
-  color: var(--sticker-sky);
-  font-weight: 750;
 }
 
 .hero-landing__actions {
@@ -1551,9 +1501,9 @@ button {
 
 /* ——— Bright circular skill field ——— */
 .skill-field {
-  --field-size: min(22rem, 84vw, 48vh);
-  --ring-inner: calc(var(--field-size) * 0.42);
-  --ring-outer: calc(var(--field-size) * 0.58);
+  --field-size: min(22rem, 78vw, 46vh);
+  --ring-inner: calc(var(--field-size) * 0.4);
+  --ring-outer: calc(var(--field-size) * 0.54);
   --photo-size: calc(var(--field-size) * 0.52);
   position: relative;
   width: var(--field-size);
@@ -1565,13 +1515,13 @@ button {
 
 @media (min-width: 640px) {
   .skill-field {
-    --field-size: min(28rem, 70vw, 54vh);
+    --field-size: min(27rem, 62vw, 52vh);
   }
 }
 
 @media (min-width: 960px) {
   .skill-field {
-    --field-size: min(34rem, 56vw, 62vh);
+    --field-size: min(32rem, 48vw, 58vh);
   }
 }
 

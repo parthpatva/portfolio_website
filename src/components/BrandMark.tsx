@@ -35,7 +35,7 @@ export function BrandWordmark({
     >
       <BrandMark />
       {showName ? (
-        <span className="font-display text-[1.05rem] font-semibold tracking-tight">
+        <span className="font-display hidden text-[1.05rem] font-semibold tracking-tight sm:inline">
           Parth Patva
         </span>
       ) : null}
