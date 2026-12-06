@@ -48,7 +48,7 @@ export function RoundupPageClient({
             </p>
             <h2
               id="latest-roundup-heading"
-              className="font-display mt-2 text-[clamp(1.4rem,3vw,1.85rem)] tracking-tight text-foreground"
+              className="font-display mt-2 text-[clamp(1.4rem,3vw,1.85rem)] font-bold tracking-tight text-foreground"
             >
               {latest.title}
             </h2>
@@ -69,7 +69,7 @@ export function RoundupPageClient({
           <div className="site-shell max-w-3xl">
             <h2
               id="archive-heading"
-              className="font-display text-lg tracking-tight text-foreground"
+              className="font-display text-lg font-bold tracking-tight text-foreground"
             >
               Earlier weeks
             </h2>
@@ -81,7 +81,7 @@ export function RoundupPageClient({
                       {formatWeekLabel(edition.weekOf)} ·{" "}
                       {edition.items.length} sources
                     </p>
-                    <h3 className="font-display mt-1 text-lg tracking-tight text-foreground">
+                    <h3 className="font-display mt-1 text-lg font-bold tracking-tight text-foreground">
                       {edition.title}
                     </h3>
                     <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">

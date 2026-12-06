@@ -214,7 +214,7 @@ export function Contact() {
             className="flex min-w-0 flex-col justify-between border-t border-border pt-8 lg:border-t-0 lg:border-l lg:pl-12 lg:pt-0"
           >
             <div>
-              <h3 className="font-display text-lg tracking-tight text-foreground">
+              <h3 className="font-display text-lg font-bold tracking-tight text-foreground">
                 At a glance
               </h3>
               <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
@@ -226,7 +226,7 @@ export function Contact() {
             </div>
 
             <div className="mt-10">
-              <h3 className="font-display text-lg tracking-tight text-foreground">
+              <h3 className="font-display text-lg font-bold tracking-tight text-foreground">
                 Direct links
               </h3>
               <ul className="mt-4 space-y-1">

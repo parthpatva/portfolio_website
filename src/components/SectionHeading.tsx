@@ -32,7 +32,7 @@ export function SectionHeading({
       </p>
       <h2
         id={headingId}
-        className="font-display mt-3 text-[clamp(1.85rem,4vw,2.65rem)] leading-[1.12] tracking-tight text-foreground text-balance"
+        className="font-display mt-3 text-[clamp(1.85rem,4vw,2.65rem)] font-bold leading-[1.12] tracking-tight text-foreground text-balance"
       >
         {title}
       </h2>

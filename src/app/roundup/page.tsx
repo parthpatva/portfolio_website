@@ -47,7 +47,7 @@ export default function RoundupPage() {
             <p className="mt-10 text-xs font-semibold uppercase tracking-[0.14em] text-accent">
               Weekly briefing
             </p>
-            <h1 className="font-display mt-2 text-[clamp(2rem,5vw,3rem)] leading-[1.05] tracking-tightest text-foreground text-balance">
+            <h1 className="font-display mt-2 text-[clamp(2rem,5vw,3rem)] font-extrabold leading-[1.05] tracking-tightest text-foreground text-balance">
               Tech roundup
             </h1>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-muted sm:text-[1.05rem]">

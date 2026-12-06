@@ -36,7 +36,7 @@ export function Skills() {
                 }}
               >
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h3 className="font-display text-lg tracking-tight text-foreground">
+                  <h3 className="font-display text-lg font-bold tracking-tight text-foreground">
                     {group.title}
                   </h3>
                   <p className="text-sm text-muted">{group.description}</p>
@@ -59,7 +59,7 @@ export function Skills() {
             transition={calmTween(0.35)}
             className="lg:col-span-5"
           >
-            <h3 className="font-display text-lg tracking-tight text-foreground">
+            <h3 className="font-display text-lg font-bold tracking-tight text-foreground">
               Certificates
             </h3>
             <ul className="mt-5 divide-y divide-border border-t border-border">

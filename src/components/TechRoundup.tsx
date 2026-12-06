@@ -32,7 +32,7 @@ export function TechRoundup() {
             </p>
             <h2
               id="roundup-heading"
-              className="font-display mt-2 text-[clamp(1.5rem,3vw,1.85rem)] tracking-tight text-foreground"
+              className="font-display mt-2 text-[clamp(1.5rem,3vw,1.85rem)] font-bold tracking-tight text-foreground"
             >
               This week’s tech briefing
             </h2>

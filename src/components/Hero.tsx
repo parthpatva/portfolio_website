@@ -38,7 +38,7 @@ export function Hero() {
           <motion.h1
             id="hero-heading"
             variants={fadeUp}
-            className="font-display mt-5 text-[clamp(3.25rem,9vw,5.75rem)] leading-[0.95] tracking-tightest text-foreground"
+            className="font-display mt-5 text-[clamp(3.25rem,9vw,5.75rem)] font-extrabold leading-[0.95] tracking-tightest text-foreground"
           >
             {portfolio.name.split(" ")[0]}
             <br />

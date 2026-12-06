@@ -75,7 +75,7 @@ export function Experience() {
                 <div className="min-w-0">
                   <div className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-baseline sm:gap-8">
                     <div className="min-w-0">
-                      <h3 className="font-display text-xl tracking-tight text-foreground sm:text-2xl">
+                      <h3 className="font-display text-xl font-bold tracking-tight text-foreground sm:text-2xl">
                         {role.role}
                       </h3>
                       <p className="mt-1 text-sm text-muted">

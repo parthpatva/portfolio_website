@@ -89,7 +89,7 @@ export function CaseStudyDrawer({
                     </p>
                     <h3
                       id={titleId}
-                      className="font-display mt-1 text-xl tracking-tight text-foreground sm:text-2xl"
+                      className="font-display mt-1 text-xl font-bold tracking-tight text-foreground sm:text-2xl"
                     >
                       {project.title}
                     </h3>

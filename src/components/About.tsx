@@ -60,7 +60,7 @@ export function About() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-40px" }}
           transition={calmTween(0.4)}
-          className="font-display mt-4 max-w-3xl text-[clamp(1.65rem,3.6vw,2.55rem)] leading-[1.18] tracking-tight text-foreground"
+          className="font-display mt-4 max-w-3xl text-[clamp(1.65rem,3.6vw,2.55rem)] font-bold leading-[1.18] tracking-tight text-foreground"
         >
           {portfolio.aboutStatement}
         </motion.h2>
@@ -94,7 +94,7 @@ export function About() {
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">
                 {fact.label}
               </p>
-              <p className="font-display mt-3 text-lg leading-snug tracking-tight text-foreground">
+              <p className="font-display mt-3 text-lg font-bold leading-snug tracking-tight text-foreground">
                 {fact.value}
               </p>
               {fact.detail ? (

@@ -117,7 +117,7 @@ function ProjectRow({
         <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">
           {project.category}
         </p>
-        <h3 className="font-display mt-2 text-2xl tracking-tight text-foreground sm:text-3xl">
+        <h3 className="font-display mt-2 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
           {project.title}
         </h3>
         <p className="mt-3 text-base leading-relaxed text-muted">

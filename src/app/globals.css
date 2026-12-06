@@ -75,9 +75,9 @@ body {
 }
 
 .font-display {
-  font-family: var(--font-display), Georgia, "Times New Roman", serif;
-  letter-spacing: -0.02em;
-  font-weight: 400;
+  font-family: var(--font-display), var(--font-sans), "Segoe UI", sans-serif;
+  letter-spacing: -0.03em;
+  font-weight: 700;
 }
 
 @layer components {

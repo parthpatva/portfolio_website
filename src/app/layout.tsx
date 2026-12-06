@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Sans, Instrument_Serif } from "next/font/google";
+import { IBM_Plex_Sans, Outfit } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { Providers } from "@/components/Providers";
 import { JsonLd } from "@/components/JsonLd";
@@ -14,10 +14,10 @@ const sans = IBM_Plex_Sans({
   display: "swap",
 });
 
-const display = Instrument_Serif({
+const display = Outfit({
   variable: "--font-display",
   subsets: ["latin"],
-  weight: ["400"],
+  weight: ["600", "700", "800"],
   display: "swap",
 });
 

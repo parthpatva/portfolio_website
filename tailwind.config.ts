@@ -22,9 +22,9 @@ const config: Config = {
         sans: ["var(--font-sans)", "'Segoe UI'", "sans-serif"],
         display: [
           "var(--font-display)",
-          "Georgia",
-          "'Times New Roman'",
-          "serif",
+          "var(--font-sans)",
+          "'Segoe UI'",
+          "sans-serif",
         ],
         mono: [
           "ui-monospace",
