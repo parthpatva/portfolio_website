@@ -80,71 +80,16 @@ export function HeroSkillOrbit() {
       onPointerLeave={prefersReducedMotion ? undefined : onPointerLeave}
     >
       <div className="skill-field__halo" aria-hidden />
-      <div className="skill-field__grid" aria-hidden />
 
       {!prefersReducedMotion ? (
         <>
-          <svg
-            className="skill-field__wires"
-            viewBox="0 0 100 100"
-            aria-hidden
-          >
-            <defs>
-              <linearGradient
-                id="wire-grad"
-                x1="0%"
-                y1="0%"
-                x2="100%"
-                y2="100%"
-              >
-                <stop
-                  offset="0%"
-                  stopColor="var(--sticker-violet)"
-                  stopOpacity="0.4"
-                />
-                <stop
-                  offset="50%"
-                  stopColor="var(--sticker-sky)"
-                  stopOpacity="0.22"
-                />
-                <stop
-                  offset="100%"
-                  stopColor="var(--sticker-coral)"
-                  stopOpacity="0.4"
-                />
-              </linearGradient>
-            </defs>
-            {NODES.map((node, i) => {
-              const next = NODES[(i + 3) % NODES.length];
-              if (!next) return null;
-              const r1 = node.ring === 0 ? 32 : 44;
-              const r2 = next.ring === 0 ? 32 : 44;
-              const a1 = ((node.angle - 90) * Math.PI) / 180;
-              const a2 = ((next.angle - 90) * Math.PI) / 180;
-              return (
-                <line
-                  key={`w-${node.id}`}
-                  x1={50 + Math.cos(a1) * r1}
-                  y1={50 + Math.sin(a1) * r1}
-                  x2={50 + Math.cos(a2) * r2}
-                  y2={50 + Math.sin(a2) * r2}
-                  stroke="url(#wire-grad)"
-                  strokeWidth="0.35"
-                  className="skill-field__wire"
-                />
-              );
-            })}
-          </svg>
-
-          <div className="skill-field__sweep" aria-hidden />
-
           <div className="skill-field__ring skill-field__ring--inner">
             {NODES.filter((n) => n.ring === 0).map((node) => (
               <SkillChip
                 key={node.id}
                 node={node}
                 radiusVar="--ring-inner"
-                duration={36}
+                duration={40}
               />
             ))}
           </div>
@@ -155,7 +100,7 @@ export function HeroSkillOrbit() {
                 key={node.id}
                 node={node}
                 radiusVar="--ring-outer"
-                duration={52}
+                duration={56}
                 reverse
               />
             ))}

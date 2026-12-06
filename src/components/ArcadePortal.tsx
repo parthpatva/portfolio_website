@@ -86,11 +86,11 @@ export function ArcadePortal() {
       <button
         type="button"
         onClick={() => openArcade()}
-        className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 border border-border bg-elevated px-3.5 py-2.5 text-sm font-medium text-foreground shadow-sm hover:border-foreground/25 hover:text-accent"
+        className="arcade-chip fixed bottom-5 right-5 z-40"
         aria-label="Open the brain-break arcade"
       >
-        <Sparkles className="size-3.5 text-accent" aria-hidden />
-        Brain break
+        <Sparkles className="size-3.5" aria-hidden />
+        <span className="arcade-chip__label">Brain break</span>
       </button>
 
       <AnimatePresence>

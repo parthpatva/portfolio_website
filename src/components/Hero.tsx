@@ -8,7 +8,7 @@ import {
   useScroll,
   useTransform,
 } from "framer-motion";
-import { ArrowDownRight, MapPin } from "lucide-react";
+import { ArrowDownRight } from "lucide-react";
 import { portfolio } from "@/data/portfolio";
 import { fadeUp, fadeUpStagger } from "@/lib/motion";
 import { smoothScrollTo } from "@/components/SmoothScroll";
@@ -32,7 +32,7 @@ export function Hero() {
   });
 
   const stageFade = useTransform(scrollYProgress, [0, 0.55], [1, 0]);
-  const orbitDrift = useTransform(scrollYProgress, [0, 1], [0, -18]);
+  const orbitDrift = useTransform(scrollYProgress, [0, 1], [0, -14]);
 
   const first = portfolio.name.split(" ")[0] ?? portfolio.name;
   const last = portfolio.name.split(" ").slice(1).join(" ");
@@ -41,7 +41,7 @@ export function Hero() {
     if (prefersReducedMotion) return;
     const id = window.setInterval(() => {
       setFocusIndex((i) => (i + 1) % FOCUS.length);
-    }, 3000);
+    }, 3200);
     return () => window.clearInterval(id);
   }, [prefersReducedMotion]);
 
@@ -61,34 +61,17 @@ export function Hero() {
         className="hero-landing__frame"
         style={prefersReducedMotion ? undefined : { opacity: stageFade }}
       >
-        <div className="hero-landing__status">
-          <span className="hero-landing__live-dot" aria-hidden />
-          Open for product work
-          <span className="hero-landing__status-sep" aria-hidden />
-          <MapPin className="size-3.5" aria-hidden />
-          {portfolio.location}
-        </div>
-
-        <div className="hero-landing__stage">
-          <motion.div
-            className="hero-landing__orbit"
-            initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.94 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-            style={prefersReducedMotion ? undefined : { y: orbitDrift }}
-          >
-            <HeroSkillOrbit />
-          </motion.div>
-        </div>
-
         <motion.div
           className="hero-landing__copy"
           variants={fadeUpStagger}
           initial={prefersReducedMotion ? false : "hidden"}
           animate="show"
         >
-          <motion.p variants={fadeUp} className="hero-landing__role">
+          <motion.p variants={fadeUp} className="hero-landing__eyebrow">
+            <span className="hero-landing__live-dot" aria-hidden />
             {portfolio.role}
+            <span aria-hidden>·</span>
+            {portfolio.location}
           </motion.p>
 
           <motion.h1
@@ -99,8 +82,8 @@ export function Hero() {
             {first}
             {last ? (
               <>
-                {" "}
-                <span className="hero-landing__name-last">{last}</span>
+                <br />
+                {last}
               </>
             ) : null}
           </motion.h1>
@@ -136,23 +119,33 @@ export function Hero() {
             <button
               type="button"
               onClick={() =>
-                smoothScrollTo("projects", Boolean(prefersReducedMotion))
+                smoothScrollTo("experience", Boolean(prefersReducedMotion))
               }
               className="btn-primary"
             >
-              View work
+              See experience
               <ArrowDownRight className="size-4" aria-hidden />
             </button>
             <button
               type="button"
               onClick={() =>
-                smoothScrollTo("contact", Boolean(prefersReducedMotion))
+                smoothScrollTo("projects", Boolean(prefersReducedMotion))
               }
               className="btn-secondary"
             >
-              Get in touch
+              View work
             </button>
           </motion.div>
+        </motion.div>
+
+        <motion.div
+          className="hero-landing__stage"
+          initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.96 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1], delay: 0.04 }}
+          style={prefersReducedMotion ? undefined : { y: orbitDrift }}
+        >
+          <HeroSkillOrbit />
         </motion.div>
       </motion.div>
     </section>
