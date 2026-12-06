@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { IBM_Plex_Sans, Instrument_Serif } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { Providers } from "@/components/Providers";
 import { JsonLd } from "@/components/JsonLd";
@@ -7,17 +7,17 @@ import { portfolio } from "@/data/portfolio";
 import { absoluteUrl, siteUrl } from "@/lib/seo";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
+const sans = IBM_Plex_Sans({
+  variable: "--font-sans",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
-const displayFont = Space_Grotesk({
-  variable: "--font-display-font",
+const display = Instrument_Serif({
+  variable: "--font-display",
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: ["400"],
   display: "swap",
 });
 
@@ -25,8 +25,8 @@ const titleDefault = `${portfolio.name} — Software Engineer · FinTech · AI/M
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fbfcfc" },
-    { media: "(prefers-color-scheme: dark)", color: "#070b0e" },
+    { media: "(prefers-color-scheme: light)", color: "#f7f8f8" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a0e10" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -92,7 +92,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en-IN"
-      className={`${inter.variable} ${displayFont.variable} light h-full antialiased`}
+      className={`${sans.variable} ${display.variable} light h-full antialiased`}
       suppressHydrationWarning
     >
       <head>

@@ -302,7 +302,7 @@ export function CommandPalette() {
                 : { opacity: 0, y: 8, scale: 0.99 }
             }
             transition={{ type: "spring", stiffness: 420, damping: 36 }}
-            className="relative z-10 w-full max-w-lg overflow-hidden rounded-2xl border border-border bg-elevated shadow-[0_30px_80px_rgba(0,0,0,0.35)]"
+            className="relative z-10 w-full max-w-lg overflow-hidden rounded-soft-md border border-border bg-elevated shadow-[0_24px_60px_rgba(0,0,0,0.28)]"
           >
             <div className="border-b border-border px-4 py-3">
               <input
@@ -331,7 +331,7 @@ export function CommandPalette() {
                         aria-selected={selected}
                         onMouseEnter={() => setActive(index)}
                         onClick={() => void action.run()}
-                        className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm ${
+                        className={`flex w-full items-center gap-3 rounded-soft px-3 py-2.5 text-left text-sm ${
                           selected
                             ? "bg-foreground/[0.06] text-foreground"
                             : "text-muted hover:text-foreground"

@@ -6,8 +6,7 @@ import { Loader2, Mail, Send } from "lucide-react";
 import { portfolio, type SocialLink } from "@/data/portfolio";
 import { SectionHeading } from "@/components/SectionHeading";
 import { useToast } from "@/components/Toast";
-import { MagneticButton } from "@/components/MagneticButton";
-import { appleTween } from "@/lib/motion";
+import { calmTween } from "@/lib/motion";
 import {
   GitHubIcon,
   LinkedInIcon,
@@ -112,31 +111,25 @@ export function Contact() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="site-section relative overflow-hidden border-t border-border"
+      className="site-section relative border-t border-border"
     >
-      <div
-        aria-hidden
-        className="pointer-events-none absolute bottom-[-12%] left-[-8%] h-[18rem] w-[18rem] rounded-full bg-accent/[0.07] blur-[80px]"
-      />
       <div className="site-shell relative">
         <SectionHeading
           eyebrow="Contact"
           title="Get in touch"
           description={portfolio.contactBlurb}
+          headingId="contact-heading"
         />
-        <h2 id="contact-heading" className="sr-only">
-          Contact
-        </h2>
 
-        <div className="grid gap-10 lg:grid-cols-2 lg:gap-12">
+        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
           <motion.form
             onSubmit={onSubmit}
             noValidate
-            initial={prefersReducedMotion ? false : { y: 12, opacity: 0 }}
+            initial={prefersReducedMotion ? false : { y: 10, opacity: 0 }}
             whileInView={{ y: 0, opacity: 1 }}
             viewport={{ once: true }}
-            transition={appleTween(0.4)}
-            className="space-y-5 rounded-[1.5rem] border border-border bg-elevated p-6 sm:p-8"
+            transition={calmTween(0.35)}
+            className="space-y-5"
           >
             <input
               type="text"
@@ -179,7 +172,7 @@ export function Contact() {
                 onChange={(e) =>
                   setValues((v) => ({ ...v, message: e.target.value }))
                 }
-                className="mt-2 w-full resize-y rounded-apple-sm border border-border bg-background/50 px-4 py-3 text-sm text-foreground outline-none placeholder:text-muted focus:border-accent"
+                className="mt-2 w-full resize-y rounded-soft border border-border bg-elevated px-4 py-3 text-sm text-foreground outline-none placeholder:text-muted focus:border-accent"
                 placeholder="Context on the product, collaboration, or technical problem…"
                 aria-invalid={Boolean(errors.message)}
                 aria-describedby={errors.message ? "message-error" : undefined}
@@ -191,10 +184,10 @@ export function Contact() {
               ) : null}
             </div>
 
-            <MagneticButton
+            <button
               type="submit"
               disabled={submitting}
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-accent px-6 text-sm font-semibold text-white hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-70"
+              className="btn-accent"
             >
               {submitting ? (
                 <>
@@ -207,21 +200,21 @@ export function Contact() {
                   {submitted ? "Send another message" : "Send message"}
                 </>
               )}
-            </MagneticButton>
+            </button>
           </motion.form>
 
           <motion.aside
-            initial={prefersReducedMotion ? false : { y: 24, opacity: 0 }}
+            initial={prefersReducedMotion ? false : { y: 10, opacity: 0 }}
             whileInView={{ y: 0, opacity: 1 }}
             viewport={{ once: true }}
             transition={{
-              ...appleTween(0.8),
-              delay: prefersReducedMotion ? 0 : 0.08,
+              ...calmTween(0.4),
+              delay: prefersReducedMotion ? 0 : 0.06,
             }}
-            className="apple-card flex min-w-0 flex-col justify-between rounded-[2rem] border border-border bg-elevated/25 p-6 sm:p-8"
+            className="flex min-w-0 flex-col justify-between border-t border-border pt-8 lg:border-t-0 lg:border-l lg:pl-12 lg:pt-0"
           >
             <div>
-              <h3 className="font-display text-lg font-semibold tracking-tight text-foreground">
+              <h3 className="font-display text-lg tracking-tight text-foreground">
                 At a glance
               </h3>
               <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
@@ -233,10 +226,10 @@ export function Contact() {
             </div>
 
             <div className="mt-10">
-              <h3 className="font-display text-lg font-semibold tracking-tight text-foreground">
+              <h3 className="font-display text-lg tracking-tight text-foreground">
                 Direct links
               </h3>
-              <ul className="mt-4 space-y-2">
+              <ul className="mt-4 space-y-1">
                 {portfolio.socials.map((social) => (
                   <SocialItem key={social.href} social={social} />
                 ))}
@@ -277,7 +270,7 @@ function Field({
         value={value}
         autoComplete={autoComplete}
         onChange={(e) => onChange(e.target.value)}
-        className="mt-2 w-full rounded-apple-sm border border-border bg-background/50 px-4 py-3 text-sm text-foreground outline-none placeholder:text-muted focus:border-accent"
+        className="mt-2 w-full rounded-soft border border-border bg-elevated px-4 py-3 text-sm text-foreground outline-none placeholder:text-muted focus:border-accent"
         aria-invalid={Boolean(error)}
         aria-describedby={error ? `${id}-error` : undefined}
       />
@@ -298,7 +291,7 @@ function SocialItem({ social }: { social: SocialLink }) {
         href={social.href}
         target={social.icon === "email" ? undefined : "_blank"}
         rel={social.icon === "email" ? undefined : "noopener noreferrer"}
-        className="grid grid-cols-[1rem_minmax(0,1fr)_auto] items-center gap-3 rounded-apple-sm border border-transparent px-3 py-3 text-sm text-foreground transition hover:border-border hover:bg-background/40 hover:text-accent"
+        className="grid grid-cols-[1rem_minmax(0,1fr)_auto] items-center gap-3 px-1 py-2.5 text-sm text-foreground transition hover:text-accent"
       >
         <Icon className="size-4 shrink-0" aria-hidden />
         <span>{social.label}</span>

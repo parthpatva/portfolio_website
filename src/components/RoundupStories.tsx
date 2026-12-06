@@ -3,7 +3,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import type { RoundupItem } from "@/data/roundups";
-import { appleTween } from "@/lib/motion";
+import { calmTween } from "@/lib/motion";
 
 function padIndex(index: number) {
   return String(index + 1).padStart(2, "0");
@@ -30,7 +30,7 @@ export function RoundupStories({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-28px" }}
           transition={{
-            ...appleTween(0.35),
+            ...calmTween(0.35),
             delay: prefersReducedMotion ? 0 : Math.min(index, 6) * 0.03,
           }}
           className={`grid gap-3 sm:grid-cols-[3rem_minmax(0,1fr)] sm:gap-6 ${
@@ -38,7 +38,7 @@ export function RoundupStories({
           }`}
         >
           <span
-            className="font-display pt-0.5 text-sm font-medium tabular-nums tracking-wide text-muted"
+            className="font-display pt-0.5 text-sm tabular-nums tracking-wide text-muted"
             aria-hidden
           >
             {padIndex(index)}
@@ -64,7 +64,7 @@ export function RoundupStories({
             </div>
 
             <h3
-              className={`font-display mt-2 font-semibold tracking-tight text-foreground text-balance ${
+              className={`font-display mt-2 tracking-tight text-foreground text-balance ${
                 compact
                   ? "text-base sm:text-lg"
                   : "text-lg leading-snug sm:text-xl"
@@ -101,7 +101,7 @@ export function RoundupStories({
               href={item.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:text-accent-2"
+              className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:opacity-80"
             >
               {item.kind === "paper" ? "Open paper" : "Open article"}
               <ArrowUpRight className="size-3.5" aria-hidden />

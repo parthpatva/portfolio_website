@@ -12,14 +12,13 @@ import { CaseStudyDrawer } from "@/components/CaseStudyDrawer";
 import { SectionHeading } from "@/components/SectionHeading";
 import { ProjectVisual } from "@/components/ProjectVisual";
 import { GitHubIcon } from "@/components/SocialIcons";
-import { appleSpringSnappy, appleTween } from "@/lib/motion";
+import { calmTween } from "@/lib/motion";
 
 type Filter = "All" | ProjectCategory;
 
 export function Projects() {
   const [filter, setFilter] = useState<Filter>("All");
   const [active, setActive] = useState<Project | null>(null);
-  const prefersReducedMotion = useReducedMotion();
 
   const filtered = portfolio.projects
     .map((project, index) => ({ project, index }))
@@ -38,13 +37,11 @@ export function Projects() {
           eyebrow="Work"
           title="Selected projects"
           description="Selected work across FinTech platforms, AI, analytics, and earlier ventures."
+          headingId="projects-heading"
         />
-        <h2 id="projects-heading" className="sr-only">
-          Projects
-        </h2>
 
         <div
-          className="mb-12 inline-flex flex-wrap gap-1 rounded-full border border-border bg-elevated p-1.5"
+          className="mb-10 flex flex-wrap gap-x-1 gap-y-1 border-b border-border"
           role="tablist"
           aria-label="Project filters"
         >
@@ -57,32 +54,19 @@ export function Projects() {
                 role="tab"
                 aria-selected={selected}
                 onClick={() => setFilter(item)}
-                className="relative rounded-full px-4 py-2 text-sm"
+                className={`-mb-px border-b-2 px-3 py-2.5 text-sm transition ${
+                  selected
+                    ? "border-foreground font-semibold text-foreground"
+                    : "border-transparent font-medium text-muted hover:text-foreground"
+                }`}
               >
-                {selected ? (
-                  <motion.span
-                    layoutId={
-                      prefersReducedMotion ? undefined : "project-filter"
-                    }
-                    className="absolute inset-0 rounded-full bg-accent"
-                    transition={appleSpringSnappy}
-                  />
-                ) : null}
-                <span
-                  className={`relative z-10 ${
-                    selected
-                      ? "text-white"
-                      : "text-muted hover:text-foreground"
-                  }`}
-                >
-                  {item}
-                </span>
+                {item}
               </button>
             );
           })}
         </div>
 
-        <div className="space-y-6 lg:space-y-8">
+        <div className="space-y-10 lg:space-y-14">
           {filtered.map(({ project, index }) => (
             <ProjectRow
               key={project.id}
@@ -112,28 +96,28 @@ function ProjectRow({
 
   return (
     <motion.article
-      initial={prefersReducedMotion ? false : { y: 16, opacity: 0 }}
+      initial={prefersReducedMotion ? false : { y: 12, opacity: 0 }}
       whileInView={{ y: 0, opacity: 1 }}
       viewport={{ once: true, margin: "-40px" }}
-      transition={appleTween(0.45)}
-      className="group grid items-stretch gap-5 overflow-hidden rounded-[1.5rem] border border-border bg-elevated p-3 sm:p-4 lg:grid-cols-12 lg:gap-7 lg:p-5"
+      transition={calmTween(0.4)}
+      className="group grid items-stretch gap-6 border-b border-border pb-10 last:border-b-0 last:pb-0 lg:grid-cols-12 lg:gap-10 lg:pb-14"
     >
-      <div className="relative aspect-[16/10] overflow-hidden rounded-[1.25rem] lg:col-span-7">
+      <div className="relative aspect-[16/10] overflow-hidden rounded-soft-md border border-border bg-elevated lg:col-span-7">
         <ProjectVisual
           projectId={project.id}
           title={project.title}
           className="h-full w-full"
         />
-        <span className="font-display pointer-events-none absolute left-4 top-4 z-10 text-5xl font-semibold tracking-tightest text-white/25 sm:text-6xl">
+        <span className="font-display pointer-events-none absolute left-4 top-3 z-10 text-3xl tracking-tight text-white/30 sm:text-4xl">
           {String(index + 1).padStart(2, "0")}
         </span>
       </div>
 
-      <div className="flex min-w-0 flex-col justify-center px-1 py-1 lg:col-span-5 lg:px-2">
-        <p className="text-sm font-medium tracking-wide text-accent">
+      <div className="flex min-w-0 flex-col justify-center lg:col-span-5">
+        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">
           {project.category}
         </p>
-        <h3 className="font-display mt-2 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+        <h3 className="font-display mt-2 text-2xl tracking-tight text-foreground sm:text-3xl">
           {project.title}
         </h3>
         <p className="mt-3 text-base leading-relaxed text-muted">
@@ -141,20 +125,13 @@ function ProjectRow({
         </p>
         <ul className="mt-5 flex flex-wrap gap-2">
           {project.tech.map((tech) => (
-            <li
-              key={tech}
-              className="rounded-full border border-border bg-background/70 px-3 py-1 text-xs font-medium text-muted"
-            >
+            <li key={tech} className="chip">
               {tech}
             </li>
           ))}
         </ul>
         <div className="mt-7 flex flex-wrap items-center gap-3">
-          <button
-            type="button"
-            onClick={onOpen}
-            className="inline-flex h-10 items-center rounded-full bg-foreground px-5 text-sm font-semibold text-background hover:opacity-90"
-          >
+          <button type="button" onClick={onOpen} className="btn-primary h-10">
             View details
           </button>
           {project.githubUrl ? (
@@ -162,7 +139,7 @@ function ProjectRow({
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm text-muted hover:text-accent"
+              className="inline-flex items-center gap-1.5 px-2 py-2 text-sm text-muted hover:text-accent"
             >
               <GitHubIcon className="size-4" />
               GitHub
@@ -173,7 +150,7 @@ function ProjectRow({
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm text-muted hover:text-accent"
+              className="inline-flex items-center gap-1.5 px-2 py-2 text-sm text-muted hover:text-accent"
             >
               <ExternalLink className="size-4" aria-hidden />
               Live

@@ -85,13 +85,9 @@ export function ArcadePortal() {
       <button
         type="button"
         onClick={() => openArcade()}
-        className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full border border-border bg-elevated/95 px-3.5 py-2.5 text-sm font-medium text-foreground shadow-[0_12px_40px_-18px_rgba(13,148,136,0.55)] backdrop-blur-md hover:border-accent hover:text-accent"
+        className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-soft border border-border bg-elevated/95 px-3.5 py-2.5 text-sm font-medium text-foreground backdrop-blur-md hover:border-foreground/25 hover:text-accent"
         aria-label="Open the brain-break arcade"
       >
-        <span className="relative flex size-2">
-          <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-60" />
-          <span className="relative inline-flex size-2 rounded-full bg-accent" />
-        </span>
         <Sparkles className="size-3.5 text-accent" aria-hidden />
         Brain break
       </button>
@@ -119,7 +115,7 @@ export function ArcadePortal() {
                   : { opacity: 0, y: 10, scale: 0.99 }
               }
               transition={{ duration: prefersReducedMotion ? 0 : 0.25 }}
-              className="relative flex h-[min(92svh,820px)] w-full max-w-4xl flex-col overflow-hidden rounded-[1.5rem] border border-white/10 bg-[#0a1216] shadow-[0_30px_100px_-20px_rgba(0,0,0,0.7)]"
+              className="relative flex h-[min(92svh,820px)] w-full max-w-4xl flex-col overflow-hidden rounded-soft-md border border-white/10 bg-[#0a1216] shadow-[0_24px_80px_-20px_rgba(0,0,0,0.65)]"
             >
               {screen === "lobby" ? (
                 <Lobby
@@ -161,7 +157,7 @@ function Lobby({
           <p className="text-xs font-medium tracking-[0.18em] text-teal-300/80 uppercase">
             Hidden arcade
           </p>
-          <h2 className="font-display mt-1 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+          <h2 className="font-display mt-1 text-2xl tracking-tight text-white sm:text-3xl">
             Brain break
           </h2>
           <p className="mt-2 max-w-xl text-sm leading-relaxed text-white/55">
@@ -172,7 +168,7 @@ function Lobby({
         <button
           type="button"
           onClick={onClose}
-          className="inline-flex size-9 items-center justify-center rounded-full border border-white/15 text-white/70 hover:text-white"
+          className="inline-flex size-9 items-center justify-center rounded-soft border border-white/15 text-white/70 hover:text-white"
           aria-label="Close arcade"
         >
           <X className="size-4" />
@@ -185,12 +181,12 @@ function Lobby({
             key={door.id}
             type="button"
             onClick={() => onPick(door.id)}
-            className="group flex flex-col rounded-2xl border border-white/10 bg-gradient-to-b from-white/[0.06] to-transparent p-4 text-left transition hover:border-teal-300/40 hover:from-teal-400/10"
+            className="group flex flex-col rounded-soft-md border border-white/10 bg-white/[0.04] p-4 text-left transition hover:border-teal-300/35 hover:bg-teal-400/[0.06]"
           >
             <span className="text-[11px] font-medium tracking-wide text-teal-300/70 uppercase">
               {door.learn}
             </span>
-            <span className="font-display mt-2 text-lg font-semibold text-white">
+            <span className="font-display mt-2 text-lg text-white">
               {door.title}
             </span>
             <span className="mt-2 flex-1 text-sm leading-relaxed text-white/55">

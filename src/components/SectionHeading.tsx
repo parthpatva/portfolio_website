@@ -1,41 +1,39 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import { appleTween } from "@/lib/motion";
+import { calmTween } from "@/lib/motion";
 
 interface SectionHeadingProps {
   eyebrow: string;
   title: string;
   description?: string;
+  /** When set, becomes the visible h2 id for aria-labelledby */
+  headingId?: string;
 }
 
 export function SectionHeading({
   eyebrow,
   title,
   description,
+  headingId,
 }: SectionHeadingProps) {
   const prefersReducedMotion = useReducedMotion();
 
   return (
     <motion.div
-      initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+      initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-48px" }}
-      transition={appleTween(0.4)}
+      transition={calmTween(0.35)}
       className="mb-10 max-w-2xl sm:mb-12"
     >
-      <p className="flex items-center gap-2.5 text-sm font-semibold tracking-wide text-accent">
-        <span
-          aria-hidden
-          className="h-px w-8 shrink-0"
-          style={{
-            background:
-              "linear-gradient(90deg, var(--accent), var(--accent-2))",
-          }}
-        />
+      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">
         {eyebrow}
       </p>
-      <h2 className="font-display mt-3 text-[clamp(1.85rem,4vw,2.75rem)] font-semibold tracking-tightest text-foreground text-balance">
+      <h2
+        id={headingId}
+        className="font-display mt-3 text-[clamp(1.85rem,4vw,2.65rem)] leading-[1.12] tracking-tight text-foreground text-balance"
+      >
         {title}
       </h2>
       {description ? (

@@ -19,22 +19,12 @@ const config: Config = {
         "accent-2": "var(--accent-2)",
       },
       fontFamily: {
-        // Apple system stack: SF Pro on Apple devices, Inter elsewhere.
-        sans: [
-          "-apple-system",
-          "BlinkMacSystemFont",
-          "'SF Pro Text'",
-          "var(--font-inter)",
-          "'Segoe UI'",
-          "sans-serif",
-        ],
+        sans: ["var(--font-sans)", "'Segoe UI'", "sans-serif"],
         display: [
-          "var(--font-display-font)",
-          "-apple-system",
-          "BlinkMacSystemFont",
-          "var(--font-inter)",
-          "'Segoe UI'",
-          "sans-serif",
+          "var(--font-display)",
+          "Georgia",
+          "'Times New Roman'",
+          "serif",
         ],
         mono: [
           "ui-monospace",
@@ -45,14 +35,14 @@ const config: Config = {
         ],
       },
       letterSpacing: {
-        tightest: "-0.045em",
+        tightest: "-0.04em",
       },
       borderRadius: {
-        apple: "1.75rem",
-        "apple-sm": "1.125rem",
+        soft: "var(--radius)",
+        "soft-md": "var(--radius-md)",
       },
       transitionTimingFunction: {
-        apple: "cubic-bezier(0.32, 0.72, 0, 1)",
+        calm: "cubic-bezier(0.22, 1, 0.36, 1)",
       },
     },
   },

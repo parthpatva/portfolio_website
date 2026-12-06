@@ -1,15 +1,11 @@
 import { portfolio } from "@/data/portfolio";
 
-/** Gradient monogram tile used wherever the brand appears. */
+/** Flat monogram tile — no gradient or glow. */
 export function BrandMark() {
   return (
     <span
       aria-hidden
-      className="font-display flex size-8 shrink-0 items-center justify-center rounded-[0.55rem] text-[15px] font-bold text-white shadow-[0_8px_20px_-6px_var(--accent)]"
-      style={{
-        background:
-          "linear-gradient(140deg, var(--accent) 0%, var(--accent-2) 100%)",
-      }}
+      className="font-display flex size-7 shrink-0 items-center justify-center rounded-soft bg-accent text-[14px] text-white"
     >
       {portfolio.name.charAt(0)}
     </span>
@@ -19,10 +15,12 @@ export function BrandMark() {
 export function BrandWordmark({ className = "" }: { className?: string }) {
   return (
     <span
-      className={`font-display inline-flex items-center gap-2.5 font-semibold tracking-tight text-foreground ${className}`}
+      className={`inline-flex items-center gap-2.5 text-[15px] font-semibold tracking-tight text-foreground ${className}`}
     >
       <BrandMark />
-      <span>{portfolio.name}</span>
+      <span className="font-display text-[1.05rem] tracking-tight">
+        {portfolio.name}
+      </span>
     </span>
   );
 }

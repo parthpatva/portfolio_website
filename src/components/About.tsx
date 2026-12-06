@@ -2,7 +2,7 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import { portfolio } from "@/data/portfolio";
-import { appleTween } from "@/lib/motion";
+import { calmTween } from "@/lib/motion";
 
 export function About() {
   const prefersReducedMotion = useReducedMotion();
@@ -45,65 +45,56 @@ export function About() {
     >
       <div className="site-shell">
         <motion.p
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-40px" }}
+          transition={calmTween(0.35)}
+          className="text-xs font-semibold uppercase tracking-[0.14em] text-accent"
+        >
+          About
+        </motion.p>
+
+        <motion.h2
+          id="about-heading"
           initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-40px" }}
-          transition={appleTween(0.4)}
-          className="flex items-center gap-2.5 text-sm font-semibold tracking-wide text-accent"
-        >
-          <span
-            aria-hidden
-            className="h-px w-8 shrink-0"
-            style={{
-              background:
-                "linear-gradient(90deg, var(--accent), var(--accent-2))",
-            }}
-          />
-          About
-        </motion.p>
-
-        <h2 id="about-heading" className="sr-only">
-          About
-        </h2>
-
-        <motion.p
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-40px" }}
-          transition={appleTween(0.45)}
-          className="font-display mt-5 max-w-3xl text-[clamp(1.55rem,3.6vw,2.55rem)] font-semibold leading-[1.18] tracking-tight text-foreground"
+          transition={calmTween(0.4)}
+          className="font-display mt-4 max-w-3xl text-[clamp(1.65rem,3.6vw,2.55rem)] leading-[1.18] tracking-tight text-foreground"
         >
           {portfolio.aboutStatement}
-        </motion.p>
+        </motion.h2>
 
         <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-40px" }}
-          transition={appleTween(0.45)}
+          transition={calmTween(0.4)}
           className="mt-8 grid max-w-2xl gap-3 text-base leading-relaxed text-muted lg:text-lg"
         >
           <p>{portfolio.bio[0]}</p>
           <p>{portfolio.bio[1]}</p>
         </motion.div>
 
-        <div className="mt-14 grid gap-4 sm:grid-cols-3 sm:gap-5">
+        <div className="mt-14 grid gap-0 border-t border-border sm:grid-cols-3">
           {facts.map((fact, i) => (
             <motion.article
               key={fact.label}
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-20px" }}
               transition={{
-                ...appleTween(0.4),
+                ...calmTween(0.35),
                 delay: prefersReducedMotion ? 0 : i * 0.04,
               }}
-              className="rounded-[1.25rem] border border-border bg-elevated p-5 sm:p-6"
+              className={`border-border py-6 sm:border-r sm:px-6 sm:py-8 first:sm:pl-0 last:sm:border-r-0 last:sm:pr-0 ${
+                i > 0 ? "border-t sm:border-t-0" : ""
+              }`}
             >
-              <p className="text-xs font-semibold tracking-[0.14em] text-accent uppercase">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">
                 {fact.label}
               </p>
-              <p className="font-display mt-3 text-lg font-semibold leading-snug tracking-tight text-foreground">
+              <p className="font-display mt-3 text-lg leading-snug tracking-tight text-foreground">
                 {fact.value}
               </p>
               {fact.detail ? (

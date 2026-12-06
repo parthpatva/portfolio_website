@@ -7,7 +7,7 @@ import { Menu, Moon, Sun, X } from "lucide-react";
 import { portfolio } from "@/data/portfolio";
 import { BrandWordmark } from "@/components/BrandMark";
 import { useTheme } from "@/components/ThemeProvider";
-import { appleSpringSnappy } from "@/lib/motion";
+import { calmTween } from "@/lib/motion";
 
 const sectionIds = [
   "hero",
@@ -15,6 +15,7 @@ const sectionIds = [
   "projects",
   "experience",
   "skills",
+  "roundup",
   "contact",
 ];
 
@@ -96,9 +97,9 @@ export function Navbar() {
   return (
     <header className="fixed inset-x-0 top-0 z-50">
       <div
-        className={`transition-[background,border-color,backdrop-filter] duration-200 ${
+        className={`transition-[background,border-color] duration-200 ${
           scrolled || open
-            ? "glass-panel border-b"
+            ? "border-b border-border bg-background/90 backdrop-blur-md"
             : "border-b border-transparent bg-transparent"
         }`}
       >
@@ -112,41 +113,32 @@ export function Navbar() {
               e.preventDefault();
               handleNav("#hero");
             }}
-            className="text-[15px] hover:opacity-85"
+            className="hover:opacity-85"
             aria-label={portfolio.name}
           >
             <BrandWordmark />
           </a>
 
-          <ul className="hidden items-center gap-1 md:flex">
+          <ul className="hidden items-center gap-0.5 md:flex">
             {portfolio.navLinks.map((link) => {
               const isActive = linkIsActive(link.href);
               const href = resolveHref(link.href, onHome);
               return (
-                <li key={link.href} className="relative">
+                <li key={link.href}>
                   <a
                     href={href}
                     onClick={(e) => {
                       e.preventDefault();
                       handleNav(link.href);
                     }}
-                    className={`relative block px-3.5 py-2 text-sm font-medium transition ${
+                    className={`block px-3 py-2 text-sm transition ${
                       isActive
-                        ? "text-foreground"
-                        : "text-muted hover:text-foreground"
+                        ? "font-semibold text-foreground"
+                        : "font-medium text-muted hover:text-foreground"
                     }`}
                     aria-current={isActive ? "true" : undefined}
                   >
                     {link.label}
-                    {isActive ? (
-                      <motion.span
-                        layoutId={
-                          prefersReducedMotion ? undefined : "nav-underline"
-                        }
-                        className="absolute inset-x-3.5 -bottom-0.5 h-px bg-accent"
-                        transition={appleSpringSnappy}
-                      />
-                    ) : null}
                   </a>
                 </li>
               );
@@ -157,7 +149,7 @@ export function Navbar() {
             <button
               type="button"
               onClick={toggleTheme}
-              className="inline-flex size-9 items-center justify-center rounded-full border border-border text-foreground hover:text-accent"
+              className="inline-flex size-9 items-center justify-center rounded-soft border border-border text-foreground hover:text-accent"
               aria-label={
                 theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
               }
@@ -171,7 +163,7 @@ export function Navbar() {
 
             <button
               type="button"
-              className="inline-flex size-9 items-center justify-center rounded-full border border-border text-foreground md:hidden"
+              className="inline-flex size-9 items-center justify-center rounded-soft border border-border text-foreground md:hidden"
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
               aria-controls="mobile-nav"
@@ -187,13 +179,13 @@ export function Navbar() {
         {open ? (
           <motion.div
             id="mobile-nav"
-            initial={prefersReducedMotion ? false : { opacity: 0, y: -8 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: -6 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
-            transition={appleSpringSnappy}
-            className="glass-panel border-b md:hidden"
+            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
+            transition={calmTween(0.25)}
+            className="border-b border-border bg-background md:hidden"
           >
-            <ul className="site-shell flex flex-col gap-1 py-4">
+            <ul className="site-shell flex flex-col gap-0.5 py-3">
               {portfolio.navLinks.map((link) => {
                 const isActive = linkIsActive(link.href);
                 const href = resolveHref(link.href, onHome);
@@ -205,10 +197,10 @@ export function Navbar() {
                         e.preventDefault();
                         handleNav(link.href);
                       }}
-                      className={`block rounded-xl px-3 py-3 text-base font-medium ${
+                      className={`block rounded-soft px-3 py-2.5 text-base ${
                         isActive
-                          ? "bg-foreground/[0.05] text-foreground"
-                          : "text-muted hover:text-foreground"
+                          ? "font-semibold text-foreground"
+                          : "font-medium text-muted hover:text-foreground"
                       }`}
                       aria-current={isActive ? "true" : undefined}
                     >

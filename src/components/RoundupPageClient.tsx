@@ -6,7 +6,7 @@ import {
   type RoundupEdition,
 } from "@/data/roundups";
 import { RoundupStories } from "@/components/RoundupStories";
-import { appleTween } from "@/lib/motion";
+import { calmTween } from "@/lib/motion";
 
 interface RoundupPageClientProps {
   latest: RoundupEdition | undefined;
@@ -40,15 +40,15 @@ export function RoundupPageClient({
             initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-40px" }}
-            transition={appleTween(0.35)}
+            transition={calmTween(0.35)}
             className="mb-10"
           >
-            <p className="text-sm text-muted">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">
               {formatWeekLabel(latest.weekOf)} · {latest.items.length} sources
             </p>
             <h2
               id="latest-roundup-heading"
-              className="font-display mt-2 text-[clamp(1.4rem,3vw,1.85rem)] font-semibold tracking-tight text-foreground"
+              className="font-display mt-2 text-[clamp(1.4rem,3vw,1.85rem)] tracking-tight text-foreground"
             >
               {latest.title}
             </h2>
@@ -69,7 +69,7 @@ export function RoundupPageClient({
           <div className="site-shell max-w-3xl">
             <h2
               id="archive-heading"
-              className="font-display text-lg font-semibold tracking-tight text-foreground"
+              className="font-display text-lg tracking-tight text-foreground"
             >
               Earlier weeks
             </h2>
@@ -77,11 +77,11 @@ export function RoundupPageClient({
               {archive.map((edition) => (
                 <article key={edition.weekOf}>
                   <header className="mb-6">
-                    <p className="text-sm text-muted">
+                    <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">
                       {formatWeekLabel(edition.weekOf)} ·{" "}
                       {edition.items.length} sources
                     </p>
-                    <h3 className="font-display mt-1 text-lg font-semibold tracking-tight text-foreground">
+                    <h3 className="font-display mt-1 text-lg tracking-tight text-foreground">
                       {edition.title}
                     </h3>
                     <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">

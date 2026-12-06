@@ -21,12 +21,7 @@ export function Hero() {
       aria-labelledby="hero-heading"
       className="relative min-h-[100svh] overflow-hidden"
     >
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,color-mix(in_oklab,var(--accent)_8%,transparent),transparent_58%)]"
-      />
-
-      <div className="site-shell relative grid min-h-[100svh] items-center gap-10 pt-[calc(var(--nav-h)+2rem)] pb-16 lg:grid-cols-12 lg:gap-10">
+      <div className="site-shell relative grid min-h-[100svh] items-center gap-10 pt-[calc(var(--nav-h)+2rem)] pb-16 lg:grid-cols-12 lg:gap-12">
         <motion.div
           variants={fadeUpStagger}
           initial={prefersReducedMotion ? false : "hidden"}
@@ -35,7 +30,7 @@ export function Hero() {
         >
           <motion.p
             variants={fadeUp}
-            className="text-sm font-medium tracking-wide text-accent"
+            className="text-xs font-semibold uppercase tracking-[0.14em] text-accent"
           >
             {portfolio.role}
           </motion.p>
@@ -43,18 +38,18 @@ export function Hero() {
           <motion.h1
             id="hero-heading"
             variants={fadeUp}
-            className="font-display mt-4 text-[clamp(3rem,8vw,5.4rem)] font-semibold leading-[0.95] tracking-tightest text-foreground"
+            className="font-display mt-5 text-[clamp(3.25rem,9vw,5.75rem)] leading-[0.95] tracking-tightest text-foreground"
           >
             {portfolio.name.split(" ")[0]}
             <br />
-            <span className="text-foreground/75">
+            <span className="text-foreground/70">
               {portfolio.name.split(" ").slice(1).join(" ")}
             </span>
           </motion.h1>
 
           <motion.p
             variants={fadeUp}
-            className="mt-5 max-w-xl text-lg leading-relaxed text-muted sm:text-xl"
+            className="mt-6 max-w-xl text-lg leading-relaxed text-muted sm:text-xl"
           >
             {portfolio.headline}
           </motion.p>
@@ -66,7 +61,7 @@ export function Hero() {
             <button
               type="button"
               onClick={() => scrollTo("projects")}
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-foreground px-5 text-sm font-semibold text-background hover:opacity-90"
+              className="btn-primary"
             >
               View work
               <ArrowDownRight className="size-4" aria-hidden />
@@ -74,7 +69,7 @@ export function Hero() {
             <button
               type="button"
               onClick={() => scrollTo("contact")}
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-border bg-elevated px-5 text-sm font-semibold text-foreground hover:border-foreground/25"
+              className="btn-secondary"
             >
               Get in touch
               <ArrowRight className="size-4" aria-hidden />
@@ -83,12 +78,12 @@ export function Hero() {
         </motion.div>
 
         <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1], delay: 0.08 }}
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1], delay: 0.06 }}
           className="relative lg:col-span-5"
         >
-          <div className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-[1.35rem] border border-border bg-elevated shadow-[0_16px_48px_-20px_rgba(13,148,136,0.22),0_6px_18px_-10px_rgba(18,24,28,0.1)] lg:ml-auto lg:max-w-none">
+          <div className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-soft-md border border-border bg-elevated lg:ml-auto lg:max-w-none">
             <Image
               src="/profile.jpg"
               alt={portfolio.name}
@@ -98,7 +93,6 @@ export function Hero() {
               className="object-cover object-[center_18%]"
               sizes="(max-width: 1024px) 70vw, 28vw"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent" />
           </div>
         </motion.div>
       </div>

@@ -5,7 +5,6 @@ import { ArrowUp } from "lucide-react";
 import { useReducedMotion } from "framer-motion";
 import { portfolio } from "@/data/portfolio";
 import { BrandWordmark } from "@/components/BrandMark";
-import { MagneticButton } from "@/components/MagneticButton";
 
 const subscribeNoop = () => () => {};
 const getClientYear = () => new Date().getFullYear();
@@ -13,8 +12,6 @@ const getServerYear = (): number | null => null;
 
 export function Footer() {
   const prefersReducedMotion = useReducedMotion();
-  // Read on the client at visit time — never hard-coded, never stale,
-  // and no server/client markup mismatch (server renders no year).
   const year = useSyncExternalStore(
     subscribeNoop,
     getClientYear,
@@ -37,14 +34,15 @@ export function Footer() {
             © {year ?? ""} {portfolio.name}
           </p>
         </div>
-        <MagneticButton
+        <button
+          type="button"
           onClick={backToTop}
-          className="inline-flex h-10 items-center justify-center gap-2 self-start rounded-full border border-border px-4 text-sm text-muted hover:text-foreground sm:self-auto"
+          className="inline-flex h-9 items-center justify-center gap-2 self-start text-sm text-muted hover:text-foreground sm:self-auto"
           aria-label="Back to top"
         >
           Back to top
           <ArrowUp className="size-3.5" aria-hidden />
-        </MagneticButton>
+        </button>
       </div>
     </footer>
   );
