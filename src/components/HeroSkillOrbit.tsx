@@ -79,6 +79,18 @@ export function HeroSkillOrbit() {
       onPointerMove={prefersReducedMotion ? undefined : onPointerMove}
       onPointerLeave={prefersReducedMotion ? undefined : onPointerLeave}
     >
+      <div
+        className={`skill-field__platter${
+          prefersReducedMotion ? " is-still" : ""
+        }`}
+        aria-hidden
+      >
+        <span className="skill-field__groove" />
+        <span className="skill-field__groove skill-field__groove--mid" />
+        <span className="skill-field__groove skill-field__groove--outer" />
+        <span className="skill-field__rim" />
+      </div>
+
       {!prefersReducedMotion ? (
         <>
           <div className="skill-field__ring skill-field__ring--inner">
@@ -87,7 +99,7 @@ export function HeroSkillOrbit() {
                 key={node.id}
                 node={node}
                 radiusVar="--ring-inner"
-                duration={42}
+                duration={34}
               />
             ))}
           </div>
@@ -97,8 +109,7 @@ export function HeroSkillOrbit() {
                 key={node.id}
                 node={node}
                 radiusVar="--ring-outer"
-                duration={58}
-                reverse
+                duration={48}
               />
             ))}
           </div>
@@ -147,25 +158,28 @@ function SkillChip({
   node,
   radiusVar,
   duration,
-  reverse = false,
 }: {
   node: SkillNode;
   radiusVar: string;
   duration: number;
-  reverse?: boolean;
 }) {
   const delay = `${(-(node.angle / 360) * duration).toFixed(3)}s`;
 
   return (
     <div
-      className={`skill-field__slot${reverse ? " is-reverse" : ""}`}
+      className="skill-field__slot"
       style={{
         ["--orbit-a" as string]: `${node.angle}deg`,
         ["--orbit-r" as string]: `var(${radiusVar})`,
         ["--orbit-duration" as string]: `${duration}s`,
       }}
     >
-      <div className="skill-field__keeper">
+      <div
+        className="skill-field__keeper"
+        style={{
+          animationDuration: `${duration}s`,
+        }}
+      >
         <button
           type="button"
           className="skill-chip"

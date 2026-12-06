@@ -181,37 +181,14 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Bright white canvas — crisp, not hazy */
+/* Bright white canvas — no haze */
 .site-atmosphere {
   position: relative;
   isolation: isolate;
   background: #ffffff;
 }
 
-.site-atmosphere::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  pointer-events: none;
-  background:
-    radial-gradient(
-      ellipse 70% 40% at 50% -5%,
-      color-mix(in oklab, var(--wash-sky) 35%, transparent) 0%,
-      transparent 55%
-    ),
-    radial-gradient(
-      ellipse 36% 28% at 90% 20%,
-      color-mix(in oklab, var(--wash-teal) 28%, transparent) 0%,
-      transparent 60%
-    ),
-    radial-gradient(
-      ellipse 34% 26% at 8% 75%,
-      color-mix(in oklab, var(--wash-amber) 24%, transparent) 0%,
-      transparent 60%
-    );
-}
-
+.site-atmosphere::before,
 .site-atmosphere::after {
   content: none;
 }
@@ -1590,12 +1567,12 @@ button {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
-/* ——— Bright circular skill field ——— */
+/* ——— Bright skill platter (music-disc feel, not literal vinyl) ——— */
 .skill-field {
   --field-size: min(22rem, 82vw, 48vh);
-  --ring-inner: calc(var(--field-size) * 0.4);
-  --ring-outer: calc(var(--field-size) * 0.55);
-  --photo-size: calc(var(--field-size) * 0.52);
+  --ring-inner: calc(var(--field-size) * 0.38);
+  --ring-outer: calc(var(--field-size) * 0.52);
+  --photo-size: calc(var(--field-size) * 0.46);
   position: relative;
   width: var(--field-size);
   height: var(--field-size);
@@ -1622,6 +1599,55 @@ button {
   }
 }
 
+.skill-field__platter {
+  position: absolute;
+  inset: 3%;
+  z-index: 1;
+  border-radius: 999px;
+  background:
+    repeating-radial-gradient(
+      circle at center,
+      #ffffff 0 0.14rem,
+      color-mix(in oklab, var(--foreground) 5%, #ffffff) 0.14rem 0.22rem
+    );
+  border: 1px solid color-mix(in oklab, var(--foreground) 10%, transparent);
+  box-shadow:
+    0 18px 40px rgba(15, 15, 20, 0.08),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.9);
+  animation: orbit-spin 36s linear infinite;
+  pointer-events: none;
+}
+
+.skill-field__platter.is-still {
+  animation: none;
+}
+
+.skill-field__groove {
+  position: absolute;
+  inset: 18%;
+  border-radius: 999px;
+  border: 1px solid color-mix(in oklab, var(--foreground) 8%, transparent);
+}
+
+.skill-field__groove--mid {
+  inset: 10%;
+  border-color: color-mix(in oklab, var(--foreground) 7%, transparent);
+}
+
+.skill-field__groove--outer {
+  inset: 2%;
+  border-color: color-mix(in oklab, var(--foreground) 10%, transparent);
+}
+
+.skill-field__rim {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  box-shadow:
+    inset 0 0 0 0.35rem color-mix(in oklab, var(--wash-slate) 70%, #ffffff),
+    inset 0 0 0 0.55rem color-mix(in oklab, var(--foreground) 6%, transparent);
+}
+
 .skill-field__ring {
   position: absolute;
   inset: 0;
@@ -1630,11 +1656,11 @@ button {
 }
 
 .skill-field__ring--inner {
-  animation: orbit-spin 42s linear infinite;
+  animation: orbit-spin 34s linear infinite;
 }
 
 .skill-field__ring--outer {
-  animation: orbit-spin-reverse 58s linear infinite;
+  animation: orbit-spin 48s linear infinite;
 }
 
 .skill-field__slot {
@@ -1651,14 +1677,13 @@ button {
   position: absolute;
   left: 0;
   top: 0;
-  animation: orbit-counter 42s linear infinite;
+  animation: orbit-counter 34s linear infinite;
   will-change: transform;
   pointer-events: auto;
 }
 
 .skill-field__ring--outer .skill-field__keeper {
-  animation-name: orbit-counter-reverse;
-  animation-duration: 58s;
+  animation-duration: 48s;
 }
 
 .skill-field__core {
@@ -1667,10 +1692,12 @@ button {
   width: var(--photo-size);
   height: var(--photo-size);
   border-radius: 999px;
-  padding: 0.35rem;
+  padding: 0.42rem;
   background: #ffffff;
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-lift);
+  border: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent);
+  box-shadow:
+    0 10px 28px rgba(15, 15, 20, 0.1),
+    inset 0 0 0 1px #ffffff;
   transition: transform 0.4s var(--ease-out);
 }
 

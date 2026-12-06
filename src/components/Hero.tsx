@@ -1,12 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import {
-  motion,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-} from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDownRight } from "lucide-react";
 import { portfolio } from "@/data/portfolio";
 import { fadeUp, fadeUpStagger } from "@/lib/motion";
@@ -16,15 +11,6 @@ import { HeroSkillOrbit } from "@/components/HeroSkillOrbit";
 export function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
   const prefersReducedMotion = useReducedMotion();
-
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start start", "end start"],
-  });
-
-  const stageFade = useTransform(scrollYProgress, [0, 0.55], [1, 0]);
-  const orbitDrift = useTransform(scrollYProgress, [0, 1], [0, -12]);
-
   const sideMeta = `${portfolio.role} · ${portfolio.location}`;
 
   return (
@@ -39,19 +25,17 @@ export function Hero() {
         variants={fadeUpStagger}
         initial={prefersReducedMotion ? false : "hidden"}
         animate="show"
-        style={prefersReducedMotion ? undefined : { opacity: stageFade }}
       >
-        <motion.div variants={fadeUp} className="hero-landing__rail hero-landing__rail--name">
+        <motion.div
+          variants={fadeUp}
+          className="hero-landing__rail hero-landing__rail--name"
+        >
           <h1 id="hero-heading" className="hero-landing__side-text">
             {portfolio.name}
           </h1>
         </motion.div>
 
-        <motion.div
-          className="hero-landing__center"
-          variants={fadeUp}
-          style={prefersReducedMotion ? undefined : { y: orbitDrift }}
-        >
+        <motion.div className="hero-landing__center" variants={fadeUp}>
           <div className="hero-landing__stage">
             <HeroSkillOrbit />
           </div>
@@ -78,7 +62,10 @@ export function Hero() {
           </div>
         </motion.div>
 
-        <motion.div variants={fadeUp} className="hero-landing__rail hero-landing__rail--meta">
+        <motion.div
+          variants={fadeUp}
+          className="hero-landing__rail hero-landing__rail--meta"
+        >
           <p className="hero-landing__side-text hero-landing__side-text--meta">
             {sideMeta}
           </p>
