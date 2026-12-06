@@ -104,6 +104,12 @@
   --accent: #f5f5f7;
   --accent-2: #6aa8e8;
   --accent-soft: rgba(106, 168, 232, 0.14);
+  --sticker-coral: #e08a6e;
+  --sticker-slate: #9aa8bc;
+  --sticker-teal: #5cb8a8;
+  --sticker-amber: #e0b45a;
+  --sticker-sky: #7eb6e8;
+  --sticker-forest: #7aad8e;
   --wash-coral: #2a2220;
   --wash-slate: #1f2228;
   --wash-teal: #1c2422;
@@ -114,6 +120,7 @@
   --wash-mint: var(--wash-teal);
   --wash-rose: var(--wash-coral);
   --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.35), 0 10px 28px rgba(0, 0, 0, 0.4);
+  --shadow-lift: 0 1px 2px rgba(0, 0, 0, 0.4), 0 14px 36px rgba(0, 0, 0, 0.5);
   --glass: rgba(28, 28, 30, 0.55);
   --glass-strong: rgba(28, 28, 30, 0.72);
   --glass-border: rgba(255, 255, 255, 0.16);
@@ -181,11 +188,11 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Bright white canvas — no haze */
+/* Bright canvas — no haze */
 .site-atmosphere {
   position: relative;
   isolation: isolate;
-  background: #ffffff;
+  background: var(--background);
 }
 
 .site-atmosphere::before,
@@ -1113,7 +1120,7 @@ body {
     padding: 1.15rem 1.2rem 1.3rem;
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
-    background: #ffffff;
+    background: var(--elevated);
   }
 
   .contact-panel--form {
@@ -1234,16 +1241,16 @@ body {
     justify-content: center;
     gap: 0.45rem;
     border-radius: var(--radius);
-    background: #0a0a0b;
+    background: var(--foreground);
     padding-inline: 1.35rem;
     font-size: 0.9375rem;
     font-weight: 600;
     letter-spacing: -0.01em;
-    color: #fafafa;
+    color: var(--background);
   }
 
   .btn-primary:hover {
-    background: #1a1a1c;
+    opacity: 0.9;
   }
 
   .btn-secondary {
@@ -1263,7 +1270,7 @@ body {
   }
 
   .btn-secondary:hover {
-    background: color-mix(in oklab, var(--wash-sky) 70%, white);
+    background: color-mix(in oklab, var(--wash-sky) 72%, var(--elevated));
   }
 
   .btn-accent {
@@ -1358,7 +1365,7 @@ button {
 
 /* ——— Liquid glass ——— */
 .liquid-glass {
-  background: #ffffff;
+  background: var(--elevated);
   border: 1px solid var(--border);
   box-shadow: var(--shadow-soft);
 }
@@ -1507,9 +1514,9 @@ button {
   gap: 0.55rem;
   padding: 0.45rem;
   border-radius: 999px;
-  background: color-mix(in oklab, #ffffff 88%, transparent);
-  border: 1px solid color-mix(in oklab, var(--foreground) 8%, transparent);
-  box-shadow: 0 10px 28px rgba(15, 15, 20, 0.06);
+  background: color-mix(in oklab, var(--elevated) 88%, transparent);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
 }
 
 @media (min-width: 900px) {
@@ -1685,13 +1692,13 @@ button {
   background:
     repeating-radial-gradient(
       circle at center,
-      #ffffff 0 0.14rem,
-      color-mix(in oklab, var(--foreground) 5%, #ffffff) 0.14rem 0.22rem
+      var(--elevated) 0 0.14rem,
+      color-mix(in oklab, var(--foreground) 6%, var(--elevated)) 0.14rem 0.22rem
     );
-  border: 1px solid color-mix(in oklab, var(--foreground) 10%, transparent);
+  border: 1px solid var(--border);
   box-shadow:
-    0 22px 48px rgba(15, 15, 20, 0.1),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.9);
+    var(--shadow-lift),
+    inset 0 0 0 1px color-mix(in oklab, var(--elevated) 80%, transparent);
   animation: orbit-spin 36s linear infinite;
   pointer-events: none;
 }
@@ -1740,7 +1747,7 @@ button {
   inset: 0;
   border-radius: 999px;
   box-shadow:
-    inset 0 0 0 0.35rem color-mix(in oklab, var(--wash-slate) 70%, #ffffff),
+    inset 0 0 0 0.35rem color-mix(in oklab, var(--wash-slate) 70%, var(--elevated)),
     inset 0 0 0 0.55rem color-mix(in oklab, var(--foreground) 6%, transparent);
 }
 
@@ -1801,12 +1808,12 @@ button {
   height: var(--photo-size);
   border-radius: 999px;
   padding: 0.42rem;
-  background: #ffffff;
-  border: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent);
+  background: var(--elevated);
+  border: 1px solid var(--border);
   box-shadow:
-    0 0 0 0.35rem color-mix(in oklab, var(--wash-sky) 65%, #ffffff),
-    0 14px 34px rgba(15, 15, 20, 0.12),
-    inset 0 0 0 1px #ffffff;
+    0 0 0 0.35rem color-mix(in oklab, var(--wash-sky) 65%, var(--elevated)),
+    var(--shadow-lift),
+    inset 0 0 0 1px color-mix(in oklab, var(--elevated) 90%, transparent);
   transition: transform 0.35s var(--ease-out);
 }
 
@@ -1908,7 +1915,7 @@ button {
   text-transform: none;
   color: var(--foreground);
   cursor: default;
-  background: #ffffff;
+  background: var(--elevated);
   border: 1px solid var(--border);
   box-shadow: var(--shadow-soft);
   animation-name: skill-beacon;
@@ -1965,7 +1972,7 @@ button {
   100% {
     max-width: 0.9rem;
     padding: 0.3rem;
-    background: #ffffff;
+    background: var(--elevated);
     box-shadow: var(--shadow-soft);
   }
   90%,
