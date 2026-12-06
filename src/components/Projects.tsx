@@ -85,6 +85,7 @@ export function Projects() {
 
 function ProjectRow({
   project,
+  index,
   onOpen,
 }: {
   project: Project;
