@@ -6,10 +6,10 @@ interface SectionHeadingProps {
   eyebrow: string;
   title: string;
   description?: string;
-  /** When set, becomes the visible h2 id for aria-labelledby */
   headingId?: string;
 }
 
+/** Canonical section header — same rhythm everywhere. */
 export function SectionHeading({
   eyebrow,
   title,
@@ -18,9 +18,7 @@ export function SectionHeading({
 }: SectionHeadingProps) {
   return (
     <ScrollZoom className="mb-10 max-w-3xl sm:mb-12" from={0.96} to={1}>
-      <p className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-accent">
-        {eyebrow}
-      </p>
+      <p className="rail-label">{eyebrow}</p>
       <h2
         id={headingId}
         className="font-display mt-3 text-[clamp(1.85rem,4vw,2.65rem)] font-bold leading-[1.1] tracking-tight text-foreground text-balance"

@@ -22,7 +22,7 @@ export function Certificates() {
           headingId="certificates-heading"
         />
 
-        <ul className="border-t border-border">
+        <ul className="geo-list">
           {portfolio.certifications.map((item, index) => (
             <motion.li
               key={item}
@@ -33,16 +33,12 @@ export function Certificates() {
                 ...calmTween(0.35),
                 delay: prefersReducedMotion ? 0 : index * 0.02,
               }}
-              className={`grid gap-2 py-5 sm:grid-cols-[3rem_minmax(0,1fr)] sm:items-baseline sm:gap-6 ${
-                index > 0 ? "border-t border-border" : ""
-              }`}
+              className="geo-row geo-row-index"
             >
-              <span className="font-mono text-[11px] font-medium tabular-nums text-muted">
+              <span className="geo-meta tabular-nums">
                 {String(index + 1).padStart(2, "0")}
               </span>
-              <p className="text-sm leading-relaxed text-foreground sm:text-base">
-                {item}
-              </p>
+              <p className="text-base leading-relaxed text-foreground">{item}</p>
             </motion.li>
           ))}
         </ul>

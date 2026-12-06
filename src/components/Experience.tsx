@@ -52,17 +52,15 @@ export function Experience() {
           headingId="experience-heading"
         />
 
-        <ol className="border-t border-border">
-          {roles.map((role, index) => (
+        <ol className="geo-list">
+          {roles.map((role) => (
             <motion.li
               key={role.id}
               initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-32px" }}
               transition={calmTween(0.35)}
-              className={`grid gap-3 py-8 sm:grid-cols-[minmax(0,1fr)_11rem] sm:gap-8 ${
-                index > 0 ? "border-t border-border" : ""
-              }`}
+              className="geo-row geo-row-main"
             >
               <div className="min-w-0">
                 <h3 className="font-display text-xl font-bold tracking-tight text-foreground sm:text-2xl">
@@ -82,18 +80,16 @@ export function Experience() {
                   ))}
                 </ul>
               </div>
-              <p className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-muted sm:pt-2 sm:text-right">
+              <p className="geo-meta sm:pt-1.5 sm:text-right">
                 {role.startDate} — {role.endDate}
               </p>
             </motion.li>
           ))}
         </ol>
 
-        <div className="mt-6 border-t border-border pt-10">
-          <p className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-accent">
-            Education
-          </p>
-          <ul className="mt-6 border-t border-border">
+        <div className="mt-14">
+          <p className="rail-label">Education</p>
+          <ul className="geo-list mt-6">
             {education.map((item, index) => (
               <motion.li
                 key={item.id}
@@ -104,23 +100,23 @@ export function Experience() {
                   ...calmTween(0.35),
                   delay: prefersReducedMotion ? 0 : index * 0.03,
                 }}
-                className={`grid gap-2 py-5 sm:grid-cols-[minmax(0,1fr)_6rem] sm:items-baseline sm:gap-8 ${
-                  index > 0 ? "border-t border-border" : ""
-                }`}
+                className="geo-row geo-row-main"
               >
                 <div className="min-w-0">
-                  <p className="font-medium text-foreground">{item.school}</p>
-                  <p className="mt-0.5 text-sm text-muted">{item.credential}</p>
+                  <p className="font-display text-lg font-bold tracking-tight text-foreground">
+                    {item.school}
+                  </p>
+                  <p className="mt-1 text-sm text-muted">{item.credential}</p>
                   <p className="mt-1.5 text-xs text-muted">
                     {educationMeta(item)}
                   </p>
                 </div>
                 {item.score ? (
-                  <p className="font-mono text-sm font-medium tabular-nums text-accent sm:text-right">
+                  <p className="geo-meta geo-meta-accent tabular-nums sm:pt-1.5 sm:text-right">
                     {item.score}
                   </p>
                 ) : (
-                  <span className="hidden sm:block" />
+                  <span className="hidden sm:block" aria-hidden />
                 )}
               </motion.li>
             ))}

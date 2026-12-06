@@ -111,9 +111,9 @@ export function Contact() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="site-section relative border-t border-border"
+      className="site-section border-t border-border"
     >
-      <div className="site-shell relative">
+      <div className="site-shell">
         <SectionHeading
           eyebrow="Contact"
           title="Get in touch"
@@ -121,7 +121,7 @@ export function Contact() {
           headingId="contact-heading"
         />
 
-        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
+        <div className="geo-list grid gap-0 lg:grid-cols-2">
           <motion.form
             onSubmit={onSubmit}
             noValidate
@@ -129,7 +129,7 @@ export function Contact() {
             whileInView={{ y: 0, opacity: 1 }}
             viewport={{ once: true }}
             transition={calmTween(0.35)}
-            className="space-y-5"
+            className="space-y-5 py-8 lg:border-r lg:border-border lg:pr-10"
           >
             <input
               type="text"
@@ -172,7 +172,7 @@ export function Contact() {
                 onChange={(e) =>
                   setValues((v) => ({ ...v, message: e.target.value }))
                 }
-                className="mt-2 w-full resize-y rounded-sm border border-border bg-elevated px-4 py-3 text-sm text-foreground outline-none placeholder:text-muted focus:border-accent"
+                className="mt-2 w-full resize-y border border-border bg-elevated px-4 py-3 text-sm text-foreground outline-none placeholder:text-muted focus:border-accent"
                 placeholder="Context on the product, collaboration, or technical problem…"
                 aria-invalid={Boolean(errors.message)}
                 aria-describedby={errors.message ? "message-error" : undefined}
@@ -211,30 +211,28 @@ export function Contact() {
               ...calmTween(0.4),
               delay: prefersReducedMotion ? 0 : 0.06,
             }}
-            className="flex min-w-0 flex-col justify-between border-t border-border pt-8 lg:border-t-0 lg:border-l lg:pl-12 lg:pt-0"
+            className="border-t border-border py-8 lg:border-t-0 lg:pl-10"
           >
-            <div>
-              <h3 className="font-display text-lg font-bold tracking-tight text-foreground">
-                At a glance
-              </h3>
-              <dl className="mt-4 grid grid-cols-[7.5rem_minmax(0,1fr)] gap-x-4 gap-y-3 text-sm">
-                <dt className="text-muted">Current role</dt>
+            <p className="rail-label">At a glance</p>
+            <dl className="mt-6 geo-list">
+              <div className="geo-row geo-row-split !py-5">
+                <dt className="geo-meta">Current role</dt>
                 <dd className="font-medium text-foreground">{portfolio.role}</dd>
-                <dt className="text-muted">Base</dt>
-                <dd className="font-medium text-foreground">{portfolio.location}</dd>
-              </dl>
-            </div>
+              </div>
+              <div className="geo-row geo-row-split !py-5">
+                <dt className="geo-meta">Base</dt>
+                <dd className="font-medium text-foreground">
+                  {portfolio.location}
+                </dd>
+              </div>
+            </dl>
 
-            <div className="mt-10">
-              <h3 className="font-display text-lg font-bold tracking-tight text-foreground">
-                Direct links
-              </h3>
-              <ul className="mt-4 space-y-1">
-                {portfolio.socials.map((social) => (
-                  <SocialItem key={social.href} social={social} />
-                ))}
-              </ul>
-            </div>
+            <p className="rail-label mt-10">Direct links</p>
+            <ul className="geo-list mt-6">
+              {portfolio.socials.map((social) => (
+                <SocialItem key={social.href} social={social} />
+              ))}
+            </ul>
           </motion.aside>
         </div>
       </div>
@@ -270,7 +268,7 @@ function Field({
         value={value}
         autoComplete={autoComplete}
         onChange={(e) => onChange(e.target.value)}
-        className="mt-2 w-full rounded-sm border border-border bg-elevated px-4 py-3 text-sm text-foreground outline-none placeholder:text-muted focus:border-accent"
+        className="mt-2 w-full border border-border bg-elevated px-4 py-3 text-sm text-foreground outline-none placeholder:text-muted focus:border-accent"
         aria-invalid={Boolean(error)}
         aria-describedby={error ? `${id}-error` : undefined}
       />
@@ -286,20 +284,20 @@ function Field({
 function SocialItem({ social }: { social: SocialLink }) {
   const Icon = iconMap[social.icon];
   return (
-    <li>
+    <li className="geo-row geo-row-split !py-4">
+      <span className="geo-meta inline-flex items-center gap-2">
+        <Icon className="size-3.5" aria-hidden />
+        {social.label}
+      </span>
       <a
         href={social.href}
         target={social.icon === "email" ? undefined : "_blank"}
         rel={social.icon === "email" ? undefined : "noopener noreferrer"}
-        className="grid grid-cols-[1rem_minmax(0,1fr)_auto] items-center gap-3 px-1 py-2.5 text-sm text-foreground transition hover:text-accent"
+        className="truncate text-sm font-medium text-foreground hover:text-accent"
       >
-        <Icon className="size-4 shrink-0" aria-hidden />
-        <span>{social.label}</span>
-        <span className="truncate text-xs text-muted">
-          {social.icon === "email"
-            ? portfolio.email
-            : social.href.replace(/^https?:\/\//, "")}
-        </span>
+        {social.icon === "email"
+          ? portfolio.email
+          : social.href.replace(/^https?:\/\//, "")}
       </a>
     </li>
   );
