@@ -60,7 +60,7 @@ export function About() {
             <p>{portfolio.bio[1]}</p>
           </div>
 
-          <div className="mt-12 grid gap-8 sm:grid-cols-3 sm:gap-[var(--grid-gap)]">
+          <div className="mt-8 grid gap-6 sm:grid-cols-3 sm:gap-[var(--grid-gap)]">
             {facts.map((fact) => (
               <article key={fact.label} className="min-w-0">
                 <p className="align-dot-row text-sm font-semibold text-muted">

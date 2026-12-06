@@ -42,7 +42,7 @@ export function Projects() {
         />
 
         <div
-          className="mb-14 flex flex-wrap gap-2"
+          className="mb-8 flex flex-wrap gap-2"
           role="tablist"
           aria-label="Project filters"
         >
@@ -68,7 +68,7 @@ export function Projects() {
           })}
         </div>
 
-        <div className="space-y-20 sm:space-y-28">
+        <div className="space-y-12 sm:space-y-16">
           {filtered.map(({ project, index }) => (
             <ProjectRow
               key={project.id}
@@ -127,7 +127,7 @@ function ProjectRow({
             </li>
           ))}
         </ul>
-        <div className="mt-8 flex flex-wrap items-center gap-3">
+        <div className="mt-6 flex flex-wrap items-center gap-3">
           <button type="button" onClick={onOpen} className="btn-primary">
             View details
           </button>

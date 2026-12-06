@@ -30,11 +30,11 @@
   --wash-sky: #dcedfb;
   --wash-rose: #ffe3ef;
   --shell-max: 70rem;
-  --shell-pad: 1.5rem;
-  --section-y: 6rem;
-  --nav-h: 3.15rem;
-  --grid-gap: 1.75rem;
-  --stack-gap: 1.25rem;
+  --shell-pad: 1.25rem;
+  --section-y: 3.25rem;
+  --nav-h: 3rem;
+  --grid-gap: 1.25rem;
+  --stack-gap: 1rem;
   --measure: 40rem;
   --dot-col: 1rem;
   --radius: 980px;
@@ -71,16 +71,17 @@
 
 @media (min-width: 640px) {
   :root {
-    --section-y: 7.5rem;
-    --shell-pad: 2rem;
-    --grid-gap: 2.5rem;
-    --stack-gap: 1.5rem;
+    --section-y: 4.5rem;
+    --shell-pad: 1.75rem;
+    --grid-gap: 1.75rem;
+    --stack-gap: 1.15rem;
   }
 }
 
 @media (min-width: 1024px) {
   :root {
-    --grid-gap: 3.5rem;
+    --grid-gap: 2.5rem;
+    --section-y: 5rem;
   }
 }
 

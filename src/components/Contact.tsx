@@ -226,7 +226,7 @@ export function Contact() {
               </div>
             </dl>
 
-            <p className="mt-12 text-sm font-semibold text-muted">
+            <p className="mt-8 text-sm font-semibold text-muted">
               Direct links
             </p>
             <ul className="mt-6 space-y-4">

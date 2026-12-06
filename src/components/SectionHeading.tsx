@@ -19,7 +19,7 @@ export function SectionHeading({
   tone = 0,
 }: SectionHeadingProps) {
   return (
-    <ScrollZoom className="site-measure mb-12 sm:mb-16" from={0.985} to={1}>
+    <ScrollZoom className="site-measure mb-7 sm:mb-9" from={0.985} to={1}>
       <p className="rail-label">
         <span
           className="rail-dot"
@@ -30,12 +30,12 @@ export function SectionHeading({
       </p>
       <h2
         id={headingId}
-        className="font-display mt-3 text-[clamp(2.25rem,5vw,3.4rem)] font-bold leading-[1.05] tracking-tight text-foreground text-balance"
+        className="font-display mt-2 text-[clamp(2rem,4.5vw,3rem)] font-bold leading-[1.05] tracking-tight text-foreground text-balance"
       >
         {title}
       </h2>
       {description ? (
-        <p className="mt-4 text-lg leading-relaxed text-muted sm:text-xl">
+        <p className="mt-3 text-base leading-relaxed text-muted sm:text-lg">
           {description}
         </p>
       ) : null}

@@ -67,9 +67,9 @@ export function Hero() {
       ref={sectionRef}
       id="hero"
       aria-labelledby="hero-heading"
-      className="relative min-h-[100svh] overflow-hidden"
+      className="relative overflow-hidden"
     >
-      <div className="site-shell relative z-10 grid min-h-[100svh] content-center pt-[calc(var(--nav-h)+2.75rem)] pb-16">
+      <div className="site-shell relative z-10 pt-[calc(var(--nav-h)+1.75rem)] pb-10 sm:pb-12">
         <div className="site-grid items-center">
           <motion.div
             variants={fadeUpStagger}
@@ -94,7 +94,7 @@ export function Hero() {
             <motion.h1
               id="hero-heading"
               variants={fadeUp}
-              className="font-display mt-6 text-[clamp(3.4rem,9vw,5.75rem)] font-bold leading-[0.98] tracking-tightest text-foreground"
+              className="font-display mt-4 text-[clamp(3rem,8vw,5rem)] font-bold leading-[0.98] tracking-tightest text-foreground"
             >
               {first}
               {last ? (
@@ -114,14 +114,14 @@ export function Hero() {
 
             <motion.p
               variants={fadeUp}
-              className="mt-7 max-w-md text-[1.35rem] font-medium leading-snug text-foreground sm:text-[1.6rem]"
+              className="mt-5 max-w-md text-[1.2rem] font-medium leading-snug text-foreground sm:text-[1.4rem]"
             >
               Builds the rails financial products run on.
             </motion.p>
 
             <motion.p
               variants={fadeUp}
-              className="mt-4 max-w-md text-base leading-relaxed text-muted sm:text-lg"
+              className="mt-3 max-w-md text-base leading-relaxed text-muted"
             >
               Platforms, workflows, and event-driven systems —{" "}
               {portfolio.location}.
@@ -129,7 +129,7 @@ export function Hero() {
 
             <motion.div
               variants={fadeUp}
-              className="mt-10 flex flex-wrap items-center gap-3"
+              className="mt-7 flex flex-wrap items-center gap-3"
             >
               <button
                 type="button"
@@ -151,7 +151,7 @@ export function Hero() {
 
             <motion.ul
               variants={fadeUp}
-              className="mt-8 flex flex-wrap gap-2 lg:hidden"
+              className="mt-6 flex flex-wrap gap-2 lg:hidden"
             >
               {["FinTech", "AI / ML", "Spring Boot", "Mumbai"].map(
                 (label, i) => (

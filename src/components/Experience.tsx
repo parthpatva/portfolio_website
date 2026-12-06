@@ -54,7 +54,7 @@ export function Experience() {
           tone={3}
         />
 
-        <ol className="site-measure space-y-12">
+        <ol className="site-measure space-y-8">
           {roles.map((role, index) => (
             <motion.li
               key={role.id}
@@ -97,7 +97,7 @@ export function Experience() {
           ))}
         </ol>
 
-        <div className="mt-20">
+        <div className="mt-12">
           <p className="rail-label">
             <span
               className="rail-dot"
@@ -106,7 +106,7 @@ export function Experience() {
             />
             Education
           </p>
-          <ul className="site-measure mt-8 space-y-8">
+          <ul className="site-measure mt-5 space-y-5">
             {education.map((item, index) => (
               <motion.li
                 key={item.id}

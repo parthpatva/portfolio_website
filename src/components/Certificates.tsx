@@ -24,7 +24,7 @@ export function Certificates() {
           tone={4}
         />
 
-        <ul className="site-measure space-y-4">
+        <ul className="site-measure space-y-3">
           {portfolio.certifications.map((item, index) => (
             <motion.li
               key={item}

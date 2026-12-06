@@ -26,8 +26,8 @@ export function Footer() {
   };
 
   return (
-    <footer className="border-t border-border py-12">
-      <div className="site-shell flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+    <footer className="border-t border-border py-7">
+      <div className="site-shell flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <BrandWordmark />
           <p className="mt-2 text-sm text-muted">

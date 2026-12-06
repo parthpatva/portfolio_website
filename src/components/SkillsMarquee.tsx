@@ -58,7 +58,7 @@ export function SkillsMarquee() {
     return (
       <section
         aria-label="Skills"
-        className="border-y border-border bg-background py-7"
+        className="border-y border-border bg-background py-5"
       >
         <div className="site-shell">
           <ul className="flex flex-wrap gap-2.5">
@@ -80,18 +80,18 @@ export function SkillsMarquee() {
   return (
     <section
       aria-label="Skills"
-      className="relative overflow-hidden border-y border-border bg-background py-8"
+      className="relative overflow-hidden border-y border-border bg-background py-5"
     >
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-y-0 left-0 z-10 w-[var(--shell-pad)] bg-gradient-to-r from-white to-transparent dark:from-background sm:w-24"
+        className="pointer-events-none absolute inset-y-0 left-0 z-10 w-[var(--shell-pad)] bg-gradient-to-r from-white to-transparent dark:from-background sm:w-20"
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-y-0 right-0 z-10 w-[var(--shell-pad)] bg-gradient-to-l from-white to-transparent dark:from-background sm:w-24"
+        className="pointer-events-none absolute inset-y-0 right-0 z-10 w-[var(--shell-pad)] bg-gradient-to-l from-white to-transparent dark:from-background sm:w-20"
       />
 
-      <div className="space-y-3.5">
+      <div className="space-y-2.5">
         <MarqueeRow items={rowA} duration={34} />
         <MarqueeRow items={rowB} reverse duration={40} />
       </div>
