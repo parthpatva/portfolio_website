@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ArrowUpRight,
+  BookOpen,
   Copy,
   FolderKanban,
   Mail,
@@ -91,6 +92,17 @@ export function CommandPalette() {
         group: "Navigate",
         keywords: "stack capabilities",
         run: navigate("skills"),
+      },
+      {
+        id: "blog",
+        label: "Go to Blog",
+        hint: "Writing",
+        group: "Navigate",
+        keywords: "blog posts writing articles fintech spring ai",
+        run: () => {
+          close();
+          router.push("/blog");
+        },
       },
       {
         id: "roundup",
@@ -263,6 +275,8 @@ export function CommandPalette() {
         return ArrowUpRight;
       case "contact":
         return Mail;
+      case "blog":
+        return BookOpen;
       case "roundup":
         return Newspaper;
       default:
