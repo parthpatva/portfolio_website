@@ -65,6 +65,14 @@ export interface SkillGroup {
   skills: string[];
 }
 
+export interface Certification {
+  id: string;
+  title: string;
+  issuer: string;
+  image: string;
+  issued?: string;
+}
+
 export interface PortfolioData {
   name: string;
   siteName: string;
@@ -86,7 +94,7 @@ export interface PortfolioData {
   experience: ExperienceRole[];
   education: EducationItem[];
   skillGroups: SkillGroup[];
-  certifications: string[];
+  certifications: Certification[];
   contactBlurb: string;
 }
 
@@ -458,13 +466,55 @@ export const portfolio: PortfolioData = {
     },
   ],
   certifications: [
-    "Google AI/ML Virtual Internship",
-    "Generative AI",
-    "Machine Learning A-Z: AI, Python & R + ChatGPT Prize [2025]",
-    "J.P. Morgan — Quantitative Research Job Simulation",
-    "Deloitte Australia — Data Analytics Job Simulation",
-    "Build Your First Chatbot",
-    "Python Basic",
+    {
+      id: "google-genai",
+      title: "Introduction to Generative AI",
+      issuer: "Google Cloud",
+      image: "/certificates/google-cloud-generative-ai.png",
+      issued: "2025",
+    },
+    {
+      id: "azure-ai",
+      title: "Microsoft Azure AI Essentials Professional Certificate",
+      issuer: "Microsoft · LinkedIn Learning",
+      image: "/certificates/microsoft-azure-ai.jpg",
+      issued: "Nov 2025",
+    },
+    {
+      id: "udemy-ml",
+      title: "Machine Learning A-Z: AI, Python & R + ChatGPT Prize [2025]",
+      issuer: "Udemy",
+      image: "/certificates/udemy-machine-learning.jpg",
+      issued: "Nov 2025",
+    },
+    {
+      id: "jpmorgan-quant",
+      title: "Quantitative Research Job Simulation",
+      issuer: "J.P. Morgan · Forage",
+      image: "/certificates/jpmorgan-quant-research.jpg",
+      issued: "Nov 2025",
+    },
+    {
+      id: "deloitte-analytics",
+      title: "Data Analytics Job Simulation",
+      issuer: "Deloitte · Forage",
+      image: "/certificates/deloitte-data-analytics.jpg",
+      issued: "Nov 2025",
+    },
+    {
+      id: "ibm-chatbot",
+      title: "Build Your First Chatbot",
+      issuer: "IBM SkillsBuild",
+      image: "/certificates/ibm-first-chatbot.jpg",
+      issued: "2025",
+    },
+    {
+      id: "hackerrank-python",
+      title: "Python (Basic)",
+      issuer: "HackerRank",
+      image: "/certificates/hackerrank-python-basic.jpg",
+      issued: "Dec 2025",
+    },
   ],
   contactBlurb: "For work or project questions, use the form below or email me.",
 };

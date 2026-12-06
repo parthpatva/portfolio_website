@@ -967,6 +967,151 @@ button {
   }
 }
 
+/* ——— Certificate carousel ——— */
+.cert-carousel {
+  position: relative;
+  margin-top: 0.25rem;
+}
+
+.cert-carousel::before,
+.cert-carousel::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: clamp(1.25rem, 4vw, 3rem);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.cert-carousel::before {
+  left: 0;
+  background: linear-gradient(
+    90deg,
+    var(--background) 0%,
+    transparent 100%
+  );
+}
+
+.cert-carousel::after {
+  right: 0;
+  background: linear-gradient(
+    270deg,
+    var(--background) 0%,
+    transparent 100%
+  );
+}
+
+.cert-carousel__track {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--shell-pad);
+  padding-inline: var(--shell-pad);
+  padding-block: 0.35rem 0.75rem;
+  cursor: grab;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  touch-action: pan-x;
+}
+
+.cert-carousel__track::-webkit-scrollbar {
+  display: none;
+}
+
+.cert-carousel__track:active {
+  cursor: grabbing;
+}
+
+.cert-card {
+  --cert-ink: var(--sticker-sky);
+  --cert-wash: var(--wash-sky);
+  flex: 0 0 min(78vw, 20.5rem);
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-md);
+  background: var(--cert-wash);
+  border: 1px solid color-mix(in oklab, var(--cert-ink) 18%, transparent);
+  box-shadow: inset 4px 0 0 var(--cert-ink);
+  overflow: hidden;
+  user-select: none;
+}
+
+@media (min-width: 640px) {
+  .cert-card {
+    flex-basis: 21.5rem;
+  }
+}
+
+.cert-card__frame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  margin: 0.65rem 0.65rem 0;
+  overflow: hidden;
+  border-radius: calc(var(--radius-md) - 0.15rem);
+  background: #fff;
+  border: 1px solid color-mix(in oklab, var(--foreground) 6%, transparent);
+  box-shadow: var(--shadow-soft);
+}
+
+.dark .cert-card__frame {
+  background: #111;
+}
+
+.cert-card__meta {
+  padding: 0.85rem 1rem 1rem;
+}
+
+.cert-card__issuer {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cert-ink);
+}
+
+.cert-card__title {
+  margin-top: 0.35rem;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--foreground);
+}
+
+.cert-card__date {
+  margin-top: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 550;
+  color: color-mix(in oklab, var(--foreground) 55%, transparent);
+}
+
+.cert-nav-btn {
+  display: inline-flex;
+  width: 2.4rem;
+  height: 2.4rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: color-mix(in oklab, var(--elevated) 80%, transparent);
+  color: var(--foreground);
+  backdrop-filter: blur(10px);
+}
+
+.cert-nav-btn:hover:not(:disabled) {
+  border-color: color-mix(in oklab, var(--sticker-sky) 35%, transparent);
+  color: var(--sticker-sky);
+}
+
+.cert-nav-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
 @keyframes marquee {
   from {
     transform: translateX(0);
