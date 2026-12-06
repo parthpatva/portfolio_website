@@ -1,22 +1,25 @@
 import type { CSSProperties } from "react";
 
-/** Cool steel inks — masculine restraint, not pastel carnival */
+/**
+ * Apple × Notion color — masculine: deeper inks, muted washes.
+ * Color is present; candy pastels are not.
+ */
 export const stickerWashes = [
-  "rgba(17, 17, 19, 0.06)",
-  "rgba(40, 55, 75, 0.08)",
-  "rgba(17, 17, 19, 0.05)",
-  "rgba(55, 65, 80, 0.08)",
-  "rgba(17, 17, 19, 0.07)",
-  "rgba(30, 45, 65, 0.08)",
+  "var(--wash-coral)",
+  "var(--wash-slate)",
+  "var(--wash-teal)",
+  "var(--wash-amber)",
+  "var(--wash-sky)",
+  "var(--wash-forest)",
 ] as const;
 
 export const stickerDots = [
-  "#111113",
-  "#3a4a5c",
-  "#1a1a1c",
-  "#4a5a6c",
-  "#222226",
-  "#2f4054",
+  "var(--sticker-coral)",
+  "var(--sticker-slate)",
+  "var(--sticker-teal)",
+  "var(--sticker-amber)",
+  "var(--sticker-sky)",
+  "var(--sticker-forest)",
 ] as const;
 
 export function stickerWash(index: number) {
@@ -30,8 +33,8 @@ export function stickerDot(index: number) {
 export function tonePanel(index: number): CSSProperties {
   const ink = stickerDot(index);
   return {
-    background: "var(--elevated)",
-    borderColor: "var(--border)",
+    background: stickerWash(index),
+    borderColor: `color-mix(in oklab, ${ink} 18%, transparent)`,
     boxShadow: `inset 3px 0 0 ${ink}`,
   };
 }

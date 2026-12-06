@@ -4,30 +4,39 @@
 
 :root {
   /*
-   * Design tokens — bold, cool, masculine
-   * Steel neutrals · sharp geometry · high contrast
+   * Apple structure + Notion color — masculine
+   * White canvas · bold type · deep inks · muted washes
    */
-  --background: #fafafa;
-  --background-soft: #f3f3f4;
+  --background: #ffffff;
+  --background-soft: #f7f7f8;
   --elevated: #ffffff;
-  --border: rgba(17, 17, 19, 0.12);
-  --foreground: #0a0a0b;
-  --muted: #5a5a60;
-  --accent: #0a0a0b;
-  --accent-2: #1c3d5a;
-  --accent-soft: rgba(28, 61, 90, 0.1);
-  --sticker-coral: #8a4a3a;
-  --sticker-amber: #8a6a28;
-  --sticker-violet: #2a3340;
-  --sticker-mint: #2f4a44;
-  --sticker-sky: #3a4a5c;
-  --sticker-rose: #5a3a44;
-  --wash-coral: #eceae9;
-  --wash-amber: #ecebe8;
-  --wash-violet: #e9eaec;
-  --wash-mint: #e8ebea;
-  --wash-sky: #e8eaed;
-  --wash-rose: #eceaeb;
+  --border: rgba(0, 0, 0, 0.08);
+  --foreground: #1d1d1f;
+  --muted: #6e6e73;
+  --accent: #1d1d1f;
+  --accent-2: #0b6bcb;
+  --accent-soft: rgba(11, 107, 203, 0.1);
+  /* Deep masculine inks */
+  --sticker-coral: #c45c3e;
+  --sticker-slate: #3d4f66;
+  --sticker-teal: #1f7a6c;
+  --sticker-amber: #c4841d;
+  --sticker-sky: #2f6fad;
+  --sticker-forest: #3d6b4f;
+  /* Soft Notion washes (muted, not candy) */
+  --wash-coral: #f6e8e2;
+  --wash-slate: #e8ecf2;
+  --wash-teal: #e2f0ed;
+  --wash-amber: #f5ecda;
+  --wash-sky: #e3eef8;
+  --wash-forest: #e5efe8;
+  /* legacy aliases used by older CSS */
+  --sticker-violet: var(--sticker-slate);
+  --sticker-mint: var(--sticker-teal);
+  --sticker-rose: var(--sticker-coral);
+  --wash-violet: var(--wash-slate);
+  --wash-mint: var(--wash-teal);
+  --wash-rose: var(--wash-coral);
 
   /* Space scale */
   --space-1: 0.25rem;
@@ -64,9 +73,9 @@
   --stack-gap: var(--space-2);
   --measure: 52rem;
   --dot-col: 0.85rem;
-  --radius: 0.45rem;
-  --radius-md: 0.45rem;
-  --radius-lg: 0.55rem;
+  --radius: 0.65rem;
+  --radius-md: 0.7rem;
+  --radius-lg: 0.85rem;
   --shadow-soft: 0 1px 0 rgba(0, 0, 0, 0.04),
     0 4px 14px rgba(10, 10, 12, 0.06);
   --shadow-lift: 0 1px 0 rgba(0, 0, 0, 0.05),
@@ -91,14 +100,17 @@
   --foreground: #f5f5f7;
   --muted: #a1a1a6;
   --accent: #f5f5f7;
-  --accent-2: #8eb0cc;
-  --accent-soft: rgba(142, 176, 204, 0.12);
-  --wash-coral: #232122;
-  --wash-amber: #23221f;
-  --wash-violet: #222126;
-  --wash-mint: #1f2321;
-  --wash-sky: #1f2225;
-  --wash-rose: #232022;
+  --accent-2: #6aa8e8;
+  --accent-soft: rgba(106, 168, 232, 0.14);
+  --wash-coral: #2a2220;
+  --wash-slate: #1f2228;
+  --wash-teal: #1c2422;
+  --wash-amber: #26231c;
+  --wash-sky: #1c2228;
+  --wash-forest: #1e2420;
+  --wash-violet: var(--wash-slate);
+  --wash-mint: var(--wash-teal);
+  --wash-rose: var(--wash-coral);
   --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.35), 0 10px 28px rgba(0, 0, 0, 0.4);
   --glass: rgba(28, 28, 30, 0.55);
   --glass-strong: rgba(28, 28, 30, 0.72);
@@ -173,8 +185,8 @@ body {
     linear-gradient(
       180deg,
       #ffffff 0%,
-      #f4f4f5 42%,
-      #fafafa 100%
+      var(--background-soft) 40%,
+      #ffffff 100%
     );
 }
 
@@ -186,24 +198,29 @@ body {
   pointer-events: none;
   background:
     radial-gradient(
-      ellipse 90% 50% at 50% -10%,
+      ellipse 90% 50% at 50% -8%,
       rgba(255, 255, 255, 1) 0%,
       transparent 55%
     ),
     radial-gradient(
-      ellipse 45% 34% at 10% 20%,
-      rgba(210, 220, 230, 0.35) 0%,
+      ellipse 48% 36% at 12% 18%,
+      color-mix(in oklab, var(--wash-sky) 70%, transparent) 0%,
       transparent 60%
     ),
     radial-gradient(
-      ellipse 40% 30% at 90% 15%,
-      rgba(190, 200, 210, 0.22) 0%,
+      ellipse 42% 32% at 88% 14%,
+      color-mix(in oklab, var(--wash-amber) 55%, transparent) 0%,
       transparent 58%
     ),
     radial-gradient(
-      ellipse 50% 40% at 70% 80%,
-      rgba(200, 208, 216, 0.2) 0%,
+      ellipse 48% 38% at 75% 78%,
+      color-mix(in oklab, var(--wash-teal) 50%, transparent) 0%,
       transparent 62%
+    ),
+    radial-gradient(
+      ellipse 44% 34% at 18% 72%,
+      color-mix(in oklab, var(--wash-coral) 45%, transparent) 0%,
+      transparent 60%
     );
 }
 
@@ -417,12 +434,37 @@ body {
 
   .about-tile {
     border-radius: var(--radius-md);
-    background: #fff;
-    border: 1px solid var(--border);
+    background: var(--wash-slate);
+    border: 1px solid color-mix(in oklab, var(--sticker-slate) 12%, transparent);
+    box-shadow: inset 3px 0 0 var(--sticker-slate);
   }
 
-  .dark .about-tile {
-    background: #141416;
+  .about-tile:nth-child(2) {
+    background: var(--wash-teal);
+    border-color: color-mix(in oklab, var(--sticker-teal) 12%, transparent);
+    box-shadow: inset 3px 0 0 var(--sticker-teal);
+  }
+
+  .about-tile:nth-child(3) {
+    background: var(--wash-amber);
+    border-color: color-mix(in oklab, var(--sticker-amber) 12%, transparent);
+    box-shadow: inset 3px 0 0 var(--sticker-amber);
+  }
+
+  .about-tile__label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--sticker-slate);
+  }
+
+  .about-tile:nth-child(2) .about-tile__label {
+    color: var(--sticker-teal);
+  }
+
+  .about-tile:nth-child(3) .about-tile__label {
+    color: var(--sticker-amber);
   }
 
   /* Career board — Apple product authority */
@@ -431,9 +473,20 @@ body {
     overflow: hidden;
     border-radius: var(--radius-lg);
     padding: 1.5rem 1.5rem 1.35rem;
-    color: #f3f3f4;
-    background: #0a0a0b;
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #f5f5f7;
+    background:
+      radial-gradient(
+        ellipse 70% 80% at 100% 0%,
+        color-mix(in oklab, var(--sticker-sky) 28%, transparent),
+        transparent 55%
+      ),
+      radial-gradient(
+        ellipse 50% 60% at 0% 100%,
+        color-mix(in oklab, var(--sticker-teal) 22%, transparent),
+        transparent 50%
+      ),
+      #111114;
+    border: 1px solid rgba(255, 255, 255, 0.1);
     box-shadow: var(--shadow-lift);
   }
 
@@ -514,7 +567,7 @@ body {
     margin-top: 0.85rem;
     font-size: 0.9rem;
     font-weight: 650;
-    color: #c8d2dc;
+    color: #7eb6e8;
   }
 
   .career-grid {
@@ -530,36 +583,46 @@ body {
   }
 
   .career-card {
+    --card-ink: var(--sticker-slate);
+    --card-wash: var(--wash-slate);
     display: flex;
     flex-direction: column;
     min-height: 100%;
     border-radius: var(--radius-md);
     padding: 1.2rem 1.15rem 1.1rem;
-    background: #fff;
-    border: 1px solid var(--border);
-    box-shadow: none;
+    background: var(--card-wash);
+    border: 1px solid color-mix(in oklab, var(--card-ink) 14%, transparent);
+    box-shadow: inset 3px 0 0 var(--card-ink);
     transition:
       transform var(--duration-fast) var(--ease-out),
-      box-shadow var(--duration-fast) var(--ease-out),
-      border-color var(--duration-fast) var(--ease-out);
+      box-shadow var(--duration-fast) var(--ease-out);
   }
 
-  .dark .career-card {
-    background: #141416;
+  .career-card:nth-child(2) {
+    --card-ink: var(--sticker-teal);
+    --card-wash: var(--wash-teal);
+  }
+
+  .career-card:nth-child(3) {
+    --card-ink: var(--sticker-amber);
+    --card-wash: var(--wash-amber);
   }
 
   @media (hover: hover) {
     .career-card:hover {
       transform: translateY(-2px);
-      box-shadow: var(--shadow-lift);
+      box-shadow:
+        inset 3px 0 0 var(--card-ink),
+        var(--shadow-lift);
     }
   }
 
   .career-card__company {
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    color: var(--muted);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--card-ink);
   }
 
   .career-card__role {
@@ -603,8 +666,8 @@ body {
     margin-top: 0.75rem;
     align-self: flex-start;
     font-size: 0.875rem;
-    font-weight: 600;
-    color: var(--accent-2);
+    font-weight: 700;
+    color: var(--card-ink);
   }
 
   .edu-grid {
@@ -620,12 +683,24 @@ body {
   }
 
   .edu-card {
+    --edu-ink: var(--sticker-sky);
+    --edu-wash: var(--wash-sky);
     position: relative;
     overflow: hidden;
     border-radius: var(--radius-md);
     padding: 1.2rem 1.15rem 1.1rem;
-    background: #fff;
-    border: 1px solid var(--border);
+    background: var(--edu-wash);
+    border: 1px solid color-mix(in oklab, var(--edu-ink) 14%, transparent);
+  }
+
+  .edu-card:nth-child(2) {
+    --edu-ink: var(--sticker-forest);
+    --edu-wash: var(--wash-forest);
+  }
+
+  .edu-card:nth-child(3) {
+    --edu-ink: var(--sticker-coral);
+    --edu-wash: var(--wash-coral);
   }
 
   .edu-card::before {
@@ -633,15 +708,7 @@ body {
     position: absolute;
     inset: 0 auto 0 0;
     width: 3px;
-    background: #0a0a0b;
-  }
-
-  .dark .edu-card {
-    background: #141416;
-  }
-
-  .dark .edu-card::before {
-    background: #f3f3f4;
+    background: var(--edu-ink);
   }
 
   .edu-card__score {
@@ -650,7 +717,7 @@ body {
     font-weight: 700;
     letter-spacing: -0.045em;
     line-height: 1;
-    color: var(--foreground);
+    color: var(--edu-ink);
   }
 
   .edu-card__school {
@@ -681,6 +748,20 @@ body {
     border: 1px solid var(--border);
     box-shadow: var(--shadow-lift);
     background: #121218;
+  }
+
+  .project-cat {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 0.4rem;
+    padding: 0.28rem 0.55rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--sticker-sky);
+    background: var(--wash-sky);
+    border: 1px solid color-mix(in oklab, var(--sticker-sky) 16%, transparent);
   }
 
   .tone-block {
@@ -746,8 +827,8 @@ body {
     justify-content: center;
     gap: 0.45rem;
     border-radius: var(--radius);
-    background: transparent;
-    border: 1px solid var(--border);
+    background: var(--wash-sky);
+    border: 1px solid color-mix(in oklab, var(--sticker-sky) 18%, transparent);
     padding-inline: 1.35rem;
     font-size: 0.9375rem;
     font-weight: 600;
@@ -756,17 +837,7 @@ body {
   }
 
   .btn-secondary:hover {
-    border-color: color-mix(in oklab, var(--foreground) 35%, transparent);
-    background: rgba(10, 10, 11, 0.03);
-  }
-
-  .dark .btn-secondary {
-    border-color: rgba(255, 255, 255, 0.16);
-    color: #f3f3f4;
-  }
-
-  .dark .btn-secondary:hover {
-    background: rgba(255, 255, 255, 0.06);
+    background: color-mix(in oklab, var(--wash-sky) 70%, white);
   }
 
   .btn-accent {
@@ -976,14 +1047,19 @@ button {
   border-radius: 999px;
   background:
     radial-gradient(
-      circle at 30% 25%,
-      rgba(55, 70, 90, 0.18),
-      transparent 55%
+      circle at 28% 22%,
+      color-mix(in oklab, var(--wash-sky) 85%, transparent),
+      transparent 52%
     ),
     radial-gradient(
-      circle at 75% 70%,
-      rgba(20, 25, 35, 0.12),
-      transparent 50%
+      circle at 78% 70%,
+      color-mix(in oklab, var(--wash-teal) 70%, transparent),
+      transparent 48%
+    ),
+    radial-gradient(
+      circle at 50% 50%,
+      color-mix(in oklab, var(--wash-amber) 40%, transparent),
+      transparent 58%
     );
   filter: blur(1px);
   pointer-events: none;
@@ -1099,13 +1175,12 @@ button {
   max-width: 0.9rem;
   overflow: hidden;
   white-space: nowrap;
-  border-radius: 0.3rem;
+  border-radius: 0.45rem;
   padding: 0.3rem;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.01em;
+  font-size: 0.7rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
   line-height: 1.15;
-  text-transform: uppercase;
   color: var(--foreground);
   cursor: default;
   animation-name: skill-beacon;
@@ -1139,12 +1214,12 @@ button {
 .skill-chip:hover,
 .skill-chip:focus-visible,
 .skill-chip.is-open {
-  max-width: 12rem;
-  padding: 0.34rem 0.7rem 0.34rem 0.4rem;
-  background: rgba(250, 250, 250, 0.92);
+  max-width: 11rem;
+  padding: 0.36rem 0.72rem 0.36rem 0.42rem;
+  background: var(--chip-wash, var(--wash-slate));
   box-shadow:
-    0 6px 18px rgba(10, 10, 12, 0.12),
-    0 0 0 1px rgba(10, 10, 12, 0.16);
+    var(--glass-shadow),
+    0 0 0 1px color-mix(in oklab, var(--chip-ink, var(--sticker-slate)) 24%, transparent);
   animation: none;
 }
 
@@ -1336,15 +1411,15 @@ button {
   background:
     radial-gradient(
       ellipse 55% 70% at 20% 50%,
-      rgba(180, 190, 205, 0.35),
+      color-mix(in oklab, var(--wash-sky) 75%, transparent),
       transparent 70%
     ),
     radial-gradient(
       ellipse 45% 60% at 80% 40%,
-      rgba(160, 170, 185, 0.25),
+      color-mix(in oklab, var(--wash-teal) 60%, transparent),
       transparent 70%
     );
-  opacity: 0.85;
+  opacity: 0.9;
   z-index: 0;
 }
 
@@ -1444,7 +1519,7 @@ button {
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: rgba(200, 210, 220, 0.75);
+  color: #7eb6e8;
 }
 
 .cert-card__title {
