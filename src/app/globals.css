@@ -1817,13 +1817,6 @@ button {
   transition: transform 0.35s var(--ease-out);
 }
 
-.skill-field-wrap {
-  display: grid;
-  justify-items: center;
-  gap: 0.85rem;
-  width: 100%;
-}
-
 .skill-field__photo-hit {
   display: block;
   width: 100%;
@@ -1842,32 +1835,6 @@ button {
 
 .skill-field__photo-hit:hover .skill-field__photo {
   transform: scale(1.02);
-}
-
-.skill-field__spotify {
-  width: min(22rem, 90vw);
-  height: 0;
-  overflow: hidden;
-  opacity: 0;
-  border-radius: 0.75rem;
-  transition:
-    height 0.28s var(--ease-out),
-    opacity 0.28s var(--ease-out);
-}
-
-.skill-field__spotify.is-visible {
-  height: 80px;
-  opacity: 1;
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-soft);
-}
-
-.skill-field__spotify-host,
-.skill-field__spotify-host iframe {
-  width: 100%;
-  height: 80px;
-  border: 0;
-  border-radius: 0.75rem;
 }
 
 .skill-field.is-playing .skill-field__platter {
