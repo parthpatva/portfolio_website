@@ -14,27 +14,28 @@
   --foreground: #1d1d1f;
   --muted: #6e6e73;
   --accent: #1d1d1f;
-  --accent-2: #424245;
-  --accent-soft: rgba(29, 29, 31, 0.06);
-  --sticker-coral: #c45c4a;
-  --sticker-amber: #b8892a;
-  --sticker-violet: #6b6578;
-  --sticker-mint: #4a7a66;
-  --sticker-sky: #5a6f86;
-  --sticker-rose: #8a5a6e;
-  --wash-coral: #f4f2f1;
-  --wash-amber: #f5f3ef;
-  --wash-violet: #f3f2f5;
-  --wash-mint: #f1f4f2;
-  --wash-sky: #f1f3f5;
-  --wash-rose: #f5f2f3;
-  --shell-max: 68rem;
+  --accent-2: #6f5ef5;
+  --accent-soft: rgba(111, 94, 245, 0.1);
+  /* Soft Notion sticker colors — color without carnival */
+  --sticker-coral: #e86a55;
+  --sticker-amber: #e8a317;
+  --sticker-violet: #6f5ef5;
+  --sticker-mint: #2db87a;
+  --sticker-sky: #3d9be8;
+  --sticker-rose: #e85a96;
+  --wash-coral: #ffe9e4;
+  --wash-amber: #fff1d6;
+  --wash-violet: #ece8ff;
+  --wash-mint: #ddf7ea;
+  --wash-sky: #e2f1fc;
+  --wash-rose: #ffe6f0;
+  --shell-max: 72rem;
   --shell-pad: 1.25rem;
-  --section-y: 2.75rem;
+  --section-y: 2.5rem;
   --nav-h: 3rem;
   --grid-gap: 1.25rem;
   --stack-gap: 0.85rem;
-  --measure: 38rem;
+  --measure: 52rem;
   --dot-col: 0.85rem;
   --radius: 980px;
   --radius-md: 0.875rem;
@@ -70,7 +71,7 @@
 
 @media (min-width: 640px) {
   :root {
-    --section-y: 3.5rem;
+    --section-y: 3rem;
     --shell-pad: 1.75rem;
     --grid-gap: 1.5rem;
     --stack-gap: 1rem;
@@ -80,7 +81,7 @@
 @media (min-width: 1024px) {
   :root {
     --grid-gap: 2rem;
-    --section-y: 4rem;
+    --section-y: 3.25rem;
   }
 }
 
@@ -208,12 +209,11 @@ body {
   .sticker {
     display: inline-flex;
     align-items: center;
-    border-radius: 0.5rem;
-    border: 1px solid var(--border);
-    background: var(--wash-sky);
+    border-radius: 0.55rem;
+    border: 1px solid color-mix(in oklab, var(--foreground) 6%, transparent);
     padding: 0.35rem 0.7rem;
     font-size: 0.8125rem;
-    font-weight: 500;
+    font-weight: 550;
     line-height: 1.25;
     color: var(--foreground);
   }
@@ -255,7 +255,8 @@ body {
     justify-content: center;
     gap: 0.45rem;
     border-radius: var(--radius);
-    background: color-mix(in oklab, var(--foreground) 6%, transparent);
+    background: var(--wash-violet);
+    border: 1px solid color-mix(in oklab, var(--sticker-violet) 18%, transparent);
     padding-inline: 1.25rem;
     font-size: 0.9375rem;
     font-weight: 500;
@@ -263,7 +264,7 @@ body {
   }
 
   .btn-secondary:hover {
-    background: color-mix(in oklab, var(--foreground) 10%, transparent);
+    background: color-mix(in oklab, var(--wash-violet) 75%, white);
   }
 
   .btn-accent {
@@ -312,10 +313,10 @@ body {
   }
 
   .rail-dot {
-    width: 0.35rem;
-    height: 0.35rem;
+    width: 0.4rem;
+    height: 0.4rem;
     border-radius: 999px;
-    background: var(--muted);
+    background: var(--sticker-violet);
   }
 }
 

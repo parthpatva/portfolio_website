@@ -12,6 +12,7 @@ import { ArrowDownRight, ArrowRight } from "lucide-react";
 import { portfolio } from "@/data/portfolio";
 import { fadeUp, fadeUpStagger } from "@/lib/motion";
 import { smoothScrollTo } from "@/components/SmoothScroll";
+import { stickerDot } from "@/lib/stickers";
 
 export function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -50,8 +51,13 @@ export function Hero() {
           >
             <motion.p
               variants={fadeUp}
-              className="text-sm font-medium text-muted"
+              className="inline-flex items-center gap-2 text-sm font-medium text-muted"
             >
+              <span
+                className="size-1.5 rounded-full"
+                style={{ background: stickerDot(0) }}
+                aria-hidden
+              />
               {portfolio.role}
             </motion.p>
 

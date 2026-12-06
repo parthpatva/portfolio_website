@@ -12,6 +12,7 @@ import { SectionHeading } from "@/components/SectionHeading";
 import { ProjectVisual } from "@/components/ProjectVisual";
 import { GitHubIcon } from "@/components/SocialIcons";
 import { ScrollZoom } from "@/components/ScrollZoom";
+import { stickerWash } from "@/lib/stickers";
 
 type Filter = "All" | ProjectCategory;
 
@@ -101,9 +102,12 @@ function ProjectRow({
       </div>
 
       <div className="col-span-12 min-w-0 lg:col-span-5">
-        <p className="text-xs font-semibold uppercase tracking-wide text-muted">
+        <span
+          className="sticker text-xs"
+          style={{ background: stickerWash(index) }}
+        >
           {project.category}
-        </p>
+        </span>
         <h3 className="font-display mt-1.5 text-[clamp(1.35rem,2.5vw,1.85rem)] font-semibold tracking-tight text-foreground">
           {project.title}
         </h3>

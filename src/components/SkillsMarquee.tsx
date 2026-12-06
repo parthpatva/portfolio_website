@@ -2,6 +2,7 @@
 
 import { useReducedMotion } from "framer-motion";
 import { portfolio } from "@/data/portfolio";
+import { stickerWash } from "@/lib/stickers";
 
 function flattenSkills() {
   return portfolio.skillGroups.flatMap((group) =>
@@ -32,7 +33,11 @@ function MarqueeRow({
         style={{ animationDuration: `${duration}s` }}
       >
         {track.map((item, index) => (
-          <li key={`${item.skill}-${index}`} className="sticker shrink-0 whitespace-nowrap">
+          <li
+            key={`${item.skill}-${index}`}
+            className="sticker shrink-0 whitespace-nowrap"
+            style={{ background: stickerWash(index) }}
+          >
             <span className="sr-only">{item.group}: </span>
             {item.skill}
           </li>
@@ -53,12 +58,16 @@ export function SkillsMarquee() {
     return (
       <section
         aria-label="Skills"
-        className="border-y border-border bg-background py-4"
+        className="border-y border-border bg-background py-3.5"
       >
         <div className="site-shell">
           <ul className="flex flex-wrap gap-2">
-            {skills.map((item) => (
-              <li key={item.skill} className="sticker">
+            {skills.map((item, index) => (
+              <li
+                key={item.skill}
+                className="sticker"
+                style={{ background: stickerWash(index) }}
+              >
                 {item.skill}
               </li>
             ))}
@@ -71,7 +80,7 @@ export function SkillsMarquee() {
   return (
     <section
       aria-label="Skills"
-      className="relative overflow-hidden border-y border-border bg-background py-4"
+      className="relative overflow-hidden border-y border-border bg-background py-3.5"
     >
       <div
         aria-hidden
