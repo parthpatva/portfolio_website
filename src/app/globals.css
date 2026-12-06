@@ -197,23 +197,9 @@ body {
   background: var(--background);
 }
 
-.dark .site-atmosphere::before {
-  background:
-    radial-gradient(
-      ellipse 70% 45% at 50% 0%,
-      rgba(40, 40, 48, 0.55) 0%,
-      transparent 55%
-    ),
-    radial-gradient(
-      ellipse 40% 30% at 15% 25%,
-      rgba(50, 55, 80, 0.25) 0%,
-      transparent 60%
-    ),
-    radial-gradient(
-      ellipse 40% 30% at 85% 20%,
-      rgba(60, 40, 55, 0.2) 0%,
-      transparent 60%
-    );
+.dark .site-atmosphere::before,
+.dark .site-atmosphere::after {
+  content: none;
 }
 
 .dark .surface-lift {
