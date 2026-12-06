@@ -10,7 +10,6 @@ import {
 import Image from "next/image";
 import { useReducedMotion } from "framer-motion";
 import { portfolio } from "@/data/portfolio";
-import { createDiscBeat } from "@/lib/discBeat";
 import { stickerDot, stickerWash } from "@/lib/stickers";
 
 type SkillNode = {
@@ -19,6 +18,41 @@ type SkillNode = {
   ring: 0 | 1;
   angle: number;
   tone: number;
+};
+
+/** Official Spotify embeds — Weeknd / Drake / Kendrick / Don Toliver */
+const SPOTIFY_TRACKS = [
+  "spotify:track:0VjIjW4GlUZGOJdwBsbYMG", // The Weeknd — Blinding Lights
+  "spotify:track:6DCZcSspjsZt7btrH8brjZ", // Drake — God's Plan
+  "spotify:track:7KXjTSCq5nL1LoYtL7XAwS", // Kendrick Lamar — HUMBLE.
+  "spotify:track:3VyjsVV24RmBIbWJAeUJNu", // Don Toliver — No Idea
+] as const;
+
+type SpotifyEmbedController = {
+  loadUri: (uri: string) => void;
+  play: () => void;
+  pause: () => void;
+  resume: () => void;
+  togglePlay: () => void;
+  addListener: (
+    event: "ready" | "playback_update",
+    cb: (e: {
+      data: {
+        isPaused: boolean;
+        isBuffering: boolean;
+        duration: number;
+        position: number;
+      };
+    }) => void,
+  ) => void;
+};
+
+type SpotifyIFrameAPI = {
+  createController: (
+    element: HTMLElement,
+    options: { uri: string; width?: number; height?: number },
+    callback: (controller: SpotifyEmbedController) => void,
+  ) => void;
 };
 
 const INNER = [
@@ -62,30 +96,112 @@ const NODES = buildNodes();
 export function HeroSkillOrbit() {
   const prefersReducedMotion = useReducedMotion();
   const rootRef = useRef<HTMLDivElement>(null);
-  const beatRef = useRef<ReturnType<typeof createDiscBeat> | null>(null);
+  const embedHostRef = useRef<HTMLDivElement>(null);
+  const controllerRef = useRef<SpotifyEmbedController | null>(null);
+  const trackIndexRef = useRef(0);
+  const readyRef = useRef(false);
+  const startedRef = useRef(false);
   const [magnet, setMagnet] = useState({ x: 0, y: 0 });
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const [playing, setPlaying] = useState(false);
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    beatRef.current = createDiscBeat();
+    const host = embedHostRef.current;
+    if (!host) return;
+    let cancelled = false;
+
+    type Win = Window & {
+      onSpotifyIframeApiReady?: (api: SpotifyIFrameAPI) => void;
+      __spotifyIFrameAPI?: SpotifyIFrameAPI;
+    };
+    const win = window as Win;
+
+    const boot = (IFrameAPI: SpotifyIFrameAPI) => {
+      win.__spotifyIFrameAPI = IFrameAPI;
+      if (cancelled || !host.isConnected) return;
+
+      IFrameAPI.createController(
+        host,
+        {
+          uri: SPOTIFY_TRACKS[0],
+          width: 300,
+          height: 80,
+        },
+        (controller) => {
+          if (cancelled) return;
+          controllerRef.current = controller;
+          controller.addListener("ready", () => {
+            readyRef.current = true;
+            setReady(true);
+          });
+          controller.addListener("playback_update", (e) => {
+            const { isPaused, duration, position } = e.data;
+            setPlaying(!isPaused);
+            if (
+              !isPaused &&
+              duration > 0 &&
+              position > 0 &&
+              position >= duration - 800
+            ) {
+              const next = (trackIndexRef.current + 1) % SPOTIFY_TRACKS.length;
+              trackIndexRef.current = next;
+              controller.loadUri(SPOTIFY_TRACKS[next]);
+              window.setTimeout(() => controller.play(), 200);
+            }
+          });
+        },
+      );
+    };
+
+    if (win.__spotifyIFrameAPI) {
+      boot(win.__spotifyIFrameAPI);
+    } else {
+      const prev = win.onSpotifyIframeApiReady;
+      win.onSpotifyIframeApiReady = (api) => {
+        prev?.(api);
+        boot(api);
+      };
+      if (!document.querySelector('script[data-spotify-iframe-api="1"]')) {
+        const script = document.createElement("script");
+        script.src = "https://open.spotify.com/embed/iframe-api/v1";
+        script.async = true;
+        script.dataset.spotifyIframeApi = "1";
+        document.body.appendChild(script);
+      }
+    }
+
     return () => {
-      beatRef.current?.dispose();
-      beatRef.current = null;
+      cancelled = true;
+      controllerRef.current?.pause();
+      controllerRef.current = null;
+      readyRef.current = false;
     };
   }, []);
 
-  const toggleMusic = useCallback(async () => {
-    const beat = beatRef.current;
-    if (!beat) return;
-    if (beat.isPlaying()) {
-      beat.stop();
+  const toggleMusic = useCallback(() => {
+    const controller = controllerRef.current;
+    if (!controller || !readyRef.current) return;
+
+    if (playing) {
+      controller.pause();
       setPlaying(false);
       return;
     }
-    await beat.start();
-    setPlaying(true);
-  }, []);
+
+    if (startedRef.current) {
+      controller.resume();
+      setPlaying(true);
+      return;
+    }
+
+    controller.loadUri(SPOTIFY_TRACKS[trackIndexRef.current]);
+    startedRef.current = true;
+    window.setTimeout(() => {
+      controller.play();
+      setPlaying(true);
+    }, 120);
+  }, [playing]);
 
   const onPointerMove = useCallback(
     (e: PointerEvent<HTMLDivElement>) => {
@@ -122,6 +238,11 @@ export function HeroSkillOrbit() {
             }
       }
     >
+      {/* Off-screen Spotify embed — licensed stream, no visible chrome / no new tab */}
+      <div className="skill-field__spotify" aria-hidden>
+        <div ref={embedHostRef} />
+      </div>
+
       <div className="skill-field__aura" aria-hidden />
 
       <div className="skill-field__platter" aria-hidden>
@@ -184,10 +305,9 @@ export function HeroSkillOrbit() {
           type="button"
           className="skill-field__photo-hit"
           onClick={toggleMusic}
+          disabled={!ready}
           aria-pressed={playing}
-          aria-label={
-            playing ? "Pause disc track" : "Play disc track"
-          }
+          aria-label={playing ? "Pause track" : "Play track"}
         >
           <span className="skill-field__photo">
             <Image

@@ -1837,6 +1837,10 @@ button {
   transform: scale(1.02);
 }
 
+.skill-field__photo-hit:disabled {
+  cursor: wait;
+}
+
 .skill-field.is-playing .skill-field__platter {
   animation-duration: 18s;
 }
@@ -1862,6 +1866,32 @@ button {
   border-radius: 999px;
   background: var(--background-soft);
   transition: transform 0.35s var(--ease-out);
+}
+
+.skill-field.is-playing .skill-field__photo {
+  animation: skill-photo-spin 14s linear infinite;
+}
+
+.skill-field.is-still.is-playing .skill-field__photo {
+  animation: none;
+}
+
+@keyframes skill-photo-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Licensed Spotify stream — kept off-canvas, never opens a tab */
+.skill-field__spotify {
+  position: fixed;
+  left: -10000px;
+  top: 0;
+  width: 300px;
+  height: 80px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .skill-field__static {
