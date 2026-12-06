@@ -815,6 +815,218 @@ body {
     border: 1px solid color-mix(in oklab, var(--sticker-sky) 16%, transparent);
   }
 
+  /* ——— Work folio (index + live preview) ——— */
+  .work-folio__filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.15rem;
+    margin-bottom: 1.15rem;
+  }
+
+  .work-folio__filter {
+    border-bottom: 2px solid transparent;
+    padding-bottom: 0.2rem;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--muted);
+    transition:
+      color var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out);
+  }
+
+  .work-folio__filter:hover {
+    color: var(--foreground);
+  }
+
+  .work-folio__filter.is-active {
+    border-color: var(--foreground);
+    color: var(--foreground);
+  }
+
+  .work-folio {
+    display: grid;
+    gap: 1rem;
+    align-items: start;
+  }
+
+  @media (min-width: 960px) {
+    .work-folio {
+      grid-template-columns: minmax(16rem, 0.92fr) minmax(0, 1.28fr);
+      gap: 1.25rem 1.5rem;
+    }
+  }
+
+  .work-folio__index {
+    display: grid;
+    gap: 0.2rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .work-folio__item {
+    display: grid;
+    grid-template-columns: 2.4rem minmax(0, 1fr) auto;
+    gap: 0.65rem;
+    align-items: center;
+    width: 100%;
+    padding: 0.85rem 0.35rem 0.85rem 0;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    color: var(--foreground);
+    transition:
+      background var(--duration-fast) var(--ease-out),
+      padding-left var(--duration-fast) var(--ease-out);
+  }
+
+  .work-folio__item:hover,
+  .work-folio__item:focus-visible {
+    background: color-mix(in oklab, var(--wash-slate) 55%, transparent);
+  }
+
+  .work-folio__item.is-active {
+    padding-left: 0.55rem;
+    background: color-mix(in oklab, var(--wash-sky) 70%, transparent);
+    box-shadow: inset 3px 0 0 var(--sticker-sky);
+  }
+
+  .work-folio__num {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+
+  .work-folio__item.is-active .work-folio__num {
+    color: var(--sticker-sky);
+  }
+
+  .work-folio__item-body {
+    display: grid;
+    gap: 0.2rem;
+    min-width: 0;
+  }
+
+  .work-folio__item-title {
+    font-size: 0.98rem;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+
+  .work-folio__item-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    font-size: 0.72rem;
+    font-weight: 550;
+    color: var(--muted);
+  }
+
+  .work-folio__item-arrow {
+    color: var(--muted);
+    opacity: 0;
+    transition: opacity var(--duration-fast) var(--ease-out);
+  }
+
+  .work-folio__item.is-active .work-folio__item-arrow,
+  .work-folio__item:hover .work-folio__item-arrow,
+  .work-folio__item:focus-visible .work-folio__item-arrow {
+    opacity: 1;
+    color: var(--sticker-sky);
+  }
+
+  .work-folio__stage {
+    min-width: 0;
+  }
+
+  @media (min-width: 960px) {
+    .work-folio__stage {
+      position: sticky;
+      top: calc(var(--nav-h) + 1rem);
+    }
+  }
+
+  .work-folio__preview {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .work-folio__visual {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+  }
+
+  .work-folio__detail {
+    display: grid;
+    gap: 0.55rem;
+    justify-items: start;
+  }
+
+  .work-folio__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.55rem, 2.8vw, 2.05rem);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.12;
+    color: var(--foreground);
+  }
+
+  .work-folio__summary {
+    margin: 0;
+    max-width: 38rem;
+    font-size: var(--text-md);
+    line-height: 1.55;
+    color: var(--muted);
+  }
+
+  .work-folio__tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin: 0.15rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .work-folio__tech li {
+    border-radius: 0.4rem;
+    border: 1px solid var(--border);
+    background: color-mix(in oklab, var(--elevated) 88%, transparent);
+    padding: 0.28rem 0.55rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .work-folio__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem;
+    margin-top: 0.35rem;
+  }
+
+  .work-folio__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.25rem;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .work-folio__link:hover {
+    color: var(--foreground);
+  }
+
+  .work-folio__empty {
+    margin: 0;
+    padding: 2rem 0;
+    color: var(--muted);
+  }
+
   .tone-block {
     border: 1px solid transparent;
     transition:

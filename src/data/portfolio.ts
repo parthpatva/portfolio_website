@@ -144,8 +144,8 @@ export const portfolio: PortfolioData = {
   ],
   navLinks: [
     { label: "About", href: "#about" },
-    { label: "Work", href: "#projects" },
     { label: "Experience", href: "#experience" },
+    { label: "Work", href: "#projects" },
     { label: "Blog", href: "/blog" },
     { label: "Roundup", href: "/roundup" },
     { label: "Contact", href: "#contact" },

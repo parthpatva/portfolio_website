@@ -1,8 +1,8 @@
 ﻿"use client";
 
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ExternalLink } from "lucide-react";
+import { ArrowUpRight, ExternalLink } from "lucide-react";
 import {
   portfolio,
   type Project,
@@ -12,27 +12,38 @@ import { CaseStudyDrawer } from "@/components/CaseStudyDrawer";
 import { SectionHeading } from "@/components/SectionHeading";
 import { ProjectVisual } from "@/components/ProjectVisual";
 import { GitHubIcon } from "@/components/SocialIcons";
-import { ScrollZoom } from "@/components/ScrollZoom";
-import { calmTween, instantTween } from "@/lib/motion";
+import { calmTween } from "@/lib/motion";
 
 type Filter = "All" | ProjectCategory;
 
-const PREVIEW_COUNT = 3;
-
 export function Projects() {
-  const [filter, setFilter] = useState<Filter>("All");
-  const [active, setActive] = useState<Project | null>(null);
-  const [showAll, setShowAll] = useState(false);
   const prefersReducedMotion = useReducedMotion();
+  const [filter, setFilter] = useState<Filter>("All");
+  const [activeId, setActiveId] = useState<string | null>(null);
+  const [drawerProject, setDrawerProject] = useState<Project | null>(null);
 
-  const filtered = portfolio.projects
-    .map((project, index) => ({ project, index }))
-    .filter(
-      ({ project }) => filter === "All" || project.category === filter,
+  const filtered = useMemo(
+    () =>
+      portfolio.projects.filter(
+        (project) => filter === "All" || project.category === filter,
+      ),
+    [filter],
+  );
+
+  useEffect(() => {
+    if (filtered.length === 0) {
+      setActiveId(null);
+      return;
+    }
+    setActiveId((current) =>
+      current && filtered.some((p) => p.id === current)
+        ? current
+        : (filtered[0]?.id ?? null),
     );
+  }, [filtered]);
 
-  const visible = showAll ? filtered : filtered.slice(0, PREVIEW_COUNT);
-  const hiddenCount = Math.max(0, filtered.length - PREVIEW_COUNT);
+  const selected =
+    filtered.find((project) => project.id === activeId) ?? filtered[0] ?? null;
 
   return (
     <section
@@ -44,31 +55,26 @@ export function Projects() {
         <SectionHeading
           eyebrow="Work"
           title="Selected projects"
-          description="Selected work across FinTech platforms, AI, analytics, and earlier ventures."
+          description="Browse the index — preview updates as you move through the folio."
           headingId="projects-heading"
         />
 
         <div
-          className="mb-4 flex flex-wrap gap-x-5 gap-y-2"
+          className="work-folio__filters"
           role="tablist"
           aria-label="Project filters"
         >
           {portfolio.projectFilters.map((item) => {
-            const selected = filter === item;
+            const selectedFilter = filter === item;
             return (
               <button
                 key={item}
                 type="button"
                 role="tab"
-                aria-selected={selected}
-                onClick={() => {
-                  setFilter(item);
-                  setShowAll(false);
-                }}
-                className={`border-b-2 pb-1 text-[length:var(--text-sm)] font-semibold transition ${
-                  selected
-                    ? "border-foreground text-foreground"
-                    : "border-transparent text-muted hover:text-foreground"
+                aria-selected={selectedFilter}
+                onClick={() => setFilter(item)}
+                className={`work-folio__filter${
+                  selectedFilter ? " is-active" : ""
                 }`}
               >
                 {item}
@@ -77,107 +83,134 @@ export function Projects() {
           })}
         </div>
 
-        <div className="space-y-5 sm:space-y-6">
-          <AnimatePresence mode="popLayout" initial={false}>
-            {visible.map(({ project, index }) => (
-              <motion.div
-                key={project.id}
-                layout={!prefersReducedMotion}
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={prefersReducedMotion ? undefined : { opacity: 0, y: -6 }}
-                transition={prefersReducedMotion ? instantTween : calmTween(0.2)}
-              >
-                <ProjectRow
-                  project={project}
-                  index={index}
-                  onOpen={() => setActive(project)}
-                />
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </div>
+        <div className="work-folio">
+          <div
+            className="work-folio__index"
+            role="listbox"
+            aria-label="Project index"
+            aria-activedescendant={
+              selected ? `work-index-${selected.id}` : undefined
+            }
+          >
+            {filtered.map((project, index) => {
+              const isActive = selected?.id === project.id;
+              return (
+                <button
+                  key={project.id}
+                  id={`work-index-${project.id}`}
+                  type="button"
+                  role="option"
+                  aria-selected={isActive}
+                  className={`work-folio__item${isActive ? " is-active" : ""}`}
+                  onClick={() => setActiveId(project.id)}
+                  onMouseEnter={() => {
+                    if (!prefersReducedMotion) setActiveId(project.id);
+                  }}
+                  onFocus={() => setActiveId(project.id)}
+                >
+                  <span className="work-folio__num" aria-hidden>
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span className="work-folio__item-body">
+                    <span className="work-folio__item-title">
+                      {project.title}
+                    </span>
+                    <span className="work-folio__item-meta">
+                      {project.category}
+                      <span aria-hidden>·</span>
+                      {project.tech.slice(0, 2).join(" · ")}
+                    </span>
+                  </span>
+                  <ArrowUpRight
+                    className="work-folio__item-arrow size-4"
+                    aria-hidden
+                  />
+                </button>
+              );
+            })}
+          </div>
 
-        {hiddenCount > 0 && !showAll ? (
-          <button
-            type="button"
-            className="link-quiet mt-5"
-            onClick={() => setShowAll(true)}
-          >
-            Show {hiddenCount} more project{hiddenCount === 1 ? "" : "s"}
-          </button>
-        ) : null}
-        {showAll && filtered.length > PREVIEW_COUNT ? (
-          <button
-            type="button"
-            className="link-quiet mt-5"
-            onClick={() => setShowAll(false)}
-          >
-            Show fewer
-          </button>
-        ) : null}
+          <div className="work-folio__stage" aria-live="polite">
+            <AnimatePresence mode="wait" initial={false}>
+              {selected ? (
+                <motion.article
+                  key={selected.id}
+                  className="work-folio__preview"
+                  initial={
+                    prefersReducedMotion ? false : { opacity: 0, y: 10 }
+                  }
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={
+                    prefersReducedMotion
+                      ? undefined
+                      : { opacity: 0, y: -8 }
+                  }
+                  transition={calmTween(0.22)}
+                >
+                  <div className="work-folio__visual project-media">
+                    <ProjectVisual
+                      projectId={selected.id}
+                      title={selected.title}
+                      className="h-full w-full"
+                    />
+                  </div>
+
+                  <div className="work-folio__detail">
+                    <span className="project-cat">{selected.category}</span>
+                    <h3 className="work-folio__title">{selected.title}</h3>
+                    <p className="work-folio__summary">{selected.summary}</p>
+
+                    <ul className="work-folio__tech">
+                      {selected.tech.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+
+                    <div className="work-folio__actions">
+                      <button
+                        type="button"
+                        className="btn-primary"
+                        onClick={() => setDrawerProject(selected)}
+                      >
+                        View details
+                      </button>
+                      {selected.githubUrl ? (
+                        <a
+                          href={selected.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="work-folio__link"
+                        >
+                          <GitHubIcon className="size-4" />
+                          GitHub
+                        </a>
+                      ) : null}
+                      {selected.liveUrl ? (
+                        <a
+                          href={selected.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="work-folio__link"
+                        >
+                          <ExternalLink className="size-4" aria-hidden />
+                          Live
+                        </a>
+                      ) : null}
+                    </div>
+                  </div>
+                </motion.article>
+              ) : (
+                <p className="work-folio__empty">No projects in this filter.</p>
+              )}
+            </AnimatePresence>
+          </div>
+        </div>
       </div>
 
-      <CaseStudyDrawer project={active} onClose={() => setActive(null)} />
+      <CaseStudyDrawer
+        project={drawerProject}
+        onClose={() => setDrawerProject(null)}
+      />
     </section>
-  );
-}
-
-function ProjectRow({
-  project,
-  index,
-  onOpen,
-}: {
-  project: Project;
-  index: number;
-  onOpen: () => void;
-}) {
-  return (
-    <ScrollZoom from={0.98} to={1} className="site-grid items-center">
-      <div className="project-media relative col-span-12 aspect-[16/10] overflow-hidden lg:col-span-7">
-        <ProjectVisual
-          projectId={project.id}
-          title={project.title}
-          className="h-full w-full"
-        />
-      </div>
-
-      <div className="col-span-12 min-w-0 lg:col-span-5">
-        <span className="project-cat">{project.category}</span>
-        <h3 className="font-display mt-2 text-[length:var(--text-2xl)] font-bold tracking-tight text-foreground sm:text-[1.95rem]">
-          {project.title}
-        </h3>
-        <p className="mt-2.5 text-[length:var(--text-md)] leading-relaxed text-muted">
-          {project.summary}
-        </p>
-        <div className="mt-4 flex flex-wrap items-center gap-3">
-          <button type="button" onClick={onOpen} className="btn-primary">
-            View details
-          </button>
-          {project.githubUrl ? (
-            <a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-2 py-2 text-[length:var(--text-sm)] text-muted hover:text-foreground"
-            >
-              <GitHubIcon className="size-4" />
-              GitHub
-            </a>
-          ) : null}
-          {project.liveUrl ? (
-            <a
-              href={project.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-2 py-2 text-[length:var(--text-sm)] text-muted hover:text-foreground"
-            >
-              <ExternalLink className="size-4" aria-hidden />
-              Live
-            </a>
-          ) : null}
-        </div>
-      </div>
-    </ScrollZoom>
   );
 }

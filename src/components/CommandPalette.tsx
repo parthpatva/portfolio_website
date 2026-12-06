@@ -72,19 +72,19 @@ export function CommandPalette() {
         run: navigate("about"),
       },
       {
+        id: "experience",
+        label: "Go to Experience",
+        group: "Navigate",
+        keywords: "career roles",
+        run: navigate("experience"),
+      },
+      {
         id: "work",
         label: "Go to Work",
         hint: "Projects",
         group: "Navigate",
         keywords: "projects portfolio",
         run: navigate("projects"),
-      },
-      {
-        id: "experience",
-        label: "Go to Experience",
-        group: "Navigate",
-        keywords: "career roles",
-        run: navigate("experience"),
       },
       {
         id: "certificates",

@@ -13,8 +13,8 @@ import { getScrollY, smoothScrollTo } from "@/components/SmoothScroll";
 const sectionIds = [
   "hero",
   "about",
-  "projects",
   "experience",
+  "projects",
   "certificates",
   "blog",
   "roundup",
