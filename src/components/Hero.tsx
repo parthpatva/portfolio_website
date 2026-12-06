@@ -11,7 +11,6 @@ import { ArrowDownRight } from "lucide-react";
 import { portfolio } from "@/data/portfolio";
 import { fadeUp, fadeUpStagger } from "@/lib/motion";
 import { smoothScrollTo } from "@/components/SmoothScroll";
-import { stickerDot } from "@/lib/stickers";
 import { HeroSkillOrbit } from "@/components/HeroSkillOrbit";
 
 export function Hero() {
@@ -47,28 +46,28 @@ export function Hero() {
           >
             <motion.p
               variants={fadeUp}
-              className="inline-flex items-center gap-2 text-[length:var(--text-sm)] font-medium text-muted"
+              className="text-[length:var(--text-sm)] font-semibold tracking-wide text-muted"
             >
-              <span
-                className="size-1.5 rounded-full"
-                style={{ background: stickerDot(0) }}
-                aria-hidden
-              />
               {portfolio.role}
             </motion.p>
 
             <motion.h1
               id="hero-heading"
               variants={fadeUp}
-              className="font-display mt-2 text-[length:var(--text-hero)] font-semibold leading-[0.98] tracking-tightest text-foreground"
+              className="font-display mt-2 text-[length:var(--text-hero)] font-bold leading-[0.96] tracking-tightest text-foreground"
             >
-              {first}{" "}
-              <span className="hero-stage__last">{last}</span>
+              {first}
+              {last ? (
+                <>
+                  <br />
+                  {last}
+                </>
+              ) : null}
             </motion.h1>
 
             <motion.p
               variants={fadeUp}
-              className="mt-3 max-w-[20rem] text-[length:var(--text-lg)] font-medium leading-snug text-muted"
+              className="mt-3 max-w-[22rem] text-[length:var(--text-xl)] font-medium leading-snug text-foreground"
             >
               Builds the rails financial products run on.
             </motion.p>

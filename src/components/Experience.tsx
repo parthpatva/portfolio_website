@@ -5,7 +5,6 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { portfolio } from "@/data/portfolio";
 import { SectionHeading } from "@/components/SectionHeading";
 import { calmTween, instantTween } from "@/lib/motion";
-import { stickerDot } from "@/lib/stickers";
 
 const MONTH_INDEX: Record<string, number> = {
   Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5,
@@ -64,10 +63,7 @@ export function Experience() {
         </div>
 
         <div className="mt-6">
-          <p className="section-kicker">
-            <span className="section-kicker__mark" aria-hidden />
-            <span>Education</span>
-          </p>
+          <p className="section-kicker">Education</p>
           <div className="edu-grid mt-3">
             {education.map((item, index) => (
               <motion.article
@@ -80,9 +76,6 @@ export function Experience() {
                   delay: prefersReducedMotion ? 0 : index * 0.04,
                 }}
                 className="edu-card"
-                style={{
-                  ["--edu-ink" as string]: stickerDot(index + 2),
-                }}
               >
                 <p className="edu-card__score">
                   {item.score ?? item.level}
@@ -193,7 +186,6 @@ function RoleCard({
         delay: prefersReducedMotion ? 0 : index * 0.04,
       }}
       className="career-card"
-      style={{ ["--card-ink" as string]: stickerDot(index) }}
     >
       <p className="career-card__company">{role.company}</p>
       <h3 className="career-card__role">{role.role}</h3>

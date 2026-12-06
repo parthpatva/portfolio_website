@@ -143,10 +143,10 @@ function ProjectRow({
       </div>
 
       <div className="col-span-12 min-w-0 lg:col-span-5">
-        <span className="text-[0.7rem] font-semibold tracking-[0.14em] text-[color:var(--accent-2)] uppercase">
+        <span className="text-[0.75rem] font-semibold tracking-wide text-muted">
           {project.category}
         </span>
-        <h3 className="font-display mt-2 text-[length:var(--text-2xl)] font-semibold tracking-tight text-foreground sm:text-[1.85rem]">
+        <h3 className="font-display mt-2 text-[length:var(--text-2xl)] font-bold tracking-tight text-foreground sm:text-[1.95rem]">
           {project.title}
         </h3>
         <p className="mt-2.5 text-[length:var(--text-md)] leading-relaxed text-muted">
