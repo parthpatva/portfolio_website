@@ -1,16 +1,13 @@
 import { portfolio } from "@/data/portfolio";
 
-/** Diamond clearance stamp — Wire Desk monogram. */
+/** Compact monogram tile. */
 export function BrandMark() {
   return (
     <span
       aria-hidden
-      className="font-display relative flex size-7 shrink-0 items-center justify-center"
+      className="font-display flex size-7 shrink-0 items-center justify-center rounded-sm bg-accent text-[13px] font-bold leading-none text-white dark:text-[#080c11]"
     >
-      <span className="absolute inset-[3px] rotate-45 bg-accent" />
-      <span className="relative z-[1] text-[12px] font-bold leading-none text-white dark:text-[#070b10]">
-        {portfolio.name.charAt(0)}
-      </span>
+      {portfolio.name.charAt(0)}
     </span>
   );
 }
