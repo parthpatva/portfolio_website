@@ -53,6 +53,16 @@ html {
   scroll-padding-top: calc(var(--nav-h) + 1rem);
 }
 
+/* Lenis owns wheel smoothing — avoid fighting native CSS smooth scroll */
+html.lenis,
+html.lenis body {
+  scroll-behavior: auto;
+}
+
+html.lenis {
+  height: auto;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

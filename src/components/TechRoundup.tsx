@@ -1,13 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { formatWeekLabel, getLatestRoundup } from "@/data/roundups";
-import { calmTween } from "@/lib/motion";
+import { ScrollZoom } from "@/components/ScrollZoom";
 
 export function TechRoundup() {
-  const prefersReducedMotion = useReducedMotion();
   const latest = getLatestRoundup();
 
   if (!latest) return null;
@@ -19,11 +17,9 @@ export function TechRoundup() {
       className="site-section border-t border-border !py-12 sm:!py-14"
     >
       <div className="site-shell">
-        <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-40px" }}
-          transition={calmTween(0.35)}
+        <ScrollZoom
+          from={0.97}
+          to={1}
           className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between"
         >
           <div className="max-w-lg">
@@ -41,11 +37,14 @@ export function TechRoundup() {
             </p>
           </div>
 
-          <Link href="/roundup" className="btn-secondary h-10 shrink-0 self-start sm:self-auto">
+          <Link
+            href="/roundup"
+            className="btn-secondary h-10 shrink-0 self-start sm:self-auto"
+          >
             Open roundup
             <ArrowRight className="size-3.5" aria-hidden />
           </Link>
-        </motion.div>
+        </ScrollZoom>
       </div>
     </section>
   );

@@ -8,6 +8,7 @@ import { portfolio } from "@/data/portfolio";
 import { BrandWordmark } from "@/components/BrandMark";
 import { useTheme } from "@/components/ThemeProvider";
 import { calmTween } from "@/lib/motion";
+import { smoothScrollTo } from "@/components/SmoothScroll";
 
 const sectionIds = [
   "hero",
@@ -82,9 +83,7 @@ export function Navbar() {
       return;
     }
 
-    document
-      .getElementById(id)
-      ?.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
+    smoothScrollTo(id, Boolean(prefersReducedMotion));
   };
 
   const linkIsActive = (href: string) => {

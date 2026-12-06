@@ -1,7 +1,6 @@
 ﻿"use client";
 
 import { useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
 import { ExternalLink } from "lucide-react";
 import {
   portfolio,
@@ -12,7 +11,7 @@ import { CaseStudyDrawer } from "@/components/CaseStudyDrawer";
 import { SectionHeading } from "@/components/SectionHeading";
 import { ProjectVisual } from "@/components/ProjectVisual";
 import { GitHubIcon } from "@/components/SocialIcons";
-import { calmTween } from "@/lib/motion";
+import { ScrollZoom } from "@/components/ScrollZoom";
 
 type Filter = "All" | ProjectCategory;
 
@@ -92,14 +91,10 @@ function ProjectRow({
   index: number;
   onOpen: () => void;
 }) {
-  const prefersReducedMotion = useReducedMotion();
-
   return (
-    <motion.article
-      initial={prefersReducedMotion ? false : { y: 12, opacity: 0 }}
-      whileInView={{ y: 0, opacity: 1 }}
-      viewport={{ once: true, margin: "-40px" }}
-      transition={calmTween(0.4)}
+    <ScrollZoom
+      from={0.95}
+      to={1}
       className="group grid items-stretch gap-6 border-b border-border pb-10 last:border-b-0 last:pb-0 lg:grid-cols-12 lg:gap-10 lg:pb-14"
     >
       <div className="relative aspect-[16/10] overflow-hidden rounded-soft-md border border-border bg-elevated lg:col-span-7">
@@ -158,6 +153,6 @@ function ProjectRow({
           ) : null}
         </div>
       </div>
-    </motion.article>
+    </ScrollZoom>
   );
 }

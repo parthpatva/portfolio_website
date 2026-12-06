@@ -1,7 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
-import { calmTween } from "@/lib/motion";
+import { ScrollZoom } from "@/components/ScrollZoom";
 
 interface SectionHeadingProps {
   eyebrow: string;
@@ -17,16 +16,8 @@ export function SectionHeading({
   description,
   headingId,
 }: SectionHeadingProps) {
-  const prefersReducedMotion = useReducedMotion();
-
   return (
-    <motion.div
-      initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-48px" }}
-      transition={calmTween(0.35)}
-      className="mb-10 max-w-2xl sm:mb-12"
-    >
+    <ScrollZoom className="mb-10 max-w-2xl sm:mb-12" from={0.96} to={1}>
       <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">
         {eyebrow}
       </p>
@@ -41,6 +32,6 @@ export function SectionHeading({
           {description}
         </p>
       ) : null}
-    </motion.div>
+    </ScrollZoom>
   );
 }
