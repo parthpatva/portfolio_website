@@ -468,22 +468,22 @@ body {
   }
 
   /* Career board — Apple product authority */
+  .career-board {
+    display: grid;
+    gap: 1rem;
+  }
+
   .career-feature {
     position: relative;
     overflow: hidden;
     border-radius: var(--radius-lg);
-    padding: 1.5rem 1.5rem 1.35rem;
+    padding: 1.4rem 1.4rem 1.25rem;
     color: #f5f5f7;
     background:
       radial-gradient(
         ellipse 70% 80% at 100% 0%,
-        color-mix(in oklab, var(--sticker-sky) 28%, transparent),
+        color-mix(in oklab, var(--sticker-sky) 22%, transparent),
         transparent 55%
-      ),
-      radial-gradient(
-        ellipse 50% 60% at 0% 100%,
-        color-mix(in oklab, var(--sticker-teal) 22%, transparent),
-        transparent 50%
       ),
       #111114;
     border: 1px solid rgba(255, 255, 255, 0.1);
@@ -491,55 +491,57 @@ body {
   }
 
   .career-feature__top {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: 1fr auto;
     gap: 0.75rem 1.5rem;
+    align-items: start;
   }
 
   .career-feature__eyebrow {
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    color: rgba(245, 245, 247, 0.55);
+    margin: 0;
+    font-size: 0.72rem;
+    font-weight: 650;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(245, 245, 247, 0.5);
   }
 
   .career-feature__title {
-    margin-top: 0.4rem;
+    margin: 0.35rem 0 0;
     font-family: var(--font-display);
-    font-size: clamp(1.65rem, 3.2vw, 2.15rem);
+    font-size: clamp(1.55rem, 3vw, 2rem);
     font-weight: 700;
     letter-spacing: -0.035em;
-    line-height: 1.1;
+    line-height: 1.12;
   }
 
   .career-feature__place {
-    margin-top: 0.35rem;
-    font-size: 0.9rem;
-    color: rgba(245, 245, 247, 0.58);
+    margin: 0.3rem 0 0;
+    font-size: 0.88rem;
+    color: rgba(245, 245, 247, 0.55);
   }
 
   .career-feature__dates {
-    font-size: 0.85rem;
+    margin: 0;
+    font-size: 0.82rem;
     font-weight: 550;
-    tabular-nums: true;
     font-variant-numeric: tabular-nums;
-    color: rgba(245, 245, 247, 0.7);
+    color: rgba(245, 245, 247, 0.65);
+    white-space: nowrap;
   }
 
   .career-feature__lead {
-    margin-top: 1rem;
+    margin: 1rem 0 0;
     max-width: 42rem;
-    font-size: 0.98rem;
+    font-size: 0.95rem;
     line-height: 1.55;
     color: rgba(245, 245, 247, 0.78);
   }
 
   .career-feature__list {
-    margin-top: 0.75rem;
+    margin: 0.7rem 0 0;
     display: grid;
-    gap: 0.45rem;
+    gap: 0.4rem;
     max-width: 42rem;
     overflow: hidden;
   }
@@ -547,9 +549,9 @@ body {
   .career-feature__list li {
     position: relative;
     padding-left: 0.9rem;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     line-height: 1.5;
-    color: rgba(245, 245, 247, 0.62);
+    color: rgba(245, 245, 247, 0.6);
   }
 
   .career-feature__list li::before {
@@ -557,23 +559,24 @@ body {
     position: absolute;
     left: 0;
     top: 0.55em;
-    width: 0.3rem;
-    height: 0.3rem;
+    width: 0.28rem;
+    height: 0.28rem;
     border-radius: 999px;
-    background: rgba(245, 245, 247, 0.55);
+    background: rgba(245, 245, 247, 0.5);
   }
 
   .career-feature__toggle {
-    margin-top: 0.85rem;
-    font-size: 0.9rem;
+    margin-top: 0.8rem;
+    font-size: 0.88rem;
     font-weight: 650;
     color: #7eb6e8;
   }
 
   .career-grid {
     display: grid;
-    gap: 0.75rem;
+    gap: 0.85rem;
     grid-template-columns: 1fr;
+    align-items: stretch;
   }
 
   @media (min-width: 720px) {
@@ -583,76 +586,101 @@ body {
   }
 
   .career-card {
-    --card-ink: var(--sticker-slate);
-    --card-wash: var(--wash-slate);
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-rows: auto auto auto auto 1fr auto;
+    gap: 0;
     min-height: 100%;
     border-radius: var(--radius-md);
-    padding: 1.2rem 1.15rem 1.1rem;
-    background: var(--card-wash);
-    border: 1px solid color-mix(in oklab, var(--card-ink) 14%, transparent);
-    box-shadow: inset 3px 0 0 var(--card-ink);
+    padding: 1.15rem 1.1rem 1.05rem;
+    background: var(--elevated);
+    border: 1px solid var(--border);
+    box-shadow: inset 3px 0 0 var(--sticker-slate);
     transition:
       transform var(--duration-fast) var(--ease-out),
       box-shadow var(--duration-fast) var(--ease-out);
   }
 
   .career-card:nth-child(2) {
-    --card-ink: var(--sticker-teal);
-    --card-wash: var(--wash-teal);
+    box-shadow: inset 3px 0 0 var(--sticker-teal);
   }
 
   .career-card:nth-child(3) {
-    --card-ink: var(--sticker-amber);
-    --card-wash: var(--wash-amber);
+    box-shadow: inset 3px 0 0 var(--sticker-amber);
   }
 
   @media (hover: hover) {
     .career-card:hover {
       transform: translateY(-2px);
       box-shadow:
-        inset 3px 0 0 var(--card-ink),
+        inset 3px 0 0 var(--sticker-slate),
+        var(--shadow-lift);
+    }
+
+    .career-card:nth-child(2):hover {
+      box-shadow:
+        inset 3px 0 0 var(--sticker-teal),
+        var(--shadow-lift);
+    }
+
+    .career-card:nth-child(3):hover {
+      box-shadow:
+        inset 3px 0 0 var(--sticker-amber),
         var(--shadow-lift);
     }
   }
 
   .career-card__company {
+    margin: 0;
     font-size: 0.72rem;
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--card-ink);
+    color: var(--sticker-slate);
+  }
+
+  .career-card:nth-child(2) .career-card__company {
+    color: var(--sticker-teal);
+  }
+
+  .career-card:nth-child(3) .career-card__company {
+    color: var(--sticker-amber);
   }
 
   .career-card__role {
-    margin-top: 0.45rem;
+    margin: 0.4rem 0 0;
     font-family: var(--font-display);
-    font-size: 1.28rem;
+    font-size: 1.2rem;
     font-weight: 700;
     letter-spacing: -0.03em;
     line-height: 1.2;
+    min-height: 2.4em;
     color: var(--foreground);
   }
 
   .career-card__meta {
-    margin-top: 0.4rem;
+    margin: 0.45rem 0 0;
     font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
     color: var(--muted);
   }
 
+  .career-card__place {
+    margin: 0.2rem 0 0;
+    font-size: 0.78rem;
+    color: color-mix(in oklab, var(--muted) 88%, transparent);
+  }
+
   .career-card__lead {
-    margin-top: 0.75rem;
-    flex: 1;
+    margin: 0.75rem 0 0;
     font-size: 0.88rem;
     line-height: 1.5;
     color: var(--muted);
   }
 
   .career-card__list {
-    margin-top: 0.55rem;
+    margin: 0.5rem 0 0;
     display: grid;
-    gap: 0.35rem;
+    gap: 0.3rem;
     overflow: hidden;
   }
 
@@ -664,16 +692,31 @@ body {
 
   .career-card__toggle {
     margin-top: 0.75rem;
-    align-self: flex-start;
+    justify-self: start;
     font-size: 0.875rem;
     font-weight: 700;
-    color: var(--card-ink);
+    color: var(--sticker-slate);
+  }
+
+  .career-card:nth-child(2) .career-card__toggle {
+    color: var(--sticker-teal);
+  }
+
+  .career-card:nth-child(3) .career-card__toggle {
+    color: var(--sticker-amber);
+  }
+
+  .career-edu {
+    display: grid;
+    gap: 0.75rem;
+    padding-top: 0.35rem;
   }
 
   .edu-grid {
     display: grid;
-    gap: 0.75rem;
+    gap: 0.85rem;
     grid-template-columns: 1fr;
+    align-items: stretch;
   }
 
   @media (min-width: 720px) {
@@ -683,64 +726,72 @@ body {
   }
 
   .edu-card {
-    --edu-ink: var(--sticker-sky);
-    --edu-wash: var(--wash-sky);
-    position: relative;
-    overflow: hidden;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    min-height: 100%;
     border-radius: var(--radius-md);
-    padding: 1.2rem 1.15rem 1.1rem;
-    background: var(--edu-wash);
-    border: 1px solid color-mix(in oklab, var(--edu-ink) 14%, transparent);
+    padding: 1.15rem 1.1rem 1.05rem;
+    background: var(--elevated);
+    border: 1px solid var(--border);
+    box-shadow: inset 3px 0 0 var(--sticker-sky);
   }
 
   .edu-card:nth-child(2) {
-    --edu-ink: var(--sticker-forest);
-    --edu-wash: var(--wash-forest);
+    box-shadow: inset 3px 0 0 var(--sticker-forest);
   }
 
   .edu-card:nth-child(3) {
-    --edu-ink: var(--sticker-coral);
-    --edu-wash: var(--wash-coral);
+    box-shadow: inset 3px 0 0 var(--sticker-coral);
   }
 
-  .edu-card::before {
-    content: "";
-    position: absolute;
-    inset: 0 auto 0 0;
-    width: 3px;
-    background: var(--edu-ink);
+  .edu-card__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
   }
 
   .edu-card__score {
+    margin: 0;
     font-family: var(--font-display);
-    font-size: 1.85rem;
+    font-size: 1.55rem;
     font-weight: 700;
-    letter-spacing: -0.045em;
+    letter-spacing: -0.04em;
     line-height: 1;
-    color: var(--edu-ink);
+    color: var(--sticker-sky);
+  }
+
+  .edu-card:nth-child(2) .edu-card__score {
+    color: var(--sticker-forest);
+  }
+
+  .edu-card:nth-child(3) .edu-card__score {
+    color: var(--sticker-coral);
+  }
+
+  .edu-card__years {
+    margin: 0;
+    font-size: 0.75rem;
+    font-weight: 550;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+    white-space: nowrap;
   }
 
   .edu-card__school {
-    margin-top: 0.85rem;
-    font-size: 1.05rem;
+    margin: 0.85rem 0 0;
+    font-size: 1rem;
     font-weight: 650;
-    letter-spacing: -0.025em;
-    line-height: 1.25;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
     color: var(--foreground);
   }
 
   .edu-card__cred {
-    margin-top: 0.35rem;
+    margin: 0.4rem 0 0;
     font-size: 0.86rem;
     line-height: 1.4;
     color: var(--muted);
-  }
-
-  .edu-card__meta {
-    margin-top: 0.65rem;
-    font-size: 0.75rem;
-    font-weight: 550;
-    color: color-mix(in oklab, var(--foreground) 45%, transparent);
   }
 
   .project-media {
@@ -961,7 +1012,7 @@ button {
 }
 
 /* ——— Full-viewport landing hero ——— */
-/* ——— Landing signal stage (full-viewport) ——— */
+/* ——— Landing (full-viewport, calm) ——— */
 .hero-landing {
   position: relative;
   isolation: isolate;
@@ -984,55 +1035,24 @@ button {
 .hero-landing__wash {
   position: absolute;
   border-radius: 999px;
-  filter: blur(48px);
+  filter: blur(56px);
+  opacity: 0.85;
 }
 
-.hero-landing__wash--teal {
-  width: min(55vw, 34rem);
-  height: min(55vw, 34rem);
-  top: 8%;
-  right: -6%;
-  background: color-mix(in oklab, var(--wash-teal) 78%, transparent);
+.hero-landing__wash--a {
+  width: min(46vw, 28rem);
+  height: min(46vw, 28rem);
+  top: 10%;
+  right: -4%;
+  background: color-mix(in oklab, var(--wash-teal) 70%, transparent);
 }
 
-.hero-landing__wash--sky {
-  width: min(48vw, 28rem);
-  height: min(48vw, 28rem);
-  left: -10%;
-  bottom: 12%;
-  background: color-mix(in oklab, var(--wash-sky) 72%, transparent);
-}
-
-.hero-landing__wash--amber {
-  width: min(36vw, 20rem);
-  height: min(36vw, 20rem);
-  left: 42%;
-  top: -8%;
-  background: color-mix(in oklab, var(--wash-amber) 48%, transparent);
-}
-
-.hero-landing__plane {
-  position: absolute;
-  inset: -20% -10%;
-  background: linear-gradient(
-    118deg,
-    transparent 36%,
-    color-mix(in oklab, var(--wash-slate) 35%, transparent) 48%,
-    transparent 62%
-  );
-  opacity: 0.7;
-}
-
-.hero-landing__grain {
-  position: absolute;
-  inset: 0;
-  opacity: 0.035;
-  background-image: radial-gradient(
-    color-mix(in oklab, var(--foreground) 55%, transparent) 0.6px,
-    transparent 0.7px
-  );
-  background-size: 3px 3px;
-  mix-blend-mode: multiply;
+.hero-landing__wash--b {
+  width: min(40vw, 24rem);
+  height: min(40vw, 24rem);
+  left: -6%;
+  bottom: 18%;
+  background: color-mix(in oklab, var(--wash-sky) 65%, transparent);
 }
 
 .hero-landing__frame {
@@ -1041,53 +1061,25 @@ button {
   flex: 1;
   min-height: 0;
   display: grid;
-  grid-template-rows: auto 1fr auto auto;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 0.65rem;
   width: 100%;
-  max-width: 78rem;
+  max-width: 72rem;
   margin-inline: auto;
   padding:
-    calc(var(--nav-h) + 0.85rem)
+    calc(var(--nav-h) + 1rem)
     var(--shell-pad)
-    0.85rem;
+    1.25rem;
 }
 
-.hero-landing__rail {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.55rem 1.25rem;
-  padding-bottom: 0.65rem;
-  border-bottom: 1px solid color-mix(in oklab, var(--foreground) 8%, transparent);
-}
-
-.hero-landing__index,
-.hero-landing__role,
-.hero-landing__live {
-  margin: 0;
-  font-size: 0.72rem;
-  font-weight: 650;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.hero-landing__index {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  color: var(--foreground);
-}
-
-.hero-landing__index span:first-child {
-  font-family: var(--font-mono);
-  color: var(--sticker-teal);
-}
-
-.hero-landing__live {
+.hero-landing__status {
+  justify-self: start;
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 650;
   color: var(--sticker-teal);
 }
 
@@ -1096,116 +1088,65 @@ button {
   height: 0.42rem;
   border-radius: 999px;
   background: var(--sticker-teal);
-  box-shadow: 0 0 0 4px color-mix(in oklab, var(--sticker-teal) 18%, transparent);
-  animation: status-pulse 2.2s ease-out infinite;
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--sticker-teal) 16%, transparent);
+  animation: status-pulse 2.4s ease-out infinite;
+}
+
+.hero-landing__status-sep {
+  width: 1px;
+  height: 0.85rem;
+  margin-inline: 0.15rem;
+  background: color-mix(in oklab, var(--sticker-teal) 28%, transparent);
 }
 
 .hero-landing__stage {
-  position: relative;
   min-height: 0;
   display: grid;
   place-items: center;
 }
 
-.hero-landing__spine {
-  position: absolute;
-  left: 0;
-  top: 50%;
-  translate: 0 -50%;
-  z-index: 0;
-  margin: 0;
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
-  font-family: var(--font-display);
-  font-size: clamp(2.8rem, 9vh, 5.5rem);
-  font-weight: 700;
-  letter-spacing: -0.04em;
-  line-height: 0.9;
-  color: color-mix(in oklab, var(--foreground) 10%, transparent);
-  pointer-events: none;
-  user-select: none;
-}
-
-.hero-landing__ghost {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  margin: 0;
-  display: grid;
-  place-items: center;
-  font-family: var(--font-display);
-  font-size: clamp(4.5rem, 22vw, 13rem);
-  font-weight: 700;
-  letter-spacing: -0.07em;
-  line-height: 0.82;
-  color: color-mix(in oklab, var(--foreground) 5.5%, transparent);
-  pointer-events: none;
-  user-select: none;
-  white-space: nowrap;
-}
-
 .hero-landing__orbit {
-  position: relative;
-  z-index: 2;
   display: grid;
   place-items: center;
 }
 
-.hero-landing__meta {
-  position: absolute;
-  right: 0;
-  top: 50%;
-  translate: 0 -50%;
-  z-index: 3;
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-size: 0.72rem;
+.hero-landing__copy {
+  display: grid;
+  gap: 0.55rem;
+  max-width: 36rem;
+  justify-items: start;
+}
+
+.hero-landing__role {
+  margin: 0;
+  font-size: 0.8rem;
   font-weight: 650;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--muted);
 }
 
-.hero-landing__meta-rule {
-  width: 1px;
-  height: 1.6rem;
-  background: color-mix(in oklab, var(--foreground) 14%, transparent);
+.hero-landing__name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 6vw, 4rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+  color: var(--foreground);
 }
 
-.hero-landing__dock {
-  position: relative;
-  z-index: 3;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1rem 1.5rem;
-  margin-top: 0.35rem;
-  padding: 0.95rem 1.05rem;
-  border-radius: 1rem;
-  border: 1px solid color-mix(in oklab, var(--foreground) 8%, transparent);
-  background: color-mix(in oklab, var(--elevated) 72%, transparent);
-  backdrop-filter: blur(16px) saturate(1.15);
-  box-shadow:
-    0 1px 0 color-mix(in oklab, white 55%, transparent) inset,
-    0 18px 40px color-mix(in oklab, var(--foreground) 5%, transparent);
-}
-
-.hero-landing__manifesto {
-  min-width: min(100%, 22rem);
-  flex: 1 1 16rem;
+.hero-landing__name-last {
+  color: color-mix(in oklab, var(--foreground) 72%, var(--muted));
 }
 
 .hero-landing__lede {
-  margin: 0;
+  margin: 0.15rem 0 0;
   max-width: 28rem;
-  font-size: clamp(1.05rem, 2.2vw, 1.35rem);
-  font-weight: 600;
-  line-height: 1.35;
-  letter-spacing: -0.02em;
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  font-weight: 550;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
   color: var(--foreground);
 }
 
@@ -1225,155 +1166,46 @@ button {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.55rem;
-}
-
-.hero-landing__ticker {
-  position: relative;
-  z-index: 2;
-  margin: 0.7rem calc(var(--shell-pad) * -1) 0;
-  overflow: hidden;
-  mask-image: linear-gradient(
-    90deg,
-    transparent,
-    #000 8%,
-    #000 92%,
-    transparent
-  );
-  -webkit-mask-image: linear-gradient(
-    90deg,
-    transparent,
-    #000 8%,
-    #000 92%,
-    transparent
-  );
-}
-
-.hero-landing__ticker-track {
-  display: flex;
-  width: max-content;
-  gap: 0.85rem;
-  padding-block: 0.35rem;
-  font-size: 0.72rem;
-  font-weight: 650;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: color-mix(in oklab, var(--muted) 88%, var(--foreground));
-  animation: hero-ticker 38s linear infinite;
-}
-
-.hero-landing__ticker-track.is-static {
-  animation: none;
-  width: 100%;
-  justify-content: center;
-  flex-wrap: wrap;
-}
-
-.hero-landing__ticker-track > span {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.85rem;
-  white-space: nowrap;
-}
-
-.hero-landing__ticker-dot {
-  width: 0.28rem;
-  height: 0.28rem;
-  border-radius: 999px;
-  background: var(--sticker-amber);
-  opacity: 0.7;
-}
-
-.hero-landing__scroll {
-  justify-self: center;
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.35rem;
-  margin-top: 0.45rem;
-  padding: 0.2rem;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.hero-landing__scroll-line {
-  width: 1px;
-  height: 1.35rem;
-  background: linear-gradient(
-    to bottom,
-    color-mix(in oklab, var(--foreground) 35%, transparent),
-    transparent
-  );
-  animation: scroll-bob 1.6s ease-in-out infinite;
+  margin-top: 0.35rem;
 }
 
 @keyframes status-pulse {
   0% {
-    box-shadow: 0 0 0 0 color-mix(in oklab, var(--sticker-teal) 35%, transparent);
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--sticker-teal) 32%, transparent);
   }
   100% {
     box-shadow: 0 0 0 10px transparent;
   }
 }
 
-@keyframes scroll-bob {
-  0%,
-  100% {
-    transform: translateY(0);
-    opacity: 0.85;
-  }
-  50% {
-    transform: translateY(4px);
-    opacity: 0.35;
-  }
-}
-
-@keyframes hero-ticker {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-@media (max-width: 719px) {
-  .hero-landing__spine,
-  .hero-landing__meta {
-    display: none;
-  }
-
-  .hero-landing__ghost {
-    font-size: clamp(3.6rem, 22vw, 6rem);
-    align-content: start;
-    padding-top: 0.35rem;
-  }
-
-  .hero-landing__dock {
-    padding: 0.85rem 0.9rem;
-  }
-}
-
-@media (min-width: 1024px) {
+@media (min-width: 900px) {
   .hero-landing__frame {
-    padding-inline: calc(var(--shell-pad) + 0.5rem);
+    grid-template-columns: minmax(16rem, 0.9fr) minmax(0, 1.1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: 1rem;
   }
 
-  .hero-landing__spine {
-    left: 0.15rem;
+  .hero-landing__status {
+    grid-column: 1;
+    grid-row: 1;
   }
 
-  .hero-landing__meta {
-    right: 0.15rem;
+  .hero-landing__copy {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: center;
+  }
+
+  .hero-landing__stage {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    justify-self: end;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-landing__live-dot,
-  .hero-landing__scroll-line,
-  .hero-landing__ticker-track {
+  .hero-landing__live-dot {
     animation: none !important;
   }
 }
@@ -1472,7 +1304,7 @@ button {
   height: 100%;
   pointer-events: none;
   z-index: 0;
-  opacity: 0.85;
+  opacity: 0.4;
   animation: orbit-spin 80s linear infinite;
 }
 
@@ -1487,11 +1319,12 @@ button {
   border-radius: 999px;
   pointer-events: none;
   z-index: 1;
+  opacity: 0.55;
   background: conic-gradient(
     from -20deg,
     transparent 0deg,
-    color-mix(in oklab, var(--sticker-violet) 18%, transparent) 18deg,
-    color-mix(in oklab, var(--sticker-sky) 28%, transparent) 28deg,
+    color-mix(in oklab, var(--sticker-violet) 14%, transparent) 18deg,
+    color-mix(in oklab, var(--sticker-sky) 20%, transparent) 28deg,
     transparent 42deg,
     transparent 360deg
   );

@@ -44,58 +44,57 @@ export function Experience() {
           headingId="experience-heading"
         />
 
-        {featured ? (
-          <FeaturedRole
-            role={featured}
-            prefersReducedMotion={Boolean(prefersReducedMotion)}
-          />
-        ) : null}
-
-        <div className="career-grid mt-3">
-          {rest.map((role, index) => (
-            <RoleCard
-              key={role.id}
-              role={role}
-              index={index + 1}
+        <div className="career-board">
+          {featured ? (
+            <FeaturedRole
+              role={featured}
               prefersReducedMotion={Boolean(prefersReducedMotion)}
             />
-          ))}
-        </div>
+          ) : null}
 
-        <div className="mt-6">
-          <p className="section-kicker">Education</p>
-          <div className="edu-grid mt-3">
-            {education.map((item, index) => (
-              <motion.article
-                key={item.id}
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{
-                  ...calmTween(0.22),
-                  delay: prefersReducedMotion ? 0 : index * 0.04,
-                }}
-                className="edu-card"
-              >
-                <p className="edu-card__score">
-                  {item.score ?? item.level}
-                </p>
-                <h3 className="edu-card__school">{item.school}</h3>
-                <p className="edu-card__cred">{item.credential}</p>
-                <p className="edu-card__meta">
-                  {[
-                    item.level,
-                    item.startYear && item.endYear
-                      ? `${item.startYear} — ${item.endYear}`
-                      : item.endYear
-                        ? String(item.endYear)
-                        : null,
-                  ]
-                    .filter(Boolean)
-                    .join(" · ")}
-                </p>
-              </motion.article>
+          <div className="career-grid">
+            {rest.map((role, index) => (
+              <RoleCard
+                key={role.id}
+                role={role}
+                index={index + 1}
+                prefersReducedMotion={Boolean(prefersReducedMotion)}
+              />
             ))}
+          </div>
+
+          <div className="career-edu">
+            <p className="section-kicker">Education</p>
+            <div className="edu-grid">
+              {education.map((item, index) => (
+                <motion.article
+                  key={item.id}
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{
+                    ...calmTween(0.22),
+                    delay: prefersReducedMotion ? 0 : index * 0.04,
+                  }}
+                  className="edu-card"
+                >
+                  <div className="edu-card__head">
+                    <p className="edu-card__score">
+                      {item.score ?? item.level}
+                    </p>
+                    <p className="edu-card__years">
+                      {item.startYear && item.endYear
+                        ? `${item.startYear} — ${item.endYear}`
+                        : item.endYear
+                          ? String(item.endYear)
+                          : item.level}
+                    </p>
+                  </div>
+                  <h3 className="edu-card__school">{item.school}</h3>
+                  <p className="edu-card__cred">{item.credential}</p>
+                </motion.article>
+              ))}
+            </div>
           </div>
         </div>
       </div>
@@ -190,10 +189,9 @@ function RoleCard({
       <p className="career-card__company">{role.company}</p>
       <h3 className="career-card__role">{role.role}</h3>
       <p className="career-card__meta">
-        {role.location}
-        <span aria-hidden> · </span>
         {role.startDate} — {role.endDate}
       </p>
+      <p className="career-card__place">{role.location}</p>
       <p className="career-card__lead">{first}</p>
       <AnimatePresence initial={false}>
         {open && rest.length > 0 ? (
