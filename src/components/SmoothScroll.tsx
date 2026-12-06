@@ -12,10 +12,13 @@ function getLenis() {
   return (window as LenisWindow).__lenis;
 }
 
-/**
- * Apple-style momentum scrolling via Lenis.
- * Disabled when the user prefers reduced motion.
- */
+function navScrollOffset() {
+  const header = document.querySelector<HTMLElement>("header");
+  const headerH = header?.getBoundingClientRect().height ?? 56;
+  return -(headerH + 12);
+}
+
+/** Snappy premium scroll — short lerp, no syrupy duration on wheel. */
 export function SmoothScroll({ children }: { children: ReactNode }) {
   const prefersReducedMotion = useReducedMotion();
 
@@ -23,13 +26,11 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
     if (prefersReducedMotion) return;
 
     const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      lerp: 0.12,
       smoothWheel: true,
-      touchMultiplier: 1.4,
-      wheelMultiplier: 0.9,
+      wheelMultiplier: 1,
+      touchMultiplier: 1.6,
       autoRaf: true,
-      // Nested modal / drawer scroll areas keep native scrolling
       prevent: (node) =>
         Boolean(
           node.closest("[data-lenis-prevent]") ||
@@ -40,6 +41,22 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
     document.documentElement.classList.add("lenis");
     (window as LenisWindow).__lenis = lenis;
     (window as LenisWindow).__lenisLocks = 0;
+    window.dispatchEvent(new Event("lenis-ready"));
+
+    // Catch in-page hash on load / back-forward (e.g. /#projects)
+    const hash = window.location.hash.replace("#", "");
+    if (hash) {
+      requestAnimationFrame(() => {
+        const target = document.getElementById(hash);
+        if (target) {
+          void target.offsetHeight;
+          lenis.scrollTo(target, {
+            offset: navScrollOffset(),
+            immediate: true,
+          });
+        }
+      });
+    }
 
     return () => {
       delete (window as LenisWindow).__lenis;
@@ -56,13 +73,31 @@ export function smoothScrollTo(id: string, instant = false) {
   const el = document.getElementById(id);
   if (!el) return;
 
+  // Force layout for content-visibility / lazy sections before measuring
+  void el.offsetHeight;
+
+  const offset = navScrollOffset();
   const lenis = getLenis();
+
   if (lenis && !instant) {
-    lenis.scrollTo(el, { offset: -72, duration: 1.25 });
+    lenis.scrollTo(el, {
+      offset,
+      duration: 0.85,
+      easing: (t) => 1 - Math.pow(1 - t, 3),
+    });
     return;
   }
 
-  el.scrollIntoView({ behavior: instant ? "auto" : "smooth" });
+  const top =
+    el.getBoundingClientRect().top + window.scrollY + offset;
+  window.scrollTo({
+    top,
+    behavior: instant ? "auto" : "smooth",
+  });
+}
+
+export function getScrollY() {
+  return getLenis()?.scroll ?? window.scrollY;
 }
 
 /** Freeze page + Lenis while a modal/drawer owns the wheel. */

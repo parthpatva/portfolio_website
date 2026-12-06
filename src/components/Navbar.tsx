@@ -8,7 +8,7 @@ import { portfolio } from "@/data/portfolio";
 import { BrandWordmark } from "@/components/BrandMark";
 import { useTheme } from "@/components/ThemeProvider";
 import { calmTween } from "@/lib/motion";
-import { smoothScrollTo } from "@/components/SmoothScroll";
+import { getScrollY, smoothScrollTo } from "@/components/SmoothScroll";
 
 const sectionIds = [
   "hero",
@@ -41,25 +41,45 @@ export function Navbar() {
   const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
+    type LenisLike = {
+      on: (e: string, cb: () => void) => void;
+      off: (e: string, cb: () => void) => void;
+    };
+
     const onScroll = () => {
-      setScrolled(window.scrollY > 12);
+      setScrolled(getScrollY() > 12);
 
       if (!onHome) return;
 
-      const offset = window.scrollY + 120;
+      const probe = 100;
       let current = "hero";
       for (const id of sectionIds) {
         const el = document.getElementById(id);
-        if (el && el.offsetTop <= offset) {
-          current = id;
-        }
+        if (!el) continue;
+        if (el.getBoundingClientRect().top <= probe) current = id;
       }
       setActive(current);
     };
 
+    let lenis: LenisLike | undefined;
+
+    const bindLenis = () => {
+      lenis?.off("scroll", onScroll);
+      lenis = (window as Window & { __lenis?: LenisLike }).__lenis;
+      lenis?.on("scroll", onScroll);
+      onScroll();
+    };
+
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("lenis-ready", bindLenis);
+    bindLenis();
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("lenis-ready", bindLenis);
+      lenis?.off("scroll", onScroll);
+    };
   }, [onHome]);
 
   useEffect(() => {
@@ -70,6 +90,7 @@ export function Navbar() {
   }, [open]);
 
   const handleNav = (href: string) => {
+    const wasOpen = open;
     setOpen(false);
 
     if (isPageLink(href)) {
@@ -84,7 +105,13 @@ export function Navbar() {
       return;
     }
 
-    smoothScrollTo(id, Boolean(prefersReducedMotion));
+    // Wait a frame so mobile menu unlock doesn't steal scroll position
+    const go = () => smoothScrollTo(id, Boolean(prefersReducedMotion));
+    if (wasOpen) {
+      requestAnimationFrame(() => requestAnimationFrame(go));
+    } else {
+      go();
+    }
   };
 
   const linkIsActive = (href: string) => {

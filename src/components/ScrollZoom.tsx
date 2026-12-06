@@ -1,53 +1,35 @@
 "use client";
 
-import { useRef, type ReactNode } from "react";
-import {
-  motion,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-} from "framer-motion";
+import type { ReactNode } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { calmTween } from "@/lib/motion";
 
 interface ScrollZoomProps {
   children: ReactNode;
   className?: string;
-  /** Starting scale when entering from below (default 0.94) */
+  /** Kept for API compatibility — no longer used for continuous scale. */
   from?: number;
-  /** Ending scale in view (default 1) */
   to?: number;
 }
 
-/** Apple-style zoom-in as a block scrolls into view. */
-export function ScrollZoom({
-  children,
-  className,
-  from = 0.94,
-  to = 1,
-}: ScrollZoomProps) {
-  const ref = useRef<HTMLDivElement>(null);
+/**
+ * One-shot enter motion. Continuous scroll-linked scale was making the
+ * page feel laggy; this keeps a light premium reveal without jank.
+ */
+export function ScrollZoom({ children, className }: ScrollZoomProps) {
   const prefersReducedMotion = useReducedMotion();
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "center center"],
-  });
-
-  const scale = useTransform(scrollYProgress, [0, 1], [from, to]);
-  const opacity = useTransform(scrollYProgress, [0, 0.35, 1], [0.55, 1, 1]);
-  const y = useTransform(scrollYProgress, [0, 1], [36, 0]);
 
   if (prefersReducedMotion) {
-    return (
-      <div ref={ref} className={className}>
-        {children}
-      </div>
-    );
+    return <div className={className}>{children}</div>;
   }
 
   return (
     <motion.div
-      ref={ref}
-      style={{ scale, opacity, y }}
-      className={`will-change-transform ${className ?? ""}`}
+      className={className}
+      initial={{ opacity: 0, y: 14 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-48px 0px" }}
+      transition={calmTween(0.45)}
     >
       {children}
     </motion.div>

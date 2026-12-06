@@ -22,9 +22,8 @@ export function Hero() {
     offset: ["start start", "end start"],
   });
 
-  const textY = useTransform(scrollYProgress, [0, 1], [0, 64]);
-  const imageY = useTransform(scrollYProgress, [0, 1], [0, -40]);
-  const imageScale = useTransform(scrollYProgress, [0, 1], [1, 1.05]);
+  const textY = useTransform(scrollYProgress, [0, 1], [0, 36]);
+  const imageY = useTransform(scrollYProgress, [0, 1], [0, -24]);
 
   const first = portfolio.name.split(" ")[0] ?? portfolio.name;
   const last = portfolio.name.split(" ").slice(1).join(" ");
@@ -42,10 +41,8 @@ export function Hero() {
     >
       {/* Full-bleed photo plane — desktop */}
       <motion.div
-        style={
-          prefersReducedMotion ? undefined : { y: imageY, scale: imageScale }
-        }
-        className="pointer-events-none absolute inset-y-0 right-0 z-0 hidden w-[48%] origin-center will-change-transform lg:block"
+        style={prefersReducedMotion ? undefined : { y: imageY }}
+        className="pointer-events-none absolute inset-y-0 right-0 z-0 hidden w-[48%] lg:block"
       >
         <Image
           src="/profile.jpg"
@@ -72,7 +69,7 @@ export function Hero() {
           initial={prefersReducedMotion ? false : "hidden"}
           animate="show"
           style={prefersReducedMotion ? undefined : { y: textY }}
-          className="origin-left will-change-transform lg:col-span-6 xl:col-span-5"
+          className="origin-left lg:col-span-6 xl:col-span-5"
         >
           <motion.p variants={fadeUp} className="rail-label">
             {portfolio.role}

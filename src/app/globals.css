@@ -47,7 +47,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--nav-h) + 1rem);
+  scroll-padding-top: calc(var(--nav-h) + 0.75rem);
 }
 
 html.lenis,
@@ -105,7 +105,7 @@ body {
   }
 
   .site-section {
-    scroll-margin-top: calc(var(--nav-h) + 1rem);
+    scroll-margin-top: calc(var(--nav-h) + 0.75rem);
     padding-block: var(--section-y);
   }
 
@@ -255,7 +255,6 @@ body {
     ),
     var(--background);
   animation: atmosphere-drift 36s ease-in-out infinite alternate;
-  will-change: transform;
 }
 
 .site-atmosphere::after {
@@ -324,13 +323,6 @@ button {
     background-color 150ms ease,
     border-color 150ms ease,
     opacity 150ms ease;
-}
-
-@media (min-width: 1024px) {
-  .site-section {
-    content-visibility: auto;
-    contain-intrinsic-size: auto 720px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
