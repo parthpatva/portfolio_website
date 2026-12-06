@@ -36,7 +36,7 @@ export function Hero() {
       aria-labelledby="hero-heading"
       className="relative overflow-x-clip"
     >
-      <div className="site-shell relative z-10 pt-[calc(var(--nav-h)+var(--space-4))] pb-[var(--space-5)] sm:pb-[var(--space-6)]">
+      <div className="site-shell relative z-10 pt-[calc(var(--nav-h)+var(--space-3))] pb-[var(--space-4)]">
         <div className="hero-layout">
           <motion.div
             variants={fadeUpStagger}
@@ -60,7 +60,7 @@ export function Hero() {
             <motion.h1
               id="hero-heading"
               variants={fadeUp}
-              className="font-display mt-2.5 text-[length:var(--text-hero)] font-semibold leading-[1.02] tracking-tightest text-foreground"
+              className="font-display mt-2 text-[length:var(--text-hero)] font-semibold leading-[1.02] tracking-tightest text-foreground"
             >
               {first}
               {last ? (
@@ -73,12 +73,12 @@ export function Hero() {
 
             <motion.p
               variants={fadeUp}
-              className="mt-3 max-w-[22rem] text-[length:var(--text-lg)] font-medium leading-snug text-foreground sm:text-[length:var(--text-xl)]"
+              className="mt-2.5 max-w-[22rem] text-[length:var(--text-lg)] font-medium leading-snug text-foreground sm:text-[length:var(--text-xl)]"
             >
               Builds the rails financial products run on.
             </motion.p>
 
-            <motion.div variants={fadeUp} className="mt-5">
+            <motion.div variants={fadeUp} className="mt-4">
               <button
                 type="button"
                 onClick={() =>

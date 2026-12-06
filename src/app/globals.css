@@ -57,11 +57,11 @@
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
   --shell-max: 72rem;
-  --shell-pad: var(--space-5);
-  --section-y: var(--space-7);
-  --nav-h: 3rem;
-  --grid-gap: var(--space-4);
-  --stack-gap: var(--space-3);
+  --shell-pad: var(--space-4);
+  --section-y: var(--space-5);
+  --nav-h: 2.75rem;
+  --grid-gap: var(--space-3);
+  --stack-gap: var(--space-2);
   --measure: 52rem;
   --dot-col: 0.85rem;
   --radius: 980px;
@@ -109,16 +109,17 @@
 
 @media (min-width: 640px) {
   :root {
-    --section-y: var(--space-8);
-    --shell-pad: 1.75rem;
-    --grid-gap: var(--space-5);
-    --stack-gap: var(--space-3);
+    --section-y: var(--space-6);
+    --shell-pad: 1.5rem;
+    --grid-gap: var(--space-4);
+    --stack-gap: var(--space-2);
   }
 }
 
 @media (min-width: 1024px) {
   :root {
-    --grid-gap: var(--space-5);
+    --grid-gap: var(--space-4);
+    --section-y: var(--space-7);
   }
 }
 
@@ -302,10 +303,10 @@ body {
   }
 
   .site-section {
-    scroll-margin-top: calc(var(--nav-h) + 0.75rem);
+    scroll-margin-top: calc(var(--nav-h) + 0.5rem);
     padding-block: var(--section-y);
     content-visibility: auto;
-    contain-intrinsic-size: auto 480px;
+    contain-intrinsic-size: auto 360px;
   }
 
   .skeleton {
@@ -587,7 +588,7 @@ button {
   display: grid;
   grid-template-columns: 1fr;
   align-items: center;
-  gap: 1.25rem;
+  gap: 0.75rem;
 }
 
 .hero-layout__copy {
@@ -602,8 +603,8 @@ button {
 
 @media (min-width: 1024px) {
   .hero-layout {
-    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-    gap: 0.75rem 1.25rem;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    gap: 0.5rem 0.85rem;
   }
 
   .hero-layout__visual {
@@ -634,7 +635,7 @@ button {
 
 /* ——— Skill signal field (dual-ring constellation) ——— */
 .skill-field {
-  --field-size: min(21rem, 86vw);
+  --field-size: min(19.5rem, 84vw);
   --ring-inner: calc(var(--field-size) * 0.38);
   --ring-outer: calc(var(--field-size) * 0.5);
   --photo-size: calc(var(--field-size) * 0.56);
@@ -648,13 +649,13 @@ button {
 
 @media (min-width: 640px) {
   .skill-field {
-    --field-size: min(24rem, 46vw);
+    --field-size: min(22rem, 42vw);
   }
 }
 
 @media (min-width: 1024px) {
   .skill-field {
-    --field-size: min(26.5rem, 34vw);
+    --field-size: min(24rem, 32vw);
   }
 }
 

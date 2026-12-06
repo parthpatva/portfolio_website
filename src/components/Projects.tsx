@@ -49,7 +49,7 @@ export function Projects() {
         />
 
         <div
-          className="mb-6 flex flex-wrap gap-x-5 gap-y-2"
+          className="mb-4 flex flex-wrap gap-x-5 gap-y-2"
           role="tablist"
           aria-label="Project filters"
         >
@@ -77,7 +77,7 @@ export function Projects() {
           })}
         </div>
 
-        <div className="space-y-8 sm:space-y-10">
+        <div className="space-y-5 sm:space-y-6">
           <AnimatePresence mode="popLayout" initial={false}>
             {visible.map(({ project, index }) => (
               <motion.div

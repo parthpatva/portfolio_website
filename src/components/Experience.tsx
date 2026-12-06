@@ -65,11 +65,11 @@ export function Experience() {
           ))}
         </ol>
 
-        <div className="mt-8">
+        <div className="mt-5">
           <p className="text-[0.7rem] font-semibold tracking-[0.16em] text-muted uppercase">
             Education
           </p>
-          <ul className="mt-3 divide-y divide-border border-y border-border">
+          <ul className="mt-2 divide-y divide-border border-y border-border">
             {education.map((item, index) => (
               <motion.li
                 key={item.id}
@@ -80,7 +80,7 @@ export function Experience() {
                   ...calmTween(0.2),
                   delay: prefersReducedMotion ? 0 : index * 0.015,
                 }}
-                className="site-grid items-baseline py-4"
+                className="site-grid items-baseline py-3"
               >
                 <div className="col-span-12 min-w-0 lg:col-span-5">
                   <p className="font-display text-lg font-semibold tracking-tight text-foreground sm:text-xl">
@@ -128,7 +128,7 @@ function RoleRow({
         ...calmTween(0.22),
         delay: prefersReducedMotion ? 0 : index * 0.015,
       }}
-      className="site-grid py-5 sm:py-6"
+      className="site-grid py-3.5 sm:py-4"
     >
       <div className="col-span-12 min-w-0 lg:col-span-4">
         <p className="text-[0.7rem] font-semibold tracking-[0.14em] text-muted uppercase">

@@ -26,11 +26,11 @@ export function Footer() {
   };
 
   return (
-    <footer className="border-t border-border py-7">
-      <div className="site-shell flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <footer className="border-t border-border py-4">
+      <div className="site-shell flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <BrandWordmark />
-          <p className="mt-2 text-sm text-muted">
+          <p className="mt-1 text-sm text-muted">
             © {year ?? ""} {portfolio.name}
           </p>
         </div>

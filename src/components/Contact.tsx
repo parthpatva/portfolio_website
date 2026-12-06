@@ -130,7 +130,7 @@ export function Contact() {
             whileInView={{ y: 0, opacity: 1 }}
             viewport={{ once: true }}
             transition={calmTween(0.4)}
-            className="col-span-12 space-y-4 lg:col-span-6"
+            className="col-span-12 space-y-3 lg:col-span-6"
           >
             <input
               type="text"
@@ -140,7 +140,7 @@ export function Contact() {
               aria-hidden
               className="pointer-events-none absolute -left-[9999px] h-0 w-0 opacity-0"
             />
-            <div className="grid gap-5 sm:grid-cols-2">
+            <div className="grid gap-3 sm:grid-cols-2">
               <Field
                 id="name"
                 label="Name"
@@ -213,7 +213,7 @@ export function Contact() {
             <p className="text-xs font-semibold uppercase tracking-wide text-muted">
               At a glance
             </p>
-            <dl className="mt-4 space-y-4">
+            <dl className="mt-3 space-y-3">
               <div>
                 <dt className="text-sm text-muted">Current role</dt>
                 <dd className="mt-1 text-base font-medium text-foreground">
