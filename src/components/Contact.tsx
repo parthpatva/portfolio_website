@@ -122,7 +122,7 @@ export function Contact() {
           tone={3}
         />
 
-        <div className="site-grid">
+        <div className="contact-layout">
           <motion.form
             onSubmit={onSubmit}
             noValidate
@@ -130,8 +130,9 @@ export function Contact() {
             whileInView={{ y: 0, opacity: 1 }}
             viewport={{ once: true }}
             transition={calmTween(0.4)}
-            className="col-span-12 space-y-3 lg:col-span-6"
+            className="contact-panel contact-panel--form space-y-3"
           >
+            <p className="contact-panel__title">Message</p>
             <input
               type="text"
               name="company"
@@ -208,26 +209,24 @@ export function Contact() {
               ...calmTween(0.4),
               delay: prefersReducedMotion ? 0 : 0.06,
             }}
-            className="contact-aside col-span-12 lg:col-span-6"
+            className="contact-panel contact-panel--aside"
           >
-            <p className="section-kicker">At a glance</p>
-            <dl className="mt-3 space-y-3">
+            <p className="contact-panel__title">Profile</p>
+            <dl className="contact-facts">
               <div>
-                <dt className="text-sm text-muted">Current role</dt>
-                <dd className="mt-1 text-base font-medium text-foreground">
-                  {portfolio.role}
-                </dd>
+                <dt>Current role</dt>
+                <dd>{portfolio.role}</dd>
               </div>
               <div>
-                <dt className="text-sm text-muted">Base</dt>
-                <dd className="mt-1 text-base font-medium text-foreground">
-                  {portfolio.location}
-                </dd>
+                <dt>Base</dt>
+                <dd>{portfolio.location}</dd>
               </div>
             </dl>
 
-            <p className="section-kicker mt-5">Direct links</p>
-            <ul className="mt-2.5 space-y-2">
+            <p className="contact-panel__title contact-panel__title--spaced">
+              Direct links
+            </p>
+            <ul className="contact-links">
               {portfolio.socials.map((social) => (
                 <SocialItem key={social.href} social={social} />
               ))}
@@ -282,21 +281,24 @@ function Field({
 
 function SocialItem({ social }: { social: SocialLink }) {
   const Icon = iconMap[social.icon];
+  const value =
+    social.icon === "email"
+      ? portfolio.email
+      : social.href.replace(/^https?:\/\//, "");
+
   return (
-    <li className="flex items-center justify-between gap-4">
-      <span className="inline-flex items-center gap-2 text-sm text-muted">
-        <Icon className="size-3.5" aria-hidden />
-        {social.label}
-      </span>
+    <li>
       <a
         href={social.href}
         target={social.icon === "email" ? undefined : "_blank"}
         rel={social.icon === "email" ? undefined : "noopener noreferrer"}
-        className="truncate text-sm font-medium text-foreground hover:text-accent"
+        className="contact-link"
       >
-        {social.icon === "email"
-          ? portfolio.email
-          : social.href.replace(/^https?:\/\//, "")}
+        <span className="contact-link__label">
+          <Icon className="size-3.5" aria-hidden />
+          {social.label}
+        </span>
+        <span className="contact-link__value">{value}</span>
       </a>
     </li>
   );

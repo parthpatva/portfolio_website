@@ -32,10 +32,7 @@ export function Hero() {
   });
 
   const stageFade = useTransform(scrollYProgress, [0, 0.55], [1, 0]);
-  const orbitDrift = useTransform(scrollYProgress, [0, 1], [0, -12]);
-
-  const first = portfolio.name.split(" ")[0] ?? portfolio.name;
-  const last = portfolio.name.split(" ").slice(1).join(" ");
+  const orbitDrift = useTransform(scrollYProgress, [0, 1], [0, -10]);
 
   useEffect(() => {
     if (prefersReducedMotion) return;
@@ -54,35 +51,32 @@ export function Hero() {
     >
       <motion.div
         className="hero-landing__frame"
+        variants={fadeUpStagger}
+        initial={prefersReducedMotion ? false : "hidden"}
+        animate="show"
         style={prefersReducedMotion ? undefined : { opacity: stageFade }}
       >
-        <motion.div
-          className="hero-landing__copy"
-          variants={fadeUpStagger}
-          initial={prefersReducedMotion ? false : "hidden"}
-          animate="show"
-        >
-          <motion.p variants={fadeUp} className="hero-landing__role">
+        <motion.header variants={fadeUp} className="hero-landing__top">
+          <p className="hero-landing__role">
             {portfolio.role}
             <span aria-hidden>·</span>
             {portfolio.location}
-          </motion.p>
+          </p>
+          <h1 id="hero-heading" className="hero-landing__name">
+            {portfolio.name}
+          </h1>
+        </motion.header>
 
-          <motion.h1
-            id="hero-heading"
-            variants={fadeUp}
-            className="hero-landing__name"
-          >
-            {first}
-            {last ? (
-              <>
-                <br />
-                {last}
-              </>
-            ) : null}
-          </motion.h1>
+        <motion.div
+          className="hero-landing__stage"
+          variants={fadeUp}
+          style={prefersReducedMotion ? undefined : { y: orbitDrift }}
+        >
+          <HeroSkillOrbit />
+        </motion.div>
 
-          <motion.p variants={fadeUp} className="hero-landing__lede">
+        <motion.div variants={fadeUp} className="hero-landing__floor">
+          <p className="hero-landing__lede">
             Builds the rails{" "}
             <span className="hero-landing__focus">
               <AnimatePresence mode="wait" initial={false}>
@@ -105,9 +99,8 @@ export function Hero() {
               </AnimatePresence>
             </span>{" "}
             run on.
-          </motion.p>
-
-          <motion.div variants={fadeUp} className="hero-landing__actions">
+          </p>
+          <div className="hero-landing__actions">
             <button
               type="button"
               onClick={() =>
@@ -127,17 +120,7 @@ export function Hero() {
             >
               View work
             </button>
-          </motion.div>
-        </motion.div>
-
-        <motion.div
-          className="hero-landing__stage"
-          initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.96 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1], delay: 0.04 }}
-          style={prefersReducedMotion ? undefined : { y: orbitDrift }}
-        >
-          <HeroSkillOrbit />
+          </div>
         </motion.div>
       </motion.div>
     </section>
