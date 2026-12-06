@@ -61,7 +61,7 @@ export function SkillsMarquee() {
         className="border-y border-border bg-background py-7"
       >
         <div className="site-shell">
-          <ul className="flex flex-wrap justify-center gap-2.5">
+          <ul className="flex flex-wrap gap-2.5">
             {skills.map((item, index) => (
               <li
                 key={item.skill}
@@ -84,11 +84,11 @@ export function SkillsMarquee() {
     >
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-white to-transparent dark:from-background sm:w-28"
+        className="pointer-events-none absolute inset-y-0 left-0 z-10 w-[var(--shell-pad)] bg-gradient-to-r from-white to-transparent dark:from-background sm:w-24"
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-white to-transparent dark:from-background sm:w-28"
+        className="pointer-events-none absolute inset-y-0 right-0 z-10 w-[var(--shell-pad)] bg-gradient-to-l from-white to-transparent dark:from-background sm:w-24"
       />
 
       <div className="space-y-3.5">

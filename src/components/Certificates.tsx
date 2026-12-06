@@ -24,7 +24,7 @@ export function Certificates() {
           tone={4}
         />
 
-        <ul className="max-w-3xl space-y-4">
+        <ul className="site-measure space-y-4">
           {portfolio.certifications.map((item, index) => (
             <motion.li
               key={item}
@@ -35,14 +35,15 @@ export function Certificates() {
                 ...calmTween(0.35),
                 delay: prefersReducedMotion ? 0 : index * 0.02,
               }}
-              className="flex items-start gap-3 text-base font-medium leading-snug text-foreground sm:text-lg"
+              className="align-dot-row text-base font-medium leading-snug text-foreground sm:text-lg"
             >
               <span
-                className="mt-2 size-2 shrink-0 rounded-full"
+                data-dot
+                className="size-2 rounded-full"
                 style={{ background: stickerDot(index) }}
                 aria-hidden
               />
-              {item}
+              <span>{item}</span>
             </motion.li>
           ))}
         </ul>

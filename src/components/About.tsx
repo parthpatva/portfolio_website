@@ -55,21 +55,22 @@ export function About() {
         />
 
         <ScrollZoom from={0.98} to={1}>
-          <div className="max-w-2xl space-y-4 text-lg leading-relaxed text-muted">
+          <div className="site-measure space-y-4 text-lg leading-relaxed text-muted">
             <p>{portfolio.bio[0]}</p>
             <p>{portfolio.bio[1]}</p>
           </div>
 
-          <div className="mt-12 grid gap-8 sm:grid-cols-3 sm:gap-10">
+          <div className="mt-12 grid gap-8 sm:grid-cols-3 sm:gap-[var(--grid-gap)]">
             {facts.map((fact) => (
-              <article key={fact.label}>
-                <p className="flex items-center gap-2 text-sm font-semibold text-muted">
+              <article key={fact.label} className="min-w-0">
+                <p className="align-dot-row text-sm font-semibold text-muted">
                   <span
+                    data-dot
                     className="size-2 rounded-full"
                     style={{ background: stickerDot(fact.tone) }}
                     aria-hidden
                   />
-                  {fact.label}
+                  <span>{fact.label}</span>
                 </p>
                 <p className="font-display mt-2 text-lg font-semibold leading-snug tracking-tight text-foreground">
                   {fact.value}

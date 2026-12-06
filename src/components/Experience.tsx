@@ -54,7 +54,7 @@ export function Experience() {
           tone={3}
         />
 
-        <ol className="max-w-3xl space-y-12">
+        <ol className="site-measure space-y-12">
           {roles.map((role, index) => (
             <motion.li
               key={role.id}
@@ -66,23 +66,24 @@ export function Experience() {
                 delay: prefersReducedMotion ? 0 : index * 0.03,
               }}
             >
-              <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
-                <h3 className="font-display flex items-center gap-2.5 text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
+              <div className="align-meta">
+                <h3 className="align-dot-row font-display text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
                   <span
-                    className="mt-1 size-2.5 shrink-0 rounded-full"
+                    data-dot
+                    className="size-2.5 rounded-full"
                     style={{ background: stickerDot(index) }}
                     aria-hidden
                   />
-                  {role.role}
+                  <span>{role.role}</span>
                 </h3>
-                <p className="shrink-0 text-sm text-muted">
+                <p className="shrink-0 pt-1 text-right text-sm tabular-nums text-muted sm:pt-1.5">
                   {role.startDate} — {role.endDate}
                 </p>
               </div>
-              <p className="mt-1 text-base text-muted">
+              <p className="mt-1 pl-[calc(var(--dot-col)+0.75rem)] text-base text-muted">
                 {role.company} · {role.location}
               </p>
-              <ul className="mt-4 space-y-2">
+              <ul className="mt-4 space-y-2 pl-[calc(var(--dot-col)+0.75rem)]">
                 {role.bullets.map((bullet) => (
                   <li
                     key={bullet}
@@ -97,8 +98,15 @@ export function Experience() {
         </ol>
 
         <div className="mt-20">
-          <p className="text-sm font-semibold text-muted">Education</p>
-          <ul className="mt-8 max-w-3xl space-y-8">
+          <p className="rail-label">
+            <span
+              className="rail-dot"
+              style={{ background: "var(--sticker-mint)" }}
+              aria-hidden
+            />
+            Education
+          </p>
+          <ul className="site-measure mt-8 space-y-8">
             {education.map((item, index) => (
               <motion.li
                 key={item.id}
@@ -110,15 +118,17 @@ export function Experience() {
                   delay: prefersReducedMotion ? 0 : index * 0.03,
                 }}
               >
-                <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+                <div className="align-meta">
                   <p className="font-display text-lg font-semibold tracking-tight text-foreground">
                     {item.school}
                   </p>
                   {item.score ? (
-                    <p className="shrink-0 text-sm tabular-nums text-muted">
+                    <p className="shrink-0 text-right text-sm tabular-nums text-muted">
                       {item.score}
                     </p>
-                  ) : null}
+                  ) : (
+                    <span aria-hidden />
+                  )}
                 </div>
                 <p className="mt-1 text-base text-muted">{item.credential}</p>
                 <p className="mt-1.5 text-sm text-muted">

@@ -60,11 +60,7 @@ export function Projects() {
                     ? "text-foreground"
                     : "text-muted hover:text-foreground"
                 }`}
-                style={
-                  selected
-                    ? { background: stickerWash(i) }
-                    : undefined
-                }
+                style={selected ? { background: stickerWash(i) } : undefined}
               >
                 {item}
               </button>
@@ -99,12 +95,8 @@ function ProjectRow({
   onOpen: () => void;
 }) {
   return (
-    <ScrollZoom
-      from={0.98}
-      to={1}
-      className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12"
-    >
-      <div className="relative aspect-[16/10] overflow-hidden rounded-soft-md border border-border bg-elevated shadow-soft lg:col-span-7">
+    <ScrollZoom from={0.98} to={1} className="site-grid items-center">
+      <div className="relative col-span-12 aspect-[16/10] overflow-hidden rounded-soft-md border border-border bg-elevated shadow-soft lg:col-span-7">
         <ProjectVisual
           projectId={project.id}
           title={project.title}
@@ -112,7 +104,7 @@ function ProjectRow({
         />
       </div>
 
-      <div className="min-w-0 lg:col-span-5">
+      <div className="col-span-12 min-w-0 lg:col-span-5">
         <span
           className="sticker text-xs"
           style={{ background: stickerWash(index) }}
