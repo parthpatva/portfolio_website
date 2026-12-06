@@ -63,6 +63,11 @@ const PREVIEW_TRACKS: PreviewTrack[] = [
     src: "https://p.scdn.co/mp3-preview/8cfe8a244e465b63018716cd675a09782ff5f931",
   },
   {
+    artist: "Backstreet Boys",
+    title: "I Want It That Way",
+    src: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/12/cd/f8/12cdf81c-f174-cd45-9a56-9b2388df9e63/mzaf_2642298639219088626.plus.aac.p.m4a",
+  },
+  {
     artist: "The Weeknd",
     title: "Starboy",
     src: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/11/71/d6/1171d6ad-3c96-e027-2af6-58028426588c/mzaf_15137631797407745471.plus.aac.p.m4a",
@@ -71,6 +76,11 @@ const PREVIEW_TRACKS: PreviewTrack[] = [
     artist: "Travis Scott",
     title: "goosebumps",
     src: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f0/60/39/f060399b-690f-2e55-7013-5530cd616d95/mzaf_6001308391779304655.plus.aac.p.m4a",
+  },
+  {
+    artist: "The Police",
+    title: "Every Breath You Take",
+    src: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6c/b4/79/6cb47947-0860-8788-95b1-a2b0a908f342/mzaf_4654925634744235278.plus.aac.p.m4a",
   },
   {
     artist: "JAY-Z",
