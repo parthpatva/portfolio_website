@@ -312,7 +312,7 @@ export function CommandPalette() {
                 : { opacity: 0, y: 8, scale: 0.99 }
             }
             transition={{ type: "spring", stiffness: 420, damping: 36 }}
-            className="relative z-10 w-full max-w-lg overflow-hidden rounded-soft-md border border-border bg-elevated shadow-[0_24px_60px_rgba(0,0,0,0.28)]"
+            className="relative z-10 w-full max-w-lg overflow-hidden rounded-sm border border-border bg-elevated shadow-[0_24px_60px_rgba(0,0,0,0.28)]"
           >
             <div className="border-b border-border px-4 py-3">
               <input

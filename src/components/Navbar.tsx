@@ -131,10 +131,10 @@ export function Navbar() {
                       e.preventDefault();
                       handleNav(link.href);
                     }}
-                    className={`block px-3 py-2 text-sm transition ${
+                    className={`block px-3 py-2 text-[13px] transition ${
                       isActive
                         ? "font-semibold text-foreground"
-                        : "font-medium text-muted hover:text-foreground"
+                        : "font-medium text-muted hover:text-accent"
                     }`}
                     aria-current={isActive ? "true" : undefined}
                   >

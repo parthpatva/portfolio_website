@@ -1,4 +1,9 @@
 import type { Metadata, Viewport } from "next";
+import {
+  Bricolage_Grotesque,
+  JetBrains_Mono,
+  Source_Sans_3,
+} from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { Providers } from "@/components/Providers";
 import { JsonLd } from "@/components/JsonLd";
@@ -6,12 +11,30 @@ import { portfolio } from "@/data/portfolio";
 import { absoluteUrl, siteUrl } from "@/lib/seo";
 import "./globals.css";
 
+const display = Bricolage_Grotesque({
+  subsets: ["latin"],
+  variable: "--font-display-face",
+  display: "swap",
+});
+
+const body = Source_Sans_3({
+  subsets: ["latin"],
+  variable: "--font-body",
+  display: "swap",
+});
+
+const mono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono-face",
+  display: "swap",
+});
+
 const titleDefault = `${portfolio.name} — Software Engineer · FinTech · AI/ML · Mumbai`;
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f4f8fc" },
-    { media: "(prefers-color-scheme: dark)", color: "#000000" },
+    { media: "(prefers-color-scheme: light)", color: "#e6ebf0" },
+    { media: "(prefers-color-scheme: dark)", color: "#070b10" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -68,7 +91,7 @@ export const metadata: Metadata = {
     },
   },
   other: {
-      "ai-purpose":
+    "ai-purpose":
       "Personal portfolio of Parth Patva, Software Engineer specializing in FinTech, trade finance, Spring Boot, and AI/ML in Mumbai, India",
   },
 };
@@ -77,7 +100,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en-IN"
-      className="light h-full antialiased"
+      className={`light h-full antialiased ${display.variable} ${body.variable} ${mono.variable}`}
       suppressHydrationWarning
     >
       <head>

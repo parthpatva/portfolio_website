@@ -39,7 +39,9 @@ export function Skills() {
                   <h3 className="font-display text-lg font-bold tracking-tight text-foreground">
                     {group.title}
                   </h3>
-                  <p className="text-sm text-muted">{group.description}</p>
+                  <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
+                    {group.description}
+                  </p>
                 </div>
                 <ul className="mt-4 flex flex-wrap gap-2">
                   {group.skills.map((skill) => (
@@ -62,7 +64,7 @@ export function Skills() {
             <h3 className="font-display text-lg font-bold tracking-tight text-foreground">
               Certificates
             </h3>
-            <ul className="mt-5 divide-y divide-border border-t border-border">
+            <ul className="mt-5 divide-y divide-dashed divide-border border-t border-dashed border-border">
               {portfolio.certifications.map((item, index) => (
                 <motion.li
                   key={item}

@@ -55,7 +55,7 @@ export function Experience() {
         <div className="relative">
           <div
             aria-hidden
-            className="pointer-events-none absolute top-3 bottom-3 left-[4.5px] w-px bg-border"
+            className="pointer-events-none absolute top-3 bottom-3 left-[4.5px] w-px border-l border-dashed border-border"
           />
 
           <ol className="space-y-0">
@@ -70,7 +70,7 @@ export function Experience() {
               >
                 <span
                   aria-hidden
-                  className="mt-2 size-2.5 shrink-0 rounded-full border border-border bg-background"
+                  className="mt-2.5 ml-px size-2 shrink-0 rotate-45 border border-accent bg-background"
                 />
                 <div className="min-w-0">
                   <div className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-baseline sm:gap-8">
@@ -82,7 +82,7 @@ export function Experience() {
                         {role.company} · {role.location}
                       </p>
                     </div>
-                    <p className="text-xs font-medium tracking-wide text-muted">
+                    <p className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-muted">
                       {role.startDate} — {role.endDate}
                     </p>
                   </div>
@@ -102,8 +102,8 @@ export function Experience() {
           </ol>
         </div>
 
-        <div className="mt-14 border-t border-border pt-10">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">
+        <div className="mt-14 border-t border-dashed border-border pt-10">
+          <p className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-accent">
             Education
           </p>
           <ul className="mt-6 divide-y divide-border border-t border-border">
@@ -127,7 +127,7 @@ export function Experience() {
                   </p>
                 </div>
                 {item.score ? (
-                  <p className="shrink-0 text-sm font-semibold tabular-nums text-accent">
+                  <p className="shrink-0 text-sm font-mono font-medium tabular-nums text-accent">
                     {item.score}
                   </p>
                 ) : null}

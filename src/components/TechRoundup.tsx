@@ -23,12 +23,12 @@ export function TechRoundup() {
           className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between"
         >
           <div className="max-w-lg">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">
-              Weekly · {formatWeekLabel(latest.weekOf)}
+            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-accent">
+              Dispatch · Weekly · {formatWeekLabel(latest.weekOf)}
             </p>
             <h2
               id="roundup-heading"
-              className="font-display mt-2 text-[clamp(1.5rem,3vw,1.85rem)] font-bold tracking-tight text-foreground"
+              className="font-display mt-2 text-[clamp(1.5rem,3vw,1.85rem)] font-bold tracking-[-0.02em] text-foreground"
             >
               This week’s tech briefing
             </h2>

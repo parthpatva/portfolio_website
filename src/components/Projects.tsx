@@ -53,7 +53,7 @@ export function Projects() {
                 role="tab"
                 aria-selected={selected}
                 onClick={() => setFilter(item)}
-                className={`-mb-px border-b-2 px-3 py-2.5 text-sm transition ${
+                className={`-mb-px border-b-2 px-3 py-2.5 font-mono text-xs uppercase tracking-[0.08em] transition ${
                   selected
                     ? "border-foreground font-semibold text-foreground"
                     : "border-transparent font-medium text-muted hover:text-foreground"
@@ -97,22 +97,22 @@ function ProjectRow({
       to={1}
       className="group grid items-stretch gap-6 border-b border-border pb-10 last:border-b-0 last:pb-0 lg:grid-cols-12 lg:gap-10 lg:pb-14"
     >
-      <div className="relative aspect-[16/10] overflow-hidden rounded-soft-md border border-border bg-elevated lg:col-span-7">
+      <div className="relative aspect-[16/10] overflow-hidden rounded-sm border border-border bg-elevated lg:col-span-7">
         <ProjectVisual
           projectId={project.id}
           title={project.title}
           className="h-full w-full"
         />
-        <span className="font-display pointer-events-none absolute left-4 top-3 z-10 text-3xl tracking-tight text-white/30 sm:text-4xl">
-          {String(index + 1).padStart(2, "0")}
+        <span className="pointer-events-none absolute left-3 top-3 z-10 rounded-sm bg-background/70 px-2 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-accent backdrop-blur-sm">
+          MSG-{String(index + 1).padStart(2, "0")}
         </span>
       </div>
 
       <div className="flex min-w-0 flex-col justify-center lg:col-span-5">
-        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">
+        <p className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-accent">
           {project.category}
         </p>
-        <h3 className="font-display mt-2 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+        <h3 className="font-display mt-2 text-2xl font-bold tracking-[-0.02em] text-foreground sm:text-3xl">
           {project.title}
         </h3>
         <p className="mt-3 text-base leading-relaxed text-muted">

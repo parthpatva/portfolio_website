@@ -18,12 +18,12 @@ export function SectionHeading({
 }: SectionHeadingProps) {
   return (
     <ScrollZoom className="mb-10 max-w-2xl sm:mb-12" from={0.96} to={1}>
-      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">
+      <p className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-accent">
         {eyebrow}
       </p>
       <h2
         id={headingId}
-        className="font-display mt-3 text-[clamp(1.85rem,4vw,2.65rem)] font-bold leading-[1.12] tracking-tight text-foreground text-balance"
+        className="font-display mt-3 text-[clamp(1.85rem,4vw,2.65rem)] font-bold leading-[1.1] tracking-[-0.02em] text-foreground text-balance"
       >
         {title}
       </h2>

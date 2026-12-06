@@ -99,7 +99,7 @@ export const portfolio: PortfolioData = {
   resumeUrl: "/resume.pdf",
   focusLine: "Software Engineer · Mumbai",
   headline:
-    "Software engineer working on financial products — backend services, web and mobile apps, with a background in AI.",
+    "FinTech platforms, workflows, and the systems operations teams depend on — with a background in AI.",
   seoDescription:
     "Parth Patva is a software engineer in Mumbai building FinTech and trade-finance platforms at Veefin. Experience across Spring Boot, Angular, Flutter, Kafka, and applied AI/ML. Former Technical Lead & Co-Founder at OneThrive. B.Tech in Artificial Intelligence and Machine Learning from DJ Sanghvi College of Engineering.",
   seoKeywords: [

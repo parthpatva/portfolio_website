@@ -155,21 +155,21 @@ function TradeFinanceScene({
 
   return (
     <>
-      <Backdrop from="#1d4ed855" to="#38bdf822" />
+      <Backdrop from="#0f766e55" to="#2dd4bf22" />
       <div className="absolute inset-0 opacity-[0.16] [background-image:linear-gradient(to_right,rgba(255,255,255,.07)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,.07)_1px,transparent_1px)] [background-size:28px_28px]" />
       <div className="absolute inset-0 flex flex-col justify-center gap-5 px-5 py-6">
         <div className="flex items-center justify-between gap-3">
-          <p className="text-[11px] font-medium tracking-[0.18em] text-sky-200/75 uppercase">
+          <p className="text-[11px] font-medium tracking-[0.18em] text-teal-200/75 uppercase">
             Workflow stages
           </p>
           <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] px-2.5 py-1 text-[10px] font-medium text-white/60">
-            <span className="size-1.5 rounded-full bg-sky-300" />
+            <span className="size-1.5 rounded-full bg-teal-300" />
             Illustrative
           </span>
         </div>
         <div className="relative h-1.5 overflow-hidden rounded-full bg-white/10">
           <motion.div
-            className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-sky-400 to-blue-500"
+            className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-teal-400 to-teal-600"
             animate={{ width: `${progress * 100}%` }}
             transition={{ type: "spring", stiffness: 140, damping: 26 }}
           />
@@ -183,7 +183,7 @@ function TradeFinanceScene({
                 key={step.label}
                 className={`rounded-2xl border px-2 py-3 text-center ${
                   state === "active"
-                    ? "border-sky-300/40 bg-sky-400/12"
+                    ? "border-teal-300/40 bg-teal-400/12"
                     : "border-white/10 bg-white/[0.04]"
                 }`}
                 animate={{ opacity: state === "idle" ? 0.45 : 1 }}
@@ -192,9 +192,9 @@ function TradeFinanceScene({
                 <span
                   className={`mx-auto flex size-7 items-center justify-center rounded-full text-[11px] font-semibold ${
                     state === "done"
-                      ? "bg-sky-400 text-slate-950"
+                      ? "bg-teal-400 text-slate-950"
                       : state === "active"
-                        ? "border border-sky-300/60 bg-sky-400/20 text-sky-50"
+                        ? "border border-teal-300/60 bg-teal-400/20 text-teal-50"
                         : "border border-white/15 text-white/55"
                   }`}
                 >
@@ -263,14 +263,14 @@ function TradeFinanceSheet({
             Workflow stages
           </p>
           <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-white/50">
-            <span className="size-1.5 rounded-full bg-sky-300" />
+            <span className="size-1.5 rounded-full bg-teal-300" />
             Illustrative flow
           </span>
         </div>
 
         <div className="mt-8 flex min-h-0 flex-1 flex-col md:mt-10">
           <div className="shrink-0">
-            <p className="text-[12px] tracking-[0.14em] text-sky-200/55 uppercase">
+            <p className="text-[12px] tracking-[0.14em] text-teal-200/55 uppercase">
               Current stage
             </p>
             <AnimatePresence mode="wait">
@@ -310,7 +310,7 @@ function TradeFinanceSheet({
               </div>
               <div className="h-1 overflow-hidden rounded-full bg-white/10">
                 <motion.div
-                  className="h-full rounded-full bg-gradient-to-r from-sky-300 to-blue-500"
+                  className="h-full rounded-full bg-gradient-to-r from-teal-300 to-teal-600"
                   animate={{ width: `${progress * 100}%` }}
                   transition={{ type: "spring", stiffness: 120, damping: 28 }}
                 />
@@ -322,7 +322,7 @@ function TradeFinanceSheet({
             <div className="relative px-1">
               <div className="absolute top-[18px] right-[8%] left-[8%] h-px bg-white/10" />
               <motion.div
-                className="absolute top-[18px] left-[8%] h-px origin-left bg-gradient-to-r from-sky-300 to-blue-500"
+                className="absolute top-[18px] left-[8%] h-px origin-left bg-gradient-to-r from-teal-300 to-teal-600"
                 animate={{
                   width: `${(active / Math.max(steps.length - 1, 1)) * 84}%`,
                 }}
@@ -340,7 +340,7 @@ function TradeFinanceSheet({
                       <motion.span
                         className={`flex size-9 items-center justify-center rounded-full text-[12px] font-semibold ${
                           state === "done"
-                            ? "bg-sky-400 text-slate-950"
+                            ? "bg-teal-400 text-slate-950"
                             : state === "active"
                               ? "bg-white text-slate-950"
                               : "border border-white/15 bg-[#070b14] text-white/40"
@@ -443,7 +443,7 @@ function OnboardingScene({ reduced }: { reduced: boolean }) {
               key={step.label}
               className={`flex items-center gap-3 rounded-xl border px-3.5 py-2.5 ${
                 step.active
-                  ? "border-sky-300/50 bg-sky-400/10"
+                  ? "border-teal-300/50 bg-teal-400/10"
                   : "border-white/10 bg-white/[0.04]"
               }`}
               animate={
@@ -456,9 +456,9 @@ function OnboardingScene({ reduced }: { reduced: boolean }) {
               <span
                 className={`flex size-6 items-center justify-center rounded-full text-[10px] font-semibold ${
                   step.done
-                    ? "bg-sky-400 text-slate-950"
+                    ? "bg-teal-400 text-slate-950"
                     : step.active
-                      ? "border border-sky-300/70 text-sky-100"
+                      ? "border border-teal-300/70 text-teal-100"
                       : "border border-white/20 text-white/50"
                 }`}
               >
@@ -501,7 +501,7 @@ function OneThriveScene({ reduced }: { reduced: boolean }) {
       {nodes.map((node, i) => (
         <motion.span
           key={i}
-          className="absolute size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-sky-300"
+          className="absolute size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-teal-300"
           style={{ left: node.x, top: node.y }}
           animate={
             reduced ? undefined : { scale: [1, 1.25, 1], opacity: [0.55, 1, 0.55] }
@@ -525,16 +525,16 @@ function GeoScene({ reduced }: { reduced: boolean }) {
       <Backdrop from="#0e74904d" to="#67e8f922" />
       <div className="absolute inset-0 flex items-center justify-center">
         <motion.div
-          className="relative size-40 rounded-full border border-cyan-300/25"
+          className="relative size-40 rounded-full border border-teal-300/25"
           animate={reduced ? undefined : { rotate: 360 }}
           transition={{ duration: 36, repeat: Infinity, ease: "linear" }}
         >
-          <div className="absolute inset-5 rounded-full border border-dashed border-cyan-200/20" />
-          <div className="absolute inset-[30%] rounded-full bg-cyan-400/10" />
+          <div className="absolute inset-5 rounded-full border border-dashed border-teal-200/20" />
+          <div className="absolute inset-[30%] rounded-full bg-teal-400/10" />
           {[30, 110, 200, 290].map((deg) => (
             <span
               key={deg}
-              className="absolute left-1/2 top-1/2 size-1.5 rounded-full bg-cyan-300"
+              className="absolute left-1/2 top-1/2 size-1.5 rounded-full bg-teal-300"
               style={{
                 transform: `rotate(${deg}deg) translate(4.6rem)`,
               }}
@@ -550,12 +550,12 @@ function MptScene({ reduced }: { reduced: boolean }) {
   const bars = [32, 48, 38, 64, 52, 72, 58];
   return (
     <>
-      <Backdrop from="#1d4ed84d" to="#a5b4fc22" />
+      <Backdrop from="#0f766e4d" to="#c45c2622" />
       <div className="absolute inset-x-[12%] bottom-[24%] top-[28%] flex items-end gap-2">
         {bars.map((h, i) => (
           <motion.div
             key={i}
-            className="flex-1 rounded-t-md bg-gradient-to-t from-blue-700/35 to-sky-300/75"
+            className="flex-1 rounded-t-md bg-gradient-to-t from-teal-800/35 to-teal-300/75"
             initial={false}
             animate={
               reduced
@@ -587,23 +587,23 @@ function VisionScene({ reduced }: { reduced: boolean }) {
     <>
       <Backdrop from="#4338ca4d" to="#818cf822" />
       <div className="absolute inset-[14%] rounded-2xl border border-white/12 bg-black/20">
-        <div className="absolute left-3 top-3 size-3.5 border-l border-t border-sky-200/60" />
-        <div className="absolute right-3 top-3 size-3.5 border-r border-t border-sky-200/60" />
-        <div className="absolute bottom-3 left-3 size-3.5 border-b border-l border-sky-200/60" />
-        <div className="absolute right-3 bottom-3 size-3.5 border-b border-r border-sky-200/60" />
+        <div className="absolute left-3 top-3 size-3.5 border-l border-t border-teal-200/60" />
+        <div className="absolute right-3 top-3 size-3.5 border-r border-t border-teal-200/60" />
+        <div className="absolute bottom-3 left-3 size-3.5 border-b border-l border-teal-200/60" />
+        <div className="absolute right-3 bottom-3 size-3.5 border-b border-r border-teal-200/60" />
 
         <motion.div
-          className="absolute left-[16%] top-[26%] h-14 w-[5.5rem] rounded-md border border-sky-300/70"
+          className="absolute left-[16%] top-[26%] h-14 w-[5.5rem] rounded-md border border-teal-300/70"
           animate={reduced ? undefined : { x: [0, 12, 0], y: [0, 6, 0] }}
           transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
         >
-          <span className="absolute -top-4 left-0 rounded bg-sky-300 px-1.5 py-0.5 text-[9px] font-semibold text-slate-950">
+          <span className="absolute -top-4 left-0 rounded bg-teal-300 px-1.5 py-0.5 text-[9px] font-semibold text-slate-950">
             person
           </span>
         </motion.div>
 
         <motion.div
-          className="absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-sky-200/80 to-transparent"
+          className="absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-teal-200/80 to-transparent"
           animate={reduced ? undefined : { y: [8, 140, 8] }}
           transition={{ duration: 4.2, repeat: Infinity, ease: "linear" }}
         />

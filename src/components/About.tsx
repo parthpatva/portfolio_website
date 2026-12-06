@@ -43,7 +43,7 @@ export function About() {
     >
       <div className="site-shell">
         <ScrollZoom from={0.96} to={1}>
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">
+          <p className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-accent">
             About
           </p>
 
@@ -63,16 +63,16 @@ export function About() {
         <ScrollZoom
           from={0.97}
           to={1}
-          className="mt-14 grid gap-0 border-t border-border sm:grid-cols-3"
+          className="mt-14 grid gap-0 border-t border-dashed border-border sm:grid-cols-3"
         >
           {facts.map((fact, i) => (
             <article
               key={fact.label}
-              className={`border-border py-6 sm:border-r sm:px-6 sm:py-8 first:sm:pl-0 last:sm:border-r-0 last:sm:pr-0 ${
+              className={`border-dashed border-border py-6 sm:border-r sm:px-6 sm:py-8 first:sm:pl-0 last:sm:border-r-0 last:sm:pr-0 ${
                 i > 0 ? "border-t sm:border-t-0" : ""
               }`}
             >
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">
+              <p className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-accent">
                 {fact.label}
               </p>
               <p className="font-display mt-3 text-lg font-bold leading-snug tracking-tight text-foreground">
