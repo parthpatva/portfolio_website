@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { portfolio } from "@/data/portfolio";
 import { SectionHeading } from "@/components/SectionHeading";
 import { calmTween, instantTween } from "@/lib/motion";
+import { stickerDot } from "@/lib/stickers";
 
 const MONTH_INDEX: Record<string, number> = {
   Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5,
@@ -20,21 +21,12 @@ function educationSortKey(item: (typeof portfolio.education)[number]): number {
   return (item.endYear ?? 0) * 100 + (item.startYear ?? 0);
 }
 
-function educationMeta(item: (typeof portfolio.education)[number]): string {
-  const years =
-    item.startYear && item.endYear
-      ? `${item.startYear} — ${item.endYear}`
-      : item.endYear
-        ? `Completed ${item.endYear}`
-        : null;
-  return [item.level, years, item.location].filter(Boolean).join(" · ");
-}
-
 export function Experience() {
   const prefersReducedMotion = useReducedMotion();
   const roles = [...portfolio.experience].sort(
     (a, b) => startSortKey(b.startDate) - startSortKey(a.startDate),
   );
+  const [featured, ...rest] = roles;
   const education = [...portfolio.education].sort(
     (a, b) => educationSortKey(b) - educationSortKey(a),
   );
@@ -49,151 +41,196 @@ export function Experience() {
         <SectionHeading
           eyebrow="Career"
           title="Experience"
-          description="Roles and education — most recent first."
+          description="Where I’ve built — product platforms, founding work, and the degrees behind it."
           headingId="experience-heading"
         />
 
-        <ol className="timeline">
-          {roles.map((role, index) => (
-            <RoleRow
+        {featured ? (
+          <FeaturedRole
+            role={featured}
+            prefersReducedMotion={Boolean(prefersReducedMotion)}
+          />
+        ) : null}
+
+        <div className="career-grid mt-3">
+          {rest.map((role, index) => (
+            <RoleCard
               key={role.id}
               role={role}
-              index={index}
+              index={index + 1}
               prefersReducedMotion={Boolean(prefersReducedMotion)}
-              defaultOpen={index === 0}
             />
           ))}
-        </ol>
+        </div>
 
         <div className="mt-6">
           <p className="section-kicker">
             <span className="section-kicker__mark" aria-hidden />
             <span>Education</span>
           </p>
-          <ul className="mt-3 space-y-2">
+          <div className="edu-grid mt-3">
             {education.map((item, index) => (
-              <motion.li
+              <motion.article
                 key={item.id}
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 6 }}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{
-                  ...calmTween(0.2),
-                  delay: prefersReducedMotion ? 0 : index * 0.015,
+                  ...calmTween(0.22),
+                  delay: prefersReducedMotion ? 0 : index * 0.04,
                 }}
-                className="surface-lift site-grid items-baseline px-4 py-3.5"
+                className="edu-card"
+                style={{
+                  ["--edu-ink" as string]: stickerDot(index + 2),
+                }}
               >
-                <div className="col-span-12 min-w-0 lg:col-span-5">
-                  <p className="text-[1.05rem] font-semibold tracking-tight text-foreground sm:text-lg">
-                    {item.school}
-                  </p>
-                  <p className="mt-0.5 text-[length:var(--text-sm)] text-muted">
-                    {item.credential}
-                  </p>
-                </div>
-                <p className="col-span-12 mt-1 text-[length:var(--text-sm)] text-muted lg:col-span-4 lg:mt-0">
-                  {educationMeta(item)}
+                <p className="edu-card__score">
+                  {item.score ?? item.level}
                 </p>
-                <p className="col-span-12 mt-1 text-[length:var(--text-sm)] font-medium tabular-nums text-foreground lg:col-span-3 lg:mt-0 lg:text-right">
-                  {item.score ?? ""}
+                <h3 className="edu-card__school">{item.school}</h3>
+                <p className="edu-card__cred">{item.credential}</p>
+                <p className="edu-card__meta">
+                  {[
+                    item.level,
+                    item.startYear && item.endYear
+                      ? `${item.startYear} — ${item.endYear}`
+                      : item.endYear
+                        ? String(item.endYear)
+                        : null,
+                  ]
+                    .filter(Boolean)
+                    .join(" · ")}
                 </p>
-              </motion.li>
+              </motion.article>
             ))}
-          </ul>
+          </div>
         </div>
       </div>
     </section>
   );
 }
 
-function RoleRow({
+function FeaturedRole({
+  role,
+  prefersReducedMotion,
+}: {
+  role: (typeof portfolio.experience)[number];
+  prefersReducedMotion: boolean;
+}) {
+  const [open, setOpen] = useState(true);
+  const [first, ...rest] = role.bullets;
+
+  return (
+    <motion.article
+      initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={calmTween(0.28)}
+      className="career-feature"
+    >
+      <div className="career-feature__top">
+        <div>
+          <p className="career-feature__eyebrow">Current · {role.company}</p>
+          <h3 className="career-feature__title">{role.role}</h3>
+          <p className="career-feature__place">{role.location}</p>
+        </div>
+        <p className="career-feature__dates">
+          {role.startDate} — {role.endDate}
+        </p>
+      </div>
+      <p className="career-feature__lead">{first}</p>
+      <AnimatePresence initial={false}>
+        {open && rest.length > 0 ? (
+          <motion.ul
+            key="more"
+            initial={prefersReducedMotion ? false : { opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={
+              prefersReducedMotion ? { opacity: 0 } : { opacity: 0, height: 0 }
+            }
+            transition={prefersReducedMotion ? instantTween : calmTween(0.2)}
+            className="career-feature__list"
+          >
+            {rest.map((bullet) => (
+              <li key={bullet}>{bullet}</li>
+            ))}
+          </motion.ul>
+        ) : null}
+      </AnimatePresence>
+      {rest.length > 0 ? (
+        <button
+          type="button"
+          className="career-feature__toggle"
+          aria-expanded={open}
+          onClick={() => setOpen((v) => !v)}
+        >
+          {open ? "Hide details" : "Show details"}
+        </button>
+      ) : null}
+    </motion.article>
+  );
+}
+
+function RoleCard({
   role,
   index,
   prefersReducedMotion,
-  defaultOpen,
 }: {
   role: (typeof portfolio.experience)[number];
   index: number;
   prefersReducedMotion: boolean;
-  defaultOpen: boolean;
 }) {
-  const [open, setOpen] = useState(defaultOpen);
+  const [open, setOpen] = useState(false);
   const [first, ...rest] = role.bullets;
 
   return (
-    <motion.li
+    <motion.article
       initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-32px" }}
+      viewport={{ once: true }}
       transition={{
         ...calmTween(0.22),
-        delay: prefersReducedMotion ? 0 : index * 0.015,
+        delay: prefersReducedMotion ? 0 : index * 0.04,
       }}
-      className="timeline__item"
+      className="career-card"
+      style={{ ["--card-ink" as string]: stickerDot(index) }}
     >
-      <span className="timeline__dot" aria-hidden />
-      <div className="surface-lift site-grid px-4 py-4 sm:px-5">
-        <div className="col-span-12 min-w-0 lg:col-span-4">
-          <p className="text-[0.7rem] font-semibold tracking-[0.14em] text-[color:var(--accent-2)] uppercase">
-            {role.company}
-          </p>
-          <h3 className="mt-1 text-xl font-semibold tracking-tight text-foreground sm:text-[1.35rem]">
-            {role.role}
-          </h3>
-          <p className="mt-1 text-[length:var(--text-sm)] text-muted">
-            {role.location}
-          </p>
-        </div>
-
-        <div className="col-span-12 mt-3 lg:col-span-5 lg:mt-0">
-          <p className="text-[length:var(--text-sm)] leading-relaxed text-muted sm:text-[0.95rem]">
-            {first}
-          </p>
-          <AnimatePresence initial={false}>
-            {open && rest.length > 0 ? (
-              <motion.ul
-                key="more"
-                initial={
-                  prefersReducedMotion ? false : { opacity: 0, height: 0 }
-                }
-                animate={{ opacity: 1, height: "auto" }}
-                exit={
-                  prefersReducedMotion
-                    ? { opacity: 0 }
-                    : { opacity: 0, height: 0 }
-                }
-                transition={
-                  prefersReducedMotion ? instantTween : calmTween(0.2)
-                }
-                className="mt-2 space-y-1.5 overflow-hidden"
-              >
-                {rest.map((bullet) => (
-                  <li
-                    key={bullet}
-                    className="text-[length:var(--text-sm)] leading-relaxed text-muted sm:text-[0.95rem]"
-                  >
-                    {bullet}
-                  </li>
-                ))}
-              </motion.ul>
-            ) : null}
-          </AnimatePresence>
-          {rest.length > 0 ? (
-            <button
-              type="button"
-              className="link-quiet mt-2.5"
-              aria-expanded={open}
-              onClick={() => setOpen((v) => !v)}
-            >
-              {open ? "Hide details" : "Show details"}
-            </button>
-          ) : null}
-        </div>
-
-        <p className="col-span-12 mt-3 text-[length:var(--text-sm)] tabular-nums text-muted lg:col-span-3 lg:mt-0 lg:text-right">
-          {role.startDate} — {role.endDate}
-        </p>
-      </div>
-    </motion.li>
+      <p className="career-card__company">{role.company}</p>
+      <h3 className="career-card__role">{role.role}</h3>
+      <p className="career-card__meta">
+        {role.location}
+        <span aria-hidden> · </span>
+        {role.startDate} — {role.endDate}
+      </p>
+      <p className="career-card__lead">{first}</p>
+      <AnimatePresence initial={false}>
+        {open && rest.length > 0 ? (
+          <motion.ul
+            key="more"
+            initial={prefersReducedMotion ? false : { opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={
+              prefersReducedMotion ? { opacity: 0 } : { opacity: 0, height: 0 }
+            }
+            transition={prefersReducedMotion ? instantTween : calmTween(0.2)}
+            className="career-card__list"
+          >
+            {rest.map((bullet) => (
+              <li key={bullet}>{bullet}</li>
+            ))}
+          </motion.ul>
+        ) : null}
+      </AnimatePresence>
+      {rest.length > 0 ? (
+        <button
+          type="button"
+          className="career-card__toggle"
+          aria-expanded={open}
+          onClick={() => setOpen((v) => !v)}
+        >
+          {open ? "Less" : "More"}
+        </button>
+      ) : null}
+    </motion.article>
   );
 }
