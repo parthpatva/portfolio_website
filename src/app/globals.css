@@ -1409,9 +1409,24 @@ button {
 }
 
 .hero-landing__rail {
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
   min-width: 0;
+}
+
+.hero-landing__rule {
+  display: none;
+  width: 1px;
+  height: min(42vh, 16rem);
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    color-mix(in oklab, var(--sticker-sky) 55%, transparent),
+    transparent
+  );
+  flex-shrink: 0;
 }
 
 .hero-landing__side-text {
@@ -1436,7 +1451,7 @@ button {
 
 .hero-landing__center {
   display: grid;
-  gap: 1.1rem;
+  gap: 1.25rem;
   justify-items: center;
   align-content: center;
   min-width: 0;
@@ -1458,6 +1473,11 @@ button {
   align-items: center;
   justify-content: center;
   gap: 0.55rem;
+  padding: 0.45rem;
+  border-radius: 999px;
+  background: color-mix(in oklab, #ffffff 88%, transparent);
+  border: 1px solid color-mix(in oklab, var(--foreground) 8%, transparent);
+  box-shadow: 0 10px 28px rgba(15, 15, 20, 0.06);
 }
 
 @media (min-width: 900px) {
@@ -1470,6 +1490,7 @@ button {
   .hero-landing__rail {
     height: min(62vh, 34rem);
     align-self: center;
+    flex-direction: row;
   }
 
   .hero-landing__rail--name {
@@ -1478,6 +1499,10 @@ button {
 
   .hero-landing__rail--meta {
     justify-self: end;
+  }
+
+  .hero-landing__rule {
+    display: block;
   }
 
   .hero-landing__side-text {
@@ -1565,6 +1590,8 @@ button {
   display: grid;
   place-items: center;
   isolation: isolate;
+  transform-style: preserve-3d;
+  transition: transform 0.45s var(--ease-out);
 }
 
 @media (min-width: 640px) {
@@ -1585,11 +1612,25 @@ button {
   }
 }
 
+.skill-field__aura {
+  position: absolute;
+  inset: -8%;
+  z-index: 0;
+  border-radius: 999px;
+  background: radial-gradient(
+    circle at center,
+    color-mix(in oklab, var(--wash-sky) 55%, transparent) 0%,
+    transparent 68%
+  );
+  pointer-events: none;
+}
+
 .skill-field__platter {
   position: absolute;
   inset: 3%;
   z-index: 1;
   border-radius: 999px;
+  overflow: hidden;
   background:
     repeating-radial-gradient(
       circle at center,
@@ -1598,14 +1639,32 @@ button {
     );
   border: 1px solid color-mix(in oklab, var(--foreground) 10%, transparent);
   box-shadow:
-    0 18px 40px rgba(15, 15, 20, 0.08),
+    0 22px 48px rgba(15, 15, 20, 0.1),
     inset 0 0 0 1px rgba(255, 255, 255, 0.9);
   animation: orbit-spin 36s linear infinite;
   pointer-events: none;
 }
 
-.skill-field__platter.is-still {
+.skill-field.is-still .skill-field__platter,
+.skill-field.is-still .skill-field__sheen,
+.skill-field.is-still .skill-field__tick,
+.skill-field.is-still .skill-field__ring {
   animation: none;
+}
+
+.skill-field__sheen {
+  position: absolute;
+  inset: -20%;
+  background: conic-gradient(
+    from 210deg,
+    transparent 0deg,
+    transparent 62deg,
+    color-mix(in oklab, #ffffff 70%, transparent) 78deg,
+    transparent 96deg,
+    transparent 360deg
+  );
+  mix-blend-mode: soft-light;
+  animation: orbit-spin 36s linear infinite;
 }
 
 .skill-field__groove {
@@ -1632,6 +1691,18 @@ button {
   box-shadow:
     inset 0 0 0 0.35rem color-mix(in oklab, var(--wash-slate) 70%, #ffffff),
     inset 0 0 0 0.55rem color-mix(in oklab, var(--foreground) 6%, transparent);
+}
+
+.skill-field__tick {
+  position: absolute;
+  left: 50%;
+  top: 4%;
+  width: 0.16rem;
+  height: 7%;
+  border-radius: 999px;
+  background: var(--sticker-sky);
+  transform: translateX(-50%);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--wash-sky) 80%, transparent);
 }
 
 .skill-field__ring {
@@ -1682,9 +1753,10 @@ button {
   background: #ffffff;
   border: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent);
   box-shadow:
-    0 10px 28px rgba(15, 15, 20, 0.1),
+    0 0 0 0.35rem color-mix(in oklab, var(--wash-sky) 65%, #ffffff),
+    0 14px 34px rgba(15, 15, 20, 0.12),
     inset 0 0 0 1px #ffffff;
-  transition: transform 0.4s var(--ease-out);
+  transition: transform 0.35s var(--ease-out);
 }
 
 .skill-field__photo {

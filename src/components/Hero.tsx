@@ -30,6 +30,7 @@ export function Hero() {
           variants={fadeUp}
           className="hero-landing__rail hero-landing__rail--name"
         >
+          <span className="hero-landing__rule" aria-hidden />
           <h1 id="hero-heading" className="hero-landing__side-text">
             {portfolio.name}
           </h1>
@@ -69,6 +70,7 @@ export function Hero() {
           <p className="hero-landing__side-text hero-landing__side-text--meta">
             {sideMeta}
           </p>
+          <span className="hero-landing__rule" aria-hidden />
         </motion.div>
       </motion.div>
     </section>

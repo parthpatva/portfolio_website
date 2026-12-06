@@ -56,39 +56,52 @@ export function HeroSkillOrbit() {
   const prefersReducedMotion = useReducedMotion();
   const rootRef = useRef<HTMLDivElement>(null);
   const [magnet, setMagnet] = useState({ x: 0, y: 0 });
+  const [tilt, setTilt] = useState({ x: 0, y: 0 });
 
-  const onPointerMove = useCallback((e: PointerEvent<HTMLDivElement>) => {
-    const el = rootRef.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-    const y = ((e.clientY - rect.top) / rect.height) * 2 - 1;
-    setMagnet({ x: x * 8, y: y * 6 });
-  }, []);
+  const onPointerMove = useCallback(
+    (e: PointerEvent<HTMLDivElement>) => {
+      if (prefersReducedMotion) return;
+      const el = rootRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      const y = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+      setMagnet({ x: x * 7, y: y * 5 });
+      setTilt({ x: x * 5, y: y * -4 });
+    },
+    [prefersReducedMotion],
+  );
 
   const onPointerLeave = useCallback(() => {
     setMagnet({ x: 0, y: 0 });
+    setTilt({ x: 0, y: 0 });
   }, []);
 
   return (
     <div
       ref={rootRef}
-      className="skill-field"
+      className={`skill-field${prefersReducedMotion ? " is-still" : ""}`}
       role="img"
       aria-label={`${portfolio.name} — skills: ${NODES.map((n) => n.label).join(", ")}`}
-      onPointerMove={prefersReducedMotion ? undefined : onPointerMove}
-      onPointerLeave={prefersReducedMotion ? undefined : onPointerLeave}
+      onPointerMove={onPointerMove}
+      onPointerLeave={onPointerLeave}
+      style={
+        prefersReducedMotion
+          ? undefined
+          : {
+              transform: `perspective(900px) rotateX(${tilt.y}deg) rotateY(${tilt.x}deg)`,
+            }
+      }
     >
-      <div
-        className={`skill-field__platter${
-          prefersReducedMotion ? " is-still" : ""
-        }`}
-        aria-hidden
-      >
+      <div className="skill-field__aura" aria-hidden />
+
+      <div className="skill-field__platter" aria-hidden>
+        <span className="skill-field__sheen" />
         <span className="skill-field__groove" />
         <span className="skill-field__groove skill-field__groove--mid" />
         <span className="skill-field__groove skill-field__groove--outer" />
         <span className="skill-field__rim" />
+        <span className="skill-field__tick" />
       </div>
 
       {!prefersReducedMotion ? (
