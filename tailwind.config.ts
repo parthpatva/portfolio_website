@@ -19,16 +19,34 @@ const config: Config = {
         "accent-2": "var(--accent-2)",
       },
       fontFamily: {
-        sans: ["var(--font-body)", "Segoe UI", "sans-serif"],
-        display: [
-          "var(--font-display-face)",
-          "var(--font-body)",
+        sans: [
+          "-apple-system",
+          "BlinkMacSystemFont",
+          "'SF Pro Text'",
+          "'SF Pro Display'",
+          "'Helvetica Neue'",
+          "'Segoe UI'",
           "sans-serif",
         ],
-        mono: ["var(--font-mono-face)", "ui-monospace", "monospace"],
+        display: [
+          "-apple-system",
+          "BlinkMacSystemFont",
+          "'SF Pro Display'",
+          "'SF Pro Text'",
+          "'Helvetica Neue'",
+          "'Segoe UI'",
+          "sans-serif",
+        ],
+        mono: [
+          "ui-monospace",
+          "'SF Mono'",
+          "SFMono-Regular",
+          "Menlo",
+          "monospace",
+        ],
       },
       letterSpacing: {
-        tightest: "-0.045em",
+        tightest: "-0.04em",
       },
       borderRadius: {
         soft: "var(--radius)",

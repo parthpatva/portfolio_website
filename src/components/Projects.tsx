@@ -29,7 +29,7 @@ export function Projects() {
     <section
       id="projects"
       aria-labelledby="projects-heading"
-      className="site-section border-t border-border"
+      className="site-section"
     >
       <div className="site-shell">
         <SectionHeading
@@ -39,33 +39,33 @@ export function Projects() {
           headingId="projects-heading"
         />
 
-        <div className="geo-list">
-          <div
-            className="flex gap-0 border-b border-border"
-            role="tablist"
-            aria-label="Project filters"
-          >
-            {portfolio.projectFilters.map((item) => {
-              const selected = filter === item;
-              return (
-                <button
-                  key={item}
-                  type="button"
-                  role="tab"
-                  aria-selected={selected}
-                  onClick={() => setFilter(item)}
-                  className={`-mb-px border-b-2 px-3 py-3 text-sm transition first:pl-0 ${
-                    selected
-                      ? "border-foreground font-semibold text-foreground"
-                      : "border-transparent font-medium text-muted hover:text-foreground"
-                  }`}
-                >
-                  {item}
-                </button>
-              );
-            })}
-          </div>
+        <div
+          className="mb-12 flex flex-wrap gap-2"
+          role="tablist"
+          aria-label="Project filters"
+        >
+          {portfolio.projectFilters.map((item) => {
+            const selected = filter === item;
+            return (
+              <button
+                key={item}
+                type="button"
+                role="tab"
+                aria-selected={selected}
+                onClick={() => setFilter(item)}
+                className={`rounded-soft px-4 py-2 text-sm transition ${
+                  selected
+                    ? "bg-foreground font-medium text-background"
+                    : "bg-elevated font-medium text-muted hover:text-foreground"
+                }`}
+              >
+                {item}
+              </button>
+            );
+          })}
+        </div>
 
+        <div className="space-y-20 sm:space-y-24">
           {filtered.map(({ project, index }) => (
             <ProjectRow
               key={project.id}
@@ -93,38 +93,35 @@ function ProjectRow({
 }) {
   return (
     <ScrollZoom
-      from={0.95}
+      from={0.98}
       to={1}
-      className="geo-row grid items-center gap-6 lg:grid-cols-12 lg:gap-10"
+      className="grid items-center gap-8 lg:grid-cols-12 lg:gap-14"
     >
-      <div className="relative aspect-[16/10] overflow-hidden border border-border bg-elevated lg:col-span-7">
+      <div className="relative aspect-[16/10] overflow-hidden rounded-soft-md bg-elevated lg:col-span-7">
         <ProjectVisual
           projectId={project.id}
           title={project.title}
           className="h-full w-full"
         />
-        <span className="pointer-events-none absolute left-3 top-3 z-10 border border-border bg-background px-2 py-1 font-mono text-[11px] font-medium tabular-nums text-muted">
-          {String(index + 1).padStart(2, "0")}
-        </span>
       </div>
 
       <div className="min-w-0 lg:col-span-5">
-        <p className="rail-label">{project.category}</p>
-        <h3 className="font-display mt-2 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+        <p className="text-sm font-semibold text-accent">{project.category}</p>
+        <h3 className="font-display mt-2 text-[clamp(1.5rem,3vw,2rem)] font-semibold tracking-tight text-foreground">
           {project.title}
         </h3>
-        <p className="mt-3 text-base leading-relaxed text-muted">
+        <p className="mt-3 text-base leading-relaxed text-muted sm:text-lg">
           {project.summary}
         </p>
-        <ul className="geo-cells mt-5">
+        <ul className="mt-5 flex flex-wrap gap-2">
           {project.tech.map((tech) => (
-            <li key={tech} className="geo-cell !min-h-8 !text-xs">
+            <li key={tech} className="chip">
               {tech}
             </li>
           ))}
         </ul>
-        <div className="mt-7 flex flex-wrap items-center gap-3">
-          <button type="button" onClick={onOpen} className="btn-primary h-10">
+        <div className="mt-8 flex flex-wrap items-center gap-3">
+          <button type="button" onClick={onOpen} className="btn-primary">
             View details
           </button>
           {project.githubUrl ? (
@@ -150,6 +147,9 @@ function ProjectRow({
             </a>
           ) : null}
         </div>
+        <p className="mt-6 text-xs tabular-nums text-muted">
+          {String(index + 1).padStart(2, "0")}
+        </p>
       </div>
     </ScrollZoom>
   );

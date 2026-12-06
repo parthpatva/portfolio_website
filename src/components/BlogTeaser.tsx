@@ -15,7 +15,7 @@ export function BlogTeaser() {
     <section
       id="blog"
       aria-labelledby="blog-heading"
-      className="site-section border-t border-border"
+      className="site-section"
     >
       <div className="site-shell">
         <SectionHeading
@@ -25,20 +25,10 @@ export function BlogTeaser() {
           headingId="blog-heading"
         />
 
-        <div className="geo-list">
-          <div className="geo-row geo-row-main items-center">
-            <p className="text-sm text-muted">
-              Open the full writing archive.
-            </p>
-            <Link
-              href="/blog"
-              className="btn-secondary h-10 w-fit sm:justify-self-end"
-            >
-              Open blog
-              <ArrowRight className="size-3.5" aria-hidden />
-            </Link>
-          </div>
-        </div>
+        <Link href="/blog" className="btn-secondary w-fit">
+          Open blog
+          <ArrowRight className="size-3.5" aria-hidden />
+        </Link>
       </div>
     </section>
   );

@@ -47,8 +47,8 @@ export default function BlogIndexPage() {
               Home
             </Link>
 
-            <p className="rail-label mt-10">Writing</p>
-            <h1 className="font-display mt-2 text-[clamp(2rem,5vw,3rem)] font-extrabold leading-[1.05] tracking-tightest text-foreground text-balance">
+            <p className="mt-10 text-sm font-semibold text-accent">Writing</p>
+            <h1 className="font-display mt-2 text-[clamp(2rem,5vw,3rem)] font-semibold leading-[1.05] tracking-tightest text-foreground text-balance">
               Blog
             </h1>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-muted sm:text-[1.05rem]">
@@ -78,7 +78,7 @@ export default function BlogIndexPage() {
                           {estimateReadingMinutes(post.body)} min read
                         </span>
                       </div>
-                      <h2 className="font-display mt-2 text-lg font-bold tracking-tight text-foreground text-balance sm:text-xl">
+                      <h2 className="font-display mt-2 text-lg font-semibold tracking-tight text-foreground text-balance sm:text-xl">
                         <Link
                           href={`/blog/${post.slug}`}
                           className="transition-colors hover:text-accent"

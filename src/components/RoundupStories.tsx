@@ -64,7 +64,7 @@ export function RoundupStories({
             </div>
 
             <h3
-              className={`font-display mt-2 font-bold tracking-tight text-foreground text-balance ${
+              className={`font-display mt-2 font-semibold tracking-tight text-foreground text-balance ${
                 compact
                   ? "text-base sm:text-lg"
                   : "text-lg leading-snug sm:text-xl"

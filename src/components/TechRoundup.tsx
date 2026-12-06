@@ -14,7 +14,7 @@ export function TechRoundup() {
     <section
       id="roundup"
       aria-labelledby="roundup-heading"
-      className="site-section border-t border-border"
+      className="site-section"
     >
       <div className="site-shell">
         <SectionHeading
@@ -24,20 +24,10 @@ export function TechRoundup() {
           headingId="roundup-heading"
         />
 
-        <div className="geo-list">
-          <div className="geo-row geo-row-main items-center">
-            <p className="text-sm text-muted">
-              Browse the full weekly roundup.
-            </p>
-            <Link
-              href="/roundup"
-              className="btn-secondary h-10 w-fit sm:justify-self-end"
-            >
-              Open roundup
-              <ArrowRight className="size-3.5" aria-hidden />
-            </Link>
-          </div>
-        </div>
+        <Link href="/roundup" className="btn-secondary w-fit">
+          Open roundup
+          <ArrowRight className="size-3.5" aria-hidden />
+        </Link>
       </div>
     </section>
   );

@@ -115,7 +115,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               <span>{minutes} min read</span>
             </div>
 
-            <h1 className="font-display mt-3 text-[clamp(1.85rem,4.5vw,2.75rem)] font-extrabold leading-[1.12] tracking-tight text-foreground text-balance">
+            <h1 className="font-display mt-3 text-[clamp(1.85rem,4.5vw,2.75rem)] font-semibold leading-[1.12] tracking-tight text-foreground text-balance">
               {post.title}
             </h1>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">

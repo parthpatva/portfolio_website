@@ -74,7 +74,7 @@ export function CaseStudyDrawer({
                   ? { duration: 0 }
                   : { duration: 0.2, ease: [0.22, 1, 0.36, 1] }
               }
-              className="pointer-events-auto my-auto grid w-full max-w-4xl overflow-hidden rounded-sm border border-border bg-elevated shadow-[0_24px_80px_-24px_rgba(0,0,0,0.45)] md:h-[min(80vh,680px)] md:grid-cols-2"
+              className="pointer-events-auto my-auto grid w-full max-w-4xl overflow-hidden rounded-soft-md border border-border bg-elevated shadow-[0_24px_80px_-24px_rgba(0,0,0,0.45)] md:h-[min(80vh,680px)] md:grid-cols-2"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="relative aspect-[16/10] w-full shrink-0 md:aspect-auto md:h-full md:min-h-0">
@@ -89,10 +89,12 @@ export function CaseStudyDrawer({
               <div className="flex max-h-[min(70vh,520px)] min-h-0 min-w-0 flex-col border-t border-border md:max-h-none md:border-t-0 md:border-l">
                 <header className="grid shrink-0 grid-cols-[minmax(0,1fr)_auto] items-start gap-3 border-b border-border px-5 py-4 sm:px-6">
                   <div className="min-w-0">
-                    <p className="rail-label">{project.category}</p>
+                    <p className="text-sm font-semibold text-accent">
+                      {project.category}
+                    </p>
                     <h3
                       id={titleId}
-                      className="font-display mt-1 text-xl font-bold tracking-tight text-foreground sm:text-2xl"
+                      className="font-display mt-1 text-xl font-semibold tracking-tight text-foreground sm:text-2xl"
                     >
                       {project.title}
                     </h3>

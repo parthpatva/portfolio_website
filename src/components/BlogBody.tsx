@@ -13,7 +13,7 @@ export function BlogBody({ body }: { body: string }) {
       nodes.push(
         <h2
           key={i}
-          className="font-display mt-10 text-xl font-bold tracking-tight text-foreground first:mt-0 sm:text-2xl"
+          className="font-display mt-10 text-xl font-semibold tracking-tight text-foreground first:mt-0 sm:text-2xl"
         >
           {block.slice(3).trim()}
         </h2>,

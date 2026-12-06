@@ -42,7 +42,7 @@ export function Experience() {
     <section
       id="experience"
       aria-labelledby="experience-heading"
-      className="site-section border-t border-border"
+      className="site-section"
     >
       <div className="site-shell">
         <SectionHeading
@@ -52,44 +52,46 @@ export function Experience() {
           headingId="experience-heading"
         />
 
-        <ol className="geo-list">
-          {roles.map((role) => (
+        <ol className="max-w-3xl space-y-12">
+          {roles.map((role, index) => (
             <motion.li
               key={role.id}
               initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-32px" }}
-              transition={calmTween(0.35)}
-              className="geo-row geo-row-main"
+              transition={{
+                ...calmTween(0.4),
+                delay: prefersReducedMotion ? 0 : index * 0.03,
+              }}
             >
-              <div className="min-w-0">
-                <h3 className="font-display text-xl font-bold tracking-tight text-foreground sm:text-2xl">
+              <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+                <h3 className="font-display text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
                   {role.role}
                 </h3>
-                <p className="mt-1 text-sm text-muted">
-                  {role.company} · {role.location}
+                <p className="shrink-0 text-sm text-muted">
+                  {role.startDate} — {role.endDate}
                 </p>
-                <ul className="mt-4 max-w-2xl space-y-2">
-                  {role.bullets.map((bullet) => (
-                    <li
-                      key={bullet}
-                      className="text-sm leading-relaxed text-muted"
-                    >
-                      {bullet}
-                    </li>
-                  ))}
-                </ul>
               </div>
-              <p className="geo-meta sm:pt-1.5 sm:text-right">
-                {role.startDate} — {role.endDate}
+              <p className="mt-1 text-base text-muted">
+                {role.company} · {role.location}
               </p>
+              <ul className="mt-4 space-y-2">
+                {role.bullets.map((bullet) => (
+                  <li
+                    key={bullet}
+                    className="text-base leading-relaxed text-muted"
+                  >
+                    {bullet}
+                  </li>
+                ))}
+              </ul>
             </motion.li>
           ))}
         </ol>
 
-        <div className="mt-14">
-          <p className="rail-label">Education</p>
-          <ul className="geo-list mt-6">
+        <div className="mt-20">
+          <p className="text-sm font-semibold text-accent">Education</p>
+          <ul className="mt-8 max-w-3xl space-y-8">
             {education.map((item, index) => (
               <motion.li
                 key={item.id}
@@ -100,24 +102,21 @@ export function Experience() {
                   ...calmTween(0.35),
                   delay: prefersReducedMotion ? 0 : index * 0.03,
                 }}
-                className="geo-row geo-row-main"
               >
-                <div className="min-w-0">
-                  <p className="font-display text-lg font-bold tracking-tight text-foreground">
+                <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+                  <p className="font-display text-lg font-semibold tracking-tight text-foreground">
                     {item.school}
                   </p>
-                  <p className="mt-1 text-sm text-muted">{item.credential}</p>
-                  <p className="mt-1.5 text-xs text-muted">
-                    {educationMeta(item)}
-                  </p>
+                  {item.score ? (
+                    <p className="shrink-0 text-sm tabular-nums text-accent">
+                      {item.score}
+                    </p>
+                  ) : null}
                 </div>
-                {item.score ? (
-                  <p className="geo-meta geo-meta-accent tabular-nums sm:pt-1.5 sm:text-right">
-                    {item.score}
-                  </p>
-                ) : (
-                  <span className="hidden sm:block" aria-hidden />
-                )}
+                <p className="mt-1 text-base text-muted">{item.credential}</p>
+                <p className="mt-1.5 text-sm text-muted">
+                  {educationMeta(item)}
+                </p>
               </motion.li>
             ))}
           </ul>

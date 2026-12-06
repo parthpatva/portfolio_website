@@ -12,7 +12,7 @@ export function Certificates() {
     <section
       id="certificates"
       aria-labelledby="certificates-heading"
-      className="site-section border-t border-border"
+      className="site-section"
     >
       <div className="site-shell">
         <SectionHeading
@@ -22,23 +22,20 @@ export function Certificates() {
           headingId="certificates-heading"
         />
 
-        <ul className="geo-list">
+        <ul className="max-w-3xl space-y-1">
           {portfolio.certifications.map((item, index) => (
             <motion.li
               key={item}
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 6 }}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-32px" }}
+              viewport={{ once: true, margin: "-40px" }}
               transition={{
                 ...calmTween(0.35),
                 delay: prefersReducedMotion ? 0 : index * 0.02,
               }}
-              className="geo-row geo-row-index"
+              className="border-b border-border py-4 text-base leading-relaxed text-foreground last:border-b-0"
             >
-              <span className="geo-meta tabular-nums">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <p className="text-base leading-relaxed text-foreground">{item}</p>
+              {item}
             </motion.li>
           ))}
         </ul>

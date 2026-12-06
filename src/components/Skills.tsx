@@ -12,7 +12,7 @@ export function Skills() {
     <section
       id="skills"
       aria-labelledby="skills-heading"
-      className="site-section border-t border-border"
+      className="site-section"
     >
       <div className="site-shell">
         <SectionHeading
@@ -22,37 +22,32 @@ export function Skills() {
           headingId="skills-heading"
         />
 
-        <ul className="geo-list">
+        <div className="space-y-12">
           {portfolio.skillGroups.map((group, index) => (
-            <motion.li
+            <motion.article
               key={group.id}
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-32px" }}
+              viewport={{ once: true, margin: "-40px" }}
               transition={{
-                ...calmTween(0.35),
-                delay: prefersReducedMotion ? 0 : index * 0.03,
+                ...calmTween(0.4),
+                delay: prefersReducedMotion ? 0 : index * 0.04,
               }}
-              className="geo-row geo-row-split"
             >
-              <div className="min-w-0">
-                <h3 className="font-display text-lg font-bold leading-snug tracking-tight text-foreground">
-                  {group.title}
-                </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-muted">
-                  {group.description}
-                </p>
-              </div>
-              <ul className="geo-cells self-start">
+              <h3 className="font-display text-xl font-semibold tracking-tight text-foreground">
+                {group.title}
+              </h3>
+              <p className="mt-1.5 text-base text-muted">{group.description}</p>
+              <ul className="mt-5 flex flex-wrap gap-2">
                 {group.skills.map((skill) => (
-                  <li key={skill} className="geo-cell">
+                  <li key={skill} className="chip">
                     {skill}
                   </li>
                 ))}
               </ul>
-            </motion.li>
+            </motion.article>
           ))}
-        </ul>
+        </div>
       </div>
     </section>
   );

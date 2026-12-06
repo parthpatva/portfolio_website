@@ -44,8 +44,8 @@ export default function RoundupPage() {
               Home
             </a>
 
-            <p className="rail-label mt-10">Weekly</p>
-            <h1 className="font-display mt-2 text-[clamp(2rem,5vw,3rem)] font-extrabold leading-[1.05] tracking-tightest text-foreground text-balance">
+            <p className="mt-10 text-sm font-semibold text-accent">Weekly</p>
+            <h1 className="font-display mt-2 text-[clamp(2rem,5vw,3rem)] font-semibold leading-[1.05] tracking-tightest text-foreground text-balance">
               Tech roundup
             </h1>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-muted sm:text-[1.05rem]">

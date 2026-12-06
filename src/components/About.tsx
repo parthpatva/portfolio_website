@@ -40,32 +40,34 @@ export function About() {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="site-section border-t border-border"
+      className="site-section"
     >
       <div className="site-shell">
         <SectionHeading
           eyebrow="About"
           title={portfolio.aboutStatement}
-          description={`${portfolio.bio[0]} ${portfolio.bio[1]}`}
           headingId="about-heading"
         />
 
-        <ScrollZoom from={0.97} to={1}>
-          <ul className="geo-list">
+        <ScrollZoom from={0.98} to={1}>
+          <div className="max-w-2xl space-y-4 text-lg leading-relaxed text-muted">
+            <p>{portfolio.bio[0]}</p>
+            <p>{portfolio.bio[1]}</p>
+          </div>
+
+          <div className="mt-14 grid gap-10 sm:grid-cols-3 sm:gap-8">
             {facts.map((fact) => (
-              <li key={fact.label} className="geo-row geo-row-split">
-                <p className="geo-meta geo-meta-accent">{fact.label}</p>
-                <div className="min-w-0">
-                  <p className="font-display text-lg font-bold leading-snug tracking-tight text-foreground">
-                    {fact.value}
-                  </p>
-                  {fact.detail ? (
-                    <p className="mt-1.5 text-sm text-muted">{fact.detail}</p>
-                  ) : null}
-                </div>
-              </li>
+              <article key={fact.label}>
+                <p className="text-sm font-semibold text-accent">{fact.label}</p>
+                <p className="font-display mt-2 text-lg font-semibold leading-snug tracking-tight text-foreground">
+                  {fact.value}
+                </p>
+                {fact.detail ? (
+                  <p className="mt-1.5 text-sm text-muted">{fact.detail}</p>
+                ) : null}
+              </article>
             ))}
-          </ul>
+          </div>
         </ScrollZoom>
       </div>
     </section>

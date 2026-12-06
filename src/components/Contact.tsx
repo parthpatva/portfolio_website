@@ -111,7 +111,7 @@ export function Contact() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="site-section border-t border-border"
+      className="site-section"
     >
       <div className="site-shell">
         <SectionHeading
@@ -121,15 +121,15 @@ export function Contact() {
           headingId="contact-heading"
         />
 
-        <div className="geo-list grid gap-0 lg:grid-cols-2">
+        <div className="grid gap-14 lg:grid-cols-2 lg:gap-20">
           <motion.form
             onSubmit={onSubmit}
             noValidate
             initial={prefersReducedMotion ? false : { y: 10, opacity: 0 }}
             whileInView={{ y: 0, opacity: 1 }}
             viewport={{ once: true }}
-            transition={calmTween(0.35)}
-            className="space-y-5 py-8 lg:border-r lg:border-border lg:pr-10"
+            transition={calmTween(0.4)}
+            className="space-y-5"
           >
             <input
               type="text"
@@ -172,7 +172,7 @@ export function Contact() {
                 onChange={(e) =>
                   setValues((v) => ({ ...v, message: e.target.value }))
                 }
-                className="mt-2 w-full resize-y border border-border bg-elevated px-4 py-3 text-sm text-foreground outline-none placeholder:text-muted focus:border-accent"
+                className="mt-2 w-full resize-y rounded-soft-md border border-border bg-elevated px-4 py-3 text-base text-foreground outline-none placeholder:text-muted focus:border-accent"
                 placeholder="Context on the product, collaboration, or technical problem…"
                 aria-invalid={Boolean(errors.message)}
                 aria-describedby={errors.message ? "message-error" : undefined}
@@ -184,11 +184,7 @@ export function Contact() {
               ) : null}
             </div>
 
-            <button
-              type="submit"
-              disabled={submitting}
-              className="btn-accent"
-            >
+            <button type="submit" disabled={submitting} className="btn-accent">
               {submitting ? (
                 <>
                   <Loader2 className="size-4 animate-spin" aria-hidden />
@@ -211,24 +207,27 @@ export function Contact() {
               ...calmTween(0.4),
               delay: prefersReducedMotion ? 0 : 0.06,
             }}
-            className="border-t border-border py-8 lg:border-t-0 lg:pl-10"
           >
-            <p className="rail-label">At a glance</p>
-            <dl className="mt-6 geo-list">
-              <div className="geo-row geo-row-split !py-5">
-                <dt className="geo-meta">Current role</dt>
-                <dd className="font-medium text-foreground">{portfolio.role}</dd>
+            <p className="text-sm font-semibold text-accent">At a glance</p>
+            <dl className="mt-6 space-y-5">
+              <div>
+                <dt className="text-sm text-muted">Current role</dt>
+                <dd className="mt-1 text-base font-medium text-foreground">
+                  {portfolio.role}
+                </dd>
               </div>
-              <div className="geo-row geo-row-split !py-5">
-                <dt className="geo-meta">Base</dt>
-                <dd className="font-medium text-foreground">
+              <div>
+                <dt className="text-sm text-muted">Base</dt>
+                <dd className="mt-1 text-base font-medium text-foreground">
                   {portfolio.location}
                 </dd>
               </div>
             </dl>
 
-            <p className="rail-label mt-10">Direct links</p>
-            <ul className="geo-list mt-6">
+            <p className="mt-12 text-sm font-semibold text-accent">
+              Direct links
+            </p>
+            <ul className="mt-6 space-y-4">
               {portfolio.socials.map((social) => (
                 <SocialItem key={social.href} social={social} />
               ))}
@@ -268,7 +267,7 @@ function Field({
         value={value}
         autoComplete={autoComplete}
         onChange={(e) => onChange(e.target.value)}
-        className="mt-2 w-full border border-border bg-elevated px-4 py-3 text-sm text-foreground outline-none placeholder:text-muted focus:border-accent"
+        className="mt-2 w-full rounded-soft-md border border-border bg-elevated px-4 py-3 text-base text-foreground outline-none placeholder:text-muted focus:border-accent"
         aria-invalid={Boolean(error)}
         aria-describedby={error ? `${id}-error` : undefined}
       />
@@ -284,8 +283,8 @@ function Field({
 function SocialItem({ social }: { social: SocialLink }) {
   const Icon = iconMap[social.icon];
   return (
-    <li className="geo-row geo-row-split !py-4">
-      <span className="geo-meta inline-flex items-center gap-2">
+    <li className="flex items-center justify-between gap-4">
+      <span className="inline-flex items-center gap-2 text-sm text-muted">
         <Icon className="size-3.5" aria-hidden />
         {social.label}
       </span>
