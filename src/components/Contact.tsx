@@ -228,10 +228,10 @@ export function Contact() {
               </div>
             </dl>
 
-            <p className="mt-7 text-xs font-semibold uppercase tracking-wide text-muted">
+            <p className="mt-5 text-xs font-semibold uppercase tracking-wide text-muted">
               Direct links
             </p>
-            <ul className="mt-4 space-y-3">
+            <ul className="mt-2.5 space-y-2">
               {portfolio.socials.map((social) => (
                 <SocialItem key={social.href} social={social} />
               ))}
