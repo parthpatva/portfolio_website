@@ -32,16 +32,13 @@ export function Hero() {
   });
 
   const stageFade = useTransform(scrollYProgress, [0, 0.55], [1, 0]);
-  const orbitDrift = useTransform(scrollYProgress, [0, 1], [0, -14]);
-
-  const first = portfolio.name.split(" ")[0] ?? portfolio.name;
-  const last = portfolio.name.split(" ").slice(1).join(" ");
+  const orbitDrift = useTransform(scrollYProgress, [0, 1], [0, -16]);
 
   useEffect(() => {
     if (prefersReducedMotion) return;
     const id = window.setInterval(() => {
       setFocusIndex((i) => (i + 1) % FOCUS.length);
-    }, 3200);
+    }, 3000);
     return () => window.clearInterval(id);
   }, [prefersReducedMotion]);
 
@@ -61,33 +58,38 @@ export function Hero() {
         className="hero-landing__frame"
         style={prefersReducedMotion ? undefined : { opacity: stageFade }}
       >
+        <header className="hero-landing__top">
+          <p className="hero-landing__role">{portfolio.role}</p>
+          <p className="hero-landing__status">
+            <span className="hero-landing__live-dot" aria-hidden />
+            Open for product work
+            <span aria-hidden>·</span>
+            {portfolio.location}
+          </p>
+        </header>
+
+        <div className="hero-landing__stage">
+          <h1 id="hero-heading" className="hero-landing__name">
+            {portfolio.name}
+          </h1>
+
+          <motion.div
+            className="hero-landing__orbit"
+            initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+            style={prefersReducedMotion ? undefined : { y: orbitDrift }}
+          >
+            <HeroSkillOrbit />
+          </motion.div>
+        </div>
+
         <motion.div
-          className="hero-landing__copy"
+          className="hero-landing__dock"
           variants={fadeUpStagger}
           initial={prefersReducedMotion ? false : "hidden"}
           animate="show"
         >
-          <motion.p variants={fadeUp} className="hero-landing__eyebrow">
-            <span className="hero-landing__live-dot" aria-hidden />
-            {portfolio.role}
-            <span aria-hidden>·</span>
-            {portfolio.location}
-          </motion.p>
-
-          <motion.h1
-            id="hero-heading"
-            variants={fadeUp}
-            className="hero-landing__name"
-          >
-            {first}
-            {last ? (
-              <>
-                <br />
-                {last}
-              </>
-            ) : null}
-          </motion.h1>
-
           <motion.p variants={fadeUp} className="hero-landing__lede">
             Builds the rails{" "}
             <span className="hero-landing__focus">
@@ -136,16 +138,6 @@ export function Hero() {
               View work
             </button>
           </motion.div>
-        </motion.div>
-
-        <motion.div
-          className="hero-landing__stage"
-          initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.96 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1], delay: 0.04 }}
-          style={prefersReducedMotion ? undefined : { y: orbitDrift }}
-        >
-          <HeroSkillOrbit />
         </motion.div>
       </motion.div>
     </section>
