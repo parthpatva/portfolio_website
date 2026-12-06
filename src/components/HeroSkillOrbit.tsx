@@ -27,56 +27,58 @@ type PreviewTrack = {
 };
 
 /**
- * Official Spotify 30s preview clips (p.scdn.co) — same snippets Spotify serves
- * on public track pages. Titles verified against embed metadata.
+ * Official 30s preview clips (Apple Music / Spotify CDN).
+ * Titles matched to the preview source — not ripped full tracks.
  */
 const PREVIEW_TRACKS: PreviewTrack[] = [
-  // The Weeknd
+  // Openers you asked for first
   {
     artist: "The Weeknd",
     title: "Moth To A Flame",
-    src: "https://p.scdn.co/mp3-preview/1115f3c666a5ec714e6c3a29121c863720c4059c",
+    src: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/6c/99/be/6c99be24-7f24-de03-7647-3ff9581dfc86/mzaf_9493434511982786814.plus.aac.p.m4a",
   },
+  {
+    artist: "Drake",
+    title: "Passionfruit",
+    // iTunes official preview — earlier Spotify clip was mis-mapped to goosebumps
+    src: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3d/b7/73/3db773ac-bade-82c1-c570-4a699945d1f6/mzaf_13103071700695768982.plus.aac.p.m4a",
+  },
+  // The Weeknd
   {
     artist: "The Weeknd",
     title: "Starboy",
-    src: "https://p.scdn.co/mp3-preview/57c1238d183c40da3157c2892346f58445b1377c",
+    src: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/11/71/d6/1171d6ad-3c96-e027-2af6-58028426588c/mzaf_15137631797407745471.plus.aac.p.m4a",
   },
   {
     artist: "The Weeknd",
     title: "Save Your Tears",
-    src: "https://p.scdn.co/mp3-preview/4bb5ee4441a2342502372f80f78a92cf3fe22549",
+    src: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/8b/38/17/8b3817e4-c0e9-7e02-2654-3e2ecee93603/mzaf_18415642125637540903.plus.aac.p.m4a",
   },
   {
     artist: "The Weeknd",
     title: "Popular",
-    src: "https://p.scdn.co/mp3-preview/3bb12d1f2bdfd7eaf80d8502fe28806a422d8e5c",
+    src: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/39/8a/2e/398a2ec2-1b5e-1808-77f2-0a8976b1c448/mzaf_9444766139330891891.plus.aac.p.m4a",
   },
   // Drake
   {
     artist: "Drake",
-    title: "Passionfruit",
-    src: "https://p.scdn.co/mp3-preview/f54450b33a17422d771eb9c70f171cb015273dc9",
-  },
-  {
-    artist: "Drake",
     title: "Hotline Bling",
-    src: "https://p.scdn.co/mp3-preview/2541ea8f31c87a3bda268b2b7a25bde73530e07d",
+    src: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5b/3f/1d/5b3f1dd5-4efd-b021-49b0-9d14cb08250b/mzaf_12591303768428106622.plus.aac.p.m4a",
   },
   {
     artist: "Drake",
     title: "Nice For What",
-    src: "https://p.scdn.co/mp3-preview/6cafe308e1bee1313826b475a40d39a3eb3204c2",
+    src: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b5/df/23/b5df2301-6d1b-bd29-7521-745cc346fb13/mzaf_15429939059485588664.plus.aac.p.m4a",
   },
   {
     artist: "Drake",
     title: "In My Feelings",
-    src: "https://p.scdn.co/mp3-preview/4199bf3a56612f4fbdbd13da55d380af4c11e319",
+    src: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/df/e8/e2/dfe8e281-f90d-a00e-141e-aab9f5b0b0b1/mzaf_8379698669799841165.plus.aac.p.m4a",
   },
   {
     artist: "Drake",
     title: "Laugh Now Cry Later",
-    src: "https://p.scdn.co/mp3-preview/3467950d22bbb494c39ef3283d8e60e64080495c",
+    src: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f7/02/9b/f7029bd5-5e2a-c6b5-57d3-b63a1120f227/mzaf_9982180398549200905.plus.aac.p.m4a",
   },
   // Kendrick
   {
@@ -167,7 +169,7 @@ const PREVIEW_TRACKS: PreviewTrack[] = [
   {
     artist: "Travis Scott",
     title: "goosebumps",
-    src: "https://p.scdn.co/mp3-preview/be92130f4427d93764889a8f9b711cf32ada0d5e",
+    src: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f0/60/39/f060399b-690f-2e55-7013-5530cd616d95/mzaf_6001308391779304655.plus.aac.p.m4a",
   },
   {
     artist: "Future",
