@@ -192,8 +192,9 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
-  letter-spacing: -0.011em;
+  letter-spacing: -0.014em;
   line-height: 1.47;
+  font-variation-settings: "wdth" 97;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -256,9 +257,10 @@ body {
 
 .font-display {
   font-family: var(--font-display);
-  letter-spacing: -0.035em;
-  font-weight: 600;
+  letter-spacing: -0.04em;
+  font-weight: 650;
   font-optical-sizing: auto;
+  font-variation-settings: "opsz" 96, "wdth" 100;
 }
 
 .font-mono {
