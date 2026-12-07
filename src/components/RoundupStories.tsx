@@ -14,7 +14,7 @@ interface RoundupStoriesProps {
   compact?: boolean;
 }
 
-/** Uniform story list — same rhythm every week, scales as editions grow. */
+/** Two-up story board — fills the shell without stretching a single column. */
 export function RoundupStories({
   items,
   compact = false,
@@ -22,7 +22,7 @@ export function RoundupStories({
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <ol className="divide-y divide-border border-y border-border">
+    <ol className="roundup-board">
       {items.map((item, index) => (
         <motion.li
           key={item.url}
@@ -33,19 +33,14 @@ export function RoundupStories({
             ...calmTween(0.35),
             delay: prefersReducedMotion ? 0 : Math.min(index, 6) * 0.03,
           }}
-          className={`roundup-story grid gap-1.5 sm:grid-cols-[2.25rem_minmax(0,1fr)] sm:gap-3 ${
-            compact ? "py-2.5" : "py-3 sm:py-3.5"
-          }`}
+          className={`roundup-story${compact ? " is-compact" : ""}`}
         >
-          <span
-            className="type-meta font-display pt-0.5 tabular-nums tracking-wide"
-            aria-hidden
-          >
+          <span className="roundup-story__index" aria-hidden>
             {padIndex(index)}
           </span>
 
-          <article className="min-w-0">
-            <div className="type-meta flex flex-wrap items-center gap-x-2.5 gap-y-1 tracking-wide">
+          <article className="roundup-story__body">
+            <div className="type-meta flex flex-wrap items-center gap-x-2 gap-y-1 tracking-wide">
               <span className="uppercase">
                 {item.kind === "paper" ? "Paper" : "News"}
               </span>
@@ -63,7 +58,7 @@ export function RoundupStories({
               ) : null}
             </div>
 
-            <h3 className="type-card mt-1 text-foreground text-balance">
+            <h3 className="type-card text-foreground text-balance">
               <a
                 href={item.url}
                 target="_blank"
@@ -74,10 +69,12 @@ export function RoundupStories({
               </a>
             </h3>
 
-            <p className="type-body-sm mt-1 text-muted">{item.summary}</p>
+            {!compact ? (
+              <p className="type-body-sm text-muted">{item.summary}</p>
+            ) : null}
 
-            <p className="type-body-sm mt-1.5 text-foreground/80">
-              <span className="font-medium text-muted">Why it matters — </span>
+            <p className="roundup-story__why">
+              <span className="font-medium text-muted">Why — </span>
               {item.whyMe}
             </p>
 
@@ -85,7 +82,7 @@ export function RoundupStories({
               href={item.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-1.5 inline-flex items-center gap-1.5 text-[length:var(--text-body-sm)] font-medium text-accent hover:opacity-80"
+              className="roundup-story__link"
             >
               {item.kind === "paper" ? "Open paper" : "Open article"}
               <ArrowUpRight className="size-3.5" aria-hidden />

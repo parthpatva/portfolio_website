@@ -35,61 +35,40 @@ export default function RoundupPage() {
       <Navbar />
       <main id="main-content" className="pt-[var(--nav-h)]">
         <header className="border-b border-border">
-          <div className="site-shell page-masthead">
+          <div className="site-shell feed-masthead">
             <a
               href="/"
-              className="type-body-sm inline-flex items-center gap-2 text-muted hover:text-foreground"
+              className="feed-masthead__nav type-body-sm inline-flex items-center gap-2 text-muted hover:text-foreground"
             >
               <ArrowLeft className="size-3.5" aria-hidden />
               Home
             </a>
 
-            <div className="mt-3 flex flex-wrap items-end justify-between gap-x-6 gap-y-1.5">
-              <div className="min-w-0">
-                <p className="section-kicker">Weekly</p>
-                <h1 className="type-page mt-0.5 text-foreground text-balance">
-                  Tech roundup
-                </h1>
-              </div>
-              <p className="type-lead max-w-md">
-                Linked stories from the broader tech feed. Each note says why it
-                matters to me as an engineer — not a project brief.
-              </p>
+            <div className="min-w-0">
+              <p className="section-kicker">Weekly</p>
+              <h1 className="type-page mt-0.5 text-foreground text-balance">
+                Tech roundup
+              </h1>
+              {weekLabel && latest ? (
+                <div
+                  className="feed-masthead__stats"
+                  aria-label="Edition details"
+                >
+                  <span className="feed-stat">
+                    <strong>{weekLabel}</strong>
+                  </span>
+                  <span className="feed-stat">
+                    <strong>{latest.items.length}</strong> sources
+                  </span>
+                  <span className="feed-stat">News + papers</span>
+                </div>
+              ) : null}
             </div>
 
-            {weekLabel && latest ? (
-              <div className="mt-3 space-y-1.5">
-                <p className="type-meta flex flex-wrap gap-x-4 gap-y-1">
-                  <span>
-                    <span className="text-foreground/70">Edition</span>{" "}
-                    <span className="font-medium text-foreground">
-                      {weekLabel}
-                    </span>
-                  </span>
-                  <span aria-hidden className="text-border">
-                    ·
-                  </span>
-                  <span>
-                    <span className="text-foreground/70">Sources</span>{" "}
-                    <span className="font-medium text-foreground">
-                      {latest.items.length}
-                    </span>
-                  </span>
-                  <span aria-hidden className="text-border">
-                    ·
-                  </span>
-                  <span>
-                    <span className="text-foreground/70">Format</span>{" "}
-                    <span className="font-medium text-foreground">
-                      News + papers
-                    </span>
-                  </span>
-                </p>
-                <p className="type-body-sm max-w-4xl text-muted">
-                  {latest.intro}
-                </p>
-              </div>
-            ) : null}
+            <p className="type-lead">
+              {latest?.intro ??
+                "Linked stories from the broader tech feed — why each one matters to a working engineer."}
+            </p>
           </div>
         </header>
 

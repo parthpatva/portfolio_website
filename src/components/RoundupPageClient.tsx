@@ -48,18 +48,20 @@ export function RoundupPageClient({
             <h2 id="archive-heading" className="type-card text-foreground">
               Earlier weeks
             </h2>
-            <div className="mt-3 space-y-7">
+            <div className="mt-3 space-y-6">
               {archive.map((edition) => (
                 <article key={edition.weekOf}>
-                  <header className="mb-3">
-                    <p className="type-meta tracking-wide">
-                      {formatWeekLabel(edition.weekOf)} ·{" "}
-                      {edition.items.length} sources
-                    </p>
-                    <h3 className="type-card mt-0.5 text-foreground">
-                      {edition.title}
-                    </h3>
-                    <p className="type-body-sm mt-1 text-muted">
+                  <header className="mb-3 flex flex-wrap items-end justify-between gap-2">
+                    <div className="min-w-0">
+                      <p className="type-meta tracking-wide">
+                        {formatWeekLabel(edition.weekOf)} ·{" "}
+                        {edition.items.length} sources
+                      </p>
+                      <h3 className="type-card mt-0.5 text-foreground">
+                        {edition.title}
+                      </h3>
+                    </div>
+                    <p className="type-body-sm max-w-md text-muted">
                       {edition.intro}
                     </p>
                   </header>
