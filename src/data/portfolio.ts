@@ -201,39 +201,19 @@ export const portfolio: PortfolioData = {
       id: "retail360",
       title: "Retail Banking App",
       summary:
-        "Mobile retail banking experience with a Flutter client and Spring Boot services for everyday account and payment features.",
+        "Mobile retail banking — everyday accounts and payments, plus applicant onboarding (document capture, ops checklist, journey handoff) on Flutter and Spring Boot.",
       category: "FinTech",
-      tech: ["Flutter", "Dart", "Spring Boot", "Java", "MySQL", "REST"],
+      tech: ["Flutter", "Dart", "Spring Boot", "Java", "MySQL", "REST", "Workflows"],
       thumbnail: "/projects/retail360.jpg",
       caseStudy: {
         challenge:
-          "Retail users need one clear mobile experience, backed by modular services, so core banking actions stay consistent.",
+          "Retail users need one clear mobile experience — accounts, payments, and onboarding — backed by modular services so core banking actions stay consistent.",
         architecture:
-          "Built a Flutter client (BLoC, secure storage, typed networking) against Spring Boot services for dashboard and retail features.",
+          "Built a Flutter client (BLoC, secure storage, typed networking) against Spring Boot services for dashboard, retail features, and onboarding flows from capture through ops review.",
         highlights: [
           "Cross-platform mobile UI with a clear client structure",
-          "Retail feature surface delivered through modular services",
-          "Backend split so features can ship independently",
-        ],
-      },
-    },
-    {
-      id: "banking-onboarding",
-      title: "Digital Onboarding",
-      summary:
-        "Applicant onboarding — document capture, checklist review for ops, and handoff to the next step in the journey.",
-      category: "FinTech",
-      tech: ["Flutter", "Spring Boot", "Workflows", "REST", "MySQL"],
-      thumbnail: "/projects/onboarding.jpg",
-      caseStudy: {
-        challenge:
-          "Onboarding breaks when capture, documents, and ops approvals sit in separate tools with no shared status.",
-        architecture:
-          "Built flows from client capture to back-office review: profiles, document and checklist states, and review decisions.",
-        highlights: [
-          "Progress tracked against one shared status model",
-          "Ops review with clear approve or refer-back actions",
-          "Mobile capture aligned with backend services",
+          "Retail + onboarding surface through modular services",
+          "Shared status for document checks and approve / refer-back",
         ],
       },
     },

@@ -1,8 +1,13 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import {
+  AnimatePresence,
+  LayoutGroup,
+  motion,
+  useReducedMotion,
+} from "framer-motion";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
 import type { RoundupItem } from "@/data/roundups";
 import { calmSpring, calmTween } from "@/lib/motion";
 
@@ -16,16 +21,21 @@ function padIndex(index: number) {
 
 interface RoundupStoriesProps {
   items: RoundupItem[];
+  /** @deprecated use dense — kept for call-site compatibility */
   compact?: boolean;
+  /** Tight rows for long-term edition volume */
+  dense?: boolean;
 }
 
-/** Interactive briefing — filters, whole-row links, hover reveal. */
+/** Dense interactive list — filters + expand-in-place notes. */
 export function RoundupStories({
   items,
   compact = false,
+  dense = compact,
 }: RoundupStoriesProps) {
   const prefersReducedMotion = useReducedMotion();
   const [filter, setFilter] = useState<Filter>("all");
+  const [openUrl, setOpenUrl] = useState<string | null>(null);
 
   const filtered = useMemo(() => {
     if (filter === "all") return items;
@@ -37,97 +47,89 @@ export function RoundupStories({
 
   return (
     <div className="briefing-shell">
-      {!compact ? (
-        <LayoutGroup id="roundup-filter">
-          <div
-            className="briefing-filters"
-            role="tablist"
-            aria-label="Filter stories"
-          >
-            {(
-              [
-                { id: "all", label: "All", count: items.length },
-                { id: "news", label: "News", count: newsCount },
-                { id: "paper", label: "Papers", count: paperCount },
-              ] as const
-            ).map((tab) => {
-              const active = filter === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  className={`briefing-filter${active ? " is-active" : ""}`}
-                  onClick={() => setFilter(tab.id)}
-                >
-                  {active ? (
-                    <motion.span
-                      layoutId="briefing-filter-pill"
-                      className="briefing-filter__pill"
-                      transition={
-                        prefersReducedMotion ? { duration: 0 } : calmSpring
-                      }
-                    />
-                  ) : null}
-                  <span className="briefing-filter__label">
-                    {tab.label}
-                    <span className="briefing-filter__count">{tab.count}</span>
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </LayoutGroup>
-      ) : null}
+      <LayoutGroup id="roundup-filter">
+        <div
+          className="briefing-filters"
+          role="tablist"
+          aria-label="Filter stories"
+        >
+          {(
+            [
+              { id: "all", label: "All", count: items.length },
+              { id: "news", label: "News", count: newsCount },
+              { id: "paper", label: "Papers", count: paperCount },
+            ] as const
+          ).map((tab) => {
+            const active = filter === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                className={`briefing-filter${active ? " is-active" : ""}`}
+                onClick={() => {
+                  setFilter(tab.id);
+                  setOpenUrl(null);
+                }}
+              >
+                {active ? (
+                  <motion.span
+                    layoutId="briefing-filter-pill"
+                    className="briefing-filter__pill"
+                    transition={
+                      prefersReducedMotion ? { duration: 0 } : calmSpring
+                    }
+                  />
+                ) : null}
+                <span className="briefing-filter__label">
+                  {tab.label}
+                  <span className="briefing-filter__count">{tab.count}</span>
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </LayoutGroup>
 
       <AnimatePresence mode="popLayout" initial={false}>
         <motion.ol
           key={filter}
-          className="briefing"
-          initial={prefersReducedMotion ? false : { opacity: 0.35, y: 8 }}
+          className={`briefing${dense ? " is-dense" : ""}`}
+          initial={prefersReducedMotion ? false : { opacity: 0.35, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
-          exit={prefersReducedMotion ? undefined : { opacity: 0, y: -6 }}
-          transition={calmTween(0.28)}
+          exit={prefersReducedMotion ? undefined : { opacity: 0, y: -4 }}
+          transition={calmTween(0.22)}
         >
           {filtered.map((item, index) => {
             const tone = TONES[index % TONES.length];
-            const isLead = !compact && filter === "all" && index === 0;
+            const expanded = openUrl === item.url;
 
             return (
               <motion.li
                 key={item.url}
                 layout={!prefersReducedMotion}
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={
-                  prefersReducedMotion ? undefined : { opacity: 0, scale: 0.98 }
+                  prefersReducedMotion
+                    ? undefined
+                    : { opacity: 0, scale: 0.98 }
                 }
                 transition={{
-                  ...calmTween(0.28),
-                  delay: prefersReducedMotion ? 0 : Math.min(index, 6) * 0.03,
+                  ...calmTween(0.22),
+                  delay: prefersReducedMotion ? 0 : Math.min(index, 8) * 0.02,
                 }}
-                whileHover={
-                  prefersReducedMotion ? undefined : { y: -3, scale: 1.008 }
-                }
-                whileTap={prefersReducedMotion ? undefined : { scale: 0.995 }}
                 className={`briefing-row briefing-row--${tone}${
-                  isLead ? " is-lead" : ""
-                }${compact ? " is-compact" : ""}`}
+                  dense ? " is-dense" : ""
+                }${expanded ? " is-open" : ""}`}
               >
-                <a
-                  href={item.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="briefing-row__hit"
-                >
-                  <span className="briefing-row__sheen" aria-hidden />
-
+                <div className="briefing-row__hit">
                   <p className="briefing-row__index" aria-hidden>
                     {padIndex(index)}
                   </p>
 
-                  <article className="briefing-row__main">
+                  <div className="briefing-row__main">
                     <div className="briefing-row__meta">
                       <span className="briefing-row__kind">
                         {item.kind === "paper" ? "Paper" : "News"}
@@ -139,29 +141,77 @@ export function RoundupStories({
                     </div>
 
                     <h3 className="briefing-row__title text-balance">
-                      {item.headline}
+                      <a
+                        href={item.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {item.headline}
+                      </a>
                     </h3>
 
-                    <p className="briefing-row__why">
-                      <span className="font-semibold opacity-80">Why — </span>
-                      {item.whyMe}
-                    </p>
+                    <AnimatePresence initial={false}>
+                      {expanded ? (
+                        <motion.div
+                          key="note"
+                          initial={
+                            prefersReducedMotion
+                              ? false
+                              : { opacity: 0, height: 0 }
+                          }
+                          animate={{ opacity: 1, height: "auto" }}
+                          exit={
+                            prefersReducedMotion
+                              ? undefined
+                              : { opacity: 0, height: 0 }
+                          }
+                          transition={calmTween(0.22)}
+                          className="briefing-row__note"
+                        >
+                          <p className="briefing-row__why">
+                            <span className="font-semibold opacity-80">
+                              Why —{" "}
+                            </span>
+                            {item.whyMe}
+                          </p>
+                          <p className="briefing-row__summary">
+                            {item.summary}
+                          </p>
+                        </motion.div>
+                      ) : null}
+                    </AnimatePresence>
+                  </div>
 
-                    {!compact ? (
-                      <div className="briefing-row__extra">
-                        <p className="briefing-row__summary">{item.summary}</p>
-                      </div>
-                    ) : null}
-                  </article>
-
-                  <span className="briefing-row__open">
-                    {item.kind === "paper" ? "Paper" : "Article"}
-                    <ArrowUpRight
-                      className="briefing-row__arrow size-3.5"
-                      aria-hidden
-                    />
-                  </span>
-                </a>
+                  <div className="briefing-row__actions">
+                    <button
+                      type="button"
+                      className="briefing-row__toggle"
+                      aria-expanded={expanded}
+                      onClick={() =>
+                        setOpenUrl((current) =>
+                          current === item.url ? null : item.url,
+                        )
+                      }
+                    >
+                      Why
+                      <ChevronDown
+                        className={`size-3.5 transition ${
+                          expanded ? "rotate-180" : ""
+                        }`}
+                        aria-hidden
+                      />
+                    </button>
+                    <a
+                      href={item.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="briefing-row__open"
+                    >
+                      Open
+                      <ArrowUpRight className="size-3.5" aria-hidden />
+                    </a>
+                  </div>
+                </div>
               </motion.li>
             );
           })}
@@ -169,7 +219,7 @@ export function RoundupStories({
       </AnimatePresence>
 
       {filtered.length === 0 ? (
-        <p className="type-body-sm mt-4 text-muted">
+        <p className="type-body-sm mt-3 text-muted">
           No stories in this filter.
         </p>
       ) : null}

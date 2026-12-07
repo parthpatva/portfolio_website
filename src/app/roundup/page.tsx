@@ -67,8 +67,8 @@ export default function RoundupPage() {
             </div>
 
             <p className="type-lead">
-              {latest?.intro ??
-                "Linked stories from the broader tech feed — why each one matters to a working engineer."}
+              Weekly tech feed with source links. Pick an edition — only one week
+              loads at a time, so the page stays short as the archive grows.
             </p>
           </div>
         </header>

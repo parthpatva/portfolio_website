@@ -70,8 +70,6 @@ function labelFor(id: string) {
       return "Trade · Back office";
     case "retail360":
       return "Retail · Mobile";
-    case "banking-onboarding":
-      return "Onboarding · Ops";
     case "onethrive":
       return "Engagement platform";
     case "geo-analytics":
@@ -99,8 +97,6 @@ function Scene({
       return <TradeFinanceScene reduced={reduced} compact={compact} />;
     case "retail360":
       return <RetailScene reduced={reduced} />;
-    case "banking-onboarding":
-      return <OnboardingScene reduced={reduced} />;
     case "onethrive":
       return <OneThriveScene reduced={reduced} />;
     case "geo-analytics":
@@ -431,56 +427,6 @@ function RetailScene({ reduced }: { reduced: boolean }) {
             </div>
           </div>
         </motion.div>
-      </div>
-    </>
-  );
-}
-
-function OnboardingScene({ reduced }: { reduced: boolean }) {
-  const steps = [
-    { label: "Identity", done: true },
-    { label: "Documents", done: true },
-    { label: "Review", active: true },
-    { label: "Decision", done: false },
-  ];
-
-  return (
-    <>
-      <Backdrop from="#1e40af4d" to="#93c5fd22" />
-      <div className="absolute inset-0 flex items-center justify-center p-8">
-        <div className="w-full max-w-xs space-y-2.5">
-          {steps.map((step, i) => (
-            <motion.div
-              key={step.label}
-              className={`flex items-center gap-3 rounded-xl border px-3.5 py-2.5 ${
-                step.active
-                  ? "border-violet-300/50 bg-violet-400/10"
-                  : "border-white/10 bg-white/[0.04]"
-              }`}
-              animate={
-                reduced || !step.active
-                  ? undefined
-                  : { opacity: [0.75, 1, 0.75] }
-              }
-              transition={{ duration: 2.4, repeat: Infinity }}
-            >
-              <span
-                className={`flex size-6 items-center justify-center rounded-full text-[10px] font-semibold ${
-                  step.done
-                    ? "bg-violet-400 text-slate-950"
-                    : step.active
-                      ? "border border-violet-300/70 text-violet-100"
-                      : "border border-white/20 text-white/50"
-                }`}
-              >
-                {step.done ? "✓" : i + 1}
-              </span>
-              <span className="text-xs font-medium text-white/85">
-                {step.label}
-              </span>
-            </motion.div>
-          ))}
-        </div>
       </div>
     </>
   );
