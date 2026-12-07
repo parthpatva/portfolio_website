@@ -104,7 +104,7 @@ export function RoundupPageClient({
             transition={calmTween(0.2)}
             className="mt-4"
           >
-            <RoundupStories items={active.items} dense />
+            <RoundupStories items={active.items} />
           </motion.div>
         </AnimatePresence>
       </div>

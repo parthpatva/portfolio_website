@@ -21,8 +21,6 @@ function padIndex(index: number) {
 
 interface RoundupStoriesProps {
   items: RoundupItem[];
-  compact?: boolean;
-  dense?: boolean;
 }
 
 /** Aligned dense list — kind filter, expand why, open source. */
