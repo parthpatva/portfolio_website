@@ -1,25 +1,26 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { useEffect, useMemo, useState } from "react";
 import {
   formatWeekLabel,
   type RoundupEdition,
 } from "@/data/roundups";
-import { RoundupStories } from "@/components/RoundupStories";
-import { calmTween } from "@/lib/motion";
+import { RoundupBoard } from "@/components/RoundupBoard";
+import {
+  lockPageScroll,
+  unlockPageScroll,
+} from "@/components/SmoothScroll";
 
 interface RoundupPageClientProps {
   latest: RoundupEdition | undefined;
   archive: RoundupEdition[];
 }
 
-/** Week chips + one dense list — no orphan sidebar, scales with archive. */
+/** Single-viewport roundup — every story on stage, no page scroll. */
 export function RoundupPageClient({
   latest,
   archive,
 }: RoundupPageClientProps) {
-  const prefersReducedMotion = useReducedMotion();
   const editions = useMemo(
     () => (latest ? [latest, ...archive] : archive),
     [latest, archive],
@@ -31,28 +32,42 @@ export function RoundupPageClient({
   const active =
     editions.find((edition) => edition.weekOf === selectedWeek) ?? editions[0];
 
+  useEffect(() => {
+    lockPageScroll();
+    document.documentElement.classList.add("roundup-lock");
+    return () => {
+      unlockPageScroll();
+      document.documentElement.classList.remove("roundup-lock");
+    };
+  }, []);
+
   if (!active) {
     return (
-      <section className="site-section site-section--dense">
-        <div className="site-shell">
-          <p className="text-muted">No editions yet. Check back soon.</p>
-        </div>
-      </section>
+      <div className="roundup-stage">
+        <p className="type-body text-muted">No editions yet. Check back soon.</p>
+      </div>
     );
   }
 
   const multiWeek = editions.length > 1;
 
   return (
-    <section
-      aria-labelledby="latest-roundup-heading"
-      className="site-section site-section--dense border-b border-border"
-    >
-      <div className="site-shell">
-        <div className="roundup-toolbar">
+    <div className="roundup-stage">
+      <header className="roundup-stage__chrome">
+        <div className="roundup-stage__brand">
+          <p className="roundup-stage__kicker">Weekly briefing</p>
+          <h1 className="roundup-stage__title">Tech roundup</h1>
+        </div>
+
+        <div className="roundup-stage__meta">
+          <p className="roundup-stage__week">
+            {formatWeekLabel(active.weekOf)}
+            <span aria-hidden> · </span>
+            {active.items.length} sources
+          </p>
           {multiWeek ? (
             <div
-              className="roundup-weeks-scroll"
+              className="roundup-stage__weeks"
               role="tablist"
               aria-label="Editions"
             >
@@ -64,50 +79,19 @@ export function RoundupPageClient({
                     type="button"
                     role="tab"
                     aria-selected={isActive}
-                    className={`roundup-week-chip${isActive ? " is-active" : ""}`}
+                    className={`roundup-stage__chip${isActive ? " is-active" : ""}`}
                     onClick={() => setSelectedWeek(edition.weekOf)}
                   >
                     {formatWeekLabel(edition.weekOf)}
-                    <span className="roundup-week-chip__count">
-                      {edition.items.length}
-                    </span>
                   </button>
                 );
               })}
             </div>
           ) : null}
-
-          <header className="roundup-active-head">
-            <div className="min-w-0">
-              <p className="type-meta tracking-wide">
-                {formatWeekLabel(active.weekOf)}
-                <span aria-hidden> · </span>
-                {active.items.length} sources
-              </p>
-              <h2
-                id="latest-roundup-heading"
-                className="type-card mt-0.5 text-foreground"
-              >
-                {active.title}
-              </h2>
-            </div>
-            <p className="type-body-sm max-w-2xl text-muted">{active.intro}</p>
-          </header>
         </div>
+      </header>
 
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.div
-            key={active.weekOf}
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={prefersReducedMotion ? undefined : { opacity: 0, y: -4 }}
-            transition={calmTween(0.2)}
-            className="mt-4"
-          >
-            <RoundupStories items={active.items} />
-          </motion.div>
-        </AnimatePresence>
-      </div>
-    </section>
+      <RoundupBoard items={active.items} weekKey={active.weekOf} />
+    </div>
   );
 }
