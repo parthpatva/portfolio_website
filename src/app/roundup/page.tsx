@@ -50,18 +50,19 @@ export default function RoundupPage() {
                 Tech roundup
               </h1>
               {weekLabel && latest ? (
-                <div
-                  className="feed-masthead__stats"
-                  aria-label="Edition details"
-                >
-                  <span className="feed-stat">
-                    <strong>{weekLabel}</strong>
+                <p className="type-meta mt-2 tracking-wide">
+                  {weekLabel}
+                  <span aria-hidden className="text-border">
+                    {" "}
+                    ·{" "}
                   </span>
-                  <span className="feed-stat">
-                    <strong>{latest.items.length}</strong> sources
+                  {latest.items.length} sources
+                  <span aria-hidden className="text-border">
+                    {" "}
+                    ·{" "}
                   </span>
-                  <span className="feed-stat">News + papers</span>
-                </div>
+                  News + papers
+                </p>
               ) : null}
             </div>
 

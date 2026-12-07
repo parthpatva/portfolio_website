@@ -5,6 +5,8 @@ import { ArrowUpRight } from "lucide-react";
 import type { RoundupItem } from "@/data/roundups";
 import { calmTween } from "@/lib/motion";
 
+const TONES = ["sky", "teal", "amber", "slate", "forest", "coral"] as const;
+
 function padIndex(index: number) {
   return String(index + 1).padStart(2, "0");
 }
@@ -14,7 +16,7 @@ interface RoundupStoriesProps {
   compact?: boolean;
 }
 
-/** Two-up story board — fills the shell without stretching a single column. */
+/** Briefing strips — lead story + washed rows, not a grid of document cards. */
 export function RoundupStories({
   items,
   compact = false,
@@ -22,74 +24,68 @@ export function RoundupStories({
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <ol className="roundup-board">
-      {items.map((item, index) => (
-        <motion.li
-          key={item.url}
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-28px" }}
-          transition={{
-            ...calmTween(0.35),
-            delay: prefersReducedMotion ? 0 : Math.min(index, 6) * 0.03,
-          }}
-          className={`roundup-story${compact ? " is-compact" : ""}`}
-        >
-          <span className="roundup-story__index" aria-hidden>
-            {padIndex(index)}
-          </span>
+    <ol className="briefing">
+      {items.map((item, index) => {
+        const tone = TONES[index % TONES.length];
+        const isLead = !compact && index === 0;
 
-          <article className="roundup-story__body">
-            <div className="type-meta flex flex-wrap items-center gap-x-2 gap-y-1 tracking-wide">
-              <span className="uppercase">
-                {item.kind === "paper" ? "Paper" : "News"}
-              </span>
-              <span aria-hidden className="text-border">
-                /
-              </span>
-              <span>{item.source}</span>
-              {item.tags?.[0] ? (
-                <>
-                  <span aria-hidden className="text-border">
-                    /
-                  </span>
-                  <span>{item.tags[0]}</span>
-                </>
-              ) : null}
-            </div>
-
-            <h3 className="type-card text-foreground text-balance">
-              <a
-                href={item.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="transition-colors hover:text-accent"
-              >
-                {item.headline}
-              </a>
-            </h3>
-
-            {!compact ? (
-              <p className="type-body-sm text-muted">{item.summary}</p>
-            ) : null}
-
-            <p className="roundup-story__why">
-              <span className="font-medium text-muted">Why — </span>
-              {item.whyMe}
+        return (
+          <motion.li
+            key={item.url}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-24px" }}
+            transition={{
+              ...calmTween(0.32),
+              delay: prefersReducedMotion ? 0 : Math.min(index, 7) * 0.035,
+            }}
+            className={`briefing-row briefing-row--${tone}${
+              isLead ? " is-lead" : ""
+            }${compact ? " is-compact" : ""}`}
+          >
+            <p className="briefing-row__index" aria-hidden>
+              {padIndex(index)}
             </p>
+
+            <article className="briefing-row__main">
+              <div className="briefing-row__meta">
+                <span className="briefing-row__kind">
+                  {item.kind === "paper" ? "Paper" : "News"}
+                </span>
+                <span className="briefing-row__source">
+                  {item.source}
+                  {item.tags?.[0] ? ` · ${item.tags[0]}` : ""}
+                </span>
+              </div>
+
+              <h3 className="briefing-row__title text-balance">
+                <a
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {item.headline}
+                </a>
+              </h3>
+
+              <p className="briefing-row__why">
+                <span className="font-semibold opacity-80">Why — </span>
+                {item.whyMe}
+              </p>
+            </article>
 
             <a
               href={item.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="roundup-story__link"
+              className="briefing-row__open"
             >
-              {item.kind === "paper" ? "Open paper" : "Open article"}
+              {item.kind === "paper" ? "Paper" : "Article"}
               <ArrowUpRight className="size-3.5" aria-hidden />
             </a>
-          </article>
-        </motion.li>
-      ))}
+          </motion.li>
+        );
+      })}
     </ol>
   );
 }
