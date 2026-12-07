@@ -1,10 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import type { RoundupItem } from "@/data/roundups";
 import { calmTween } from "@/lib/motion";
+
+type Filter = "all" | "news" | "paper";
 
 function padIndex(index: number) {
   return String(index + 1).padStart(2, "0");
@@ -16,198 +18,194 @@ interface RoundupBoardProps {
 }
 
 /**
- * Editorial front page (Semafor / Guardian / Verge pattern):
- * one lead, a few secondaries, dense “also” index — hierarchy, not equal cards.
+ * Master–detail briefing desk:
+ * scan every headline, read Why/summary on the right, open the source.
+ * Same pattern as mail / Linear — works for weekly equal-weight curation.
  */
 export function RoundupBoard({ items, weekKey }: RoundupBoardProps) {
   const prefersReducedMotion = useReducedMotion();
-  const [focusUrl, setFocusUrl] = useState<string | null>(null);
+  const [filter, setFilter] = useState<Filter>("all");
+  const [activeUrl, setActiveUrl] = useState(items[0]?.url ?? "");
 
-  const lead = items[0];
-  const secondary = items.slice(1, 4);
-  const rest = items.slice(4);
+  useEffect(() => {
+    setFilter("all");
+    setActiveUrl(items[0]?.url ?? "");
+  }, [weekKey, items]);
 
-  if (!lead) return null;
+  const filtered = useMemo(() => {
+    if (filter === "all") return items;
+    return items.filter((item) => item.kind === filter);
+  }, [filter, items]);
+
+  useEffect(() => {
+    if (!filtered.some((item) => item.url === activeUrl)) {
+      setActiveUrl(filtered[0]?.url ?? "");
+    }
+  }, [filtered, activeUrl]);
+
+  const active =
+    filtered.find((item) => item.url === activeUrl) ?? filtered[0];
+  const activeIndex = filtered.findIndex((item) => item.url === active?.url);
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+
+      if (!filtered.length) return;
+
+      if (event.key === "j" || event.key === "ArrowDown") {
+        event.preventDefault();
+        const next = Math.min(activeIndex + 1, filtered.length - 1);
+        setActiveUrl(filtered[next].url);
+      } else if (event.key === "k" || event.key === "ArrowUp") {
+        event.preventDefault();
+        const prev = Math.max(activeIndex - 1, 0);
+        setActiveUrl(filtered[prev].url);
+      } else if (event.key === "Enter" && active) {
+        window.open(active.url, "_blank", "noopener,noreferrer");
+      }
+    };
+
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [filtered, activeIndex, active]);
+
+  const newsCount = items.filter((item) => item.kind === "news").length;
+  const paperCount = items.filter((item) => item.kind === "paper").length;
 
   return (
     <motion.div
       key={weekKey}
-      className="roundup-front"
-      initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
+      className="roundup-desk"
+      initial={prefersReducedMotion ? false : { opacity: 0, y: 6 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={calmTween(0.28)}
+      transition={calmTween(0.25)}
     >
-      <article className="roundup-lead">
-        <p className="roundup-kicker">
-          <span>Lead</span>
-          <span aria-hidden>·</span>
-          <span>{lead.kind === "paper" ? "Paper" : "News"}</span>
-          <span aria-hidden>·</span>
-          <span>{lead.source}</span>
-        </p>
-        <h2 className="roundup-lead__title">
-          <a href={lead.url} target="_blank" rel="noopener noreferrer">
-            {lead.headline}
-          </a>
-        </h2>
-        <p className="roundup-lead__dek">{lead.whyMe}</p>
-        <p className="roundup-lead__summary">{lead.summary}</p>
-        <a
-          href={lead.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="roundup-lead__cta"
+      <div className="roundup-desk__listpane">
+        <div
+          className="roundup-desk__filters"
+          role="tablist"
+          aria-label="Filter stories"
         >
-          Read source
-          <ArrowUpRight className="size-3.5" aria-hidden />
-        </a>
-      </article>
+          {(
+            [
+              { id: "all", label: "All", count: items.length },
+              { id: "news", label: "News", count: newsCount },
+              { id: "paper", label: "Papers", count: paperCount },
+            ] as const
+          ).map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              role="tab"
+              aria-selected={filter === tab.id}
+              className={`roundup-desk__filter${
+                filter === tab.id ? " is-active" : ""
+              }`}
+              onClick={() => setFilter(tab.id)}
+            >
+              {tab.label}
+              <span>{tab.count}</span>
+            </button>
+          ))}
+        </div>
 
-      <div className="roundup-front__rail">
-        {secondary.length > 0 ? (
-          <section className="roundup-secondaries" aria-label="Top stories">
-            {secondary.map((item, i) => {
-              const index = i + 1;
-              const open = focusUrl === item.url;
-              return (
-                <article
-                  key={item.url}
-                  className={`roundup-secondary${open ? " is-open" : ""}`}
+        <ol className="roundup-desk__list" role="listbox" aria-label="Stories">
+          {filtered.map((item, index) => {
+            const selected = item.url === active?.url;
+            return (
+              <li key={item.url}>
+                <button
+                  type="button"
+                  role="option"
+                  aria-selected={selected}
+                  className={`roundup-desk__row${selected ? " is-active" : ""}`}
+                  onClick={() => setActiveUrl(item.url)}
                 >
-                  <p className="roundup-kicker">
-                    <span>{padIndex(index)}</span>
-                    <span aria-hidden>·</span>
-                    <span>{item.kind === "paper" ? "Paper" : "News"}</span>
-                    <span aria-hidden>·</span>
-                    <span>{item.source}</span>
-                  </p>
-                  <h3 className="roundup-secondary__title">
-                    <a
-                      href={item.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
+                  <span className="roundup-desk__index" aria-hidden>
+                    {padIndex(index)}
+                  </span>
+                  <span className="roundup-desk__row-copy">
+                    <span className="roundup-desk__row-title">
                       {item.headline}
-                    </a>
-                  </h3>
-                  <div className="roundup-secondary__actions">
-                    <button
-                      type="button"
-                      className="roundup-ghost"
-                      aria-expanded={open}
-                      onClick={() =>
-                        setFocusUrl((current) =>
-                          current === item.url ? null : item.url,
-                        )
-                      }
-                    >
-                      Why
-                    </button>
-                    <a
-                      href={item.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="roundup-ghost roundup-ghost--link"
-                    >
-                      Open
-                      <ArrowUpRight className="size-3" aria-hidden />
-                    </a>
-                  </div>
-                  <AnimatePresence initial={false}>
-                    {open ? (
-                      <motion.p
-                        key="why"
-                        className="roundup-secondary__why"
-                        initial={
-                          prefersReducedMotion ? false : { opacity: 0, height: 0 }
-                        }
-                        animate={{ opacity: 1, height: "auto" }}
-                        exit={
-                          prefersReducedMotion
-                            ? undefined
-                            : { opacity: 0, height: 0 }
-                        }
-                        transition={calmTween(0.18)}
-                      >
-                        {item.whyMe}
-                      </motion.p>
-                    ) : null}
-                  </AnimatePresence>
-                </article>
-              );
-            })}
-          </section>
-        ) : null}
-
-        {rest.length > 0 ? (
-          <section className="roundup-also" aria-label="Also this week">
-            <p className="roundup-also__label">Also this week</p>
-            <ol className="roundup-also__list">
-              {rest.map((item, i) => {
-                const index = i + 1 + secondary.length;
-                const open = focusUrl === item.url;
-                return (
-                  <li
-                    key={item.url}
-                    className={`roundup-also__row${open ? " is-open" : ""}`}
-                  >
-                    <span className="roundup-also__index" aria-hidden>
-                      {padIndex(index)}
                     </span>
-                    <div className="roundup-also__body">
-                      <a
-                        href={item.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="roundup-also__headline"
-                      >
-                        {item.headline}
-                      </a>
-                      <p className="roundup-also__meta">
-                        {item.source}
-                        {item.tags?.[0] ? ` · ${item.tags[0]}` : ""}
-                        <button
-                          type="button"
-                          className="roundup-also__why-btn"
-                          aria-expanded={open}
-                          onClick={() =>
-                            setFocusUrl((current) =>
-                              current === item.url ? null : item.url,
-                            )
-                          }
-                        >
-                          Why
-                        </button>
-                      </p>
-                      <AnimatePresence initial={false}>
-                        {open ? (
-                          <motion.p
-                            key="why"
-                            className="roundup-also__why"
-                            initial={
-                              prefersReducedMotion
-                                ? false
-                                : { opacity: 0, height: 0 }
-                            }
-                            animate={{ opacity: 1, height: "auto" }}
-                            exit={
-                              prefersReducedMotion
-                                ? undefined
-                                : { opacity: 0, height: 0 }
-                            }
-                            transition={calmTween(0.18)}
-                          >
-                            {item.whyMe}
-                          </motion.p>
-                        ) : null}
-                      </AnimatePresence>
-                    </div>
-                  </li>
-                );
-              })}
-            </ol>
-          </section>
-        ) : null}
+                    <span className="roundup-desk__row-meta">
+                      {item.source}
+                      {item.tags?.[0] ? ` · ${item.tags[0]}` : ""}
+                    </span>
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+        </ol>
+
+        <p className="roundup-desk__hint">
+          <kbd>J</kbd>/<kbd>K</kbd> move · <kbd>Enter</kbd> open source
+        </p>
+      </div>
+
+      <div className="roundup-desk__detail" aria-live="polite">
+        <AnimatePresence mode="wait" initial={false}>
+          {active ? (
+            <motion.article
+              key={active.url}
+              className="roundup-desk__story"
+              initial={prefersReducedMotion ? false : { opacity: 0, x: 8 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={prefersReducedMotion ? undefined : { opacity: 0, x: -6 }}
+              transition={calmTween(0.2)}
+            >
+              <p className="roundup-desk__eyebrow">
+                {padIndex(Math.max(activeIndex, 0))}
+                <span aria-hidden> · </span>
+                {active.kind === "paper" ? "Paper" : "News"}
+                <span aria-hidden> · </span>
+                {active.source}
+              </p>
+
+              <h2 className="roundup-desk__headline">{active.headline}</h2>
+
+              {active.tags?.length ? (
+                <ul className="roundup-desk__tags">
+                  {active.tags.map((tag) => (
+                    <li key={tag}>{tag}</li>
+                  ))}
+                </ul>
+              ) : null}
+
+              <div className="roundup-desk__block">
+                <p className="roundup-desk__label">Why it matters</p>
+                <p className="roundup-desk__why">{active.whyMe}</p>
+              </div>
+
+              <div className="roundup-desk__block">
+                <p className="roundup-desk__label">Brief</p>
+                <p className="roundup-desk__summary">{active.summary}</p>
+              </div>
+
+              <a
+                href={active.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="roundup-desk__cta"
+              >
+                Open source
+                <ExternalLink className="size-3.5" aria-hidden />
+              </a>
+            </motion.article>
+          ) : (
+            <p className="type-body-sm text-muted">No stories in this filter.</p>
+          )}
+        </AnimatePresence>
       </div>
     </motion.div>
   );
