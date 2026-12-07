@@ -559,10 +559,14 @@ body {
 
   .about-tile__label {
     margin: 0;
-    font-size: var(--text-kicker);
+    font-size: var(--text-meta);
     font-weight: 700;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
+    line-height: 1.2;
     text-transform: uppercase;
+    /* Lock size so long labels (Education) don't look optically smaller */
+    font-synthesis: none;
+    -webkit-font-smoothing: antialiased;
   }
 
   .about-tile--sky .about-tile__label {

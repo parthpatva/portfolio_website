@@ -19,7 +19,7 @@ export function About() {
       tone: "sky" as const,
     },
     {
-      label: "Background",
+      label: "Earlier",
       value: oneThrive
         ? `${oneThrive.role} · ${oneThrive.company}`
         : "Founding",
