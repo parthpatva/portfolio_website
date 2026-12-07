@@ -33,8 +33,8 @@ export function RoundupStories({
             ...calmTween(0.35),
             delay: prefersReducedMotion ? 0 : Math.min(index, 6) * 0.03,
           }}
-          className={`roundup-story grid gap-2 sm:grid-cols-[2.5rem_minmax(0,1fr)] sm:gap-4 ${
-            compact ? "py-3.5" : "py-4 sm:py-5"
+          className={`roundup-story grid gap-1.5 sm:grid-cols-[2.25rem_minmax(0,1fr)] sm:gap-3 ${
+            compact ? "py-2.5" : "py-3 sm:py-3.5"
           }`}
         >
           <span
@@ -63,7 +63,7 @@ export function RoundupStories({
               ) : null}
             </div>
 
-            <h3 className="type-card mt-1.5 text-foreground text-balance">
+            <h3 className="type-card mt-1 text-foreground text-balance">
               <a
                 href={item.url}
                 target="_blank"
@@ -74,9 +74,9 @@ export function RoundupStories({
               </a>
             </h3>
 
-            <p className="type-body-sm mt-1.5 max-w-2xl text-muted">{item.summary}</p>
+            <p className="type-body-sm mt-1 max-w-2xl text-muted">{item.summary}</p>
 
-            <p className="type-body-sm mt-2 max-w-2xl text-foreground/80">
+            <p className="type-body-sm mt-1.5 max-w-2xl text-foreground/80">
               <span className="font-medium text-muted">Why it matters — </span>
               {item.whyMe}
             </p>
@@ -85,7 +85,7 @@ export function RoundupStories({
               href={item.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-2.5 inline-flex items-center gap-1.5 text-[length:var(--text-body-sm)] font-medium text-accent hover:opacity-80"
+              className="mt-1.5 inline-flex items-center gap-1.5 text-[length:var(--text-body-sm)] font-medium text-accent hover:opacity-80"
             >
               {item.kind === "paper" ? "Open paper" : "Open article"}
               <ArrowUpRight className="size-3.5" aria-hidden />

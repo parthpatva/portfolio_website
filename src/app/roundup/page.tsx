@@ -35,7 +35,7 @@ export default function RoundupPage() {
       <Navbar />
       <main id="main-content" className="pt-[var(--nav-h)]">
         <header className="border-b border-border">
-          <div className="site-shell max-w-3xl pb-7 pt-6 sm:pb-8 sm:pt-7">
+          <div className="site-shell page-masthead max-w-3xl">
             <a
               href="/"
               className="type-body-sm inline-flex items-center gap-2 text-muted hover:text-foreground"
@@ -44,10 +44,10 @@ export default function RoundupPage() {
               Home
             </a>
 
-            <div className="mt-5 flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+            <div className="mt-3 flex flex-wrap items-end justify-between gap-x-6 gap-y-1.5">
               <div className="min-w-0">
                 <p className="section-kicker">Weekly</p>
-                <h1 className="type-page mt-1 text-foreground text-balance">
+                <h1 className="type-page mt-0.5 text-foreground text-balance">
                   Tech roundup
                 </h1>
               </div>
@@ -58,30 +58,37 @@ export default function RoundupPage() {
             </div>
 
             {weekLabel && latest ? (
-              <p className="type-meta mt-4 flex flex-wrap gap-x-4 gap-y-1">
-                <span>
-                  <span className="text-foreground/70">Edition</span>{" "}
-                  <span className="font-medium text-foreground">{weekLabel}</span>
-                </span>
-                <span aria-hidden className="text-border">
-                  ·
-                </span>
-                <span>
-                  <span className="text-foreground/70">Sources</span>{" "}
-                  <span className="font-medium text-foreground">
-                    {latest.items.length}
+              <div className="mt-3 space-y-1.5">
+                <p className="type-meta flex flex-wrap gap-x-4 gap-y-1">
+                  <span>
+                    <span className="text-foreground/70">Edition</span>{" "}
+                    <span className="font-medium text-foreground">
+                      {weekLabel}
+                    </span>
                   </span>
-                </span>
-                <span aria-hidden className="text-border">
-                  ·
-                </span>
-                <span>
-                  <span className="text-foreground/70">Format</span>{" "}
-                  <span className="font-medium text-foreground">
-                    News + papers
+                  <span aria-hidden className="text-border">
+                    ·
                   </span>
-                </span>
-              </p>
+                  <span>
+                    <span className="text-foreground/70">Sources</span>{" "}
+                    <span className="font-medium text-foreground">
+                      {latest.items.length}
+                    </span>
+                  </span>
+                  <span aria-hidden className="text-border">
+                    ·
+                  </span>
+                  <span>
+                    <span className="text-foreground/70">Format</span>{" "}
+                    <span className="font-medium text-foreground">
+                      News + papers
+                    </span>
+                  </span>
+                </p>
+                <p className="type-body-sm max-w-2xl text-muted">
+                  {latest.intro}
+                </p>
+              </div>
             ) : null}
           </div>
         </header>

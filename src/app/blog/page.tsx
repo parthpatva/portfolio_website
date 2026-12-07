@@ -38,7 +38,7 @@ export default function BlogIndexPage() {
       <Navbar />
       <main id="main-content" className="pt-[var(--nav-h)]">
         <header className="border-b border-border">
-          <div className="site-shell max-w-3xl pb-7 pt-6 sm:pb-8 sm:pt-7">
+          <div className="site-shell page-masthead max-w-3xl">
             <Link
               href="/"
               className="type-body-sm inline-flex items-center gap-2 text-muted hover:text-foreground"
@@ -47,10 +47,12 @@ export default function BlogIndexPage() {
               Home
             </Link>
 
-            <div className="mt-5 flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+            <div className="mt-3 flex flex-wrap items-end justify-between gap-x-6 gap-y-1.5">
               <div className="min-w-0">
                 <p className="section-kicker">Writing</p>
-                <h1 className="type-page mt-1 text-foreground text-balance">Blog</h1>
+                <h1 className="type-page mt-0.5 text-foreground text-balance">
+                  Blog
+                </h1>
               </div>
               <p className="type-lead max-w-md">
                 Notes on FinTech platforms, backend services, and applied AI/ML —
@@ -60,7 +62,7 @@ export default function BlogIndexPage() {
           </div>
         </header>
 
-        <section className="site-section site-section--tight">
+        <section className="site-section site-section--dense">
           <div className="site-shell max-w-3xl">
             {posts.length === 0 ? (
               <p className="text-muted">No posts yet. Check back soon.</p>
@@ -81,13 +83,13 @@ export default function BlogIndexPage() {
                             {estimateReadingMinutes(post.body)} min read
                           </span>
                         </div>
-                        <h2 className="type-card mt-1.5 text-foreground text-balance">
+                        <h2 className="type-card mt-1 text-foreground text-balance">
                           {post.title}
                         </h2>
-                        <p className="type-body-sm mt-1.5 max-w-2xl text-muted">
+                        <p className="type-body-sm mt-1 max-w-2xl text-muted">
                           {post.description}
                         </p>
-                        <ul className="mt-3 flex flex-wrap gap-1.5">
+                        <ul className="mt-2 flex flex-wrap gap-1.5">
                           {post.tags.map((tag) => (
                             <li key={tag} className="chip">
                               {tag}

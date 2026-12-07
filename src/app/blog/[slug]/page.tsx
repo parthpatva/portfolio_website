@@ -96,7 +96,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       <Navbar />
       <main id="main-content" className="pt-[var(--nav-h)]">
         <article className="border-b border-border">
-          <header className="site-shell max-w-3xl pb-10 pt-10 sm:pb-12 sm:pt-12">
+          <header className="site-shell page-masthead max-w-3xl">
             <Link
               href="/blog"
               className="type-body-sm inline-flex items-center gap-2 text-muted hover:text-foreground"
@@ -105,7 +105,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               Blog
             </Link>
 
-            <div className="type-meta mt-10 flex flex-wrap items-center gap-x-3 gap-y-1 tracking-wide">
+            <div className="type-meta mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 tracking-wide">
               <time dateTime={post.publishedAt}>
                 {formatPostDate(post.publishedAt)}
               </time>
@@ -115,11 +115,11 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               <span>{minutes} min read</span>
             </div>
 
-            <h1 className="type-page mt-3 text-foreground text-balance">
+            <h1 className="type-page mt-2 text-foreground text-balance">
               {post.title}
             </h1>
-            <p className="type-lead mt-4 max-w-2xl">{post.description}</p>
-            <ul className="mt-6 flex flex-wrap gap-2">
+            <p className="type-lead mt-2 max-w-2xl">{post.description}</p>
+            <ul className="mt-3 flex flex-wrap gap-1.5">
               {post.tags.map((tag) => (
                 <li key={tag} className="chip">
                   {tag}

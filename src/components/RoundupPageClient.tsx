@@ -1,12 +1,10 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
 import {
   formatWeekLabel,
   type RoundupEdition,
 } from "@/data/roundups";
 import { RoundupStories } from "@/components/RoundupStories";
-import { calmTween } from "@/lib/motion";
 
 interface RoundupPageClientProps {
   latest: RoundupEdition | undefined;
@@ -17,11 +15,9 @@ export function RoundupPageClient({
   latest,
   archive,
 }: RoundupPageClientProps) {
-  const prefersReducedMotion = useReducedMotion();
-
   if (!latest) {
     return (
-      <section className="site-section site-section--tight">
+      <section className="site-section site-section--dense">
         <div className="site-shell max-w-3xl">
           <p className="text-muted">No editions yet. Check back soon.</p>
         </div>
@@ -33,25 +29,12 @@ export function RoundupPageClient({
     <>
       <section
         aria-labelledby="latest-roundup-heading"
-        className="site-section site-section--tight border-b border-border"
+        className="site-section site-section--dense border-b border-border"
       >
         <div className="site-shell max-w-3xl">
-          <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 6 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-40px" }}
-            transition={calmTween(0.3)}
-            className="mb-6"
-          >
-            <p className="type-meta tracking-wide">
-              {formatWeekLabel(latest.weekOf)} · {latest.items.length} sources
-            </p>
-            <h2 id="latest-roundup-heading" className="type-feature mt-1 text-foreground">
-              {latest.title}
-            </h2>
-            <p className="type-body-sm mt-2 max-w-2xl text-muted">{latest.intro}</p>
-          </motion.div>
-
+          <h2 id="latest-roundup-heading" className="sr-only">
+            {latest.title}
+          </h2>
           <RoundupStories items={latest.items} />
         </div>
       </section>
@@ -59,22 +42,24 @@ export function RoundupPageClient({
       {archive.length > 0 ? (
         <section
           aria-labelledby="archive-heading"
-          className="site-section site-section--tight"
+          className="site-section site-section--dense"
         >
           <div className="site-shell max-w-3xl">
             <h2 id="archive-heading" className="type-card text-foreground">
               Earlier weeks
             </h2>
-            <div className="mt-5 space-y-10">
+            <div className="mt-3 space-y-7">
               {archive.map((edition) => (
                 <article key={edition.weekOf}>
-                  <header className="mb-4">
+                  <header className="mb-3">
                     <p className="type-meta tracking-wide">
                       {formatWeekLabel(edition.weekOf)} ·{" "}
                       {edition.items.length} sources
                     </p>
-                    <h3 className="type-card mt-1 text-foreground">{edition.title}</h3>
-                    <p className="type-body-sm mt-1.5 max-w-2xl text-muted">
+                    <h3 className="type-card mt-0.5 text-foreground">
+                      {edition.title}
+                    </h3>
+                    <p className="type-body-sm mt-1 max-w-2xl text-muted">
                       {edition.intro}
                     </p>
                   </header>
@@ -85,7 +70,7 @@ export function RoundupPageClient({
           </div>
         </section>
       ) : (
-        <section className="border-b border-border py-7">
+        <section className="border-b border-border py-5">
           <div className="site-shell max-w-3xl">
             <p className="type-body-sm text-muted">
               Previous editions will collect here as new weeks go live.
