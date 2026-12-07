@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Syne } from "next/font/google";
+import { Inter, Outfit } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { Providers } from "@/components/Providers";
 import { JsonLd } from "@/components/JsonLd";
@@ -7,15 +7,15 @@ import { portfolio } from "@/data/portfolio";
 import { absoluteUrl, siteUrl } from "@/lib/seo";
 import "./globals.css";
 
-/* UI — clean geometric sans (Awwwards-style secondary type) */
+/* UI — readable workhorse */
 const sans = Inter({
   subsets: ["latin"],
   variable: "--font-sans-loaded",
   display: "swap",
 });
 
-/* Display — bold geometric (GARCY / SOTD energy) */
-const display = Syne({
+/* Display — premium geometric without Syne’s stretched feel */
+const display = Outfit({
   subsets: ["latin"],
   variable: "--font-display-loaded",
   display: "swap",

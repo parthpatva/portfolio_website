@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Navbar } from "@/components/Navbar";
 import { CommandPalette } from "@/components/CommandPalette";
 import { ArcadePortal } from "@/components/ArcadePortal";
@@ -31,7 +32,15 @@ export default function RoundupPage() {
     <>
       <Navbar />
       <main id="main-content" className="roundup-page">
-        <RoundupPageClient latest={latest} archive={archive} />
+        <Suspense
+          fallback={
+            <div className="roundup-stage">
+              <p className="type-body text-muted">Loading roundup…</p>
+            </div>
+          }
+        >
+          <RoundupPageClient latest={latest} archive={archive} />
+        </Suspense>
       </main>
       <CommandPalette />
       <ArcadePortal />

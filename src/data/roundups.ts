@@ -21,7 +21,12 @@ export interface RoundupEdition {
   items: RoundupItem[];
 }
 
-/** Newest edition first. Curate top tech stories each week (broad scope), then redeploy. */
+/**
+ * Publishing a new week:
+ * 1. Prepend a RoundupEdition here (newest first) — weekOf = that Monday (YYYY-MM-DD).
+ * 2. Keep ~8–12 items so the board stays one screen.
+ * 3. Commit + deploy. /roundup shows the latest; older weeks appear as chips (?week=).
+ */
 export const roundups: RoundupEdition[] = [
   {
     weekOf: "2026-12-01",
@@ -154,6 +159,16 @@ export function formatWeekLabel(weekOf: string): string {
     month: "short",
     day: "numeric",
     year: "numeric",
+    timeZone: "UTC",
+  });
+}
+
+/** Compact chip label for the archive rail. */
+export function formatWeekShort(weekOf: string): string {
+  const date = new Date(`${weekOf}T12:00:00Z`);
+  return date.toLocaleDateString("en-IN", {
+    month: "short",
+    day: "numeric",
     timeZone: "UTC",
   });
 }

@@ -4,7 +4,7 @@
 
 :root {
   /*
-   * White canvas · multicolor washes · Syne/Inter type · yellow CTA
+   * White canvas · multicolor washes · Outfit/Inter type · yellow CTA
    */
   --background: #ffffff;
   --background-soft: #f7f7f8;
@@ -307,7 +307,7 @@ body {
 
 .font-display {
   font-family: var(--font-display);
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
   font-weight: 700;
   font-optical-sizing: auto;
 }
@@ -386,9 +386,9 @@ body {
     margin: 0.45rem 0 0;
     font-family: var(--font-display);
     font-size: var(--text-section);
-    font-weight: 750;
-    letter-spacing: -0.045em;
-    line-height: 1.08;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
     color: var(--foreground);
     text-wrap: balance;
   }
@@ -546,32 +546,32 @@ body {
     font-family: var(--font-display);
     font-size: var(--text-page);
     font-weight: 700;
-    letter-spacing: -0.03em;
-    line-height: 1.08;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
   }
 
   .type-section {
     font-family: var(--font-display);
     font-size: var(--text-section);
     font-weight: 700;
-    letter-spacing: -0.03em;
-    line-height: 1.08;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
   }
 
   .type-feature {
     font-family: var(--font-display);
     font-size: var(--text-feature);
     font-weight: 700;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.018em;
     line-height: 1.15;
   }
 
   .type-card {
-    font-family: var(--font-display);
+    font-family: var(--font-sans);
     font-size: var(--text-card);
     font-weight: 650;
-    letter-spacing: -0.025em;
-    line-height: 1.25;
+    letter-spacing: -0.015em;
+    line-height: 1.3;
   }
 
   .type-lead {
@@ -692,7 +692,7 @@ body {
     font-family: var(--font-display);
     font-size: var(--text-feature);
     font-weight: 700;
-    letter-spacing: -0.035em;
+    letter-spacing: -0.02em;
     line-height: 1.12;
   }
 
@@ -838,7 +838,7 @@ body {
     font-family: var(--font-display);
     font-size: var(--text-card);
     font-weight: 700;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.02em;
     line-height: 1.2;
     min-height: 2.4em;
     color: var(--foreground);
@@ -1080,7 +1080,7 @@ body {
     font-family: var(--font-display);
     font-size: var(--text-card);
     font-weight: 700;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.02em;
     line-height: 1.15;
     color: var(--foreground);
     transition: color var(--duration-fast) var(--ease-out);
@@ -1595,7 +1595,7 @@ button {
 .hero-landing__first,
 .hero-landing__last {
   font-size: var(--text-feature);
-  letter-spacing: -0.045em;
+  letter-spacing: -0.02em;
 }
 
 .hero-landing__last {
@@ -1702,7 +1702,7 @@ button {
   .hero-landing__first,
   .hero-landing__last {
     font-size: var(--text-feature);
-    letter-spacing: -0.03em;
+    letter-spacing: -0.02em;
   }
 
   .hero-landing__meta {
@@ -2571,7 +2571,7 @@ button {
   font-family: var(--font-display);
   font-size: var(--text-feature);
   font-weight: 650;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.02em;
   line-height: 1.12;
   color: var(--foreground);
   transition: color var(--duration-fast) var(--ease-out);
@@ -2658,7 +2658,7 @@ button {
   font-family: var(--font-display);
   font-size: var(--text-card);
   font-weight: 650;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
   line-height: 1.22;
   color: var(--foreground);
   transition: color var(--duration-fast) var(--ease-out);
@@ -2684,7 +2684,7 @@ button {
   list-style: none;
 }
 
-/* Roundup — single-viewport mosaic spectacle */
+/* Roundup — one week, even board, archive via week chips */
 html.roundup-lock,
 html.roundup-lock body {
   overflow: hidden;
@@ -2703,10 +2703,14 @@ html.roundup-lock body {
   height: calc(100dvh - var(--nav-h));
   max-height: calc(100dvh - var(--nav-h));
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
-  gap: 0.55rem;
-  padding: 0.55rem clamp(0.75rem, 2vw, 1.5rem) 0.75rem;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  gap: 0.5rem;
+  padding: 0.5rem clamp(0.75rem, 2vw, 1.5rem) 0.7rem;
   overflow: hidden;
+}
+
+.roundup-stage:not(:has(.roundup-stage__weeks)) {
+  grid-template-rows: auto minmax(0, 1fr);
 }
 
 .roundup-stage__chrome {
@@ -2714,8 +2718,7 @@ html.roundup-lock body {
   flex-wrap: wrap;
   align-items: end;
   justify-content: space-between;
-  gap: 0.55rem 1.25rem;
-  min-height: 0;
+  gap: 0.45rem 1.25rem;
 }
 
 .roundup-stage__brand {
@@ -2726,24 +2729,24 @@ html.roundup-lock body {
   margin: 0;
   font-size: var(--text-kicker);
   font-weight: 650;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--muted);
 }
 
 .roundup-stage__title {
-  margin: 0.1rem 0 0;
+  margin: 0.08rem 0 0;
   font-family: var(--font-display);
-  font-size: clamp(1.35rem, 2.8vw, 1.85rem);
-  font-weight: 750;
-  letter-spacing: -0.045em;
-  line-height: 1.05;
+  font-size: clamp(1.35rem, 2.6vw, 1.75rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
   color: var(--foreground);
 }
 
 .roundup-stage__meta {
   display: grid;
-  gap: 0.35rem;
+  gap: 0.25rem;
   justify-items: end;
   text-align: right;
 }
@@ -2757,19 +2760,27 @@ html.roundup-lock body {
 
 .roundup-stage__weeks {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.3rem;
-  justify-content: end;
+  flex-wrap: nowrap;
+  gap: 0.35rem;
+  overflow-x: auto;
+  padding-bottom: 0.1rem;
+  scrollbar-width: thin;
+  min-width: 0;
 }
 
 .roundup-stage__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex: none;
   border-radius: 999px;
   border: 1px solid var(--border);
-  background: color-mix(in oklab, var(--elevated) 85%, transparent);
-  padding: 0.28rem 0.65rem;
+  background: color-mix(in oklab, var(--elevated) 88%, transparent);
+  padding: 0.32rem 0.7rem;
   font-size: var(--text-meta);
   font-weight: 650;
   color: var(--muted);
+  white-space: nowrap;
 }
 
 .roundup-stage__chip.is-active {
@@ -2778,44 +2789,40 @@ html.roundup-lock body {
   box-shadow: var(--shadow-soft);
 }
 
+.roundup-stage__chip-count {
+  display: inline-flex;
+  min-width: 1.15rem;
+  justify-content: center;
+  border-radius: 999px;
+  padding: 0.05rem 0.3rem;
+  font-variant-numeric: tabular-nums;
+  background: color-mix(in oklab, var(--foreground) 6%, transparent);
+}
+
+.roundup-stage__chip.is-active .roundup-stage__chip-count {
+  background: color-mix(in oklab, var(--cta) 70%, transparent);
+  color: var(--cta-ink);
+}
+
 .roundup-board {
+  --board-cols: 2;
+  --board-rows: 5;
   list-style: none;
   margin: 0;
   padding: 0;
   min-height: 0;
   height: 100%;
   display: grid;
-  gap: 0.45rem;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-auto-rows: minmax(0, 1fr);
+  gap: 0.5rem;
+  grid-template-columns: repeat(var(--board-cols), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--board-rows), minmax(0, 1fr));
   overflow: hidden;
 }
 
-@media (min-width: 720px) {
+@media (max-width: 719px) {
   .roundup-board {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    grid-template-rows: repeat(4, minmax(0, 1fr));
-    grid-auto-flow: dense;
-    gap: 0.55rem;
-  }
-
-  .roundup-tile--hero {
-    grid-column: span 2;
-    grid-row: span 2;
-  }
-
-  .roundup-tile--wide {
-    grid-column: span 2;
-  }
-
-  .roundup-tile--cell {
-    grid-column: span 1;
-  }
-}
-
-@media (min-width: 1100px) {
-  .roundup-board {
-    gap: 0.7rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(var(--board-rows-mobile, 5), minmax(0, 1fr));
   }
 }
 
@@ -2827,9 +2834,9 @@ html.roundup-lock body {
   border-radius: var(--radius-md);
   background:
     linear-gradient(
-      155deg,
-      color-mix(in oklab, var(--elevated) 55%, transparent),
-      transparent 42%
+      160deg,
+      color-mix(in oklab, var(--elevated) 58%, transparent),
+      transparent 46%
     ),
     var(--tile-wash);
   border: 1px solid color-mix(in oklab, var(--tile-accent) 14%, transparent);
@@ -2872,13 +2879,9 @@ html.roundup-lock body {
   flex-direction: column;
   height: 100%;
   min-height: 0;
-  padding: 0.65rem 0.7rem 0.7rem;
+  padding: 0.7rem 0.75rem 0.65rem;
   color: inherit;
   text-decoration: none;
-}
-
-.roundup-tile--hero .roundup-tile__link {
-  padding: 0.85rem 0.95rem 0.9rem;
 }
 
 .roundup-tile__top {
@@ -2886,60 +2889,60 @@ html.roundup-lock body {
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  margin-bottom: 0.35rem;
+  flex: none;
+  margin-bottom: 0.4rem;
 }
 
 .roundup-tile__index {
-  font-family: var(--font-display);
+  font-family: var(--font-sans);
   font-size: var(--text-meta);
-  font-weight: 750;
-  letter-spacing: 0.06em;
+  font-weight: 700;
+  letter-spacing: 0.04em;
   font-variant-numeric: tabular-nums;
-  color: color-mix(in oklab, var(--tile-accent) 62%, var(--muted));
+  color: color-mix(in oklab, var(--tile-accent) 58%, var(--muted));
 }
 
 .roundup-tile__kind {
   border-radius: 999px;
-  border: 1px solid color-mix(in oklab, var(--tile-accent) 26%, transparent);
-  background: color-mix(in oklab, var(--elevated) 65%, transparent);
-  padding: 0.1rem 0.42rem;
+  border: 1px solid color-mix(in oklab, var(--tile-accent) 24%, transparent);
+  background: color-mix(in oklab, var(--elevated) 70%, transparent);
+  padding: 0.1rem 0.4rem;
   font-size: 0.65rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--tile-accent);
 }
 
 .roundup-tile__title {
   margin: 0;
-  flex: 1;
+  flex: 1 1 auto;
   min-height: 0;
-  font-family: var(--font-display);
-  font-size: clamp(0.78rem, 1.15vw, 0.98rem);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.22;
+  font-family: var(--font-sans);
+  font-size: clamp(0.82rem, 1.05vw, 0.98rem);
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
   color: var(--foreground);
   display: -webkit-box;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
+  -webkit-line-clamp: 4;
   overflow: hidden;
 }
 
-.roundup-tile--hero .roundup-tile__title {
-  font-size: clamp(1.05rem, 2vw, 1.65rem);
-  letter-spacing: -0.04em;
-  line-height: 1.12;
-  -webkit-line-clamp: 5;
-}
-
-.roundup-tile--wide .roundup-tile__title {
-  font-size: clamp(0.88rem, 1.3vw, 1.12rem);
-  -webkit-line-clamp: 3;
+.roundup-tile__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex: none;
+  margin-top: 0.45rem;
+  min-width: 0;
 }
 
 .roundup-tile__source {
-  margin: 0.45rem 0 0;
+  margin: 0;
+  min-width: 0;
   font-size: var(--text-meta);
   font-weight: 550;
   color: var(--muted);
@@ -2950,21 +2953,29 @@ html.roundup-lock body {
 
 .roundup-tile__reveal {
   display: none;
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 0.65rem 0.75rem 0.7rem;
+  background: linear-gradient(
+    to top,
+    color-mix(in oklab, var(--elevated) 96%, var(--tile-wash)),
+    color-mix(in oklab, var(--elevated) 88%, var(--tile-wash))
+  );
+  border-top: 1px solid color-mix(in oklab, var(--tile-accent) 16%, transparent);
 }
 
 .roundup-tile__why {
-  margin: 0.45rem 0 0;
+  margin: 0;
   font-size: var(--text-meta);
   line-height: 1.4;
-  color: color-mix(in oklab, var(--foreground) 78%, var(--muted));
+  color: color-mix(in oklab, var(--foreground) 82%, var(--muted));
   display: -webkit-box;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
+  -webkit-line-clamp: 4;
   overflow: hidden;
 }
 
 .roundup-tile__why-label {
-  display: inline;
   margin-right: 0.3rem;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -2973,31 +2984,26 @@ html.roundup-lock body {
 }
 
 .roundup-tile__open {
-  position: absolute;
-  right: 0.65rem;
-  bottom: 0.55rem;
   display: inline-flex;
   align-items: center;
-  gap: 0.25rem;
+  gap: 0.2rem;
+  flex: none;
   border-radius: 999px;
-  background: var(--tile-accent);
-  color: #fff;
-  padding: 0.28rem 0.55rem;
+  background: transparent;
+  color: var(--tile-accent);
+  padding: 0.2rem 0.45rem;
   font-size: var(--text-meta);
   font-weight: 650;
   opacity: 0;
-  transform: translateY(4px);
-  transition:
-    opacity var(--duration-fast) var(--ease-out),
-    transform var(--duration-fast) var(--ease-out);
+  transition: opacity var(--duration-fast) var(--ease-out);
   pointer-events: none;
 }
 
 @media (hover: hover) {
   .roundup-tile:hover {
-    transform: translateY(-2px) scale(1.01);
+    transform: translateY(-1px);
     box-shadow: var(--shadow-lift);
-    border-color: color-mix(in oklab, var(--tile-accent) 32%, transparent);
+    border-color: color-mix(in oklab, var(--tile-accent) 28%, transparent);
     z-index: 2;
   }
 
@@ -3007,11 +3013,8 @@ html.roundup-lock body {
 
   .roundup-tile:hover .roundup-tile__open {
     opacity: 1;
-    transform: translateY(0);
-  }
-
-  .roundup-tile:hover .roundup-tile__title {
-    color: color-mix(in oklab, var(--tile-accent) 55%, var(--foreground));
+    background: var(--tile-accent);
+    color: #fff;
   }
 }
 
@@ -3021,18 +3024,14 @@ html.roundup-lock body {
 
 .roundup-tile__link:focus-visible .roundup-tile__open {
   opacity: 1;
-  transform: translateY(0);
+  background: var(--tile-accent);
+  color: #fff;
 }
 
 @media (max-width: 719px) {
   .roundup-stage {
     gap: 0.4rem;
     padding-inline: 0.65rem;
-    padding-bottom: 0.55rem;
-  }
-
-  .roundup-stage__chrome {
-    align-items: start;
   }
 
   .roundup-stage__meta {
@@ -3041,21 +3040,9 @@ html.roundup-lock body {
     width: 100%;
   }
 
-  .roundup-board {
-    gap: 0.35rem;
-  }
-
-  .roundup-tile__link {
-    padding: 0.5rem 0.55rem 0.55rem;
-  }
-
   .roundup-tile__title {
-    -webkit-line-clamp: 2;
-    font-size: 0.78rem;
-  }
-
-  .roundup-tile__source {
-    margin-top: 0.25rem;
+    -webkit-line-clamp: 3;
+    font-size: 0.8rem;
   }
 
   .roundup-tile__open {
@@ -3130,11 +3117,11 @@ html.roundup-lock body {
 }
 
 .roundup-teaser__tile strong {
-  font-family: var(--font-display);
+  font-family: var(--font-sans);
   font-size: clamp(0.85rem, 1.3vw, 1.05rem);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.2;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;

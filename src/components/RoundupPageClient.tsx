@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import {
   formatWeekLabel,
+  formatWeekShort,
   type RoundupEdition,
 } from "@/data/roundups";
 import { RoundupBoard } from "@/components/RoundupBoard";
@@ -16,7 +18,10 @@ interface RoundupPageClientProps {
   archive: RoundupEdition[];
 }
 
-/** Single-viewport roundup — every story on stage, no page scroll. */
+/**
+ * One edition = one screen. New weeks are prepended in data/roundups.ts;
+ * the week rail scales as the archive grows (chips scroll, URL ?week=).
+ */
 export function RoundupPageClient({
   latest,
   archive,
@@ -25,9 +30,28 @@ export function RoundupPageClient({
     () => (latest ? [latest, ...archive] : archive),
     [latest, archive],
   );
-  const [selectedWeek, setSelectedWeek] = useState(
-    () => editions[0]?.weekOf ?? "",
-  );
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const weekParam = searchParams.get("week");
+
+  const initialWeek =
+    (weekParam &&
+      editions.find((edition) => edition.weekOf === weekParam)?.weekOf) ||
+    editions[0]?.weekOf ||
+    "";
+
+  const [selectedWeek, setSelectedWeek] = useState(initialWeek);
+
+  useEffect(() => {
+    if (
+      weekParam &&
+      editions.some((edition) => edition.weekOf === weekParam) &&
+      weekParam !== selectedWeek
+    ) {
+      setSelectedWeek(weekParam);
+    }
+  }, [weekParam, editions, selectedWeek]);
 
   const active =
     editions.find((edition) => edition.weekOf === selectedWeek) ?? editions[0];
@@ -40,6 +64,20 @@ export function RoundupPageClient({
       document.documentElement.classList.remove("roundup-lock");
     };
   }, []);
+
+  const selectWeek = (weekOf: string) => {
+    setSelectedWeek(weekOf);
+    const params = new URLSearchParams(searchParams.toString());
+    if (weekOf === editions[0]?.weekOf) {
+      params.delete("week");
+    } else {
+      params.set("week", weekOf);
+    }
+    const query = params.toString();
+    router.replace(query ? `${pathname}?${query}` : pathname, {
+      scroll: false,
+    });
+  };
 
   if (!active) {
     return (
@@ -65,31 +103,35 @@ export function RoundupPageClient({
             <span aria-hidden> · </span>
             {active.items.length} sources
           </p>
-          {multiWeek ? (
-            <div
-              className="roundup-stage__weeks"
-              role="tablist"
-              aria-label="Editions"
-            >
-              {editions.map((edition) => {
-                const isActive = edition.weekOf === active.weekOf;
-                return (
-                  <button
-                    key={edition.weekOf}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    className={`roundup-stage__chip${isActive ? " is-active" : ""}`}
-                    onClick={() => setSelectedWeek(edition.weekOf)}
-                  >
-                    {formatWeekLabel(edition.weekOf)}
-                  </button>
-                );
-              })}
-            </div>
-          ) : null}
         </div>
       </header>
+
+      {multiWeek ? (
+        <div
+          className="roundup-stage__weeks"
+          role="tablist"
+          aria-label="Past editions"
+        >
+          {editions.map((edition) => {
+            const isActive = edition.weekOf === active.weekOf;
+            return (
+              <button
+                key={edition.weekOf}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                className={`roundup-stage__chip${isActive ? " is-active" : ""}`}
+                onClick={() => selectWeek(edition.weekOf)}
+              >
+                {formatWeekShort(edition.weekOf)}
+                <span className="roundup-stage__chip-count">
+                  {edition.items.length}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      ) : null}
 
       <RoundupBoard items={active.items} weekKey={active.weekOf} />
     </div>

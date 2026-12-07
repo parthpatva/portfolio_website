@@ -12,11 +12,14 @@ function padIndex(index: number) {
   return String(index + 1).padStart(2, "0");
 }
 
-function tileSpan(index: number, total: number) {
-  if (index === 0) return "hero";
-  /* Last three span 2 so a 4×4 board closes flush (10-up layout). */
-  if (total >= 8 && index >= total - 3) return "wide";
-  return "cell";
+/** Even board — columns/rows from count so every tile matches. */
+function boardGeometry(count: number) {
+  if (count <= 4) return { cols: 2, rows: Math.max(2, Math.ceil(count / 2)) };
+  if (count <= 6) return { cols: 3, rows: 2 };
+  if (count <= 8) return { cols: 4, rows: 2 };
+  if (count <= 10) return { cols: 5, rows: 2 };
+  if (count <= 12) return { cols: 4, rows: 3 };
+  return { cols: 5, rows: Math.ceil(count / 5) };
 }
 
 interface RoundupBoardProps {
@@ -24,27 +27,32 @@ interface RoundupBoardProps {
   weekKey: string;
 }
 
-/** All stories visible at once — fixed mosaic, no scroll / show-more. */
 export function RoundupBoard({ items, weekKey }: RoundupBoardProps) {
   const prefersReducedMotion = useReducedMotion();
+  const { cols, rows } = boardGeometry(items.length);
 
   return (
     <motion.ol
       key={weekKey}
       className="roundup-board"
-      initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+      initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={calmTween(0.35)}
-      style={{ "--board-count": items.length } as CSSProperties}
+      transition={calmTween(0.3)}
+      style={
+        {
+          "--board-cols": cols,
+          "--board-rows": rows,
+          "--board-rows-mobile": Math.ceil(items.length / 2),
+        } as CSSProperties
+      }
     >
       {items.map((item, index) => {
         const tone = TONES[index % TONES.length];
-        const span = tileSpan(index, items.length);
 
         return (
           <li
             key={item.url}
-            className={`roundup-tile roundup-tile--${tone} roundup-tile--${span}`}
+            className={`roundup-tile roundup-tile--${tone}`}
           >
             <a
               href={item.url}
@@ -63,10 +71,16 @@ export function RoundupBoard({ items, weekKey }: RoundupBoardProps) {
 
               <h3 className="roundup-tile__title">{item.headline}</h3>
 
-              <p className="roundup-tile__source">
-                {item.source}
-                {item.tags?.[0] ? ` · ${item.tags[0]}` : ""}
-              </p>
+              <div className="roundup-tile__foot">
+                <p className="roundup-tile__source">
+                  {item.source}
+                  {item.tags?.[0] ? ` · ${item.tags[0]}` : ""}
+                </p>
+                <span className="roundup-tile__open" aria-hidden>
+                  Open
+                  <ArrowUpRight className="size-3.5" />
+                </span>
+              </div>
 
               <div className="roundup-tile__reveal">
                 <p className="roundup-tile__why">
@@ -74,11 +88,6 @@ export function RoundupBoard({ items, weekKey }: RoundupBoardProps) {
                   {item.whyMe}
                 </p>
               </div>
-
-              <span className="roundup-tile__open" aria-hidden>
-                Open
-                <ArrowUpRight className="size-3.5" />
-              </span>
             </a>
           </li>
         );
