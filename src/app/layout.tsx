@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
+import { Bodoni_Moda, Instrument_Sans } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { Providers } from "@/components/Providers";
 import { JsonLd } from "@/components/JsonLd";
@@ -7,16 +7,20 @@ import { portfolio } from "@/data/portfolio";
 import { absoluteUrl, siteUrl } from "@/lib/seo";
 import "./globals.css";
 
-const sans = Plus_Jakarta_Sans({
+/* Variable UI sans — neo-grotesk with width axis */
+const sans = Instrument_Sans({
   subsets: ["latin"],
   variable: "--font-sans-loaded",
   display: "swap",
+  axes: ["wdth"],
 });
 
-const display = Fraunces({
+/* High-contrast display serif — photo-lettering swagger + optical size */
+const display = Bodoni_Moda({
   subsets: ["latin"],
   variable: "--font-display-loaded",
   display: "swap",
+  axes: ["opsz"],
 });
 
 const titleDefault = `${portfolio.name} — Software Engineer · FinTech · AI/ML · Mumbai`;

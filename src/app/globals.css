@@ -255,9 +255,9 @@ body {
 
 .font-display {
   font-family: var(--font-display);
-  letter-spacing: -0.04em;
+  letter-spacing: -0.03em;
   font-weight: 700;
-  font-variation-settings: "SOFT" 0, "WONK" 0;
+  font-optical-sizing: auto;
 }
 
 .font-mono {
