@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
+import { Inter, Syne } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { Providers } from "@/components/Providers";
 import { JsonLd } from "@/components/JsonLd";
@@ -7,28 +7,27 @@ import { portfolio } from "@/data/portfolio";
 import { absoluteUrl, siteUrl } from "@/lib/seo";
 import "./globals.css";
 
-/* UI — neo-grotesk with subtle play (not flat Geist/Inter) */
-const sans = Instrument_Sans({
+/* UI — clean geometric sans (Awwwards-style secondary type) */
+const sans = Inter({
   subsets: ["latin"],
   variable: "--font-sans-loaded",
   display: "swap",
-  axes: ["wdth"],
 });
 
-/* Headings — quirky contemporary grotesque; readable, not generic */
-const display = Bricolage_Grotesque({
+/* Display — bold geometric (GARCY / SOTD energy) */
+const display = Syne({
   subsets: ["latin"],
   variable: "--font-display-loaded",
   display: "swap",
-  axes: ["opsz", "wdth"],
+  weight: ["500", "600", "700", "800"],
 });
 
 const titleDefault = `${portfolio.name} — Software Engineer · FinTech · AI/ML · Mumbai`;
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#000000" },
+    { media: "(prefers-color-scheme: light)", color: "#ebebeb" },
+    { media: "(prefers-color-scheme: dark)", color: "#111111" },
   ],
   width: "device-width",
   initialScale: 1,
