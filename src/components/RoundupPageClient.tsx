@@ -8,10 +8,6 @@ import {
   type RoundupEdition,
 } from "@/data/roundups";
 import { RoundupBoard } from "@/components/RoundupBoard";
-import {
-  lockPageScroll,
-  unlockPageScroll,
-} from "@/components/SmoothScroll";
 
 interface RoundupPageClientProps {
   latest: RoundupEdition | undefined;
@@ -19,8 +15,8 @@ interface RoundupPageClientProps {
 }
 
 /**
- * One edition per screen. New weeks: prepend in data/roundups.ts.
- * Archive chips + ?week= scale as the year grows.
+ * Scalable week timeline + research wall for the active edition.
+ * Publish: prepend in data/roundups.ts; chips/URL ?week= grow with the archive.
  */
 export function RoundupPageClient({
   latest,
@@ -56,15 +52,6 @@ export function RoundupPageClient({
   const active =
     editions.find((edition) => edition.weekOf === selectedWeek) ?? editions[0];
 
-  useEffect(() => {
-    lockPageScroll();
-    document.documentElement.classList.add("roundup-lock");
-    return () => {
-      unlockPageScroll();
-      document.documentElement.classList.remove("roundup-lock");
-    };
-  }, []);
-
   const selectWeek = (weekOf: string) => {
     setSelectedWeek(weekOf);
     const params = new URLSearchParams(searchParams.toString());
@@ -81,58 +68,66 @@ export function RoundupPageClient({
 
   if (!active) {
     return (
-      <div className="roundup-stage">
+      <div className="roundup-shell">
         <p className="type-body text-muted">No editions yet. Check back soon.</p>
       </div>
     );
   }
 
-  const multiWeek = editions.length > 1;
-
   return (
-    <div className="roundup-stage">
-      <header className="roundup-mast">
-        <div className="roundup-mast__brand">
-          <p className="roundup-mast__kicker">Weekly briefing</p>
-          <h1 className="roundup-mast__title">Tech roundup</h1>
+    <div className="roundup-shell">
+      <header className="roundup-hero">
+        <div className="roundup-hero__copy">
+          <p className="roundup-hero__kicker">Weekly research wall</p>
+          <h1 className="roundup-hero__title">Tech roundup</h1>
+          <p className="roundup-hero__lede">
+            Stories grouped by theme — scan the glance strip, open a rail, expand
+            Why when you want the note. New weeks stack on the timeline.
+          </p>
         </div>
-        <div className="roundup-mast__rule" aria-hidden />
-        <div className="roundup-mast__meta">
-          <p className="roundup-mast__date">{formatWeekLabel(active.weekOf)}</p>
-          <p className="roundup-mast__count">
-            {active.items.length} sources · curated
+        <div className="roundup-hero__stat">
+          <p className="roundup-hero__date">{formatWeekLabel(active.weekOf)}</p>
+          <p className="roundup-hero__count">
+            {active.items.length} sources this week
           </p>
         </div>
       </header>
 
-      {multiWeek ? (
-        <div
-          className="roundup-stage__weeks"
-          role="tablist"
-          aria-label="Past editions"
-        >
-          {editions.map((edition) => {
-            const isActive = edition.weekOf === active.weekOf;
-            return (
-              <button
-                key={edition.weekOf}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                className={`roundup-stage__chip${isActive ? " is-active" : ""}`}
-                onClick={() => selectWeek(edition.weekOf)}
-              >
-                {formatWeekShort(edition.weekOf)}
-                <span className="roundup-stage__chip-count">
-                  {edition.items.length}
-                </span>
-              </button>
-            );
-          })}
+      {editions.length > 0 ? (
+        <div className="roundup-timeline" aria-label="Edition timeline">
+          <p className="roundup-timeline__label">Weeks</p>
+          <div className="roundup-timeline__track" role="tablist">
+            {editions.map((edition, index) => {
+              const isActive = edition.weekOf === active.weekOf;
+              return (
+                <button
+                  key={edition.weekOf}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  className={`roundup-timeline__tick${isActive ? " is-active" : ""}`}
+                  onClick={() => selectWeek(edition.weekOf)}
+                >
+                  <span className="roundup-timeline__mark" aria-hidden />
+                  <span className="roundup-timeline__week">
+                    {formatWeekShort(edition.weekOf)}
+                  </span>
+                  <span className="roundup-timeline__n">
+                    {edition.items.length}
+                    {index === 0 ? " · latest" : ""}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
         </div>
       ) : null}
 
-      <RoundupBoard items={active.items} weekKey={active.weekOf} />
+      <RoundupBoard
+        items={active.items}
+        weekKey={active.weekOf}
+        intro={active.intro}
+      />
     </div>
   );
 }

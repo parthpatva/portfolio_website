@@ -23,9 +23,9 @@ export interface RoundupEdition {
 
 /**
  * Publishing a new week:
- * 1. Prepend a RoundupEdition here (newest first) — weekOf = that Monday (YYYY-MM-DD).
- * 2. Keep ~8–12 items so the board stays one screen.
- * 3. Commit + deploy. /roundup shows the latest; older weeks appear as chips (?week=).
+ * 1. Prepend a RoundupEdition (newest first). weekOf = that Monday (YYYY-MM-DD).
+ * 2. Tag stories so they land on rails (Security / AI / Agents / DevTools / else).
+ * 3. Commit + deploy. Timeline + ?week= scale as the archive grows — no layout rewrite.
  */
 export const roundups: RoundupEdition[] = [
   {

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Navbar } from "@/components/Navbar";
+import { Footer } from "@/components/Footer";
 import { CommandPalette } from "@/components/CommandPalette";
 import { ArcadePortal } from "@/components/ArcadePortal";
 import { RoundupPageClient } from "@/components/RoundupPageClient";
@@ -9,7 +10,7 @@ import { portfolio } from "@/data/portfolio";
 import { absoluteUrl } from "@/lib/seo";
 
 const description =
-  "Weekly tech briefing by Parth Patva — every curated story on one screen, each with a live source.";
+  "Weekly tech research wall by Parth Patva — stories grouped by theme, with Why notes and live sources. Archive scales week by week.";
 
 export const metadata: Metadata = {
   title: "Tech roundup",
@@ -34,7 +35,7 @@ export default function RoundupPage() {
       <main id="main-content" className="roundup-page">
         <Suspense
           fallback={
-            <div className="roundup-stage">
+            <div className="roundup-shell">
               <p className="type-body text-muted">Loading roundup…</p>
             </div>
           }
@@ -42,6 +43,7 @@ export default function RoundupPage() {
           <RoundupPageClient latest={latest} archive={archive} />
         </Suspense>
       </main>
+      <Footer />
       <CommandPalette />
       <ArcadePortal />
     </>
