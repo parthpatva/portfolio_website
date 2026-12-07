@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Bodoni_Moda, Instrument_Sans } from "next/font/google";
+import { Geist, Space_Grotesk } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { Providers } from "@/components/Providers";
 import { JsonLd } from "@/components/JsonLd";
@@ -7,20 +7,18 @@ import { portfolio } from "@/data/portfolio";
 import { absoluteUrl, siteUrl } from "@/lib/seo";
 import "./globals.css";
 
-/* Variable UI sans — neo-grotesk with width axis */
-const sans = Instrument_Sans({
+/* UI body — same family Vercel ships (readable, modern tech) */
+const sans = Geist({
   subsets: ["latin"],
   variable: "--font-sans-loaded",
   display: "swap",
-  axes: ["wdth"],
 });
 
-/* High-contrast display serif — photo-lettering swagger + optical size */
-const display = Bodoni_Moda({
+/* Headings — geometric/futuristic, still screen-legible (Space Grotesk) */
+const display = Space_Grotesk({
   subsets: ["latin"],
   variable: "--font-display-loaded",
   display: "swap",
-  axes: ["opsz"],
 });
 
 const titleDefault = `${portfolio.name} — Software Engineer · FinTech · AI/ML · Mumbai`;
