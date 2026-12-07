@@ -5,7 +5,7 @@ import { Footer } from "@/components/Footer";
 import { CommandPalette } from "@/components/CommandPalette";
 import { ArcadePortal } from "@/components/ArcadePortal";
 import { RoundupPageClient } from "@/components/RoundupPageClient";
-import { formatWeekLabel, roundups } from "@/data/roundups";
+import { roundups } from "@/data/roundups";
 import { portfolio } from "@/data/portfolio";
 import { absoluteUrl } from "@/lib/seo";
 
@@ -28,7 +28,6 @@ export const metadata: Metadata = {
 
 export default function RoundupPage() {
   const [latest, ...archive] = roundups;
-  const weekLabel = latest ? formatWeekLabel(latest.weekOf) : null;
 
   return (
     <>
@@ -49,26 +48,11 @@ export default function RoundupPage() {
               <h1 className="type-page mt-0.5 text-foreground text-balance">
                 Tech roundup
               </h1>
-              {weekLabel && latest ? (
-                <p className="type-meta mt-2 tracking-wide">
-                  {weekLabel}
-                  <span aria-hidden className="text-border">
-                    {" "}
-                    ·{" "}
-                  </span>
-                  {latest.items.length} sources
-                  <span aria-hidden className="text-border">
-                    {" "}
-                    ·{" "}
-                  </span>
-                  News + papers
-                </p>
-              ) : null}
             </div>
 
             <p className="type-lead">
-              Weekly tech feed with source links. Pick an edition — only one week
-              loads at a time, so the page stays short as the archive grows.
+              Curated tech stories with live sources — skim the list, open what
+              matters, expand Why when you want the note.
             </p>
           </div>
         </header>
