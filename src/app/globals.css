@@ -4,33 +4,33 @@
 
 :root {
   /*
-   * Awwwards SOTD energy — soft gray canvas, charcoal type, yellow CTA
+   * White canvas · multicolor washes · Syne/Inter type · yellow CTA
    */
-  --background: #ebebeb;
-  --background-soft: #e2e2e2;
-  --elevated: #f3f3f3;
-  --border: rgba(26, 26, 26, 0.1);
-  --foreground: #1a1a1a;
-  --muted: #5c5c5c;
-  --accent: #1a1a1a;
-  --accent-2: #1a1a1a;
-  --accent-soft: rgba(26, 26, 26, 0.08);
+  --background: #ffffff;
+  --background-soft: #f7f7f8;
+  --elevated: #ffffff;
+  --border: rgba(0, 0, 0, 0.08);
+  --foreground: #1d1d1f;
+  --muted: #6e6e73;
+  --accent: #1d1d1f;
+  --accent-2: #0b6bcb;
+  --accent-soft: rgba(11, 107, 203, 0.1);
   --cta: #fff27d;
   --cta-ink: #1a1a1a;
-  /* Soft inks on gray canvas */
+  /* Multicolor stickers */
   --sticker-coral: #c45c3e;
   --sticker-slate: #3d4f66;
   --sticker-teal: #1f7a6c;
   --sticker-amber: #9a6a12;
   --sticker-sky: #2f6fad;
   --sticker-forest: #3d6b4f;
-  /* Washes tuned for #ebebeb */
-  --wash-coral: #f0e4df;
-  --wash-slate: #e0e3e8;
-  --wash-teal: #dceae6;
-  --wash-amber: #efe6d4;
-  --wash-sky: #dde7f0;
-  --wash-forest: #dde8e1;
+  /* Multicolor washes */
+  --wash-coral: #f6e8e2;
+  --wash-slate: #e8ecf2;
+  --wash-teal: #e2f0ed;
+  --wash-amber: #f5ecda;
+  --wash-sky: #e3eef8;
+  --wash-forest: #e5efe8;
   /* legacy aliases used by older CSS */
   --sticker-violet: var(--sticker-slate);
   --sticker-mint: var(--sticker-teal);
@@ -86,20 +86,20 @@
   --board-gap: var(--space-4);
   --measure: 52rem;
   --dot-col: 0.85rem;
-  --radius: 999px;
-  --radius-md: 1.15rem;
-  --radius-lg: 1.5rem;
-  --shadow-soft: 0 1px 0 rgba(0, 0, 0, 0.03),
-    0 8px 20px rgba(26, 26, 26, 0.06);
-  --shadow-lift: 0 1px 0 rgba(0, 0, 0, 0.04),
-    0 14px 32px rgba(26, 26, 26, 0.1);
-  --glass: rgba(243, 243, 243, 0.72);
-  --glass-strong: rgba(243, 243, 243, 0.88);
-  --glass-border: rgba(26, 26, 26, 0.1);
+  --radius: 0.65rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 0.95rem;
+  --shadow-soft: 0 1px 0 rgba(0, 0, 0, 0.04),
+    0 4px 14px rgba(10, 10, 12, 0.06);
+  --shadow-lift: 0 1px 0 rgba(0, 0, 0, 0.05),
+    0 10px 28px rgba(10, 10, 12, 0.1);
+  --glass: rgba(255, 255, 255, 0.55);
+  --glass-strong: rgba(255, 255, 255, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.55);
   --glass-edge: rgba(0, 0, 0, 0.06);
-  --glass-shine: rgba(255, 255, 255, 0.65);
-  --glass-shadow: 0 10px 28px rgba(26, 26, 26, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  --glass-shine: rgba(255, 255, 255, 0.7);
+  --glass-shadow: 0 10px 28px rgba(15, 15, 20, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75);
   --font-sans: var(--font-sans-loaded), "Segoe UI", system-ui, sans-serif;
   --font-display: var(--font-display-loaded), var(--font-sans-loaded), system-ui,
     sans-serif;
@@ -107,15 +107,15 @@
 }
 
 .dark {
-  --background: #111111;
-  --background-soft: #171717;
-  --elevated: #1c1c1c;
+  --background: #000000;
+  --background-soft: #0a0a0c;
+  --elevated: #1c1c1e;
   --border: rgba(255, 255, 255, 0.12);
-  --foreground: #f2f2f2;
-  --muted: #a3a3a3;
-  --accent: #f2f2f2;
-  --accent-2: #f2f2f2;
-  --accent-soft: rgba(255, 242, 125, 0.12);
+  --foreground: #f5f5f7;
+  --muted: #a1a1a6;
+  --accent: #f5f5f7;
+  --accent-2: #6aa8e8;
+  --accent-soft: rgba(106, 168, 232, 0.14);
   --cta: #fff27d;
   --cta-ink: #1a1a1a;
   --sticker-coral: #e08a6e;
@@ -135,13 +135,13 @@
   --wash-rose: var(--wash-coral);
   --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.35), 0 10px 28px rgba(0, 0, 0, 0.4);
   --shadow-lift: 0 1px 2px rgba(0, 0, 0, 0.4), 0 14px 36px rgba(0, 0, 0, 0.5);
-  --glass: rgba(28, 28, 28, 0.55);
-  --glass-strong: rgba(28, 28, 28, 0.72);
-  --glass-border: rgba(255, 255, 255, 0.14);
+  --glass: rgba(28, 28, 30, 0.55);
+  --glass-strong: rgba(28, 28, 30, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.16);
   --glass-edge: rgba(255, 255, 255, 0.1);
-  --glass-shine: rgba(255, 255, 255, 0.16);
+  --glass-shine: rgba(255, 255, 255, 0.18);
   --glass-shadow: 0 12px 32px rgba(0, 0, 0, 0.45),
-    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
 @media (min-width: 640px) {
@@ -259,8 +259,8 @@ body {
 
 .font-display {
   font-family: var(--font-display);
-  letter-spacing: -0.05em;
-  font-weight: 800;
+  letter-spacing: -0.03em;
+  font-weight: 700;
   font-optical-sizing: auto;
 }
 
@@ -338,9 +338,9 @@ body {
     margin: 0.45rem 0 0;
     font-family: var(--font-display);
     font-size: var(--text-section);
-    font-weight: 800;
-    letter-spacing: -0.05em;
-    line-height: 1.02;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
     color: var(--foreground);
     text-wrap: balance;
   }
@@ -488,8 +488,8 @@ body {
 
   .section-kicker {
     font-size: var(--text-kicker);
-    font-weight: 650;
-    letter-spacing: 0.08em;
+    font-weight: 600;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
     color: var(--muted);
   }
@@ -497,33 +497,33 @@ body {
   .type-page {
     font-family: var(--font-display);
     font-size: var(--text-page);
-    font-weight: 800;
-    letter-spacing: -0.05em;
-    line-height: 0.98;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
   }
 
   .type-section {
     font-family: var(--font-display);
     font-size: var(--text-section);
-    font-weight: 800;
-    letter-spacing: -0.05em;
-    line-height: 0.98;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
   }
 
   .type-feature {
     font-family: var(--font-display);
     font-size: var(--text-feature);
     font-weight: 700;
-    letter-spacing: -0.04em;
-    line-height: 1.08;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
   }
 
   .type-card {
     font-family: var(--font-display);
     font-size: var(--text-card);
-    font-weight: 700;
-    letter-spacing: -0.035em;
-    line-height: 1.18;
+    font-weight: 650;
+    letter-spacing: -0.025em;
+    line-height: 1.25;
   }
 
   .type-lead {
@@ -1318,18 +1318,17 @@ body {
 
   .btn-primary {
     display: inline-flex;
-    height: 2.85rem;
+    height: 2.75rem;
     align-items: center;
     justify-content: center;
     gap: 0.45rem;
     border-radius: 999px;
     background: var(--cta);
-    padding-inline: 1.4rem;
+    padding-inline: 1.35rem;
     font-size: var(--text-body-sm);
     font-weight: 650;
     letter-spacing: -0.01em;
     color: var(--cta-ink);
-    box-shadow: var(--shadow-soft);
   }
 
   .btn-primary:hover {
@@ -1338,33 +1337,33 @@ body {
 
   .btn-secondary {
     display: inline-flex;
-    height: 2.85rem;
+    height: 2.75rem;
     align-items: center;
     justify-content: center;
     gap: 0.45rem;
     border-radius: 999px;
-    background: var(--foreground);
-    border: 1px solid transparent;
-    padding-inline: 1.4rem;
+    background: var(--wash-sky);
+    border: 1px solid color-mix(in oklab, var(--sticker-sky) 18%, transparent);
+    padding-inline: 1.35rem;
     font-size: var(--text-body-sm);
-    font-weight: 650;
+    font-weight: 600;
     letter-spacing: -0.01em;
-    color: var(--background);
+    color: var(--foreground);
   }
 
   .btn-secondary:hover {
-    opacity: 0.9;
+    background: color-mix(in oklab, var(--wash-sky) 72%, var(--elevated));
   }
 
   .btn-accent {
     display: inline-flex;
-    height: 2.85rem;
+    height: 2.75rem;
     align-items: center;
     justify-content: center;
     gap: 0.45rem;
     border-radius: 999px;
     background: var(--cta);
-    padding-inline: 1.35rem;
+    padding-inline: 1.25rem;
     font-size: var(--text-body-sm);
     font-weight: 650;
     color: var(--cta-ink);
@@ -1524,25 +1523,25 @@ button {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.05rem;
+  gap: 0.2rem;
   font-family: var(--font-display);
-  font-weight: 800;
-  line-height: 0.92;
+  font-weight: 700;
+  line-height: 1.05;
   color: var(--foreground);
   white-space: nowrap;
-  text-transform: uppercase;
+  text-transform: none;
 }
 
-  .hero-landing__first,
-  .hero-landing__last {
-    font-size: clamp(1.55rem, 3.2vw, 2.35rem);
-    letter-spacing: -0.055em;
-  }
+.hero-landing__first,
+.hero-landing__last {
+  font-size: var(--text-feature);
+  letter-spacing: -0.03em;
+}
 
-  .hero-landing__last {
-    font-weight: 700;
-    color: color-mix(in oklab, var(--foreground) 62%, var(--muted));
-  }
+.hero-landing__last {
+  font-weight: 500;
+  color: var(--muted);
+}
 
 .hero-landing__meta {
   display: flex;
@@ -1594,28 +1593,12 @@ button {
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 0.4rem;
-  padding: 0.4rem;
+  gap: 0.55rem;
+  padding: 0.45rem;
   border-radius: 999px;
-  background: #1a1a1a;
-  border: 1px solid transparent;
-  box-shadow: var(--shadow-lift);
-}
-
-.dark .hero-landing__actions {
-  background: #0a0a0a;
-  border-color: rgba(255, 255, 255, 0.08);
-}
-
-.hero-landing__actions .btn-secondary {
-  background: transparent;
-  color: #f2f2f2;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-}
-
-.hero-landing__actions .btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.08);
-  opacity: 1;
+  background: color-mix(in oklab, var(--elevated) 88%, transparent);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
 }
 
 @media (min-width: 900px) {
@@ -1658,8 +1641,8 @@ button {
 
   .hero-landing__first,
   .hero-landing__last {
-    font-size: clamp(1.7rem, 2.6vw, 2.55rem);
-    letter-spacing: -0.055em;
+    font-size: var(--text-feature);
+    letter-spacing: -0.03em;
   }
 
   .hero-landing__meta {
