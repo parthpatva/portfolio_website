@@ -13,7 +13,7 @@ export function BlogBody({ body }: { body: string }) {
       nodes.push(
         <h2
           key={i}
-          className="font-display mt-10 text-xl font-semibold tracking-tight text-foreground first:mt-0 sm:text-2xl"
+          className="type-feature mt-10 text-foreground first:mt-0"
         >
           {block.slice(3).trim()}
         </h2>,
@@ -28,7 +28,7 @@ export function BlogBody({ body }: { body: string }) {
           {lines.map((line, j) => (
             <li
               key={j}
-              className="text-[15px] leading-7 text-foreground before:mr-2 before:text-accent before:content-['–']"
+              className="type-body text-foreground before:mr-2 before:text-accent before:content-['–']"
             >
               {line.trim().slice(2)}
             </li>
@@ -39,7 +39,7 @@ export function BlogBody({ body }: { body: string }) {
     }
 
     nodes.push(
-      <p key={i} className="mt-4 text-[15px] leading-7 text-muted first:mt-0 sm:text-base sm:leading-8">
+      <p key={i} className="type-body mt-4 text-muted first:mt-0">
         {block.replace(/\n/g, " ")}
       </p>,
     );

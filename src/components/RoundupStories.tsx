@@ -45,7 +45,7 @@ export function RoundupStories({
           </span>
 
           <article className="min-w-0">
-            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[0.7rem] font-medium tracking-wide text-muted">
+            <div className="type-meta flex flex-wrap items-center gap-x-2.5 gap-y-1 tracking-wide">
               <span className="uppercase">
                 {item.kind === "paper" ? "Paper" : "News"}
               </span>
@@ -63,13 +63,7 @@ export function RoundupStories({
               ) : null}
             </div>
 
-            <h3
-              className={`font-display mt-1.5 font-semibold tracking-tight text-foreground text-balance ${
-                compact
-                  ? "text-sm sm:text-base"
-                  : "text-base leading-snug sm:text-lg"
-              }`}
-            >
+            <h3 className="type-card mt-1.5 text-foreground text-balance">
               <a
                 href={item.url}
                 target="_blank"
@@ -80,11 +74,9 @@ export function RoundupStories({
               </a>
             </h3>
 
-            <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-muted">
-              {item.summary}
-            </p>
+            <p className="type-body-sm mt-1.5 max-w-2xl text-muted">{item.summary}</p>
 
-            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-foreground/80">
+            <p className="type-body-sm mt-2 max-w-2xl text-foreground/80">
               <span className="font-medium text-muted">Why it matters — </span>
               {item.whyMe}
             </p>
@@ -93,7 +85,7 @@ export function RoundupStories({
               href={item.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-2.5 inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:opacity-80"
+              className="mt-2.5 inline-flex items-center gap-1.5 text-[length:var(--text-body-sm)] font-medium text-accent hover:opacity-80"
             >
               {item.kind === "paper" ? "Open paper" : "Open article"}
               <ArrowUpRight className="size-3.5" aria-hidden />

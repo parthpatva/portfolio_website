@@ -49,12 +49,10 @@ export default function BlogIndexPage() {
 
             <div className="mt-5 flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
               <div className="min-w-0">
-                <p className="text-sm font-semibold text-muted">Writing</p>
-                <h1 className="font-display mt-1 text-[clamp(1.75rem,4vw,2.35rem)] font-semibold leading-[1.05] tracking-tightest text-foreground text-balance">
-                  Blog
-                </h1>
+                <p className="section-kicker">Writing</p>
+                <h1 className="type-page mt-1 text-foreground text-balance">Blog</h1>
               </div>
-              <p className="max-w-md text-sm leading-relaxed text-muted sm:text-[0.95rem]">
+              <p className="type-lead max-w-md">
                 Notes on FinTech platforms, backend services, and applied AI/ML —
                 written for engineers shipping real product surfaces.
               </p>
@@ -72,7 +70,7 @@ export default function BlogIndexPage() {
                   <li key={post.slug}>
                     <Link href={`/blog/${post.slug}`} className="blog-index__item">
                       <article>
-                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium tracking-wide text-muted">
+                        <div className="type-meta flex flex-wrap items-center gap-x-3 gap-y-1 tracking-wide">
                           <time dateTime={post.publishedAt}>
                             {formatPostDate(post.publishedAt)}
                           </time>
@@ -83,10 +81,10 @@ export default function BlogIndexPage() {
                             {estimateReadingMinutes(post.body)} min read
                           </span>
                         </div>
-                        <h2 className="font-display mt-1.5 text-base font-semibold tracking-tight text-foreground text-balance sm:text-lg">
+                        <h2 className="type-card mt-1.5 text-foreground text-balance">
                           {post.title}
                         </h2>
-                        <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-muted">
+                        <p className="type-body-sm mt-1.5 max-w-2xl text-muted">
                           {post.description}
                         </p>
                         <ul className="mt-3 flex flex-wrap gap-1.5">

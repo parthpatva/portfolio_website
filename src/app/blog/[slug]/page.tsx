@@ -105,7 +105,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               Blog
             </Link>
 
-            <div className="mt-10 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium tracking-wide text-muted">
+            <div className="type-meta mt-10 flex flex-wrap items-center gap-x-3 gap-y-1 tracking-wide">
               <time dateTime={post.publishedAt}>
                 {formatPostDate(post.publishedAt)}
               </time>
@@ -115,12 +115,10 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               <span>{minutes} min read</span>
             </div>
 
-            <h1 className="font-display mt-3 text-[clamp(1.85rem,4.5vw,2.75rem)] font-semibold leading-[1.12] tracking-tight text-foreground text-balance">
+            <h1 className="type-page mt-3 text-foreground text-balance">
               {post.title}
             </h1>
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
-              {post.description}
-            </p>
+            <p className="type-lead mt-4 max-w-2xl">{post.description}</p>
             <ul className="mt-6 flex flex-wrap gap-2">
               {post.tags.map((tag) => (
                 <li key={tag} className="chip">

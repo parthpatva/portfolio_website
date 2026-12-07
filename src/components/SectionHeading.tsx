@@ -19,17 +19,10 @@ export function SectionHeading({
   return (
     <header className={`section-heading${dense ? " is-dense" : ""}`}>
       <p className="section-kicker">{eyebrow}</p>
-      <h2
-        id={headingId}
-        className="font-display mt-2 text-[length:var(--text-3xl)] font-bold leading-[1.02] tracking-tight text-foreground text-balance"
-      >
+      <h2 id={headingId} className="type-section mt-2 text-foreground text-balance">
         {title}
       </h2>
-      {description ? (
-        <p className="mt-2 max-w-xl text-[length:var(--text-lg)] font-medium leading-snug text-muted">
-          {description}
-        </p>
-      ) : null}
+      {description ? <p className="type-lead mt-2 max-w-xl">{description}</p> : null}
     </header>
   );
 }

@@ -38,9 +38,9 @@ export function LabPageClient() {
           <ArrowLeft className="size-3.5" aria-hidden />
           Home
         </Link>
-        <p className="lab-page__eyebrow">Secret · Konami</p>
-        <h1 className="font-display lab-page__title">Lab</h1>
-        <p className="lab-page__lede">
+        <p className="section-kicker lab-page__eyebrow">Secret · Konami</p>
+        <h1 className="type-page lab-page__title text-foreground">Lab</h1>
+        <p className="type-lead lab-page__lede">
           Small tech toys — terminal, digests, and a rough edge ping. Unlock
           anytime with ↑↑↓↓←→←→BA.
         </p>

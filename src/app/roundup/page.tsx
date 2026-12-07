@@ -46,19 +46,19 @@ export default function RoundupPage() {
 
             <div className="mt-5 flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
               <div className="min-w-0">
-                <p className="text-sm font-semibold text-muted">Weekly</p>
-                <h1 className="font-display mt-1 text-[clamp(1.75rem,4vw,2.35rem)] font-semibold leading-[1.05] tracking-tightest text-foreground text-balance">
+                <p className="section-kicker">Weekly</p>
+                <h1 className="type-page mt-1 text-foreground text-balance">
                   Tech roundup
                 </h1>
               </div>
-              <p className="max-w-md text-sm leading-relaxed text-muted sm:text-[0.95rem]">
+              <p className="type-lead max-w-md">
                 Linked stories from the broader tech feed. Each note says why it
                 matters to me as an engineer — not a project brief.
               </p>
             </div>
 
             {weekLabel && latest ? (
-              <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted">
+              <p className="type-meta mt-4 flex flex-wrap gap-x-4 gap-y-1">
                 <span>
                   <span className="text-foreground/70">Edition</span>{" "}
                   <span className="font-medium text-foreground">{weekLabel}</span>
