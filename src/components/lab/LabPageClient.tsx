@@ -33,7 +33,7 @@ export function LabPageClient() {
       <header className="lab-page__header">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 text-sm text-muted hover:text-foreground"
+          className="type-body-sm inline-flex items-center gap-2 text-muted hover:text-foreground"
         >
           <ArrowLeft className="size-3.5" aria-hidden />
           Home

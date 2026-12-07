@@ -158,7 +158,7 @@ export function Navbar() {
                       e.preventDefault();
                       handleNav(link.href);
                     }}
-                    className={`block px-3 py-2 text-[13px] transition ${
+                    className={`type-body-sm block px-3 py-2 transition ${
                       isActive
                         ? "font-semibold text-foreground"
                         : "font-medium text-muted hover:text-accent"
@@ -224,7 +224,7 @@ export function Navbar() {
                         e.preventDefault();
                         handleNav(link.href);
                       }}
-                      className={`block rounded-soft px-3 py-2.5 text-base ${
+                      className={`type-body block rounded-soft px-3 py-2.5 ${
                         isActive
                           ? "font-semibold text-foreground"
                           : "font-medium text-muted hover:text-foreground"

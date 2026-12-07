@@ -87,7 +87,7 @@ export function RoundupPageClient({
       ) : (
         <section className="border-b border-border py-7">
           <div className="site-shell max-w-3xl">
-            <p className="text-sm text-muted">
+            <p className="type-body-sm text-muted">
               Previous editions will collect here as new weeks go live.
             </p>
           </div>

@@ -99,7 +99,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           <header className="site-shell max-w-3xl pb-10 pt-10 sm:pb-12 sm:pt-12">
             <Link
               href="/blog"
-              className="inline-flex items-center gap-2 text-sm text-muted hover:text-foreground"
+              className="type-body-sm inline-flex items-center gap-2 text-muted hover:text-foreground"
             >
               <ArrowLeft className="size-3.5" aria-hidden />
               Blog

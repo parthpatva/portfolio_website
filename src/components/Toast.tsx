@@ -56,7 +56,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               animate={{ opacity: 1, y: 0 }}
               exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 8 }}
               transition={{ duration: prefersReducedMotion ? 0 : 0.2 }}
-              className="pointer-events-auto flex items-start gap-3 border border-border bg-elevated px-4 py-3 text-sm text-foreground"
+              className="type-body-sm pointer-events-auto flex items-start gap-3 border border-border bg-elevated px-4 py-3 text-foreground"
               role="status"
             >
               <CheckCircle2

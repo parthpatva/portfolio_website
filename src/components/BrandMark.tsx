@@ -31,11 +31,11 @@ export function BrandWordmark({
 }) {
   return (
     <span
-      className={`inline-flex items-center gap-2.5 text-[15px] font-semibold tracking-tight text-foreground ${className}`}
+      className={`type-body-sm inline-flex items-center gap-2.5 font-semibold tracking-tight text-foreground ${className}`}
     >
       <BrandMark />
       {showName ? (
-        <span className="font-display hidden text-[1.05rem] font-semibold tracking-tight sm:inline">
+        <span className="type-card font-display hidden font-semibold tracking-tight sm:inline">
           Parth Patva
         </span>
       ) : null}

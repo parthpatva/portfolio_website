@@ -38,7 +38,7 @@ export default function RoundupPage() {
           <div className="site-shell max-w-3xl pb-7 pt-6 sm:pb-8 sm:pt-7">
             <a
               href="/"
-              className="inline-flex items-center gap-2 text-sm text-muted hover:text-foreground"
+              className="type-body-sm inline-flex items-center gap-2 text-muted hover:text-foreground"
             >
               <ArrowLeft className="size-3.5" aria-hidden />
               Home

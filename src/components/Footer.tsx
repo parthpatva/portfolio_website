@@ -30,14 +30,14 @@ export function Footer() {
       <div className="site-shell flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <BrandWordmark />
-          <p className="mt-1 text-sm text-muted">
+          <p className="type-body-sm mt-1 text-muted">
             © {year ?? ""} {portfolio.name}
           </p>
         </div>
         <button
           type="button"
           onClick={backToTop}
-          className="inline-flex h-9 items-center gap-2 text-sm text-muted hover:text-accent"
+          className="type-body-sm inline-flex h-9 items-center gap-2 text-muted hover:text-accent"
           aria-label="Back to top"
         >
           Back to top

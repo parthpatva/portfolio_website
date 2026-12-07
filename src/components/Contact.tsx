@@ -163,7 +163,7 @@ export function Contact() {
             <div>
               <label
                 htmlFor="message"
-                className="text-sm font-medium text-foreground"
+                className="type-body-sm font-medium text-foreground"
               >
                 Message
               </label>
@@ -174,13 +174,13 @@ export function Contact() {
                 onChange={(e) =>
                   setValues((v) => ({ ...v, message: e.target.value }))
                 }
-                className="mt-2 w-full resize-y rounded-soft-md border border-border bg-elevated px-4 py-3 text-base text-foreground outline-none placeholder:text-muted focus:border-accent"
+                className="type-body mt-2 w-full resize-y rounded-soft-md border border-border bg-elevated px-4 py-3 text-foreground outline-none placeholder:text-muted focus:border-accent"
                 placeholder="Context on the product, collaboration, or technical problem…"
                 aria-invalid={Boolean(errors.message)}
                 aria-describedby={errors.message ? "message-error" : undefined}
               />
               {errors.message ? (
-                <p id="message-error" className="mt-1.5 text-xs text-red-500">
+                <p id="message-error" className="type-meta mt-1.5 text-red-500">
                   {errors.message}
                 </p>
               ) : null}
@@ -257,7 +257,7 @@ function Field({
 }) {
   return (
     <div>
-      <label htmlFor={id} className="text-sm font-medium text-foreground">
+      <label htmlFor={id} className="type-body-sm font-medium text-foreground">
         {label}
       </label>
       <input
@@ -266,12 +266,12 @@ function Field({
         value={value}
         autoComplete={autoComplete}
         onChange={(e) => onChange(e.target.value)}
-        className="mt-2 w-full rounded-soft-md border border-border bg-elevated px-4 py-3 text-base text-foreground outline-none placeholder:text-muted focus:border-accent"
+        className="type-body mt-2 w-full rounded-soft-md border border-border bg-elevated px-4 py-3 text-foreground outline-none placeholder:text-muted focus:border-accent"
         aria-invalid={Boolean(error)}
         aria-describedby={error ? `${id}-error` : undefined}
       />
       {error ? (
-        <p id={`${id}-error`} className="mt-1.5 text-xs text-red-500">
+        <p id={`${id}-error`} className="type-meta mt-1.5 text-red-500">
           {error}
         </p>
       ) : null}

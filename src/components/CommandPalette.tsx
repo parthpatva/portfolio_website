@@ -336,13 +336,13 @@ export function CommandPalette() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search actions…"
-                className="w-full bg-transparent text-[15px] text-foreground outline-none placeholder:text-muted"
+                className="type-body w-full bg-transparent text-foreground outline-none placeholder:text-muted"
                 aria-label="Search commands"
               />
             </div>
             <ul className="max-h-72 overflow-y-auto p-2" role="listbox">
               {filtered.length === 0 ? (
-                <li className="px-3 py-6 text-center text-sm text-muted">
+                <li className="type-body-sm px-3 py-6 text-center text-muted">
                   No matching actions
                 </li>
               ) : (
@@ -357,7 +357,7 @@ export function CommandPalette() {
                         aria-selected={selected}
                         onMouseEnter={() => setActive(index)}
                         onClick={() => void action.run()}
-                        className={`flex w-full items-center gap-3 rounded-soft px-3 py-2.5 text-left text-sm ${
+                        className={`type-body-sm flex w-full items-center gap-3 rounded-soft px-3 py-2.5 text-left ${
                           selected
                             ? "bg-foreground/[0.06] text-foreground"
                             : "text-muted hover:text-foreground"
@@ -368,7 +368,7 @@ export function CommandPalette() {
                           {action.label}
                         </span>
                         {action.hint ? (
-                          <span className="truncate text-xs text-muted">
+                          <span className="type-meta truncate">
                             {action.hint}
                           </span>
                         ) : null}
@@ -378,7 +378,7 @@ export function CommandPalette() {
                 })
               )}
             </ul>
-            <div className="flex items-center justify-between border-t border-border px-4 py-2 text-[11px] text-muted">
+            <div className="type-meta flex items-center justify-between border-t border-border px-4 py-2">
               <span>Navigate ↑↓ · Open ↵</span>
               <span>esc</span>
             </div>

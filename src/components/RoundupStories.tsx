@@ -38,7 +38,7 @@ export function RoundupStories({
           }`}
         >
           <span
-            className="font-display pt-0.5 text-xs tabular-nums tracking-wide text-muted"
+            className="type-meta font-display pt-0.5 tabular-nums tracking-wide"
             aria-hidden
           >
             {padIndex(index)}
