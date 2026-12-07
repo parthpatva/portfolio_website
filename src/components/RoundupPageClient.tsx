@@ -19,8 +19,8 @@ interface RoundupPageClientProps {
 }
 
 /**
- * One edition = one screen. New weeks are prepended in data/roundups.ts;
- * the week rail scales as the archive grows (chips scroll, URL ?week=).
+ * One edition per screen. New weeks: prepend in data/roundups.ts.
+ * Archive chips + ?week= scale as the year grows.
  */
 export function RoundupPageClient({
   latest,
@@ -91,17 +91,16 @@ export function RoundupPageClient({
 
   return (
     <div className="roundup-stage">
-      <header className="roundup-stage__chrome">
-        <div className="roundup-stage__brand">
-          <p className="roundup-stage__kicker">Weekly briefing</p>
-          <h1 className="roundup-stage__title">Tech roundup</h1>
+      <header className="roundup-mast">
+        <div className="roundup-mast__brand">
+          <p className="roundup-mast__kicker">Weekly briefing</p>
+          <h1 className="roundup-mast__title">Tech roundup</h1>
         </div>
-
-        <div className="roundup-stage__meta">
-          <p className="roundup-stage__week">
-            {formatWeekLabel(active.weekOf)}
-            <span aria-hidden> · </span>
-            {active.items.length} sources
+        <div className="roundup-mast__rule" aria-hidden />
+        <div className="roundup-mast__meta">
+          <p className="roundup-mast__date">{formatWeekLabel(active.weekOf)}</p>
+          <p className="roundup-mast__count">
+            {active.items.length} sources · curated
           </p>
         </div>
       </header>
