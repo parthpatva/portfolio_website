@@ -2624,29 +2624,91 @@ button {
   list-style: none;
 }
 
-/* Briefing list — product surface, not a Word grid of boxes */
+/* Briefing — interactive strips (keep white + multicolor washes) */
+.briefing-shell {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.briefing-filters {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  padding: 0.28rem;
+  width: fit-content;
+  border-radius: 999px;
+  background: var(--background-soft);
+  border: 1px solid var(--border);
+}
+
+.briefing-filter {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0.42rem 0.85rem;
+  font-size: var(--text-body-sm);
+  font-weight: 600;
+  color: var(--muted);
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.briefing-filter.is-active {
+  color: var(--foreground);
+}
+
+.briefing-filter__pill {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--elevated);
+  box-shadow: var(--shadow-soft);
+  border: 1px solid var(--border);
+}
+
+.briefing-filter__label {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.briefing-filter__count {
+  display: inline-flex;
+  min-width: 1.25rem;
+  justify-content: center;
+  border-radius: 999px;
+  padding: 0.05rem 0.35rem;
+  font-size: var(--text-meta);
+  font-variant-numeric: tabular-nums;
+  background: color-mix(in oklab, var(--foreground) 6%, transparent);
+  color: var(--muted);
+}
+
+.briefing-filter.is-active .briefing-filter__count {
+  background: color-mix(in oklab, var(--cta) 70%, transparent);
+  color: var(--cta-ink);
+}
+
 .briefing {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 0.55rem;
+  gap: 0.65rem;
 }
 
 .briefing-row {
   --brief-accent: var(--sticker-sky);
   --brief-wash: var(--wash-sky);
   position: relative;
-  display: grid;
-  gap: 0.55rem 1rem;
-  padding: 0.95rem 1rem 1rem 1.05rem;
   border-radius: var(--radius-md);
   background: var(--brief-wash);
   box-shadow: inset 3px 0 0 var(--brief-accent);
-  transition:
-    transform var(--duration-fast) var(--ease-out),
-    box-shadow var(--duration-fast) var(--ease-out),
-    background-color var(--duration-fast) var(--ease-out);
+  overflow: hidden;
+  transform-origin: center;
+  will-change: transform;
 }
 
 .briefing-row--teal {
@@ -2674,29 +2736,86 @@ button {
   --brief-wash: var(--wash-coral);
 }
 
+.briefing-row__hit {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 0.55rem 1rem;
+  padding: 0.95rem 1rem 1rem 1.05rem;
+  color: inherit;
+  outline: none;
+}
+
 @media (min-width: 900px) {
-  .briefing-row {
+  .briefing-row__hit {
     grid-template-columns: 3.25rem minmax(0, 1fr) auto;
     align-items: start;
     padding: 1.05rem 1.15rem 1.1rem 1.2rem;
   }
 }
 
+.briefing-row__sheen {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 35%,
+    color-mix(in oklab, white 45%, transparent) 48%,
+    transparent 62%
+  );
+  opacity: 0;
+  transform: translateX(-40%);
+  transition:
+    opacity var(--duration-base) var(--ease-out),
+    transform 0.55s var(--ease-out);
+}
+
 @media (hover: hover) {
   .briefing-row:hover {
-    transform: translateY(-1px);
     box-shadow:
-      inset 3px 0 0 var(--brief-accent),
-      var(--shadow-soft);
+      inset 4px 0 0 var(--brief-accent),
+      var(--shadow-lift);
   }
 
-  .briefing-row:hover .briefing-row__title a {
+  .briefing-row:hover .briefing-row__sheen {
+    opacity: 0.7;
+    transform: translateX(35%);
+  }
+
+  .briefing-row:hover .briefing-row__title {
+    color: var(--brief-accent);
+  }
+
+  .briefing-row:hover .briefing-row__open {
+    background: var(--brief-accent);
+    border-color: transparent;
+    color: #fff;
+    transform: translateX(2px);
+  }
+
+  .briefing-row:hover .briefing-row__arrow {
+    transform: translate(2px, -2px);
+  }
+
+  .briefing-row:hover .briefing-row__extra {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    margin-top: 0.15rem;
+  }
+
+  .briefing-row:hover .briefing-row__index {
+    transform: scale(1.06);
     color: var(--brief-accent);
   }
 }
 
+.briefing-row__hit:focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--brief-accent) 35%, transparent);
+  border-radius: var(--radius-md);
+}
+
 .briefing-row.is-lead {
-  padding: 1.25rem 1.2rem 1.3rem;
   color: #f5f5f7;
   background:
     radial-gradient(
@@ -2711,7 +2830,7 @@ button {
 }
 
 @media (min-width: 900px) {
-  .briefing-row.is-lead {
+  .briefing-row.is-lead .briefing-row__hit {
     grid-template-columns: 4rem minmax(0, 1fr) auto;
     padding: 1.45rem 1.5rem 1.5rem;
   }
@@ -2729,7 +2848,8 @@ button {
 }
 
 .briefing-row.is-lead .briefing-row__source,
-.briefing-row.is-lead .briefing-row__why {
+.briefing-row.is-lead .briefing-row__why,
+.briefing-row.is-lead .briefing-row__summary {
   color: rgba(245, 245, 247, 0.62);
 }
 
@@ -2738,27 +2858,25 @@ button {
   color: #f5f5f7;
 }
 
-.briefing-row.is-lead .briefing-row__title a {
-  color: inherit;
-}
-
 .briefing-row.is-lead .briefing-row__open {
   color: var(--cta-ink);
   background: var(--cta);
   border-color: transparent;
 }
 
-.briefing-row.is-lead .briefing-row__open:hover {
-  opacity: 0.9;
-}
-
 @media (hover: hover) {
-  .briefing-row.is-lead:hover .briefing-row__title a {
+  .briefing-row.is-lead:hover .briefing-row__title {
     color: #7eb6e8;
+  }
+
+  .briefing-row.is-lead:hover .briefing-row__open {
+    background: var(--cta);
+    color: var(--cta-ink);
+    filter: brightness(0.97);
   }
 }
 
-.briefing-row.is-compact {
+.briefing-row.is-compact .briefing-row__hit {
   padding: 0.8rem 0.9rem 0.85rem 1rem;
 }
 
@@ -2771,6 +2889,9 @@ button {
   line-height: 1;
   font-variant-numeric: tabular-nums;
   color: color-mix(in oklab, var(--brief-accent) 55%, var(--muted));
+  transition:
+    transform var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
 }
 
 .briefing-row__main {
@@ -2814,16 +2935,41 @@ button {
   letter-spacing: -0.03em;
   line-height: 1.2;
   color: var(--foreground);
-}
-
-.briefing-row__title a {
-  color: inherit;
   transition: color var(--duration-fast) var(--ease-out);
 }
 
 .briefing-row__why {
   margin: 0;
   max-width: 46rem;
+  font-size: var(--text-body-sm);
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.briefing-row__extra {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  overflow: hidden;
+  transition:
+    grid-template-rows 0.32s var(--ease-out),
+    opacity 0.28s var(--ease-out),
+    margin 0.28s var(--ease-out);
+}
+
+.briefing-row__hit:focus-visible .briefing-row__extra {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  margin-top: 0.15rem;
+}
+
+.briefing-row__summary {
+  margin: 0;
+  min-height: 0;
+  overflow: hidden;
+  max-width: 46rem;
+  padding-top: 0.15rem;
+  border-top: 1px solid color-mix(in oklab, var(--border) 80%, transparent);
   font-size: var(--text-body-sm);
   line-height: 1.5;
   color: var(--muted);
@@ -2836,14 +2982,23 @@ button {
   justify-self: start;
   align-self: end;
   border-radius: 999px;
-  padding: 0.45rem 0.8rem;
+  padding: 0.5rem 0.85rem;
   font-size: var(--text-body-sm);
   font-weight: 650;
   color: var(--brief-accent);
-  background: color-mix(in oklab, var(--elevated) 70%, transparent);
+  background: color-mix(in oklab, var(--elevated) 78%, transparent);
   border: 1px solid color-mix(in oklab, var(--brief-accent) 22%, transparent);
   white-space: nowrap;
-  transition: opacity var(--duration-fast) var(--ease-out);
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out),
+    filter var(--duration-fast) var(--ease-out);
+}
+
+.briefing-row__arrow {
+  transition: transform var(--duration-fast) var(--ease-out);
 }
 
 @media (min-width: 900px) {
@@ -2853,8 +3008,14 @@ button {
   }
 }
 
-.briefing-row__open:hover {
-  opacity: 0.88;
+@media (prefers-reduced-motion: reduce) {
+  .briefing-row__sheen,
+  .briefing-row__extra,
+  .briefing-row__open,
+  .briefing-row__arrow,
+  .briefing-row__index {
+    transition: none !important;
+  }
 }
 
 .sheet-scroll {
