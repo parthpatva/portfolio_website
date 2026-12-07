@@ -38,7 +38,7 @@ export default function BlogIndexPage() {
       <Navbar />
       <main id="main-content" className="pt-[var(--nav-h)]">
         <header className="border-b border-border">
-          <div className="site-shell page-masthead max-w-3xl">
+          <div className="site-shell page-masthead">
             <Link
               href="/"
               className="type-body-sm inline-flex items-center gap-2 text-muted hover:text-foreground"
@@ -63,7 +63,7 @@ export default function BlogIndexPage() {
         </header>
 
         <section className="site-section site-section--dense">
-          <div className="site-shell max-w-3xl">
+          <div className="site-shell">
             {posts.length === 0 ? (
               <p className="text-muted">No posts yet. Check back soon.</p>
             ) : (
@@ -86,7 +86,7 @@ export default function BlogIndexPage() {
                         <h2 className="type-card mt-1 text-foreground text-balance">
                           {post.title}
                         </h2>
-                        <p className="type-body-sm mt-1 max-w-2xl text-muted">
+                        <p className="type-body-sm mt-1 text-muted">
                           {post.description}
                         </p>
                         <ul className="mt-2 flex flex-wrap gap-1.5">

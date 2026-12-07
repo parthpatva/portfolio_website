@@ -35,7 +35,7 @@ export default function RoundupPage() {
       <Navbar />
       <main id="main-content" className="pt-[var(--nav-h)]">
         <header className="border-b border-border">
-          <div className="site-shell page-masthead max-w-3xl">
+          <div className="site-shell page-masthead">
             <a
               href="/"
               className="type-body-sm inline-flex items-center gap-2 text-muted hover:text-foreground"
@@ -85,7 +85,7 @@ export default function RoundupPage() {
                     </span>
                   </span>
                 </p>
-                <p className="type-body-sm max-w-2xl text-muted">
+                <p className="type-body-sm max-w-4xl text-muted">
                   {latest.intro}
                 </p>
               </div>

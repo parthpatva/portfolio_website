@@ -18,7 +18,7 @@ export function RoundupPageClient({
   if (!latest) {
     return (
       <section className="site-section site-section--dense">
-        <div className="site-shell max-w-3xl">
+        <div className="site-shell">
           <p className="text-muted">No editions yet. Check back soon.</p>
         </div>
       </section>
@@ -31,7 +31,7 @@ export function RoundupPageClient({
         aria-labelledby="latest-roundup-heading"
         className="site-section site-section--dense border-b border-border"
       >
-        <div className="site-shell max-w-3xl">
+        <div className="site-shell">
           <h2 id="latest-roundup-heading" className="sr-only">
             {latest.title}
           </h2>
@@ -44,7 +44,7 @@ export function RoundupPageClient({
           aria-labelledby="archive-heading"
           className="site-section site-section--dense"
         >
-          <div className="site-shell max-w-3xl">
+          <div className="site-shell">
             <h2 id="archive-heading" className="type-card text-foreground">
               Earlier weeks
             </h2>
@@ -59,7 +59,7 @@ export function RoundupPageClient({
                     <h3 className="type-card mt-0.5 text-foreground">
                       {edition.title}
                     </h3>
-                    <p className="type-body-sm mt-1 max-w-2xl text-muted">
+                    <p className="type-body-sm mt-1 text-muted">
                       {edition.intro}
                     </p>
                   </header>
@@ -71,7 +71,7 @@ export function RoundupPageClient({
         </section>
       ) : (
         <section className="border-b border-border py-5">
-          <div className="site-shell max-w-3xl">
+          <div className="site-shell">
             <p className="type-body-sm text-muted">
               Previous editions will collect here as new weeks go live.
             </p>

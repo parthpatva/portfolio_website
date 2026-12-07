@@ -74,9 +74,9 @@ export function RoundupStories({
               </a>
             </h3>
 
-            <p className="type-body-sm mt-1 max-w-2xl text-muted">{item.summary}</p>
+            <p className="type-body-sm mt-1 text-muted">{item.summary}</p>
 
-            <p className="type-body-sm mt-1.5 max-w-2xl text-foreground/80">
+            <p className="type-body-sm mt-1.5 text-foreground/80">
               <span className="font-medium text-muted">Why it matters — </span>
               {item.whyMe}
             </p>

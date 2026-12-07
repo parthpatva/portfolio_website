@@ -96,7 +96,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       <Navbar />
       <main id="main-content" className="pt-[var(--nav-h)]">
         <article className="border-b border-border">
-          <header className="site-shell page-masthead max-w-3xl">
+          <header className="site-shell page-masthead">
             <Link
               href="/blog"
               className="type-body-sm inline-flex items-center gap-2 text-muted hover:text-foreground"
@@ -118,7 +118,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             <h1 className="type-page mt-2 text-foreground text-balance">
               {post.title}
             </h1>
-            <p className="type-lead mt-2 max-w-2xl">{post.description}</p>
+            <p className="type-lead mt-2 max-w-4xl">{post.description}</p>
             <ul className="mt-3 flex flex-wrap gap-1.5">
               {post.tags.map((tag) => (
                 <li key={tag} className="chip">
@@ -128,7 +128,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             </ul>
           </header>
 
-          <div className="site-shell max-w-3xl pb-16 sm:pb-20">
+          <div className="site-shell pb-12 sm:pb-14">
             <BlogBody body={post.body} />
           </div>
         </article>
