@@ -40,7 +40,7 @@ export function Experience() {
         <SectionHeading
           eyebrow="Career"
           title="Experience"
-          description="Where I’ve built — product platforms, founding work, and the degrees behind it."
+          description="Where I’ve built — product platforms and founding work. Education sits below as a quiet timeline."
           headingId="experience-heading"
         />
 
@@ -65,36 +65,41 @@ export function Experience() {
 
           <div className="career-edu">
             <p className="section-kicker">Education</p>
-            <div className="edu-grid">
-              {education.map((item, index) => (
-                <motion.article
-                  key={item.id}
-                  initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{
-                    ...calmTween(0.22),
-                    delay: prefersReducedMotion ? 0 : index * 0.04,
-                  }}
-                  className="edu-card"
-                >
-                  <div className="edu-card__head">
-                    <p className="edu-card__score">
-                      {item.score ?? item.level}
-                    </p>
-                    <p className="edu-card__years">
-                      {item.startYear && item.endYear
-                        ? `${item.startYear} — ${item.endYear}`
-                        : item.endYear
-                          ? String(item.endYear)
-                          : item.level}
-                    </p>
-                  </div>
-                  <h3 className="edu-card__school">{item.school}</h3>
-                  <p className="edu-card__cred">{item.credential}</p>
-                </motion.article>
-              ))}
-            </div>
+            <ol className="edu-timeline">
+              {education.map((item, index) => {
+                const years =
+                  item.startYear && item.endYear
+                    ? `${item.startYear} — ${item.endYear}`
+                    : item.endYear
+                      ? String(item.endYear)
+                      : item.level;
+
+                return (
+                  <motion.li
+                    key={item.id}
+                    initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{
+                      ...calmTween(0.22),
+                      delay: prefersReducedMotion ? 0 : index * 0.04,
+                    }}
+                    className="edu-timeline__item"
+                  >
+                    <p className="edu-timeline__years">{years}</p>
+                    <div className="edu-timeline__body">
+                      <div className="edu-timeline__top">
+                        <h3 className="edu-timeline__school">{item.school}</h3>
+                        {item.score ? (
+                          <span className="edu-timeline__score">{item.score}</span>
+                        ) : null}
+                      </div>
+                      <p className="edu-timeline__cred">{item.credential}</p>
+                    </div>
+                  </motion.li>
+                );
+              })}
+            </ol>
           </div>
         </div>
       </div>
