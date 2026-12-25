@@ -67,47 +67,40 @@ export function Hero() {
         animate="show"
       >
         <motion.div variants={fadeUp} className="hero-panel__stage">
-          <HeroSkillOrbit />
-          <span className="name-sticker" aria-hidden>
-            {portfolio.name}
-          </span>
-        </motion.div>
-
-        <motion.h1
-          id="hero-heading"
-          variants={fadeUp}
-          className="hero-panel__title"
-        >
-          <span className="sr-only">{portfolio.name}, </span>
-          Building <span className="tone-soft">fintech</span> platforms,{" "}
-          <span className="tone-soft">trade-finance</span> systems, and{" "}
-          <span className="tone-soft">applied</span> AI.
-        </motion.h1>
-
-        <motion.p variants={fadeUp} className="hero-panel__role">
-          {portfolio.role} · {portfolio.location}
-        </motion.p>
-
-        <motion.div variants={fadeUp} className="hero-panel__actions">
-          <button
-            type="button"
-            onClick={() =>
-              smoothScrollTo("contact", Boolean(prefersReducedMotion))
-            }
-            className="btn-primary"
-          >
-            Let’s talk this week
-            <ArrowUpRight className="size-4" aria-hidden />
-          </button>
-          <button
-            type="button"
-            onClick={() =>
-              smoothScrollTo("experience", Boolean(prefersReducedMotion))
-            }
-            className="btn-secondary"
-          >
-            See what I’ve shipped
-          </button>
+          <HeroSkillOrbit>
+            <h1 id="hero-heading" className="hero-panel__title">
+              <span className="sr-only">{portfolio.name}, </span>
+              I build the systems financial teams run on.
+            </h1>
+            <p className="hero-panel__lede">
+              Trade-finance platforms, Spring Boot services, and applied AI —
+              shipped at Veefin.
+            </p>
+            <p className="hero-panel__role">
+              {portfolio.role} · {portfolio.location}
+            </p>
+            <div className="hero-panel__actions">
+              <button
+                type="button"
+                onClick={() =>
+                  smoothScrollTo("contact", Boolean(prefersReducedMotion))
+                }
+                className="btn-primary"
+              >
+                Let’s talk this week
+                <ArrowUpRight className="size-4" aria-hidden />
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  smoothScrollTo("experience", Boolean(prefersReducedMotion))
+                }
+                className="btn-secondary"
+              >
+                See the work
+              </button>
+            </div>
+          </HeroSkillOrbit>
         </motion.div>
       </motion.div>
     </section>

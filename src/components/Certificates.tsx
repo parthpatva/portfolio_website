@@ -20,7 +20,7 @@ export function Certificates() {
         <SectionHeading
           eyebrow="Credentials"
           title="Certificates"
-          description="Courses and programs I’ve completed."
+          description="Programs I finished and put to work."
           headingId="certificates-heading"
         />
       </div>

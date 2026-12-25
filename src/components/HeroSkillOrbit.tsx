@@ -5,20 +5,13 @@ import {
   useEffect,
   useRef,
   useState,
-  type PointerEvent,
+  type ReactNode,
 } from "react";
 import Image from "next/image";
 import { useReducedMotion } from "framer-motion";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { portfolio } from "@/data/portfolio";
-import { stickerDot, stickerWash } from "@/lib/stickers";
-
-type SkillNode = {
-  id: string;
-  label: string;
-  ring: 0 | 1;
-  angle: number;
-  tone: number;
-};
+import { stickerDot } from "@/lib/stickers";
 
 type PreviewTrack = {
   artist: string;
@@ -31,7 +24,6 @@ type PreviewTrack = {
  * Titles matched to the preview source — not ripped full tracks.
  */
 const PREVIEW_TRACKS: PreviewTrack[] = [
-  // Interleaved — openers first, then rotate artists
   {
     artist: "The Weeknd",
     title: "Moth To A Flame",
@@ -194,64 +186,139 @@ const PREVIEW_TRACKS: PreviewTrack[] = [
   },
 ];
 
-const INNER = [
-  "Java 21",
-  "Spring Boot",
-  "Kafka",
-  "Angular",
-  "NestJS",
-  "Flutter",
+const SKILLS = [
+  { label: "Java 21", mark: "Jv" },
+  { label: "Spring Boot", mark: "Sb" },
+  { label: "Kafka", mark: "Kf" },
+  { label: "Angular", mark: "Ng" },
+  { label: "NestJS", mark: "Ns" },
+  { label: "Flutter", mark: "Fl" },
+  { label: "Python", mark: "Py" },
+  { label: "ML", mark: "Ml" },
+  { label: "PostgreSQL", mark: "Pg" },
+  { label: "Redis", mark: "Rd" },
+  { label: "Docker", mark: "Dk" },
+  { label: "Systems", mark: "Sy" },
 ] as const;
 
-const OUTER = [
-  "Python",
-  "ML",
-  "PostgreSQL",
-  "Redis",
-  "Docker",
-  "Systems Design",
-] as const;
+const STEP = 360 / SKILLS.length;
+const DRIFT_DEG_PER_SEC = 4.2;
 
-function buildNodes(): SkillNode[] {
-  const inner = INNER.map((label, i) => ({
-    id: `in-${label}`,
-    label,
-    ring: 0 as const,
-    angle: (360 / INNER.length) * i,
-    tone: i,
-  }));
-  const outer = OUTER.map((label, i) => ({
-    id: `out-${label}`,
-    label,
-    ring: 1 as const,
-    angle: (360 / OUTER.length) * i + 180 / OUTER.length,
-    tone: i + 2,
-  }));
-  return [...inner, ...outer];
+function wrapDeg(value: number) {
+  return ((value % 360) + 360) % 360;
 }
 
-const NODES = buildNodes();
-
-export function HeroSkillOrbit() {
+export function HeroSkillOrbit({ children }: { children: ReactNode }) {
   const prefersReducedMotion = useReducedMotion();
-  const rootRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const tokenRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const spinRef = useRef(-90);
+  const targetRef = useRef<number | null>(null);
+  const pausedRef = useRef(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
-  const [magnet, setMagnet] = useState({ x: 0, y: 0 });
-  const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const [playing, setPlaying] = useState(false);
   const [trackIndex, setTrackIndex] = useState(0);
+  const [front, setFront] = useState(0);
+  const [compact, setCompact] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 820px)");
+    const sync = () => setCompact(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+
+  const place = useCallback((spin: number) => {
+    const stage = stageRef.current;
+    if (!stage) return;
+    const rx = stage.clientWidth * 0.42;
+    const ry = stage.clientHeight * 0.36;
+    let closest = 0;
+    let closestDist = Infinity;
+
+    SKILLS.forEach((_, i) => {
+      const el = tokenRefs.current[i];
+      if (!el) return;
+      const deg = spin + i * STEP;
+      const rad = (deg * Math.PI) / 180;
+      const x = Math.cos(rad) * rx;
+      const y = Math.sin(rad) * ry;
+      // Front of the ring is the bottom of the ellipse (largest y).
+      const depth = (Math.sin(rad) + 1) / 2;
+      const scale = 0.84 + depth * 0.2;
+      const blur = (1 - depth) * 0.55;
+      const opacity = 0.78 + depth * 0.22;
+      el.style.transform = `translate(-50%, -50%) translate(${x}px, ${y}px) scale(${scale})`;
+      el.style.filter = blur > 0.15 ? `blur(${blur.toFixed(2)}px)` : "none";
+      el.style.opacity = opacity.toFixed(3);
+      el.style.zIndex = String(Math.round(10 + depth * 20));
+
+      const frontDist = Math.abs(((deg - 90 + 540) % 360) - 180);
+      if (frontDist < closestDist) {
+        closestDist = frontDist;
+        closest = i;
+      }
+    });
+
+    setFront((prev) => (prev === closest ? prev : closest));
+  }, []);
+
+  useEffect(() => {
+    if (compact) {
+      tokenRefs.current.forEach((el) => {
+        if (!el) return;
+        el.style.transform = "";
+        el.style.filter = "";
+        el.style.opacity = "";
+        el.style.zIndex = "";
+      });
+      return;
+    }
+    place(spinRef.current);
+    if (prefersReducedMotion) return;
+
+    let frame = 0;
+    let last = performance.now();
+
+    const tick = (now: number) => {
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      let spin = spinRef.current;
+
+      if (targetRef.current != null) {
+        const delta = targetRef.current - spin;
+        spin += delta * Math.min(1, dt * 8);
+        if (Math.abs(targetRef.current - spin) < 0.2) {
+          spin = targetRef.current;
+          targetRef.current = null;
+        }
+      } else if (!pausedRef.current) {
+        spin += DRIFT_DEG_PER_SEC * dt;
+      }
+
+      spinRef.current = spin;
+      place(spin);
+      frame = requestAnimationFrame(tick);
+    };
+
+    frame = requestAnimationFrame(tick);
+    const onResize = () => place(spinRef.current);
+    window.addEventListener("resize", onResize);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("resize", onResize);
+    };
+  }, [compact, place, prefersReducedMotion]);
 
   useEffect(() => {
     const audio = new Audio();
     audio.preload = "metadata";
     audioRef.current = audio;
-
     const onPlay = () => setPlaying(true);
     const onPause = () => setPlaying(false);
-
     audio.addEventListener("play", onPlay);
     audio.addEventListener("pause", onPause);
-
     return () => {
       audio.removeEventListener("play", onPlay);
       audio.removeEventListener("pause", onPause);
@@ -264,7 +331,6 @@ export function HeroSkillOrbit() {
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio) return;
-
     const onEnded = () => {
       setTrackIndex((i) => {
         const next = (i + 1) % PREVIEW_TRACKS.length;
@@ -273,7 +339,6 @@ export function HeroSkillOrbit() {
         return next;
       });
     };
-
     audio.addEventListener("ended", onEnded);
     return () => audio.removeEventListener("ended", onEnded);
   }, []);
@@ -281,11 +346,9 @@ export function HeroSkillOrbit() {
   const loadAndMaybePlay = useCallback(async (index: number, autoplay: boolean) => {
     const audio = audioRef.current;
     if (!audio) return;
-    const track = PREVIEW_TRACKS[index];
-    const wasPlaying = !audio.paused || autoplay;
-    audio.src = track.src;
+    audio.src = PREVIEW_TRACKS[index].src;
     setTrackIndex(index);
-    if (wasPlaying || autoplay) {
+    if (autoplay) {
       try {
         await audio.play();
       } catch {
@@ -297,16 +360,11 @@ export function HeroSkillOrbit() {
   const toggleMusic = useCallback(async () => {
     const audio = audioRef.current;
     if (!audio) return;
-
     if (!audio.paused) {
       audio.pause();
       return;
     }
-
-    if (!audio.src) {
-      audio.src = PREVIEW_TRACKS[trackIndex].src;
-    }
-
+    if (!audio.src) audio.src = PREVIEW_TRACKS[trackIndex].src;
     try {
       await audio.play();
     } catch {
@@ -323,129 +381,107 @@ export function HeroSkillOrbit() {
     [loadAndMaybePlay, playing, trackIndex],
   );
 
-  const onPointerMove = useCallback(
-    (e: PointerEvent<HTMLDivElement>) => {
-      if (prefersReducedMotion) return;
-      const el = rootRef.current;
-      if (!el) return;
-      const rect = el.getBoundingClientRect();
-      const x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-      const y = ((e.clientY - rect.top) / rect.height) * 2 - 1;
-      setMagnet({ x: x * 7, y: y * 5 });
-      setTilt({ x: x * 5, y: y * -4 });
-    },
-    [prefersReducedMotion],
-  );
-
-  const onPointerLeave = useCallback(() => {
-    setMagnet({ x: 0, y: 0 });
-    setTilt({ x: 0, y: 0 });
-  }, []);
+  const step = (dir: -1 | 1) => {
+    const base = targetRef.current ?? spinRef.current;
+    targetRef.current = base + dir * STEP;
+    pausedRef.current = true;
+  };
 
   const track = PREVIEW_TRACKS[trackIndex];
-
   return (
     <div
-      ref={rootRef}
-      className={`skill-field${prefersReducedMotion ? " is-still" : ""}${
-        playing ? " is-playing" : ""
+      className={`skill-orbit${prefersReducedMotion ? " is-still" : ""}${
+        compact ? " is-compact" : ""
       }`}
-      onPointerMove={onPointerMove}
-      onPointerLeave={onPointerLeave}
-      style={
-        prefersReducedMotion
-          ? undefined
-          : {
-              transform: `perspective(900px) rotateX(${tilt.y}deg) rotateY(${tilt.x}deg)`,
-            }
-      }
+      onPointerEnter={() => {
+        pausedRef.current = true;
+      }}
+      onPointerLeave={() => {
+        if (targetRef.current == null) pausedRef.current = false;
+      }}
     >
-      <div className="skill-field__aura" aria-hidden />
-
-      <div className="skill-field__platter" aria-hidden>
-        <span className="skill-field__sheen" />
-        <span className="skill-field__groove" />
-        <span className="skill-field__groove skill-field__groove--mid" />
-        <span className="skill-field__groove skill-field__groove--outer" />
-        <span className="skill-field__rim" />
-        <span className="skill-field__tick" />
-      </div>
-
-      {!prefersReducedMotion ? (
-        <>
-          <div className="skill-field__ring skill-field__ring--inner">
-            {NODES.filter((n) => n.ring === 0).map((node) => (
-              <SkillChip
-                key={node.id}
-                node={node}
-                radiusVar="--ring-inner"
-                duration={playing ? 22 : 34}
-              />
-            ))}
-          </div>
-          <div className="skill-field__ring skill-field__ring--outer">
-            {NODES.filter((n) => n.ring === 1).map((node) => (
-              <SkillChip
-                key={node.id}
-                node={node}
-                radiusVar="--ring-outer"
-                duration={playing ? 32 : 48}
-              />
-            ))}
-          </div>
-        </>
-      ) : (
-        <ul className="skill-field__static">
-          {NODES.slice(0, 8).map((node) => (
-            <li
-              key={node.id}
-              className="skill-chip is-open"
-              style={{
-                ["--chip-ink" as string]: stickerDot(node.tone),
-                background: stickerWash(node.tone),
-              }}
-            >
-              <span className="skill-chip__dot" aria-hidden />
-              <span className="skill-chip__label">{node.label}</span>
-            </li>
-          ))}
-        </ul>
-      )}
-
-      <div
-        className="skill-field__core"
-        style={{
-          transform: `translate(${magnet.x}px, ${magnet.y}px)`,
-        }}
+      <button
+        type="button"
+        className="skill-orbit__nav skill-orbit__nav--prev"
+        aria-label="Previous skill"
+        onClick={() => step(1)}
       >
-        <button
-          type="button"
-          className="skill-field__photo-hit"
-          onClick={() => {
-            void toggleMusic();
-          }}
-          aria-pressed={playing}
-          aria-label={
-            playing
-              ? `Pause ${track.title} by ${track.artist}`
-              : `Play ${track.title} by ${track.artist}`
-          }
-        >
-          <span className="skill-field__photo">
-            <Image
-              src="/profile.jpg"
-              alt={portfolio.name}
-              fill
-              priority
-              unoptimized
-              className="object-cover object-[center_18%]"
-              sizes="(max-width: 1024px) 70vw, 22rem"
-            />
-          </span>
-        </button>
-      </div>
+        <ChevronLeft className="size-5" aria-hidden />
+      </button>
+      <button
+        type="button"
+        className="skill-orbit__nav skill-orbit__nav--next"
+        aria-label="Next skill"
+        onClick={() => step(-1)}
+      >
+        <ChevronRight className="size-5" aria-hidden />
+      </button>
 
-      <div className="skill-field__deck">
+      <div ref={stageRef} className="skill-orbit__stage">
+        <div className="skill-orbit__ring">
+        {SKILLS.map((skill, i) => (
+          <button
+            key={skill.label}
+            type="button"
+            ref={(el) => {
+              tokenRefs.current[i] = el;
+            }}
+            className={`skill-token${i === front ? " is-front" : ""}`}
+            style={
+              compact
+                ? { ["--token-ink" as string]: stickerDot(i) }
+                : { ["--token-ink" as string]: stickerDot(i) }
+            }
+            aria-label={skill.label}
+            aria-current={i === front ? "true" : undefined}
+            onClick={() => {
+              const current = wrapDeg(spinRef.current + i * STEP);
+              let delta = 90 - current;
+              if (delta > 180) delta -= 360;
+              if (delta < -180) delta += 360;
+              targetRef.current = spinRef.current + delta;
+              pausedRef.current = true;
+            }}
+          >
+            <span className="skill-token__mark" aria-hidden>
+              {skill.mark}
+            </span>
+            <span className="skill-token__name">{skill.label}</span>
+          </button>
+        ))}
+        </div>
+
+        <div className="skill-orbit__core">
+          <div className="skill-orbit__portrait">
+            <button
+              type="button"
+              className="skill-orbit__photo-hit"
+              onClick={() => {
+                void toggleMusic();
+              }}
+              aria-pressed={playing}
+              aria-label={
+                playing
+                  ? `Pause ${track.title} by ${track.artist}`
+                  : `Play ${track.title} by ${track.artist}`
+              }
+            >
+              <span className="skill-orbit__photo">
+                <Image
+                  src="/profile.jpg"
+                  alt={portfolio.name}
+                  fill
+                  priority
+                  unoptimized
+                  className="object-cover object-[center_18%]"
+                  sizes="7rem"
+                />
+              </span>
+            </button>
+            <span className="name-sticker">{portfolio.name}</span>
+          </div>
+          {children}
+          <div className="skill-orbit__deck">
         <button
           type="button"
           className="skill-field__skip"
@@ -475,53 +511,9 @@ export function HeroSkillOrbit() {
               d="M12.5 2.5v11H11V8.9L4 13.5V2.5l7 4.6V2.5h1.5z"
             />
           </svg>
-        </button>
-      </div>
-    </div>
-  );
-}
-
-function SkillChip({
-  node,
-  radiusVar,
-  duration,
-}: {
-  node: SkillNode;
-  radiusVar: string;
-  duration: number;
-}) {
-  const delay = `${(-(node.angle / 360) * duration).toFixed(3)}s`;
-
-  return (
-    <div
-      className="skill-field__slot"
-      style={{
-        ["--orbit-a" as string]: `${node.angle}deg`,
-        ["--orbit-r" as string]: `var(${radiusVar})`,
-        ["--orbit-duration" as string]: `${duration}s`,
-      }}
-    >
-      <div
-        className="skill-field__keeper"
-        style={{
-          animationDuration: `${duration}s`,
-        }}
-      >
-        <button
-          type="button"
-          className="skill-chip"
-          style={{
-            transform: `rotate(calc(-1 * var(--orbit-a)))`,
-            ["--chip-ink" as string]: stickerDot(node.tone),
-            ["--chip-wash" as string]: stickerWash(node.tone),
-            animationDuration: `${duration}s`,
-            animationDelay: delay,
-          }}
-          aria-label={node.label}
-        >
-          <span className="skill-chip__dot" aria-hidden />
-          <span className="skill-chip__label">{node.label}</span>
-        </button>
+          </button>
+          </div>
+        </div>
       </div>
     </div>
   );

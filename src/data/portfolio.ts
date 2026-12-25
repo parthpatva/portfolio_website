@@ -137,10 +137,10 @@ export const portfolio: PortfolioData = {
     "Full stack engineer Mumbai",
   ],
   aboutStatement:
-    "I work on backend services, web apps, and mobile apps used by product and operations teams.",
+    "I ship the platforms financial and operations teams rely on every day.",
   bio: [
-    "Software engineer at Veefin, building platform features for financial products. Earlier: Technical Lead & Co-Founder at OneThrive, and Founder at ShoutMedia.",
-    "B.Tech in Artificial Intelligence and Machine Learning from Dwarkadas J. Sanghvi College of Engineering. Usual tools: Spring Boot, Angular, Flutter, and Python.",
+    "Software engineer at Veefin, building the platform features behind financial products. Previously Technical Lead & Co-Founder at OneThrive, and Founder at ShoutMedia.",
+    "B.Tech in Artificial Intelligence and Machine Learning from Dwarkadas J. Sanghvi College of Engineering. I work in Spring Boot, Angular, Flutter, and Python.",
   ],
   navLinks: [
     { label: "About", href: "#about" },
@@ -496,5 +496,5 @@ export const portfolio: PortfolioData = {
       issued: "Dec 2025",
     },
   ],
-  contactBlurb: "For work or project questions, use the form below or email me.",
+  contactBlurb: "Tell me the problem. I’ll reply with how I’d approach it.",
 };

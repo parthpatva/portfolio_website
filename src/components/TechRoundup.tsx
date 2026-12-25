@@ -26,7 +26,7 @@ export function TechRoundup() {
         <SectionHeading
           eyebrow={`Weekly · ${formatWeekLabel(latest.weekOf)}`}
           title="This week’s research wall"
-          description={`${latest.items.length} sources across ${topics.length || "a few"} themes — scan by topic, expand Why, open the source.`}
+          description={`${latest.items.length} sources across ${topics.length || "a few"} themes, grouped so you can read what matters this week.`}
           headingId="roundup-heading"
           dense
         />

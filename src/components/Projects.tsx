@@ -44,7 +44,7 @@ export function Projects() {
         <SectionHeading
           eyebrow="Work"
           title="Selected projects"
-          description="Compact list — expand a project for problem, build notes, and stack."
+          description="FinTech, analytics, and founding work. Open any project for the problem, the build, and the stack."
           headingId="projects-heading"
           dense
         />

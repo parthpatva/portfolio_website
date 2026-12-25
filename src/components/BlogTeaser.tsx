@@ -21,7 +21,7 @@ export function BlogTeaser() {
         <SectionHeading
           eyebrow={`Writing · ${formatPostDate(latest.publishedAt)}`}
           title="Notes on building software"
-          description={`${all.length} ${all.length === 1 ? "post" : "posts"} on FinTech, Spring Boot, and applied AI/ML — latest: ${latest.title}.`}
+          description={`Writing on FinTech, Spring Boot, and applied AI. Latest: ${latest.title}.`}
           headingId="blog-heading"
           dense
         />
