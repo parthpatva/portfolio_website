@@ -394,7 +394,7 @@ export function HeroSkillOrbit({ children }: { children: ReactNode }) {
     <div
       className={`skill-orbit${prefersReducedMotion ? " is-still" : ""}${
         compact ? " is-compact" : ""
-      }`}
+      }${playing ? " is-playing" : ""}`}
       onPointerLeave={() => {
         if (targetRef.current == null) pausedRef.current = false;
       }}
@@ -483,6 +483,12 @@ export function HeroSkillOrbit({ children }: { children: ReactNode }) {
           </div>
           {children}
           <div className="skill-orbit__deck">
+        <span className="skill-orbit__eq" aria-hidden>
+          <i />
+          <i />
+          <i />
+          <i />
+        </span>
         <button
           type="button"
           className="skill-field__skip"
