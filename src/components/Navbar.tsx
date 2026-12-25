@@ -122,12 +122,10 @@ export function Navbar() {
   };
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50">
+    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3">
       <div
-        className={`transition-[background,border-color,backdrop-filter] duration-200 ${
-          scrolled || open
-            ? "border-b border-border glass-panel"
-            : "border-b border-transparent bg-transparent"
+        className={`nav-dock transition-[background,border-color,box-shadow] duration-200 ${
+          scrolled || open ? "is-scrolled" : ""
         }`}
       >
         <nav
@@ -210,7 +208,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
             transition={calmTween(0.25)}
-            className="border-b border-border bg-background md:hidden"
+            className="nav-dock mt-2 md:hidden"
           >
             <ul className="site-shell flex flex-col gap-0.5 py-3">
               {portfolio.navLinks.map((link) => {
