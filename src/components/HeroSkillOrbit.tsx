@@ -200,62 +200,65 @@ const SKILLS = [
   { label: "Systems design", logo: "/skills/systems.svg" },
 ] as const;
 
-const STEP = 360 / SKILLS.length;
-const DRIFT_DEG_PER_SEC = 11;
+const STEP = 1 / SKILLS.length;
+/** One skill travels the semicircle in about 3.2s, a full loop in ~38s. */
+const LOOP_PER_SEC = 1 / 38;
 
-function wrapDeg(value: number) {
-  return ((value % 360) + 360) % 360;
+function wrap01(value: number) {
+  return ((value % 1) + 1) % 1;
+}
+
+function fadeEnds(progress: number) {
+  const edge = 0.08;
+  if (progress < edge) return progress / edge;
+  if (progress > 1 - edge) return (1 - progress) / edge;
+  return 1;
 }
 
 export function HeroSkillOrbit({ children }: { children: ReactNode }) {
   const prefersReducedMotion = useReducedMotion();
   const stageRef = useRef<HTMLDivElement>(null);
   const tokenRefs = useRef<(HTMLButtonElement | null)[]>([]);
-  const spinRef = useRef(-90);
+  const spinRef = useRef(0);
+  const playingRef = useRef(false);
   const targetRef = useRef<number | null>(null);
   const pausedRef = useRef(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [playing, setPlaying] = useState(false);
+  playingRef.current = playing;
   const [trackIndex, setTrackIndex] = useState(0);
   const [front, setFront] = useState(0);
-  const [compact, setCompact] = useState(false);
-
-  useEffect(() => {
-    const mq = window.matchMedia("(max-width: 820px)");
-    const sync = () => setCompact(mq.matches);
-    sync();
-    mq.addEventListener("change", sync);
-    return () => mq.removeEventListener("change", sync);
-  }, []);
+  const compact = false;
 
   const place = useCallback((spin: number) => {
     const stage = stageRef.current;
     if (!stage) return;
-    const rx = stage.clientWidth * 0.42;
-    const ry = stage.clientHeight * 0.36;
+    const rx = stage.clientWidth * (stage.clientWidth < 640 ? 0.44 : 0.38);
+    const ry = stage.clientHeight * 0.4;
+    const originY = stage.clientHeight * 0.02;
     let closest = 0;
     let closestDist = Infinity;
 
     SKILLS.forEach((_, i) => {
       const el = tokenRefs.current[i];
       if (!el) return;
-      const deg = spin + i * STEP;
-      const rad = (deg * Math.PI) / 180;
-      const x = Math.cos(rad) * rx;
-      const y = Math.sin(rad) * ry;
-      // Front of the ring is the bottom of the ellipse (largest y).
-      const depth = (Math.sin(rad) + 1) / 2;
-      const scale = 0.68 + depth * 0.4;
-      const blur = (1 - depth) * 1.05;
-      const opacity = 0.62 + depth * 0.38;
+      const progress = wrap01(spin + i * STEP);
+      // Left end -> crown -> right end. The hidden half of the loop is the fade.
+      const theta = Math.PI * (1 - progress);
+      const x = Math.cos(theta) * rx;
+      const y = originY - Math.sin(theta) * ry;
+      const crown = Math.sin(theta);
+      const fade = fadeEnds(progress);
+      const scale = (0.72 + crown * 0.34) * (0.86 + fade * 0.14);
       el.style.transform = `translate(-50%, -50%) translate(${x}px, ${y}px) scale(${scale})`;
-      el.style.filter = blur > 0.15 ? `blur(${blur.toFixed(2)}px)` : "none";
-      el.style.opacity = opacity.toFixed(3);
-      el.style.zIndex = String(Math.round(10 + depth * 20));
+      el.style.filter = "none";
+      el.style.opacity = (fade * (0.55 + crown * 0.45)).toFixed(3);
+      el.style.zIndex = String(Math.round(8 + crown * 16));
+      el.style.pointerEvents = fade < 0.35 ? "none" : "auto";
 
-      const frontDist = Math.abs(((deg - 90 + 540) % 360) - 180);
-      if (frontDist < closestDist) {
-        closestDist = frontDist;
+      const crownDist = Math.abs(progress - 0.5);
+      if (crownDist < closestDist) {
+        closestDist = crownDist;
         closest = i;
       }
     });
@@ -288,12 +291,12 @@ export function HeroSkillOrbit({ children }: { children: ReactNode }) {
       if (targetRef.current != null) {
         const delta = targetRef.current - spin;
         spin += delta * Math.min(1, dt * 8);
-        if (Math.abs(targetRef.current - spin) < 0.2) {
+        if (Math.abs(targetRef.current - spin) < 0.002) {
           spin = targetRef.current;
           targetRef.current = null;
         }
       } else if (!pausedRef.current) {
-        spin += DRIFT_DEG_PER_SEC * dt;
+        spin += LOOP_PER_SEC * dt * (playingRef.current ? 1.55 : 1);
       }
 
       spinRef.current = spin;
@@ -430,10 +433,10 @@ export function HeroSkillOrbit({ children }: { children: ReactNode }) {
             }}
             aria-current={i === front ? "true" : undefined}
             onClick={() => {
-              const current = wrapDeg(spinRef.current + i * STEP);
-              let delta = 90 - current;
-              if (delta > 180) delta -= 360;
-              if (delta < -180) delta += 360;
+              const current = wrap01(spinRef.current + i * STEP);
+              let delta = 0.5 - current;
+              if (delta > 0.5) delta -= 1;
+              if (delta < -0.5) delta += 1;
               targetRef.current = spinRef.current + delta;
               pausedRef.current = true;
             }}
