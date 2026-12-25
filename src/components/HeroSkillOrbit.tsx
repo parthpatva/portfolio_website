@@ -417,6 +417,11 @@ export function HeroSkillOrbit({ children }: { children: ReactNode }) {
       </button>
 
       <div ref={stageRef} className="skill-orbit__stage">
+        <div className="skill-orbit__stars" aria-hidden />
+        <div className="skill-orbit__horizon" aria-hidden>
+          <div className="skill-orbit__arc skill-orbit__arc--outer" />
+          <div className="skill-orbit__arc skill-orbit__arc--inner" />
+        </div>
         <div className="skill-orbit__ring">
         {SKILLS.map((skill, i) => (
           <button
