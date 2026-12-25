@@ -70,7 +70,9 @@ export function Hero() {
           <HeroSkillOrbit>
             <h1 id="hero-heading" className="hero-panel__title">
               <span className="sr-only">{portfolio.name}, </span>
-              I build the systems financial teams run on.
+              I build the systems{" "}
+              <br className="hero-panel__break" />
+              financial teams run on.
             </h1>
             <p className="hero-panel__lede">
               Trade-finance platforms, Spring Boot services, and applied AI —

@@ -18,9 +18,7 @@ export function SectionHeading({
 }: SectionHeadingProps) {
   return (
     <header className={`section-heading${dense ? " is-dense" : ""}`}>
-      <div className="section-heading__rule">
-        <p className="section-kicker">{eyebrow}</p>
-      </div>
+      <p className="section-kicker">{eyebrow}</p>
       <h2 id={headingId} className="type-section text-foreground text-balance">
         {title}
       </h2>
