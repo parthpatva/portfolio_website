@@ -116,7 +116,7 @@ export function Contact() {
       <div className="site-shell">
         <SectionHeading
           eyebrow="Contact"
-          title="Get in touch"
+          title="Tell me what you’re building next"
           description={portfolio.contactBlurb}
           headingId="contact-heading"
           tone={3}

@@ -22,7 +22,7 @@ export default function LabPage() {
   return (
     <>
       <Navbar />
-      <main id="main-content" className="pt-[var(--nav-h)]">
+      <main id="main-content" className="page-panel">
         <div className="site-shell max-w-5xl pb-16 pt-6 sm:pt-8">
           <LabPageClient />
         </div>

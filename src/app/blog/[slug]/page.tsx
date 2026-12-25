@@ -94,7 +94,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <Navbar />
-      <main id="main-content" className="pt-[var(--nav-h)]">
+      <main id="main-content" className="page-panel">
         <article className="border-b border-border">
           <header className="site-shell page-masthead">
             <Link

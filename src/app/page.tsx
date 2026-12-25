@@ -15,7 +15,7 @@ export default function Home() {
   return (
     <>
       <Navbar />
-      <main id="main-content" itemScope itemType="https://schema.org/ProfilePage">
+      <main id="main-content" className="panel-stack" itemScope itemType="https://schema.org/ProfilePage">
         {/* Crawlable summary for search / AI answer engines */}
         <p className="sr-only">
           Parth Patva is a Software Engineer in Mumbai specializing in FinTech

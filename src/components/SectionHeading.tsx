@@ -18,11 +18,15 @@ export function SectionHeading({
 }: SectionHeadingProps) {
   return (
     <header className={`section-heading${dense ? " is-dense" : ""}`}>
-      <p className="section-kicker">{eyebrow}</p>
-      <h2 id={headingId} className="type-section mt-2 text-foreground text-balance">
+      <div className="section-heading__rule">
+        <p className="section-kicker">{eyebrow}</p>
+      </div>
+      <h2 id={headingId} className="type-section text-foreground text-balance">
         {title}
       </h2>
-      {description ? <p className="type-lead mt-2 max-w-xl">{description}</p> : null}
+      {description ? (
+        <p className="type-lead section-heading__lede">{description}</p>
+      ) : null}
     </header>
   );
 }

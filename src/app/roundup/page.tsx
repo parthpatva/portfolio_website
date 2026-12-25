@@ -32,7 +32,7 @@ export default function RoundupPage() {
   return (
     <>
       <Navbar />
-      <main id="main-content" className="roundup-page">
+      <main id="main-content" className="page-panel roundup-page">
         <Suspense
           fallback={
             <div className="roundup-shell">

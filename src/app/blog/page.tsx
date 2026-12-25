@@ -38,7 +38,7 @@ export default function BlogIndexPage() {
   return (
     <>
       <Navbar />
-      <main id="main-content" className="pt-[var(--nav-h)]">
+      <main id="main-content" className="page-panel">
         <header className="border-b border-border">
           <div className="site-shell feed-masthead">
             <Link

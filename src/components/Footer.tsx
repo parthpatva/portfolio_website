@@ -26,7 +26,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="site-footer border-t border-border">
+    <footer className="site-footer">
       <div className="site-shell flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <BrandWordmark />
