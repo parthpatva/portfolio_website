@@ -40,7 +40,7 @@ export function TechRoundup() {
         ) : null}
 
         <Link href="/roundup" className="btn-secondary w-fit">
-          Open research wall
+          Read this week’s wall
           <ArrowRight className="size-3.5" aria-hidden />
         </Link>
       </div>

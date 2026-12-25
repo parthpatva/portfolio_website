@@ -27,7 +27,7 @@ export function BlogTeaser() {
         />
 
         <Link href="/blog" className="btn-secondary w-fit">
-          Open blog
+          Read the latest post
           <ArrowRight className="size-3.5" aria-hidden />
         </Link>
       </div>

@@ -2,6 +2,8 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { calmTween } from "@/lib/motion";
 import {
   formatWeekLabel,
   formatWeekShort,
@@ -26,6 +28,7 @@ export function RoundupPageClient({
     () => (latest ? [latest, ...archive] : archive),
     [latest, archive],
   );
+  const prefersReducedMotion = useReducedMotion();
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -123,11 +126,21 @@ export function RoundupPageClient({
         </div>
       ) : null}
 
-      <RoundupBoard
-        items={active.items}
-        weekKey={active.weekOf}
-        intro={active.intro}
-      />
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.div
+          key={active.weekOf}
+          initial={prefersReducedMotion ? false : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={prefersReducedMotion ? undefined : { opacity: 0 }}
+          transition={calmTween(0.2)}
+        >
+          <RoundupBoard
+            items={active.items}
+            weekKey={active.weekOf}
+            intro={active.intro}
+          />
+        </motion.div>
+      </AnimatePresence>
     </div>
   );
 }

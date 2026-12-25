@@ -4,7 +4,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { Providers } from "@/components/Providers";
 import { JsonLd } from "@/components/JsonLd";
 import { portfolio } from "@/data/portfolio";
-import { absoluteUrl, siteUrl } from "@/lib/seo";
+import { siteUrl } from "@/lib/seo";
 import "./globals.css";
 
 /* UI — readable workhorse */
@@ -57,20 +57,11 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: siteUrl,
     siteName: portfolio.siteName,
-    images: [
-      {
-        url: absoluteUrl("/profile.jpg"),
-        width: 1200,
-        height: 1200,
-        alt: `${portfolio.name} — Software Engineer`,
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: titleDefault,
     description: portfolio.seoDescription,
-    images: [absoluteUrl("/profile.jpg")],
   },
   robots: {
     index: true,

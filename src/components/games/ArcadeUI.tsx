@@ -17,17 +17,17 @@ export function Hud({
     <div className="flex items-center justify-between gap-3 border-b border-white/10 px-5 py-3 sm:px-6">
       <div>
         <p className="font-display text-sm text-white">{title}</p>
-        <p className="text-xs text-white/45">{meta}</p>
+        <p className="text-xs text-white/65">{meta}</p>
       </div>
       <div className="flex items-center gap-4 text-sm tabular-nums">
         <div className="text-right">
-          <p className="text-[10px] tracking-wide text-white/40 uppercase">
+          <p className="text-xs tracking-wide text-white/60 uppercase">
             Score
           </p>
           <p className="font-semibold text-white">{score}</p>
         </div>
         <div className="text-right">
-          <p className="text-[10px] tracking-wide text-white/40 uppercase">
+          <p className="text-xs tracking-wide text-white/60 uppercase">
             Best
           </p>
           <p className="font-semibold text-sky-300">{best}</p>
@@ -65,7 +65,7 @@ export function EndCard({
       <p className="font-display text-3xl text-white">
         Score {score}
       </p>
-      <p className="text-sm text-white/50">Best {best}</p>
+      <p className="text-sm text-white/65">Best {best}</p>
       <p className="max-w-md text-sm leading-relaxed text-white/65">{lesson}</p>
       <div className="flex flex-wrap justify-center gap-2">
         <button

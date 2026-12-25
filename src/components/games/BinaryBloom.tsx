@@ -118,7 +118,7 @@ export function BinaryBloom({ onExit }: { onExit: () => void }) {
         </p>
 
         <div className="text-center">
-          <p className="text-xs tracking-wide text-white/40 uppercase">
+          <p className="text-xs tracking-wide text-white/60 uppercase">
             Target
           </p>
           <p className="font-display mt-1 text-4xl font-semibold tabular-nums text-white">
@@ -137,13 +137,13 @@ export function BinaryBloom({ onExit }: { onExit: () => void }) {
                 className={`flex h-20 w-[3.4rem] flex-col items-center justify-center rounded-2xl border transition sm:h-24 sm:w-16 ${
                   on
                     ? "border-sky-300/50 bg-sky-400/20 text-sky-50"
-                    : "border-white/12 bg-white/[0.03] text-white/45"
+                    : "border-white/12 bg-white/[0.03] text-white/65"
                 }`}
               >
                 <span className="font-mono text-2xl font-semibold">
                   {on ? "1" : "0"}
                 </span>
-                <span className="mt-1 text-[10px] text-white/35">{power}</span>
+                <span className="mt-1 text-xs text-white/60">{power}</span>
               </button>
             );
           })}

@@ -336,7 +336,7 @@ export function CommandPalette() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search actions…"
-                className="type-body w-full bg-transparent text-foreground outline-none placeholder:text-muted"
+                className="type-body w-full bg-transparent text-foreground placeholder:text-muted"
                 aria-label="Search commands"
               />
             </div>

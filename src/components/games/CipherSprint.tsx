@@ -139,7 +139,7 @@ export function CipherSprint({ onExit }: { onExit: () => void }) {
           {round.cipher}
         </div>
         <label className="block">
-          <span className="text-xs font-medium tracking-wide text-white/45 uppercase">
+          <span className="text-xs font-medium tracking-wide text-white/65 uppercase">
             Decoded message
           </span>
           <input
@@ -149,7 +149,7 @@ export function CipherSprint({ onExit }: { onExit: () => void }) {
               if (e.key === "Enter") submit();
             }}
             autoFocus
-            className="mt-2 w-full rounded-xl border border-white/15 bg-black/30 px-4 py-3 text-base text-white outline-none placeholder:text-white/30 focus:border-sky-300/50"
+            className="mt-2 w-full rounded-xl border border-white/15 bg-black/30 px-4 py-3 text-base text-white placeholder:text-white/30 focus:border-sky-300/50"
             placeholder="type the plain English…"
             spellCheck={false}
             autoCapitalize="off"

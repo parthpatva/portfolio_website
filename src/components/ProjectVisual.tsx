@@ -52,7 +52,7 @@ export function ProjectVisual({
       )}
       {showCaption ? (
         <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent px-5 pb-5 pt-14">
-          <p className="text-[11px] font-medium tracking-[0.16em] text-white/50 uppercase">
+          <p className="text-xs font-medium tracking-[0.16em] text-white/65 uppercase">
             {labelFor(projectId)}
           </p>
           <p className="mt-1 truncate text-sm font-semibold text-white">
@@ -166,10 +166,10 @@ function TradeFinanceScene({
       <div className="absolute inset-0 opacity-[0.16] [background-image:linear-gradient(to_right,rgba(255,255,255,.07)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,.07)_1px,transparent_1px)] [background-size:28px_28px]" />
       <div className="absolute inset-0 flex flex-col justify-center gap-5 px-5 py-6">
         <div className="flex items-center justify-between gap-3">
-          <p className="text-[11px] font-medium tracking-[0.18em] text-violet-200/75 uppercase">
+          <p className="text-xs font-medium tracking-[0.18em] text-violet-200/75 uppercase">
             Workflow stages
           </p>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] px-2.5 py-1 text-[10px] font-medium text-white/60">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] px-2.5 py-1 text-xs font-medium text-white/60">
             <span className="size-1.5 rounded-full bg-violet-300" />
             Illustrative
           </span>
@@ -197,7 +197,7 @@ function TradeFinanceScene({
                 transition={{ duration: 0.35 }}
               >
                 <span
-                  className={`mx-auto flex size-7 items-center justify-center rounded-full text-[11px] font-semibold ${
+                  className={`mx-auto flex size-7 items-center justify-center rounded-full text-xs font-semibold ${
                     state === "done"
                       ? "bg-violet-400 text-slate-950"
                       : state === "active"
@@ -207,10 +207,10 @@ function TradeFinanceScene({
                 >
                   {state === "done" ? "✓" : i + 1}
                 </span>
-                <p className="mt-2 text-[11px] font-semibold text-white">
+                <p className="mt-2 text-xs font-semibold text-white">
                   {step.short}
                 </p>
-                <p className="text-[9px] text-white/40">{step.meta}</p>
+                <p className="text-xs text-white/60">{step.meta}</p>
               </motion.div>
             );
           })}
@@ -225,7 +225,7 @@ function TradeFinanceScene({
               key={item.label}
               className="rounded-xl border border-white/10 bg-black/25 px-3 py-2.5"
             >
-              <p className="text-[10px] tracking-wide text-white/45 uppercase">
+              <p className="text-xs tracking-wide text-white/65 uppercase">
                 {item.label}
               </p>
               <p className="text-xs font-medium text-white/85">{item.value}</p>
@@ -266,10 +266,10 @@ function TradeFinanceSheet({
 
       <div className="absolute inset-0 flex flex-col p-5 pr-12 sm:p-6 sm:pr-14 md:p-8 md:pr-14">
         <div className="flex shrink-0 items-center justify-between gap-3">
-          <p className="text-[11px] font-medium tracking-[0.2em] text-white/40 uppercase">
+          <p className="text-xs font-medium tracking-[0.2em] text-white/60 uppercase">
             Workflow stages
           </p>
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-white/50">
+          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-white/65">
             <span className="size-1.5 rounded-full bg-violet-300" />
             Illustrative flow
           </span>
@@ -296,14 +296,14 @@ function TradeFinanceSheet({
                 <p className="font-display text-[clamp(2.1rem,4.6vw,3.4rem)] leading-[1.05] font-semibold tracking-tight text-white">
                   {current.label}
                 </p>
-                <p className="mt-3 max-w-[16rem] text-[15px] leading-relaxed text-white/50">
+                <p className="mt-3 max-w-[16rem] text-[15px] leading-relaxed text-white/65">
                   {current.meta} · illustrative ops flow
                 </p>
               </motion.div>
             </AnimatePresence>
 
             <div className="mt-8">
-              <div className="mb-2 flex items-center justify-between text-[12px] text-white/40">
+              <div className="mb-2 flex items-center justify-between text-[12px] text-white/60">
                 <span>
                   Step{" "}
                   <span className="font-semibold text-white/75">
@@ -350,7 +350,7 @@ function TradeFinanceSheet({
                             ? "bg-violet-400 text-slate-950"
                             : state === "active"
                               ? "bg-white text-slate-950"
-                              : "border border-white/15 bg-[#16141f] text-white/40"
+                              : "border border-white/15 bg-[#16141f] text-white/60"
                         }`}
                         animate={
                           state === "active" && !reduced
@@ -371,8 +371,8 @@ function TradeFinanceSheet({
                         {state === "done" ? "✓" : i + 1}
                       </motion.span>
                       <p
-                        className={`mt-3 text-[11px] font-medium ${
-                          state === "active" ? "text-white" : "text-white/35"
+                        className={`mt-3 text-xs font-medium ${
+                          state === "active" ? "text-white" : "text-white/60"
                         }`}
                       >
                         {step.short}
@@ -384,7 +384,7 @@ function TradeFinanceSheet({
             </div>
 
             <div className="mt-8 hidden border-t border-white/10 pt-5 md:block">
-              <div className="flex flex-wrap gap-x-5 gap-y-2 text-[12px] text-white/45">
+              <div className="flex flex-wrap gap-x-5 gap-y-2 text-[12px] text-white/65">
                 <span>Approvals</span>
                 <span className="text-white/20">·</span>
                 <span>Rule engine</span>
@@ -411,7 +411,7 @@ function RetailScene({ reduced }: { reduced: boolean }) {
         >
           <div className="h-full rounded-[1.15rem] bg-gradient-to-b from-[#12233a] to-[#0a121c] p-3">
             <div className="mx-auto mb-3 h-1 w-8 rounded-full bg-white/20" />
-            <p className="text-[10px] text-white/45">Accounts</p>
+            <p className="text-xs text-white/65">Accounts</p>
             <p className="mt-1 text-sm font-semibold text-white">
               Savings · Current
             </p>
@@ -419,7 +419,7 @@ function RetailScene({ reduced }: { reduced: boolean }) {
               {["Transfers", "Cards", "Invest"].map((item) => (
                 <div
                   key={item}
-                  className="rounded-lg bg-white/[0.06] px-2.5 py-2 text-[10px] text-white/75"
+                  className="rounded-lg bg-white/[0.06] px-2.5 py-2 text-xs text-white/75"
                 >
                   {item}
                 </div>
@@ -467,7 +467,7 @@ function OneThriveScene({ reduced }: { reduced: boolean }) {
         />
       ))}
       <div className="absolute left-1/2 top-1/2 w-[52%] -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-white/12 bg-white/[0.05] px-4 py-3 backdrop-blur-sm">
-        <p className="text-[10px] text-white/45">Team pulse</p>
+        <p className="text-xs text-white/65">Team pulse</p>
         <p className="mt-0.5 text-sm font-semibold text-white">
           Engagement overview
         </p>
@@ -554,7 +554,7 @@ function VisionScene({ reduced }: { reduced: boolean }) {
           animate={reduced ? undefined : { x: [0, 12, 0], y: [0, 6, 0] }}
           transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
         >
-          <span className="absolute -top-4 left-0 rounded bg-violet-300 px-1.5 py-0.5 text-[9px] font-semibold text-slate-950">
+          <span className="absolute -top-4 left-0 rounded bg-violet-300 px-1.5 py-0.5 text-xs font-semibold text-slate-950">
             person
           </span>
         </motion.div>

@@ -52,7 +52,7 @@ export function Hero() {
               className="btn-primary"
             >
               <Mail className="size-4" aria-hidden />
-              Get in touch
+              Let’s talk this week
             </button>
             <button
               type="button"
@@ -61,7 +61,7 @@ export function Hero() {
               }
               className="btn-secondary"
             >
-              See experience
+              See what I’ve shipped
               <ArrowDownRight className="size-4" aria-hidden />
             </button>
           </div>

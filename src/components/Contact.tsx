@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState, type FormEvent } from "react";
 import { motion, useReducedMotion } from "framer-motion";
@@ -174,7 +174,7 @@ export function Contact() {
                 onChange={(e) =>
                   setValues((v) => ({ ...v, message: e.target.value }))
                 }
-                className="type-body mt-2 w-full resize-y rounded-soft-md border border-border bg-elevated px-4 py-3 text-foreground outline-none placeholder:text-muted focus:border-accent"
+                className="type-body mt-2 w-full resize-y rounded-soft-md border border-border bg-elevated px-4 py-3 text-foreground placeholder:text-muted focus:border-accent"
                 placeholder="Context on the product, collaboration, or technical problem…"
                 aria-invalid={Boolean(errors.message)}
                 aria-describedby={errors.message ? "message-error" : undefined}
@@ -195,7 +195,7 @@ export function Contact() {
               ) : (
                 <>
                   <Send className="size-4" aria-hidden />
-                  {submitted ? "Send another message" : "Send message"}
+                  {submitted ? "Send another message" : "Send it now"}
                 </>
               )}
             </button>
@@ -266,7 +266,7 @@ function Field({
         value={value}
         autoComplete={autoComplete}
         onChange={(e) => onChange(e.target.value)}
-        className="type-body mt-2 w-full rounded-soft-md border border-border bg-elevated px-4 py-3 text-foreground outline-none placeholder:text-muted focus:border-accent"
+        className="type-body mt-2 w-full rounded-soft-md border border-border bg-elevated px-4 py-3 text-foreground placeholder:text-muted focus:border-accent"
         aria-invalid={Boolean(error)}
         aria-describedby={error ? `${id}-error` : undefined}
       />

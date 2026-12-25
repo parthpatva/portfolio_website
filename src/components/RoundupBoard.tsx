@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import type { RoundupItem } from "@/data/roundups";
 import { calmTween } from "@/lib/motion";
+import { hangQuoteClass } from "@/lib/typography";
 
 const RAIL_ORDER = [
   "Security",
@@ -186,14 +187,18 @@ export function RoundupBoard({ items, weekKey, intro }: RoundupBoardProps) {
                             <span>Why</span>
                             {item.whyMe}
                           </p>
-                          <p className="roundup-story__summary">{item.summary}</p>
+                          <p
+                            className={`roundup-story__summary ${hangQuoteClass(item.summary)}`}
+                          >
+                            {item.summary}
+                          </p>
                           <a
                             href={item.url}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="roundup-story__open"
                           >
-                            Open source
+                            Read the source
                             <ArrowUpRight className="size-3.5" aria-hidden />
                           </a>
                         </motion.div>

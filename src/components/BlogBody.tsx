@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { hangQuoteClass } from "@/lib/typography";
 
 /** Renders markdown-lite: ## headings, paragraphs, - lists. */
 export function BlogBody({ body }: { body: string }) {
@@ -38,9 +39,13 @@ export function BlogBody({ body }: { body: string }) {
       continue;
     }
 
+    const text = block.replace(/\n/g, " ");
     nodes.push(
-      <p key={i} className="type-body mt-4 text-muted first:mt-0">
-        {block.replace(/\n/g, " ")}
+      <p
+        key={i}
+        className={`type-body mt-4 text-muted first:mt-0 ${hangQuoteClass(text)}`}
+      >
+        {text}
       </p>,
     );
   }

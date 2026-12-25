@@ -7,11 +7,13 @@
    * White canvas · multicolor washes · Outfit/Inter type · yellow CTA
    */
   --background: #ffffff;
-  --background-soft: #f7f7f8;
+  /* Neutrals share one cool hue (~250°) */
+  --background-soft: #f6f7f9;
   --elevated: #ffffff;
-  --border: rgba(0, 0, 0, 0.08);
-  --foreground: #1d1d1f;
-  --muted: #6e6e73;
+  --border: rgba(22, 27, 45, 0.09);
+  --foreground: #1b1d24;
+  --muted: #62677a;
+  --shadow-ink: 22, 27, 45;
   --accent: #1d1d1f;
   --accent-2: #0b6bcb;
   --accent-soft: rgba(11, 107, 203, 0.1);
@@ -89,14 +91,16 @@
   --radius: 0.75rem;
   --radius-md: 0.95rem;
   --radius-lg: 1.2rem;
-  --shadow-soft: 0 1px 0 rgba(0, 0, 0, 0.03), 0 2px 6px rgba(10, 10, 12, 0.04),
-    0 10px 28px rgba(10, 10, 12, 0.05);
-  --shadow-lift: 0 1px 0 rgba(0, 0, 0, 0.04), 0 8px 18px rgba(10, 10, 12, 0.06),
-    0 22px 48px rgba(10, 10, 12, 0.1);
+  --shadow-soft: 0 1px 0 rgba(var(--shadow-ink), 0.03),
+    0 2px 6px rgba(var(--shadow-ink), 0.04),
+    0 10px 28px rgba(var(--shadow-ink), 0.05);
+  --shadow-lift: 0 1px 0 rgba(var(--shadow-ink), 0.04),
+    0 8px 18px rgba(var(--shadow-ink), 0.06),
+    0 22px 48px rgba(var(--shadow-ink), 0.1);
   --glass: rgba(255, 255, 255, 0.55);
   --glass-strong: rgba(255, 255, 255, 0.72);
   --glass-border: rgba(255, 255, 255, 0.55);
-  --glass-edge: rgba(0, 0, 0, 0.06);
+  --glass-edge: rgba(22, 27, 45, 0.06);
   --glass-shine: rgba(255, 255, 255, 0.7);
   --glass-shadow: 0 10px 28px rgba(15, 15, 20, 0.08),
     inset 0 1px 0 rgba(255, 255, 255, 0.75);
@@ -108,7 +112,8 @@
 
 .dark {
   --background: #000000;
-  --background-soft: #0a0a0c;
+  --background-soft: #0a0b0f;
+  --shadow-ink: 0, 0, 0;
   --elevated: #1c1c1e;
   --border: rgba(255, 255, 255, 0.12);
   --foreground: #f5f5f7;
@@ -191,6 +196,11 @@ html.lenis {
   }
 }
 
+html,
+body {
+  overflow-x: clip;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
@@ -200,6 +210,28 @@ body {
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  hanging-punctuation: first allow-end last;
+}
+
+code,
+kbd,
+pre,
+samp,
+.font-mono,
+.tabular-nums {
+  font-variant-numeric: slashed-zero tabular-nums;
+  font-feature-settings: "zero" 1, "tnum" 1;
+}
+
+/* Hang opening quotes into the margin (Safari uses hanging-punctuation) */
+.hang-quote {
+  text-indent: -0.42em;
+}
+
+@supports (hanging-punctuation: first) {
+  .hang-quote {
+    text-indent: 0;
+  }
 }
 
 /* Bright white canvas · soft multicolor depth */
@@ -1376,10 +1408,12 @@ body {
     font-size: var(--text-body-sm);
     font-weight: 650;
     letter-spacing: -0.01em;
+    white-space: nowrap;
+    flex-shrink: 0;
     color: var(--cta-ink);
     box-shadow:
       0 1px 0 rgba(255, 255, 255, 0.55) inset,
-      0 8px 20px color-mix(in oklab, var(--cta) 35%, transparent);
+      0 8px 20px color-mix(in oklab, #b8a100 28%, transparent);
   }
 
   .btn-primary:hover {
@@ -1387,7 +1421,7 @@ body {
     transform: translateY(-1px);
     box-shadow:
       0 1px 0 rgba(255, 255, 255, 0.6) inset,
-      0 12px 28px color-mix(in oklab, var(--cta) 45%, transparent);
+      0 12px 28px color-mix(in oklab, #b8a100 36%, transparent);
   }
 
   .btn-secondary {
@@ -1403,14 +1437,20 @@ body {
     font-size: var(--text-body-sm);
     font-weight: 600;
     letter-spacing: -0.01em;
+    white-space: nowrap;
+    flex-shrink: 0;
     color: var(--foreground);
-    box-shadow: var(--shadow-soft);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.6) inset,
+      0 6px 16px color-mix(in oklab, var(--sticker-sky) 14%, transparent);
   }
 
   .btn-secondary:hover {
     background: color-mix(in oklab, var(--elevated) 70%, var(--wash-sky));
     transform: translateY(-1px);
-    box-shadow: var(--shadow-lift);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.6) inset,
+      0 12px 26px color-mix(in oklab, var(--sticker-sky) 20%, transparent);
   }
 
   .btn-accent {
@@ -1424,7 +1464,10 @@ body {
     padding-inline: 1.25rem;
     font-size: var(--text-body-sm);
     font-weight: 650;
+    white-space: nowrap;
+    flex-shrink: 0;
     color: var(--cta-ink);
+    box-shadow: 0 8px 20px color-mix(in oklab, #b8a100 26%, transparent);
   }
 
   .btn-accent:hover {
@@ -1468,13 +1511,20 @@ body {
 }
 
 ::selection {
-  background: color-mix(in oklab, var(--foreground) 12%, transparent);
-  color: var(--foreground);
+  background: var(--cta);
+  color: var(--cta-ink);
 }
 
 :focus-visible {
-  outline: 2px solid var(--foreground);
+  outline: 2px solid var(--accent-2);
   outline-offset: 3px;
+}
+
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 2px;
 }
 
 a,
@@ -2351,7 +2401,7 @@ button {
   border-radius: var(--radius-lg);
   background: #0a0a0b;
   border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 16px 36px rgba(10, 10, 12, 0.22);
+  box-shadow: 0 16px 36px rgba(var(--shadow-ink), 0.22);
   color: #f3f3f4;
   isolation: isolate;
 }
@@ -2779,19 +2829,16 @@ button {
 }
 
 .roundup-timeline__track {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
   gap: 0.45rem;
-  overflow-x: auto;
-  padding-bottom: 0.2rem;
-  scrollbar-width: thin;
 }
 
 .roundup-timeline__tick {
   position: relative;
-  flex: none;
   display: grid;
   gap: 0.2rem;
-  min-width: 7.5rem;
+  min-width: 0;
   text-align: left;
   border-radius: var(--radius-md);
   border: 1px solid var(--border);
@@ -2803,7 +2850,7 @@ button {
 .roundup-timeline__tick.is-active {
   border-color: color-mix(in oklab, var(--sticker-sky) 28%, var(--border));
   background: var(--wash-sky);
-  box-shadow: var(--shadow-lift);
+  box-shadow: 0 10px 24px color-mix(in oklab, var(--sticker-sky) 18%, transparent);
 }
 
 .roundup-timeline__mark {
@@ -2944,13 +2991,20 @@ button {
   --rail-wash: var(--wash-sky);
   border-radius: var(--radius-lg);
   border: 1px solid color-mix(in oklab, var(--rail-accent) 16%, var(--border));
-  background:
-    linear-gradient(
-      180deg,
-      color-mix(in oklab, var(--rail-wash) 88%, transparent),
-      color-mix(in oklab, var(--elevated) 92%, transparent) 38%
-    );
-  box-shadow: var(--shadow-soft);
+  /* Eased fade: stops follow an ease-out curve instead of a linear ramp */
+  background: linear-gradient(
+    180deg,
+    var(--rail-wash) 0%,
+    color-mix(in oklab, var(--rail-wash) 86%, var(--elevated)) 8%,
+    color-mix(in oklab, var(--rail-wash) 64%, var(--elevated)) 18%,
+    color-mix(in oklab, var(--rail-wash) 40%, var(--elevated)) 30%,
+    color-mix(in oklab, var(--rail-wash) 20%, var(--elevated)) 44%,
+    color-mix(in oklab, var(--rail-wash) 7%, var(--elevated)) 60%,
+    var(--elevated) 80%
+  );
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.7) inset,
+    0 10px 28px color-mix(in oklab, var(--rail-accent) 12%, transparent);
   overflow: hidden;
   min-width: 0;
 }
@@ -3028,7 +3082,7 @@ button {
 .roundup-story.is-open {
   border-color: color-mix(in oklab, var(--rail-accent) 28%, var(--border));
   background: var(--elevated);
-  box-shadow: var(--shadow-soft);
+  box-shadow: 0 8px 20px color-mix(in oklab, var(--rail-accent) 14%, transparent);
 }
 
 .roundup-story__hit {
@@ -3106,7 +3160,7 @@ button {
 
 .roundup-story__why span {
   margin-right: 0.35rem;
-  font-size: 0.72em;
+  font-size: var(--text-meta);
   font-weight: 750;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -3124,7 +3178,8 @@ button {
   padding: 0.4rem 0.8rem;
   font-size: var(--text-meta);
   font-weight: 650;
-  box-shadow: 0 8px 18px color-mix(in oklab, var(--cta) 28%, transparent);
+  white-space: nowrap;
+  box-shadow: 0 8px 18px color-mix(in oklab, #b8a100 24%, transparent);
 }
 
 /* Home teaser */
@@ -3321,7 +3376,7 @@ button {
   background: transparent;
   color: var(--foreground);
   font: inherit;
-  outline: none;
+  border-radius: 0.3rem;
 }
 
 .lab-hash__label {
