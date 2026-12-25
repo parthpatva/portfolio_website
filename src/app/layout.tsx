@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Outfit } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { Providers } from "@/components/Providers";
 import { JsonLd } from "@/components/JsonLd";
@@ -7,27 +7,31 @@ import { portfolio } from "@/data/portfolio";
 import { siteUrl } from "@/lib/seo";
 import "./globals.css";
 
-/* UI — readable workhorse */
-const sans = Inter({
+/* One variable family for headlines and body. Size does the contrast. */
+const sans = Geist({
   subsets: ["latin"],
   variable: "--font-sans-loaded",
   display: "swap",
 });
 
-/* Display — premium geometric without Syne’s stretched feel */
-const display = Outfit({
+const display = Geist({
   subsets: ["latin"],
   variable: "--font-display-loaded",
   display: "swap",
-  weight: ["500", "600", "700", "800"],
+});
+
+const mono = Geist_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono-loaded",
+  display: "swap",
 });
 
 const titleDefault = `${portfolio.name} — Software Engineer · FinTech · AI/ML · Mumbai`;
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#000000" },
+    { media: "(prefers-color-scheme: light)", color: "#f0eee9" },
+    { media: "(prefers-color-scheme: dark)", color: "#071416" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -84,7 +88,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en-IN"
-      className={`light h-full antialiased ${sans.variable} ${display.variable}`}
+      className={`light h-full antialiased ${sans.variable} ${display.variable} ${mono.variable}`}
       suppressHydrationWarning
     >
       <head>

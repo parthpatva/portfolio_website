@@ -4,24 +4,25 @@
 
 :root {
   /*
-   * Warm paper canvas · stacked rounded panels · ink pill CTA
-   * Neutrals share one warm hue (~60°)
+   * 2027 direction: Cloud Dancer ground, Aqua Splash as the one color,
+   * deep aqua for anything that has to stay readable.
+   * Neutrals share the aqua hue (~185°).
    */
-  --background: #e9e8e4;
-  --background-soft: #f1f0ec;
-  --elevated: #f6f5f2;
-  --panel: #f3f2ee;
-  --panel-alt: #faf9f7;
-  --border: rgba(38, 34, 24, 0.09);
-  --foreground: #171614;
-  --muted: #6e6b64;
-  --soft-ink: #9a968d;
-  --shadow-ink: 46, 40, 28;
-  --accent: #171614;
-  --accent-2: #171614;
-  --accent-soft: rgba(23, 22, 20, 0.07);
-  --cta: #171614;
-  --cta-ink: #faf9f6;
+  --background: #f0eee9;
+  --background-soft: #e7f3f3;
+  --elevated: #f7fbfb;
+  --panel: #f6f5f1;
+  --panel-alt: #eef7f7;
+  --border: rgba(12, 48, 52, 0.1);
+  --foreground: #102226;
+  --muted: #4d6669;
+  --soft-ink: #7d9698;
+  --shadow-ink: 12, 56, 60;
+  --accent: #0c4f54;
+  --accent-2: #0c6e74;
+  --accent-soft: rgba(133, 206, 209, 0.28);
+  --cta: #85ced1;
+  --cta-ink: #08383c;
   --sticker-bg: #ffffff;
   --radius-panel: clamp(1.75rem, 4vw, 3rem);
   /* Multicolor stickers */
@@ -112,26 +113,26 @@
   --font-sans: var(--font-sans-loaded), "Segoe UI", system-ui, sans-serif;
   --font-display: var(--font-display-loaded), var(--font-sans-loaded), system-ui,
     sans-serif;
-  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --font-mono: var(--font-mono-loaded), ui-monospace, "SF Mono", Menlo, monospace;
 }
 
 .dark {
-  --background: #0f0f0e;
-  --background-soft: #161614;
+  --background: #071416;
+  --background-soft: #0c1e21;
   --shadow-ink: 0, 0, 0;
-  --elevated: #1c1b19;
-  --panel: #181816;
-  --panel-alt: #1f1e1b;
-  --border: rgba(255, 250, 235, 0.1);
-  --foreground: #f3f1ec;
-  --muted: #a7a39a;
-  --soft-ink: #7b776f;
-  --accent: #f3f1ec;
-  --accent-2: #f3f1ec;
-  --accent-soft: rgba(243, 241, 236, 0.1);
-  --cta: #f3f1ec;
-  --cta-ink: #131311;
-  --sticker-bg: #2a2926;
+  --elevated: #102628;
+  --panel: #0e2224;
+  --panel-alt: #123033;
+  --border: rgba(180, 230, 230, 0.12);
+  --foreground: #e7f6f6;
+  --muted: #9bb8ba;
+  --soft-ink: #6f8d90;
+  --accent: #85ced1;
+  --accent-2: #85ced1;
+  --accent-soft: rgba(133, 206, 209, 0.16);
+  --cta: #85ced1;
+  --cta-ink: #062226;
+  --sticker-bg: #163538;
   --sticker-coral: #e08a6e;
   --sticker-slate: #9aa8bc;
   --sticker-teal: #5cb8a8;
@@ -1789,10 +1790,10 @@ button {
   margin: 0.15rem 0 0;
   max-width: 16ch;
   font-family: var(--font-display);
-  font-size: clamp(1.7rem, 3.6vw, 2.85rem);
+  font-size: clamp(2.05rem, 4.8vw, 3.6rem);
   font-weight: 500;
-  line-height: 1.08;
-  letter-spacing: -0.035em;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
   color: var(--foreground);
   text-wrap: balance;
 }
@@ -3526,7 +3527,7 @@ button {
   font-size: var(--text-meta);
   font-weight: 650;
   white-space: nowrap;
-  box-shadow: 0 8px 18px color-mix(in oklab, #b8a100 24%, transparent);
+  box-shadow: 0 8px 18px color-mix(in oklab, var(--accent-2) 24%, transparent);
 }
 
 /* Home teaser */
