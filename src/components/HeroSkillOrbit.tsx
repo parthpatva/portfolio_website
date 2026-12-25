@@ -11,7 +11,6 @@ import Image from "next/image";
 import { useReducedMotion } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { portfolio } from "@/data/portfolio";
-import { stickerDot } from "@/lib/stickers";
 
 type PreviewTrack = {
   artist: string;
@@ -187,22 +186,22 @@ const PREVIEW_TRACKS: PreviewTrack[] = [
 ];
 
 const SKILLS = [
-  { label: "Java 21", mark: "Jv" },
-  { label: "Spring Boot", mark: "Sb" },
-  { label: "Kafka", mark: "Kf" },
-  { label: "Angular", mark: "Ng" },
-  { label: "NestJS", mark: "Ns" },
-  { label: "Flutter", mark: "Fl" },
-  { label: "Python", mark: "Py" },
-  { label: "ML", mark: "Ml" },
-  { label: "PostgreSQL", mark: "Pg" },
-  { label: "Redis", mark: "Rd" },
-  { label: "Docker", mark: "Dk" },
-  { label: "Systems", mark: "Sy" },
+  { label: "Java 21", logo: "/skills/java.svg" },
+  { label: "Spring Boot", logo: "/skills/spring.svg" },
+  { label: "Kafka", logo: "/skills/kafka.svg" },
+  { label: "Angular", logo: "/skills/angular.svg" },
+  { label: "NestJS", logo: "/skills/nestjs.svg" },
+  { label: "Flutter", logo: "/skills/flutter.svg" },
+  { label: "Python", logo: "/skills/python.svg" },
+  { label: "Machine learning", logo: "/skills/tensorflow.svg" },
+  { label: "PostgreSQL", logo: "/skills/postgresql.svg" },
+  { label: "Redis", logo: "/skills/redis.svg" },
+  { label: "Docker", logo: "/skills/docker.svg" },
+  { label: "Systems design", logo: "/skills/systems.svg" },
 ] as const;
 
 const STEP = 360 / SKILLS.length;
-const DRIFT_DEG_PER_SEC = 4.2;
+const DRIFT_DEG_PER_SEC = 11;
 
 function wrapDeg(value: number) {
   return ((value % 360) + 360) % 360;
@@ -246,9 +245,9 @@ export function HeroSkillOrbit({ children }: { children: ReactNode }) {
       const y = Math.sin(rad) * ry;
       // Front of the ring is the bottom of the ellipse (largest y).
       const depth = (Math.sin(rad) + 1) / 2;
-      const scale = 0.84 + depth * 0.2;
-      const blur = (1 - depth) * 0.55;
-      const opacity = 0.78 + depth * 0.22;
+      const scale = 0.68 + depth * 0.4;
+      const blur = (1 - depth) * 1.05;
+      const opacity = 0.62 + depth * 0.38;
       el.style.transform = `translate(-50%, -50%) translate(${x}px, ${y}px) scale(${scale})`;
       el.style.filter = blur > 0.15 ? `blur(${blur.toFixed(2)}px)` : "none";
       el.style.opacity = opacity.toFixed(3);
@@ -393,9 +392,6 @@ export function HeroSkillOrbit({ children }: { children: ReactNode }) {
       className={`skill-orbit${prefersReducedMotion ? " is-still" : ""}${
         compact ? " is-compact" : ""
       }`}
-      onPointerEnter={() => {
-        pausedRef.current = true;
-      }}
       onPointerLeave={() => {
         if (targetRef.current == null) pausedRef.current = false;
       }}
@@ -427,12 +423,11 @@ export function HeroSkillOrbit({ children }: { children: ReactNode }) {
               tokenRefs.current[i] = el;
             }}
             className={`skill-token${i === front ? " is-front" : ""}`}
-            style={
-              compact
-                ? { ["--token-ink" as string]: stickerDot(i) }
-                : { ["--token-ink" as string]: stickerDot(i) }
-            }
+            style={{ ["--float-delay" as string]: `${(i % 6) * -0.45}s` }}
             aria-label={skill.label}
+            onPointerEnter={() => {
+              pausedRef.current = true;
+            }}
             aria-current={i === front ? "true" : undefined}
             onClick={() => {
               const current = wrapDeg(spinRef.current + i * STEP);
@@ -444,9 +439,12 @@ export function HeroSkillOrbit({ children }: { children: ReactNode }) {
             }}
           >
             <span className="skill-token__mark" aria-hidden>
-              {skill.mark}
+              {/* Local brand marks; next/image is unnecessary for these SVGs. */}
+              <img src={skill.logo} alt="" width={36} height={36} />
             </span>
-            <span className="skill-token__name">{skill.label}</span>
+            {compact ? (
+              <span className="skill-token__name">{skill.label}</span>
+            ) : null}
           </button>
         ))}
         </div>

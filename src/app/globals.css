@@ -1904,7 +1904,7 @@ button {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 4.6rem;
+  width: 4.8rem;
   display: grid;
   justify-items: center;
   gap: 0.28rem;
@@ -1919,18 +1919,35 @@ button {
 .skill-token__mark {
   display: grid;
   place-items: center;
-  width: 3.5rem;
-  height: 3.5rem;
+  width: 4.15rem;
+  height: 4.15rem;
   border-radius: 999px;
-  background: var(--sticker-bg);
-  color: var(--token-ink, var(--foreground));
-  font-family: var(--font-display);
-  font-size: 0.95rem;
-  font-weight: 600;
-  letter-spacing: -0.03em;
+  background: #fff;
   box-shadow:
     0 1px 2px rgba(var(--shadow-ink), 0.08),
-    0 10px 22px -10px rgba(var(--shadow-ink), 0.28);
+    0 14px 28px -12px rgba(var(--shadow-ink), 0.32);
+  animation: skill-float 3.6s ease-in-out infinite;
+  animation-delay: var(--float-delay, 0s);
+}
+
+.skill-token__mark img {
+  width: 2.15rem;
+  height: 2.15rem;
+  object-fit: contain;
+}
+
+.skill-orbit.is-still .skill-token__mark {
+  animation: none;
+}
+
+@keyframes skill-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
 }
 
 .skill-token__name {
@@ -1943,8 +1960,8 @@ button {
 
 .skill-token.is-front .skill-token__mark {
   box-shadow:
-    0 0 0 2px color-mix(in oklab, var(--token-ink, var(--foreground)) 35%, transparent),
-    0 12px 26px -10px rgba(var(--shadow-ink), 0.35);
+    0 0 0 3px color-mix(in oklab, var(--foreground) 8%, transparent),
+    0 16px 30px -12px rgba(var(--shadow-ink), 0.38);
 }
 
 .skill-token.is-front .skill-token__name {
