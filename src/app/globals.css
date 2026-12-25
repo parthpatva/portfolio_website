@@ -4,41 +4,38 @@
 
 :root {
   /*
-   * 2027 direction: Cloud Dancer ground, Aqua Splash as the one color,
-   * deep aqua for anything that has to stay readable.
-   * Neutrals share the aqua hue (~185°).
+   * One system: bone ground, graphite type, ion as the only signal.
+   * Every leftover sticker hue aliases to that signal.
    */
-  --background: #f3fbfb;
-  --background-soft: #e5f6f6;
-  --elevated: #ffffff;
-  --panel: #ffffff;
-  --panel-alt: #eef9f9;
-  --border: rgba(8, 48, 52, 0.12);
-  --foreground: #062226;
-  --muted: #3f6468;
-  --soft-ink: #6d8c8f;
-  --shadow-ink: 8, 56, 60;
-  --accent: #0a555b;
-  --accent-2: #0c6e74;
-  --accent-soft: rgba(133, 206, 209, 0.35);
-  --cta: #7ee0e3;
-  --cta-ink: #04282b;
-  --sticker-bg: #ffffff;
-  --radius-panel: clamp(1.4rem, 3vw, 2.2rem);
-  /* Multicolor stickers */
-  --sticker-coral: #c45c3e;
-  --sticker-slate: #3d4f66;
-  --sticker-teal: #1f7a6c;
-  --sticker-amber: #9a6a12;
-  --sticker-sky: #2f6fad;
-  --sticker-forest: #3d6b4f;
-  /* Multicolor washes */
-  --wash-coral: #f2e5de;
-  --wash-slate: #ebe9e4;
-  --wash-teal: #e5ebe6;
-  --wash-amber: #f1e9da;
-  --wash-sky: #e7e9e9;
-  --wash-forest: #e6eae2;
+  --background: #f2f3ee;
+  --background-soft: #e7e9e2;
+  --elevated: #f7f8f4;
+  --panel: #f7f8f4;
+  --panel-alt: #e7e9e2;
+  --border: rgba(16, 18, 14, 0.12);
+  --foreground: #10120e;
+  --muted: #5c6358;
+  --soft-ink: #7a8274;
+  --shadow-ink: 16, 18, 14;
+  --accent: #3c5200;
+  --accent-2: #3c5200;
+  --accent-soft: rgba(214, 255, 74, 0.35);
+  --cta: #d6ff4a;
+  --cta-ink: #10140a;
+  --sticker-bg: transparent;
+  --radius-panel: 0;
+  --sticker-coral: var(--accent);
+  --sticker-slate: var(--accent);
+  --sticker-teal: var(--accent);
+  --sticker-amber: var(--accent);
+  --sticker-sky: var(--accent);
+  --sticker-forest: var(--accent);
+  --wash-coral: transparent;
+  --wash-slate: transparent;
+  --wash-teal: transparent;
+  --wash-amber: transparent;
+  --wash-sky: transparent;
+  --wash-forest: transparent;
   /* legacy aliases used by older CSS */
   --sticker-violet: var(--sticker-slate);
   --sticker-mint: var(--sticker-teal);
@@ -117,34 +114,34 @@
 }
 
 .dark {
-  --background: #050b0d;
-  --background-soft: #0a1618;
+  --background: #07080a;
+  --background-soft: #101214;
   --shadow-ink: 0, 0, 0;
-  --elevated: #0e1c1f;
-  --panel: #0b1719;
-  --panel-alt: #102326;
-  --border: rgba(133, 206, 209, 0.16);
-  --foreground: #f2fffe;
-  --muted: #9ec4c6;
-  --soft-ink: #6f9496;
-  --accent: #9aeeef;
-  --accent-2: #85ced1;
-  --accent-soft: rgba(133, 206, 209, 0.18);
-  --cta: #85ced1;
-  --cta-ink: #041618;
-  --sticker-bg: #123033;
-  --sticker-coral: #e08a6e;
-  --sticker-slate: #9aa8bc;
-  --sticker-teal: #5cb8a8;
-  --sticker-amber: #e0b45a;
-  --sticker-sky: #7eb6e8;
-  --sticker-forest: #7aad8e;
-  --wash-coral: #2a2220;
-  --wash-slate: #1f2228;
-  --wash-teal: #1c2422;
-  --wash-amber: #26231c;
-  --wash-sky: #1c2228;
-  --wash-forest: #1e2420;
+  --elevated: #101214;
+  --panel: #0c0d10;
+  --panel-alt: #14161a;
+  --border: rgba(243, 244, 238, 0.12);
+  --foreground: #f3f4ee;
+  --muted: #a3a89c;
+  --soft-ink: #747a6e;
+  --accent: #d6ff4a;
+  --accent-2: #d6ff4a;
+  --accent-soft: rgba(214, 255, 74, 0.16);
+  --cta: #d6ff4a;
+  --cta-ink: #10140a;
+  --sticker-bg: transparent;
+  --sticker-coral: var(--accent);
+  --sticker-slate: var(--accent);
+  --sticker-teal: var(--accent);
+  --sticker-amber: var(--accent);
+  --sticker-sky: var(--accent);
+  --sticker-forest: var(--accent);
+  --wash-coral: transparent;
+  --wash-slate: transparent;
+  --wash-teal: transparent;
+  --wash-amber: transparent;
+  --wash-sky: transparent;
+  --wash-forest: transparent;
   --wash-violet: var(--wash-slate);
   --wash-mint: var(--wash-teal);
   --wash-rose: var(--wash-coral);
@@ -4302,4 +4299,214 @@ button {
   .about-hero__title {
     font-size: clamp(2.05rem, 10vw, 2.8rem);
   }
+}
+
+/* One hand: graphite, bone, ion. Same chrome on every surface. */
+:root {
+  --nav-h: 3.75rem;
+}
+
+.site-atmosphere::before,
+.dark .site-atmosphere::before {
+  background:
+    radial-gradient(ellipse 50% 36% at 50% -12%, rgba(214, 255, 74, 0.16), transparent 64%),
+    radial-gradient(ellipse 30% 24% at 100% 100%, rgba(214, 255, 74, 0.05), transparent 60%);
+}
+
+.hero-panel::before {
+  background: radial-gradient(ellipse at center, rgba(214, 255, 74, 0.16), transparent 68%);
+}
+
+.nav-dock,
+.nav-dock.is-scrolled {
+  max-width: none;
+  margin: 0;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  background: color-mix(in oklab, var(--background) 82%, transparent);
+  box-shadow: none;
+  backdrop-filter: blur(16px) saturate(1.1);
+  -webkit-backdrop-filter: blur(16px) saturate(1.1);
+}
+
+.brand-mark,
+.dark .brand-mark {
+  border-radius: 0;
+  background: var(--foreground);
+  color: var(--background);
+  box-shadow: none;
+}
+
+.pill-chip,
+.btn-secondary,
+.skill-orbit__deck,
+.arcade-chip {
+  border-radius: 0;
+  background: transparent;
+  border: 1px solid var(--border);
+  box-shadow: none;
+  color: var(--foreground);
+}
+
+.pill-chip:hover,
+.btn-secondary:hover,
+.arcade-chip:hover {
+  transform: none;
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: none;
+}
+
+.btn-primary,
+.btn-accent {
+  border-radius: 0;
+  background: var(--cta);
+  color: var(--cta-ink);
+  box-shadow: none;
+}
+
+.btn-primary:hover,
+.btn-accent:hover {
+  transform: none;
+  filter: none;
+  box-shadow: none;
+  background: var(--foreground);
+  color: var(--background);
+}
+
+.name-sticker {
+  position: static;
+  transform: none;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.skill-token__mark,
+.skill-token.is-front .skill-token__mark {
+  border-radius: 0;
+  background: var(--background-soft);
+  border: 1px solid var(--border);
+  box-shadow: none;
+  animation: none;
+}
+
+.skill-token.is-front .skill-token__mark {
+  border-color: var(--accent);
+}
+
+.skill-orbit__photo-hit,
+.skill-orbit__photo,
+.skill-orbit__photo img {
+  border-radius: 0;
+}
+
+.skill-orbit__photo-hit {
+  box-shadow: 0 0 0 1px var(--border);
+}
+
+.skill-orbit__nav {
+  border-radius: 0;
+  background: transparent;
+  border: 1px solid var(--border);
+  box-shadow: none;
+}
+
+.section-kicker,
+.about-tile__label,
+.career-card__company,
+.career-feature__toggle,
+.project-cat,
+.work-row__num,
+.cert-card__issuer,
+.roundup-hero__kicker {
+  color: var(--accent);
+}
+
+.section-heading .section-kicker::after,
+.about-hero .section-kicker::after,
+.roundup-hero__kicker::after {
+  background: var(--accent);
+}
+
+.roundup-rail,
+.roundup-rail--coral,
+.roundup-rail--sky,
+.roundup-rail--teal,
+.roundup-rail--amber,
+.roundup-rail--forest {
+  --rail-accent: var(--accent);
+  --rail-wash: transparent;
+  border-top-color: var(--accent);
+}
+
+.roundup-glance__dot,
+.roundup-glance__dot--coral.is-active,
+.roundup-glance__dot--coral:hover,
+.roundup-glance__dot--sky.is-active,
+.roundup-glance__dot--sky:hover,
+.roundup-glance__dot--teal.is-active,
+.roundup-glance__dot--teal:hover,
+.roundup-glance__dot--amber.is-active,
+.roundup-glance__dot--amber:hover,
+.roundup-glance__dot--forest.is-active,
+.roundup-glance__dot--forest:hover {
+  border-radius: 0;
+  border-color: var(--border);
+  background: transparent;
+  color: var(--muted);
+}
+
+.roundup-glance__dot.is-active,
+.roundup-glance__dot:hover {
+  border-radius: 0;
+  border-color: var(--accent);
+  background: transparent;
+  color: var(--accent);
+}
+
+.roundup-story__n,
+.roundup-rail__count {
+  color: var(--accent);
+  background: transparent;
+}
+
+.lab-page__header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.lab-panel {
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.lab-panel__bar {
+  background: transparent;
+}
+
+.chip {
+  border-radius: 0;
+  background: transparent;
+  padding: 0;
+}
+
+.page-masthead,
+.feed-masthead {
+  border-radius: 0;
+}
+
+.contact-link,
+.work-row__media,
+.cert-card__frame {
+  border-radius: 0;
 }

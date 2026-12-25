@@ -122,7 +122,7 @@ export function Navbar() {
   };
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3">
+    <header className="fixed inset-x-0 top-0 z-50">
       <div
         className={`nav-dock transition-[background,border-color,box-shadow] duration-200 ${
           scrolled || open ? "is-scrolled" : ""

@@ -30,8 +30,8 @@ const titleDefault = `${portfolio.name} — Software Engineer · FinTech · AI/M
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f3fbfb" },
-    { media: "(prefers-color-scheme: dark)", color: "#050b0d" },
+    { media: "(prefers-color-scheme: light)", color: "#f2f3ee" },
+    { media: "(prefers-color-scheme: dark)", color: "#07080a" },
   ],
   width: "device-width",
   initialScale: 1,
