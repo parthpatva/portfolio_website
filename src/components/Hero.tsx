@@ -12,6 +12,9 @@ export function Hero() {
 
   return (
     <section id="hero" aria-labelledby="hero-heading" className="hero-pass">
+      <div className="hero-pass__light" aria-hidden />
+      <div className="hero-pass__bar hero-pass__bar--top" aria-hidden />
+      <div className="hero-pass__bar hero-pass__bar--bottom" aria-hidden />
       <div className="hero-pass__frame">
         <p className="hero-pass__kicker">
           {portfolio.role} · {portfolio.location}

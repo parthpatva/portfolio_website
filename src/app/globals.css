@@ -8820,3 +8820,104 @@ button {
     left: 0;
   }
 }
+
+/* Cinematic landing: a framed shot, moving light, one horizon. */
+.hero-pass {
+  align-items: flex-end;
+  padding: calc(var(--nav-h) + 2.4rem) 0 2.4rem;
+  background: #ffffff;
+}
+
+.hero-pass__light {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    108deg,
+    transparent 0%,
+    transparent 38%,
+    rgba(12, 12, 13, 0.045) 46%,
+    rgba(225, 6, 0, 0.18) 50%,
+    rgba(12, 12, 13, 0.04) 55%,
+    transparent 64%
+  );
+  background-size: 240% 100%;
+  animation: light-pass 8s ease-in-out infinite;
+}
+
+.hero-pass__bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  height: 0.72rem;
+  background: #0c0c0d;
+  pointer-events: none;
+}
+
+.hero-pass__bar--top {
+  top: 0;
+}
+
+.hero-pass__bar--bottom {
+  bottom: 0;
+}
+
+.hero-pass__frame {
+  position: relative;
+  z-index: 1;
+  width: min(92rem, calc(100% - 3.2rem));
+}
+
+.hero-pass__title {
+  font-size: clamp(5rem, 14.5vw, 11.5rem);
+}
+
+.hero-pass__title span {
+  color: #0c0c0d;
+}
+
+.pass-line {
+  margin-top: 2.6rem;
+}
+
+.pass-line__rail {
+  height: 1px;
+  background: #0c0c0d;
+}
+
+.pass-line__marker {
+  width: 0.82rem;
+  height: 0.82rem;
+  box-shadow: -1.4rem 0 1.1rem rgba(225, 6, 0, 0.28);
+}
+
+@keyframes light-pass {
+  0% {
+    background-position: 130% 0;
+  }
+  100% {
+    background-position: -50% 0;
+  }
+}
+
+@media (max-width: 800px) {
+  .hero-pass {
+    padding-bottom: 5.2rem;
+  }
+
+  .hero-pass__frame {
+    width: calc(100% - 2.2rem);
+  }
+
+  .hero-pass__bar {
+    height: 0.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-pass__light {
+    animation: none;
+  }
+}
