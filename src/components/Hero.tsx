@@ -6,49 +6,37 @@ import { ArrowUpRight } from "lucide-react";
 import { portfolio } from "@/data/portfolio";
 import { fadeUp, fadeUpStagger } from "@/lib/motion";
 import { smoothScrollTo } from "@/components/SmoothScroll";
-
-const heroSkills = [
-  { name: "Java", src: "/skills/java.svg" },
-  { name: "Spring Boot", src: "/skills/spring.svg" },
-  { name: "Kafka", src: "/skills/kafka.svg" },
-  { name: "Angular", src: "/skills/angular.svg" },
-  { name: "Flutter", src: "/skills/flutter.svg" },
-  { name: "Python", src: "/skills/python.svg" },
-  { name: "PostgreSQL", src: "/skills/postgresql.svg" },
-  { name: "Docker", src: "/skills/docker.svg" },
-] as const;
-
-const allSkills = portfolio.skillGroups.flatMap((group) => group.skills);
-const featuredWork = portfolio.projects.slice(0, 3);
+import { SkillStars, VoidStars } from "@/components/SkillVoid";
 
 export function Hero() {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <section id="hero" aria-labelledby="hero-heading" className="hero-real">
-      <div className="hero-real__stage">
+    <section id="hero" aria-labelledby="hero-heading" className="hero-void">
+      <VoidStars still={Boolean(prefersReducedMotion)} />
+      <div className="hero-void__stage">
         <motion.div
-          className="hero-real__copy"
+          className="hero-void__copy"
           variants={fadeUpStagger}
           initial={prefersReducedMotion ? false : "hidden"}
           animate="show"
         >
-          <motion.p variants={fadeUp} className="hero-real__kicker">
+          <motion.p variants={fadeUp} className="hero-void__kicker">
             <span>{portfolio.name}</span>
             {portfolio.role} · {portfolio.location}
           </motion.p>
           <motion.h1
             id="hero-heading"
             variants={fadeUp}
-            className="hero-real__title"
+            className="hero-void__title"
           >
             I build the systems{" "}
-            <span className="hero-real__hit">financial teams</span> run on.
+            <span className="hero-void__hit">financial teams</span> run on.
           </motion.h1>
-          <motion.p variants={fadeUp} className="hero-real__lede">
+          <motion.p variants={fadeUp} className="hero-void__lede">
             {portfolio.headline}
           </motion.p>
-          <motion.div variants={fadeUp} className="hero-real__actions">
+          <motion.div variants={fadeUp} className="hero-void__actions">
             <button
               type="button"
               onClick={() =>
@@ -72,7 +60,7 @@ export function Hero() {
         </motion.div>
 
         <motion.figure
-          className="hero-real__portrait"
+          className="hero-void__portrait"
           initial={prefersReducedMotion ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
@@ -83,52 +71,13 @@ export function Hero() {
             fill
             loading="eager"
             fetchPriority="high"
-            className="hero-real__photo"
-            sizes="(max-width: 900px) 16rem, 19rem"
+            className="hero-void__photo"
+            sizes="(max-width: 900px) 12rem, 16rem"
           />
         </motion.figure>
       </div>
 
-      <div className="hero-real__skills">
-        <ul className="sr-only">
-          {allSkills.map((skill) => (
-            <li key={skill}>{skill}</li>
-          ))}
-        </ul>
-        <ul className="hero-real__logos" aria-hidden>
-          {heroSkills.map((skill) => (
-            <li key={skill.name}>
-              <Image src={skill.src} alt="" width={22} height={22} />
-              <span>{skill.name}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <div className="hero-real__work">
-        {featuredWork.map((project) => (
-          <button
-            key={project.id}
-            type="button"
-            className="hero-real__project"
-            onClick={() =>
-              smoothScrollTo("projects", Boolean(prefersReducedMotion))
-            }
-          >
-            <span className="hero-real__shot">
-              <Image
-                src={project.thumbnail}
-                alt=""
-                fill
-                className="object-cover"
-                sizes="(max-width: 900px) 100vw, 33vw"
-              />
-            </span>
-            <span className="hero-real__meta">{project.category}</span>
-            <span className="hero-real__name">{project.title}</span>
-          </button>
-        ))}
-      </div>
+      <SkillStars />
     </section>
   );
 }

@@ -6103,8 +6103,217 @@ button {
   }
 }
 
-@media (min-width: 901px) and (max-height: 900px) {
-  .hero-real__stage {
-    min-height: calc(100svh - var(--nav-h) - 4.4rem);
+/* Void landing: realistic star field, skills sorted in the dark */
+.nav-dock.is-void {
+  --foreground: #f4f3ef;
+  --muted: #a7a49e;
+  --border: rgba(244, 243, 239, 0.16);
+  --background: #04050a;
+  background: #04050a;
+  border-bottom-color: rgba(244, 243, 239, 0.08);
+}
+
+.hero-void {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  padding: calc(var(--nav-h) + 0.8rem) 0 1.2rem;
+  background:
+    radial-gradient(ellipse 80% 55% at 50% -10%, rgba(70, 86, 130, 0.18), transparent 58%),
+    #04050a;
+  color: #f4f3ef;
+}
+
+.hero-void__stars {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero-void__stage,
+.sky-chart {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-void__stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(1.4rem, 4vw, 3.2rem);
+  width: min(78rem, 100%);
+  margin-inline: auto;
+  padding: 1.1rem clamp(1.1rem, 4vw, 2.5rem) 0.4rem;
+}
+
+.hero-void__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.hero-void__kicker {
+  display: flex;
+  flex-direction: column;
+  gap: 0.16rem;
+  margin: 0;
+  color: #a7a49e;
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+
+.hero-void__kicker span {
+  color: #f4f3ef;
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 1.7vw, 1.5rem);
+  font-weight: 650;
+  letter-spacing: -0.04em;
+}
+
+.hero-void__title {
+  margin: 0;
+  max-width: 11.5ch;
+  font-family: var(--font-display);
+  font-size: clamp(2.35rem, 4.6vw, 4.1rem);
+  font-weight: 680;
+  line-height: 0.94;
+  letter-spacing: -0.055em;
+  color: #f7f6f2;
+}
+
+.hero-void__hit {
+  color: #c5d4ff;
+}
+
+.hero-void__lede {
+  margin: 0;
+  max-width: 34rem;
+  color: #b7b3ab;
+  font-size: 1.02rem;
+  line-height: 1.5;
+}
+
+.hero-void__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.hero-void .btn-primary {
+  background: #f4f3ef;
+  color: #101114;
+  box-shadow: none;
+}
+
+.hero-void .btn-secondary {
+  border-color: rgba(244, 243, 239, 0.28);
+  background: transparent;
+  color: #f4f3ef;
+  box-shadow: none;
+}
+
+.hero-void__portrait {
+  position: relative;
+  width: clamp(11.5rem, 16vw, 15.5rem);
+  aspect-ratio: 4 / 5;
+  margin: 0;
+  overflow: hidden;
+  background: #12141c;
+}
+
+.hero-void__photo {
+  object-fit: cover;
+  object-position: 50% 8%;
+}
+
+.sky-chart {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem 2.4rem;
+  width: min(78rem, 100%);
+  margin: auto auto 0;
+  padding: 1.15rem clamp(1.1rem, 4vw, 2.5rem) 0.2rem;
+}
+
+.sky-group ul {
+  display: grid;
+  gap: 0.28rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sky-group__label {
+  margin: 0 0 0.7rem;
+  color: #8f8b84;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.sky-skill {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: #ddd9d2;
+  font-size: 0.86rem;
+  letter-spacing: -0.015em;
+}
+
+.sky-skill__star {
+  width: 0.42rem;
+  height: 0.42rem;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.15),
+    0 0 10px rgba(220, 230, 255, 0.85);
+  opacity: 0.86;
+}
+
+.sky-skill__star.is-bright {
+  width: 0.58rem;
+  height: 0.58rem;
+  opacity: 1;
+  box-shadow:
+    0 0 0 1px rgba(210, 222, 255, 0.35),
+    0 0 14px rgba(186, 206, 255, 0.95);
+}
+
+@media (max-width: 900px) {
+  .hero-void__stage {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-void__portrait {
+    width: 10.5rem;
+  }
+
+  .hero-void__title {
+    max-width: 12ch;
+    font-size: clamp(2.3rem, 11vw, 3.2rem);
+  }
+
+  .sky-chart {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.2rem 1.1rem;
+    padding-top: 1.2rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .sky-chart {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .sky-skill {
+    font-size: 0.8rem;
   }
 }

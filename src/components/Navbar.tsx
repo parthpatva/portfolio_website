@@ -38,6 +38,7 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("hero");
   const [scrolled, setScrolled] = useState(false);
+  const [overVoid, setOverVoid] = useState(onHome);
   const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
@@ -48,6 +49,10 @@ export function Navbar() {
 
     const onScroll = () => {
       setScrolled(getScrollY() > 12);
+      const hero = document.getElementById("hero");
+      setOverVoid(
+        onHome && Boolean(hero && hero.getBoundingClientRect().bottom > 72),
+      );
 
       if (!onHome) return;
 
@@ -126,7 +131,7 @@ export function Navbar() {
       <div
         className={`nav-dock transition-[background,border-color,box-shadow] duration-200 ${
           scrolled || open ? "is-scrolled" : ""
-        }`}
+        }${overVoid && !open ? " is-void" : ""}`}
       >
         <nav
           className="site-shell flex h-[var(--nav-h)] items-center justify-between"
@@ -208,7 +213,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
             transition={calmTween(0.25)}
-            className="nav-dock mt-2 md:hidden"
+            className={`nav-dock mt-2 md:hidden${overVoid ? " is-void" : ""}`}
           >
             <ul className="site-shell flex flex-col gap-0.5 py-3">
               {portfolio.navLinks.map((link) => {
