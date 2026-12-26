@@ -266,6 +266,7 @@ export function HeroSkillOrbit() {
         <div className="skill-field__platter" aria-hidden>
           <span className="skill-field__tick" />
         </div>
+        <span className="skill-field__orbit" aria-hidden />
 
         <div className="skill-field__core">
           <button

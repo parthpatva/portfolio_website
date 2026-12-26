@@ -17,11 +17,11 @@
   --muted: #6d655c;
   --soft-ink: #8a8176;
   --shadow-ink: 28, 25, 22;
-  --accent: #9a432c;
-  --accent-2: #9a432c;
-  --accent-soft: rgba(154, 67, 44, 0.16);
-  --cta: #1c1916;
-  --cta-ink: #f3efe6;
+  --accent: #ff4a1c;
+  --accent-2: #ff4a1c;
+  --accent-soft: rgba(255, 74, 28, 0.16);
+  --cta: #ff4a1c;
+  --cta-ink: #1c1916;
   --sticker-bg: transparent;
   --radius-panel: 0;
   --sticker-coral: var(--accent);
@@ -124,10 +124,10 @@
   --foreground: #f3efe6;
   --muted: #b3a89b;
   --soft-ink: #8d8378;
-  --accent: #e0a08a;
-  --accent-2: #e0a08a;
-  --accent-soft: rgba(224, 160, 138, 0.16);
-  --cta: #f3efe6;
+  --accent: #ff7a52;
+  --accent-2: #ff7a52;
+  --accent-soft: rgba(255, 122, 82, 0.18);
+  --cta: #ff7a52;
   --cta-ink: #161311;
   --sticker-bg: transparent;
   --sticker-coral: var(--accent);
@@ -5553,5 +5553,152 @@ button {
 
   .hero-disc .hero-panel__title {
     font-size: clamp(1.55rem, 3.6vw, 2.15rem);
+  }
+}
+
+/* Lively stone. Same quiet structure, hotter signal and more motion. */
+.hero-disc__name,
+.hero-disc .hero-panel__title,
+.section-heading h2,
+.about-hero__title,
+.blog-hero h1,
+.roundup-hero h1 {
+  font-weight: 800;
+  letter-spacing: -0.055em;
+}
+
+.hero-disc__name {
+  font-size: clamp(1.7rem, 3vw, 2.45rem);
+}
+
+.hero-disc .hero-panel__title {
+  max-width: 13ch;
+  font-size: clamp(2.15rem, 5.2vw, 4.15rem);
+  line-height: 0.92;
+}
+
+.hero-disc__hit {
+  color: var(--accent);
+}
+
+.skill-field__orbit {
+  position: absolute;
+  inset: -0.55rem;
+  z-index: 0;
+  border-radius: 999px;
+  border: 1.5px dashed color-mix(in oklab, var(--accent) 78%, transparent);
+  animation: orbit-spin-reverse 18s linear infinite;
+  pointer-events: none;
+}
+
+.skill-field.is-playing .skill-field__orbit {
+  animation-duration: 8s;
+  border-style: solid;
+}
+
+.skill-field.is-still .skill-field__orbit {
+  animation: none;
+}
+
+.skill-field__platter {
+  animation-duration: 16s;
+}
+
+.skill-field.is-playing .skill-field__platter {
+  animation-duration: 7s;
+}
+
+.skill-field.is-playing .skill-field__photo {
+  animation-duration: 9s;
+}
+
+.skill-field__now-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.btn-primary,
+.btn-accent {
+  background: var(--cta);
+  color: var(--cta-ink);
+}
+
+.btn-primary:hover,
+.btn-accent:hover {
+  background: var(--foreground);
+  color: var(--background);
+}
+
+.skill-pulse {
+  overflow: hidden;
+  border-block: 1px solid var(--border);
+  padding: 0.7rem 0 0.85rem;
+  background: var(--background);
+}
+
+.skill-pulse__track {
+  display: flex;
+  width: max-content;
+  animation: skill-pulse 36s linear infinite;
+}
+
+.skill-pulse__line {
+  display: flex;
+  align-items: baseline;
+  gap: 0.85rem;
+  margin: 0;
+  padding: 0 0.85rem 0 0;
+  list-style: none;
+}
+
+.skill-pulse.is-still .skill-pulse__track {
+  animation: none;
+  width: auto;
+}
+
+.skill-pulse.is-still .skill-pulse__line {
+  flex-wrap: wrap;
+  padding-inline: clamp(1rem, 4vw, 2.5rem);
+}
+
+.skill-pulse__item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.85rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.8vw, 2.15rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--foreground);
+}
+
+.skill-pulse__dot {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+@keyframes skill-pulse {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-height: 780px) {
+  .hero-disc .hero-panel__title {
+    font-size: clamp(1.7rem, 4vw, 2.35rem);
+  }
+
+  .skill-field__orbit {
+    inset: -0.35rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-field__orbit,
+  .skill-pulse__track {
+    animation: none;
   }
 }

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { Providers } from "@/components/Providers";
 import { JsonLd } from "@/components/JsonLd";
@@ -14,7 +14,7 @@ const sans = Geist({
   display: "swap",
 });
 
-const display = Geist({
+const display = Bricolage_Grotesque({
   subsets: ["latin"],
   variable: "--font-display-loaded",
   display: "swap",

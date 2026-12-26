@@ -31,7 +31,8 @@ export function Hero() {
         <motion.div variants={fadeUp} className="hero-disc__copy">
           <h1 id="hero-heading" className="hero-panel__title">
             <span className="sr-only">{portfolio.name}, </span>
-            I build the systems financial teams run on.
+            I build the systems{" "}
+            <span className="hero-disc__hit">financial teams</span> run on.
           </h1>
           <div className="hero-panel__actions">
             <button
