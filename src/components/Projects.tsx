@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ChevronDown, ExternalLink } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import {
   portfolio,
   type Project,
@@ -16,6 +16,15 @@ import { calmTween } from "@/lib/motion";
 type Filter = "All" | ProjectCategory;
 
 const PREVIEW_COUNT = 5;
+
+const stillFocus: Record<string, string> = {
+  "trade-finance": "58% 42%",
+  retail360: "50% 48%",
+  onethrive: "52% 46%",
+  "geo-analytics": "48% 46%",
+  "mpt-optimizer": "50% 42%",
+  "ai-glasses": "38% 48%",
+};
 
 export function Projects() {
   const prefersReducedMotion = useReducedMotion();
@@ -81,7 +90,7 @@ export function Projects() {
         {filtered.length === 0 ? (
           <p className="work-showcase__empty">No projects in this filter.</p>
         ) : (
-          <div className="work-list">
+          <div className="scene-list">
             {visible.map((project, index) => {
               const isOpen = openId === project.id;
               return (
@@ -96,11 +105,11 @@ export function Projects() {
                     ...calmTween(0.2),
                     delay: prefersReducedMotion ? 0 : index * 0.03,
                   }}
-                  className={`work-row${isOpen ? " is-open" : ""}`}
+                  className={`scene-card${isOpen ? " is-open" : ""}`}
                 >
                   <button
                     type="button"
-                    className="work-row__toggle"
+                    className="scene-card__hit"
                     aria-expanded={isOpen}
                     onClick={() =>
                       setOpenId((current) =>
@@ -108,33 +117,26 @@ export function Projects() {
                       )
                     }
                   >
-                    <span className="work-row__shot">
+                    <span className="scene-card__still">
                       <Image
                         src={project.thumbnail}
                         alt=""
                         fill
-                        className="object-cover"
-                        sizes="(max-width: 720px) 100vw, 11rem"
+                        className="scene-card__img"
+                        style={{ objectPosition: stillFocus[project.id] ?? "50% 45%" }}
+                        sizes="(max-width: 800px) 100vw, 72rem"
                       />
                     </span>
-                    <span className="work-row__main">
-                      <span className="work-row__title-line">
-                        <span className="work-row__title">{project.title}</span>
-                        <span className="project-cat">{project.category}</span>
+                    <span className="scene-card__slate">
+                      <span className="scene-card__num">
+                        {String(index + 1).padStart(2, "0")}
                       </span>
-                      <span className="work-row__summary">
-                        {project.summary}
+                      <span className="scene-card__copy">
+                        <span className="scene-card__title">{project.title}</span>
+                        <span className="scene-card__summary">{project.summary}</span>
                       </span>
-                      <ul className="work-row__tech">
-                        {project.tech.slice(0, 4).map((item) => (
-                          <li key={item}>{item}</li>
-                        ))}
-                      </ul>
+                      <span className="scene-card__meta">{project.category}</span>
                     </span>
-                    <ChevronDown
-                      className="work-row__chevron"
-                      aria-hidden
-                    />
                   </button>
 
                   <AnimatePresence initial={false}>
@@ -153,7 +155,7 @@ export function Projects() {
                             : { height: 0, opacity: 0 }
                         }
                         transition={calmTween(0.22)}
-                        className="work-row__panel"
+                        className="scene-card__panel"
                       >
                         <ProjectDetails project={project} />
                       </motion.div>
@@ -197,7 +199,8 @@ function ProjectDetails({ project }: { project: Project }) {
           alt={`${project.title} interface`}
           fill
           className="object-cover"
-          sizes="(max-width: 800px) 100vw, 28rem"
+          style={{ objectPosition: stillFocus[project.id] ?? "50% 45%" }}
+          sizes="(max-width: 800px) 100vw, 42rem"
         />
       </div>
       <div className="work-row__copy">
