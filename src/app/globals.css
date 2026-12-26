@@ -5832,7 +5832,7 @@ button {
   }
 }
 
-/* Realistic landing: real portrait, real work, quiet skills */
+/* Landing: type first, portrait kept small, work shown at full size */
 .nav-dock,
 .nav-dock.is-scrolled {
   background: var(--background);
@@ -5842,16 +5842,18 @@ button {
   position: relative;
   display: flex;
   flex-direction: column;
-  min-height: 100svh;
-  padding-top: var(--nav-h);
+  padding: calc(var(--nav-h) + 1.4rem) 0 2rem;
   background: var(--background);
 }
 
 .hero-real__stage {
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(18rem, 0.92fr);
-  flex: 1;
-  min-height: 0;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  width: min(78rem, 100%);
+  margin-inline: auto;
+  padding: 1.2rem clamp(1.1rem, 4vw, 2.5rem) 1.6rem;
 }
 
 .hero-real__copy {
@@ -5859,7 +5861,7 @@ button {
   flex-direction: column;
   justify-content: center;
   gap: 1.05rem;
-  padding: clamp(1.4rem, 3.6vw, 3.2rem) clamp(1.1rem, 4vw, 3.4rem);
+  padding: 0;
 }
 
 .hero-real__kicker {
@@ -5913,43 +5915,32 @@ button {
 
 .hero-real__portrait {
   position: relative;
-  min-height: 26rem;
+  width: clamp(13.5rem, 20vw, 18.5rem);
+  aspect-ratio: 4 / 5;
   margin: 0;
+  overflow: hidden;
   background: #1a1220;
 }
 
 .hero-real__photo {
   object-fit: cover;
-  object-position: 50% 16%;
+  object-position: 50% 8%;
 }
 
 .hero-real__skills {
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
-  overflow: hidden;
-}
-
-.hero-real__marquee {
-  overflow: hidden;
-  mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
-}
-
-.hero-real__track {
-  display: flex;
-  width: max-content;
-  animation: hero-marquee 32s linear infinite;
-}
-
-.hero-real__skills.is-still .hero-real__track {
-  animation: none;
 }
 
 .hero-real__logos {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 1.7rem;
-  margin: 0;
-  padding: 0.85rem 1.7rem 0.85rem 0;
+  justify-content: center;
+  gap: 0.75rem 1.35rem;
+  width: min(78rem, 100%);
+  margin: 0 auto;
+  padding: 0.85rem clamp(1.1rem, 4vw, 2.5rem);
   list-style: none;
 }
 
@@ -5973,8 +5964,10 @@ button {
 .hero-real__work {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.9rem 1rem;
-  padding: 0.95rem clamp(1.1rem, 4vw, 3.4rem) 1.15rem;
+  gap: 1rem 1.1rem;
+  width: min(78rem, 100%);
+  margin-inline: auto;
+  padding: 1.25rem clamp(1.1rem, 4vw, 2.5rem) 0.4rem;
 }
 
 .hero-real__project {
@@ -5991,7 +5984,7 @@ button {
 .hero-real__shot {
   position: relative;
   display: block;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 16 / 10;
   overflow: hidden;
   background: #101114;
 }
@@ -6046,29 +6039,19 @@ button {
   position: relative;
 }
 
-@keyframes hero-marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
 @media (max-width: 900px) {
   .hero-real__stage {
     grid-template-columns: 1fr;
+    justify-items: start;
   }
 
   .hero-real__portrait {
-    order: -1;
-    min-height: 0;
-    height: min(34vh, 18.5rem);
+    width: 11.5rem;
+    order: 2;
   }
 
   .hero-real__copy {
-    padding-top: 1.25rem;
-    padding-bottom: 1.35rem;
+    padding: 0;
   }
 
   .hero-real__title {
@@ -6115,37 +6098,13 @@ button {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-real__track {
-    animation: none;
-  }
-
   .hero-real__shot img {
     transition: none;
   }
 }
 
-@media (min-width: 901px) and (min-height: 820px) {
-  .hero-real__shot {
-    height: 7.5rem;
-    aspect-ratio: auto;
-  }
-
-  .hero-real__work {
-    padding-top: 0.75rem;
-    padding-bottom: 0.9rem;
-  }
-}
-
-@media (max-height: 819px) {
-  .hero-real {
-    min-height: 0;
-  }
-
+@media (min-width: 901px) and (max-height: 900px) {
   .hero-real__stage {
-    min-height: calc(100svh - var(--nav-h) - 3.15rem);
-  }
-
-  .hero-real__portrait {
-    min-height: 18rem;
+    min-height: calc(100svh - var(--nav-h) - 4.4rem);
   }
 }

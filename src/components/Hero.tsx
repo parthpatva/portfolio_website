@@ -84,38 +84,25 @@ export function Hero() {
             loading="eager"
             fetchPriority="high"
             className="hero-real__photo"
-            sizes="(max-width: 900px) 100vw, 46vw"
+            sizes="(max-width: 900px) 16rem, 19rem"
           />
         </motion.figure>
       </div>
 
-      <div
-        className={`hero-real__skills${prefersReducedMotion ? " is-still" : ""}`}
-      >
+      <div className="hero-real__skills">
         <ul className="sr-only">
           {allSkills.map((skill) => (
             <li key={skill}>{skill}</li>
           ))}
         </ul>
-        <div className="hero-real__marquee" aria-hidden>
-          <div className="hero-real__track">
-            {[0, 1].map((copy) => (
-              <ul key={copy} className="hero-real__logos">
-                {heroSkills.map((skill) => (
-                  <li key={`${copy}-${skill.name}`}>
-                    <Image
-                      src={skill.src}
-                      alt=""
-                      width={22}
-                      height={22}
-                    />
-                    <span>{skill.name}</span>
-                  </li>
-                ))}
-              </ul>
-            ))}
-          </div>
-        </div>
+        <ul className="hero-real__logos" aria-hidden>
+          {heroSkills.map((skill) => (
+            <li key={skill.name}>
+              <Image src={skill.src} alt="" width={22} height={22} />
+              <span>{skill.name}</span>
+            </li>
+          ))}
+        </ul>
       </div>
 
       <div className="hero-real__work">
