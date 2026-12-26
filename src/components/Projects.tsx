@@ -1,7 +1,6 @@
 ﻿"use client";
 
 import { useMemo, useState } from "react";
-import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ExternalLink } from "lucide-react";
 import {
@@ -11,20 +10,12 @@ import {
 } from "@/data/portfolio";
 import { SectionHeading } from "@/components/SectionHeading";
 import { GitHubIcon } from "@/components/SocialIcons";
+import { ProjectStill } from "@/components/ProjectStill";
 import { calmTween } from "@/lib/motion";
 
 type Filter = "All" | ProjectCategory;
 
 const PREVIEW_COUNT = 5;
-
-const stillFocus: Record<string, string> = {
-  "trade-finance": "58% 42%",
-  retail360: "50% 48%",
-  onethrive: "52% 46%",
-  "geo-analytics": "48% 46%",
-  "mpt-optimizer": "50% 42%",
-  "ai-glasses": "38% 48%",
-};
 
 export function Projects() {
   const prefersReducedMotion = useReducedMotion();
@@ -118,14 +109,7 @@ export function Projects() {
                     }
                   >
                     <span className="scene-card__still">
-                      <Image
-                        src={project.thumbnail}
-                        alt=""
-                        fill
-                        className="scene-card__img"
-                        style={{ objectPosition: stillFocus[project.id] ?? "50% 45%" }}
-                        sizes="(max-width: 800px) 100vw, 72rem"
-                      />
+                      <ProjectStill id={project.id} index={index} />
                     </span>
                     <span className="scene-card__slate">
                       <span className="scene-card__num">
@@ -193,16 +177,6 @@ export function Projects() {
 function ProjectDetails({ project }: { project: Project }) {
   return (
     <div className="work-row__details">
-      <div className="work-row__media project-media">
-        <Image
-          src={project.thumbnail}
-          alt={`${project.title} interface`}
-          fill
-          className="object-cover"
-          style={{ objectPosition: stillFocus[project.id] ?? "50% 45%" }}
-          sizes="(max-width: 800px) 100vw, 42rem"
-        />
-      </div>
       <div className="work-row__copy">
         <div className="work-row__block">
           <h4>Problem</h4>

@@ -131,7 +131,7 @@ export function Navbar() {
       <div
         className={`nav-dock transition-[background,border-color,box-shadow] duration-200 ${
           scrolled || open ? "is-scrolled" : ""
-        }${overVoid && theme === "dark" && !open ? " is-void" : ""}`}
+        }${overVoid && !open ? " is-frame" : ""}`}
       >
         <nav
           className="site-shell flex h-[var(--nav-h)] items-center justify-between"
@@ -213,7 +213,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
             transition={calmTween(0.25)}
-            className={`nav-dock mt-2 md:hidden${overVoid && theme === "dark" ? " is-void" : ""}`}
+            className={`nav-dock mt-2 md:hidden${overVoid ? " is-frame" : ""}`}
           >
             <ul className="site-shell flex flex-col gap-0.5 py-3">
               {portfolio.navLinks.map((link) => {
