@@ -16,8 +16,8 @@ export default function Image() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "72px 80px",
-          background: "#f3efe6",
-          color: "#1c1916",
+          background: "#f4f3ef",
+          color: "#121212",
           fontFamily: "sans-serif",
         }}
       >
@@ -27,8 +27,8 @@ export default function Image() {
               width: 64,
               height: 64,
               borderRadius: 14,
-              background: "#1c1916",
-              color: "#f3efe6",
+              background: "#121212",
+              color: "#f4f3ef",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -38,7 +38,7 @@ export default function Image() {
           >
             P
           </div>
-          <div style={{ fontSize: 28, color: "#6d655c", fontWeight: 600 }}>
+          <div style={{ fontSize: 28, color: "#5e5c57", fontWeight: 600 }}>
             parthpatva.com
           </div>
         </div>
@@ -54,7 +54,7 @@ export default function Image() {
           >
             {portfolio.name}
           </div>
-          <div style={{ fontSize: 36, color: "#6d655c", fontWeight: 500 }}>
+          <div style={{ fontSize: 36, color: "#5e5c57", fontWeight: 500 }}>
             Software Engineer · FinTech · AI/ML · Mumbai
           </div>
         </div>
@@ -67,8 +67,8 @@ export default function Image() {
                 display: "flex",
                 padding: "10px 22px",
                 borderRadius: 999,
-                background: "#1c1916",
-                color: "#f3efe6",
+                background: "#121212",
+                color: "#f4f3ef",
                 fontSize: 24,
                 fontWeight: 650,
                 boxShadow: "none",

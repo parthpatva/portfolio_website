@@ -4,24 +4,23 @@
 
 :root {
   /*
-   * One system: bone ground, graphite type, ion as the only signal.
-   * Every leftover sticker hue aliases to that signal.
+   * Cool paper, ink type, one electric blue. Same temperature everywhere.
    */
-  --background: #f3efe6;
-  --background-soft: #e7e0d4;
-  --elevated: #faf7f1;
-  --panel: #faf7f1;
-  --panel-alt: #e7e0d4;
-  --border: rgba(28, 25, 22, 0.14);
-  --foreground: #1c1916;
-  --muted: #6d655c;
-  --soft-ink: #8a8176;
-  --shadow-ink: 28, 25, 22;
-  --accent: #ff4a1c;
-  --accent-2: #ff4a1c;
-  --accent-soft: rgba(255, 74, 28, 0.16);
-  --cta: #ff4a1c;
-  --cta-ink: #1c1916;
+  --background: #f4f3ef;
+  --background-soft: #e8e6e0;
+  --elevated: #fbfaf7;
+  --panel: #fbfaf7;
+  --panel-alt: #e8e6e0;
+  --border: rgba(18, 18, 18, 0.12);
+  --foreground: #121212;
+  --muted: #5e5c57;
+  --soft-ink: #86837c;
+  --shadow-ink: 18, 18, 18;
+  --accent: #1d4dff;
+  --accent-2: #1d4dff;
+  --accent-soft: rgba(29, 77, 255, 0.14);
+  --cta: #121212;
+  --cta-ink: #f4f3ef;
   --sticker-bg: transparent;
   --radius-panel: 0;
   --sticker-coral: var(--accent);
@@ -30,12 +29,12 @@
   --sticker-amber: var(--accent);
   --sticker-sky: var(--accent);
   --sticker-forest: var(--accent);
-  --wash-coral: #efe4d8;
-  --wash-slate: #ebe4d8;
-  --wash-teal: #e8e2d4;
-  --wash-amber: #efe6d6;
-  --wash-sky: #eadfd2;
-  --wash-forest: #e6e0d2;
+  --wash-coral: #eceae4;
+  --wash-slate: #e7e5df;
+  --wash-teal: #e9e8e3;
+  --wash-amber: #eeece6;
+  --wash-sky: #e4e7ef;
+  --wash-forest: #e8e6e1;
   /* legacy aliases used by older CSS */
   --sticker-violet: var(--sticker-slate);
   --sticker-mint: var(--sticker-teal);
@@ -114,21 +113,21 @@
 }
 
 .dark {
-  --background: #161311;
-  --background-soft: #221e1a;
+  --background: #101114;
+  --background-soft: #1a1c21;
   --shadow-ink: 0, 0, 0;
-  --elevated: #221e1a;
-  --panel: #1c1916;
-  --panel-alt: #26211c;
-  --border: rgba(243, 239, 230, 0.14);
-  --foreground: #f3efe6;
-  --muted: #b3a89b;
-  --soft-ink: #8d8378;
-  --accent: #ff7a52;
-  --accent-2: #ff7a52;
-  --accent-soft: rgba(255, 122, 82, 0.18);
-  --cta: #ff7a52;
-  --cta-ink: #161311;
+  --elevated: #181a1f;
+  --panel: #14161a;
+  --panel-alt: #1c1e24;
+  --border: rgba(244, 243, 239, 0.14);
+  --foreground: #f4f3ef;
+  --muted: #a8a59e;
+  --soft-ink: #8c8982;
+  --accent: #8aa2ff;
+  --accent-2: #8aa2ff;
+  --accent-soft: rgba(138, 162, 255, 0.18);
+  --cta: #f4f3ef;
+  --cta-ink: #101114;
   --sticker-bg: transparent;
   --sticker-coral: var(--accent);
   --sticker-slate: var(--accent);
@@ -136,12 +135,12 @@
   --sticker-amber: var(--accent);
   --sticker-sky: var(--accent);
   --sticker-forest: var(--accent);
-  --wash-coral: #2a221c;
-  --wash-slate: #26211c;
-  --wash-teal: #28231e;
-  --wash-amber: #2c261f;
-  --wash-sky: #2a241e;
-  --wash-forest: #24201c;
+  --wash-coral: #1c1e24;
+  --wash-slate: #1a1c21;
+  --wash-teal: #1b1d23;
+  --wash-amber: #1e2026;
+  --wash-sky: #1a1d28;
+  --wash-forest: #1b1d22;
   --wash-violet: var(--wash-slate);
   --wash-mint: var(--wash-teal);
   --wash-rose: var(--wash-coral);
@@ -5626,8 +5625,13 @@ button {
 
 .btn-primary:hover,
 .btn-accent:hover {
-  background: var(--foreground);
-  color: var(--background);
+  background: var(--accent);
+  color: #f4f3ef;
+}
+
+.dark .btn-primary:hover,
+.dark .btn-accent:hover {
+  color: #101114;
 }
 
 .skill-pulse {
