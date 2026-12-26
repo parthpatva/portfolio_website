@@ -6,12 +6,14 @@ import { portfolio } from "@/data/portfolio";
 import { fadeUp, fadeUpStagger } from "@/lib/motion";
 import { smoothScrollTo } from "@/components/SmoothScroll";
 import { HeroSkillOrbit } from "@/components/HeroSkillOrbit";
+import { SkillCosmos } from "@/components/SkillCosmos";
 
 export function Hero() {
   const prefersReducedMotion = useReducedMotion();
 
   return (
     <section id="hero" aria-labelledby="hero-heading" className="hero-panel hero-disc">
+      <SkillCosmos />
       <motion.div
         className="hero-disc__body"
         variants={fadeUpStagger}
