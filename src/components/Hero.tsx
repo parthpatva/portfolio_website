@@ -6,48 +6,27 @@ import { portfolio } from "@/data/portfolio";
 import { smoothScrollTo } from "@/components/SmoothScroll";
 import { SkillReel } from "@/components/SkillReel";
 
-const lanes = [-28, -16, -7, 0, 7, 16, 28];
-
 export function Hero() {
   const prefersReducedMotion = useReducedMotion();
-  const [first, ...rest] = portfolio.name.split(" ");
 
   return (
-    <section id="hero" aria-labelledby="hero-heading" className="hero-depth">
-      <div className="hero-depth__stage" aria-hidden>
-        <div className="hero-depth__sky" />
-        <div className="hero-depth__glow" />
-        <div className="hero-depth__horizon" />
-        <div className="hero-depth__ground">
-          <div className="hero-depth__plane">
-            {lanes.map((angle) => (
-              <span
-                key={angle}
-                className="hero-depth__lane"
-                style={{ transform: `translateX(-50%) rotate(${angle}deg)` }}
-              />
-            ))}
-            <span className="hero-depth__cross hero-depth__cross--far" />
-            <span className="hero-depth__cross hero-depth__cross--mid" />
-            <span className="hero-depth__cross hero-depth__cross--near" />
-          </div>
+    <section id="hero" aria-labelledby="hero-heading" className="hero-mumbai">
+      <div className="site-shell hero-mumbai__frame">
+        <div className="hero-mumbai__meta">
+          <p className="hero-mumbai__kicker">
+            {portfolio.role} · {portfolio.location}
+          </p>
+          <p className="hero-mumbai__coord">19.0760° N · 72.8777° E</p>
         </div>
-      </div>
-      <div className="hero-depth__veil" aria-hidden />
 
-      <div className="hero-depth__frame">
-        <p className="hero-depth__kicker">
-          {portfolio.role} · {portfolio.location}
-        </p>
-        <h1 id="hero-heading" className="hero-depth__title">
-          <span>{first}</span>
-          <span>{rest.join(" ")}</span>
+        <h1 id="hero-heading" className="hero-mumbai__title">
+          {portfolio.name}
         </h1>
-        <p className="hero-depth__line">
+        <p className="hero-mumbai__line">
           I build the systems financial teams run on.
         </p>
-        <SkillReel still={Boolean(prefersReducedMotion)} />
-        <div className="hero-depth__actions">
+
+        <div className="hero-mumbai__actions">
           <button
             type="button"
             onClick={() =>
@@ -68,6 +47,20 @@ export function Hero() {
             See the work
           </button>
         </div>
+
+        <SkillReel still={Boolean(prefersReducedMotion)} />
+      </div>
+
+      <div className="hero-mumbai__sea" aria-hidden>
+        <p className="hero-mumbai__sea-label">Arabian Sea · Marine Drive</p>
+        <svg
+          className="hero-mumbai__curve"
+          viewBox="0 0 1440 220"
+          preserveAspectRatio="none"
+        >
+          <path d="M-20 150 C 260 150, 430 78, 760 86 C 1060 93, 1200 148, 1460 136" />
+          <path d="M-20 168 C 260 168, 430 96, 760 104 C 1060 111, 1200 166, 1460 154" />
+        </svg>
       </div>
     </section>
   );

@@ -9157,3 +9157,140 @@ button {
     animation: none;
   }
 }
+
+/* Mumbai landing: one aligned column above a sea horizon. */
+.hero-mumbai {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 100svh;
+  overflow: hidden;
+  background: #ffffff;
+  color: #0c0c0d;
+}
+
+.hero-mumbai__frame {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  flex: 1;
+  padding-top: calc(var(--nav-h) + 2.2rem);
+  padding-bottom: 1.6rem;
+}
+
+.hero-mumbai__meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.1rem;
+}
+
+.hero-mumbai__kicker,
+.hero-mumbai__coord,
+.hero-mumbai__sea-label {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.hero-mumbai__kicker {
+  color: #e10600;
+}
+
+.hero-mumbai__coord,
+.hero-mumbai__sea-label {
+  color: #5e6168;
+}
+
+.hero-mumbai__title {
+  margin: 0;
+  max-width: 12ch;
+  font-family: var(--font-display);
+  font-size: clamp(3.4rem, 8.4vw, 7.2rem);
+  font-weight: 700;
+  letter-spacing: -0.065em;
+  line-height: 0.86;
+}
+
+.hero-mumbai__line {
+  max-width: 22ch;
+  margin: 1rem 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2vw, 1.7rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+
+.hero-mumbai__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 1.4rem;
+}
+
+.hero-mumbai .pass-line {
+  margin-top: 1.8rem;
+  max-width: none;
+}
+
+.hero-mumbai .pass-line__rail {
+  background: rgba(12, 12, 13, 0.7);
+}
+
+.hero-mumbai__sea {
+  position: relative;
+  height: min(34vh, 18rem);
+  background:
+    linear-gradient(180deg, #d5e0e6 0%, #c5d4dc 100%);
+  border-top: 1px solid rgba(12, 12, 13, 0.55);
+}
+
+.hero-mumbai__sea-label {
+  position: absolute;
+  top: 0.85rem;
+  left: max(var(--shell-pad), calc((100vw - 78rem) / 2 + var(--shell-pad)));
+}
+
+.hero-mumbai__curve {
+  position: absolute;
+  inset: auto 0 0 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-mumbai__curve path {
+  fill: none;
+  stroke: rgba(12, 12, 13, 0.42);
+  stroke-width: 1.15;
+  vector-effect: non-scaling-stroke;
+}
+
+.hero-mumbai__curve path + path {
+  stroke: rgba(12, 12, 13, 0.22);
+}
+
+@media (max-width: 800px) {
+  .hero-mumbai__meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+  }
+
+  .hero-mumbai__title {
+    font-size: clamp(3rem, 16vw, 4.4rem);
+  }
+
+  .hero-mumbai__sea {
+    height: 11.5rem;
+  }
+
+  .hero-mumbai__sea-label {
+    left: var(--shell-pad);
+  }
+
+}
