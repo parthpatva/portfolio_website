@@ -1,12 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
+import { useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { portfolio } from "@/data/portfolio";
-import { fadeUp, fadeUpStagger } from "@/lib/motion";
 import { smoothScrollTo } from "@/components/SmoothScroll";
-import { SolarSystem } from "@/components/SkillVoid";
+import { SkillOrbit } from "@/components/SkillOrbit";
 
 export function Hero() {
   const prefersReducedMotion = useReducedMotion();
@@ -14,28 +13,17 @@ export function Hero() {
   return (
     <section id="hero" aria-labelledby="hero-heading" className="hero-void">
       <div className="hero-void__stage">
-        <motion.div
-          className="hero-void__copy"
-          variants={fadeUpStagger}
-          initial={prefersReducedMotion ? false : "hidden"}
-          animate="show"
-        >
-          <motion.p variants={fadeUp} className="hero-void__kicker">
+        <div className="hero-void__copy">
+          <p className="hero-void__kicker">
             <span>{portfolio.name}</span>
             {portfolio.role} · {portfolio.location}
-          </motion.p>
-          <motion.h1
-            id="hero-heading"
-            variants={fadeUp}
-            className="hero-void__title"
-          >
+          </p>
+          <h1 id="hero-heading" className="hero-void__title">
             I build the systems{" "}
             <span className="hero-void__hit">financial teams</span> run on.
-          </motion.h1>
-          <motion.p variants={fadeUp} className="hero-void__lede">
-            {portfolio.headline}
-          </motion.p>
-          <motion.div variants={fadeUp} className="hero-void__actions">
+          </h1>
+          <p className="hero-void__lede">{portfolio.headline}</p>
+          <div className="hero-void__actions">
             <button
               type="button"
               onClick={() =>
@@ -55,28 +43,23 @@ export function Hero() {
             >
               See the work
             </button>
-          </motion.div>
-        </motion.div>
+          </div>
+        </div>
 
-        <motion.figure
-          className="hero-void__portrait"
-          initial={prefersReducedMotion ? false : { opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <Image
-            src="/profile.jpg"
-            alt={`${portfolio.name}, software engineer in Mumbai`}
-            fill
-            loading="eager"
-            fetchPriority="high"
-            className="hero-void__photo"
-            sizes="(max-width: 900px) 12rem, 16rem"
-          />
-        </motion.figure>
+        <SkillOrbit still={Boolean(prefersReducedMotion)}>
+          <figure className="hero-void__portrait">
+            <Image
+              src="/profile.jpg"
+              alt={`${portfolio.name}, software engineer in Mumbai`}
+              fill
+              loading="eager"
+              fetchPriority="high"
+              className="hero-void__photo"
+              sizes="(max-width: 900px) 9rem, 12rem"
+            />
+          </figure>
+        </SkillOrbit>
       </div>
-
-      <SolarSystem still={Boolean(prefersReducedMotion)} />
     </section>
   );
 }

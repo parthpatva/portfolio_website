@@ -17,7 +17,7 @@ export function BlogTeaser() {
       aria-labelledby="blog-heading"
       className="site-section tone-1"
     >
-      <div className="site-shell">
+      <div className="site-shell home-card">
         <SectionHeading
           eyebrow={`Writing · ${formatPostDate(latest.publishedAt)}`}
           title="Notes on building software"
