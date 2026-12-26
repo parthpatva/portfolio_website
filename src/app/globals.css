@@ -8319,3 +8319,247 @@ button {
     font-size: 1.2rem;
   }
 }
+
+/* White pace: a track, an orbit, and a record. One skill at a time. */
+.hero-pace {
+  display: flex;
+  align-items: center;
+  min-height: 100svh;
+  padding: calc(var(--nav-h) + 1.4rem) 0 2rem;
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.hero-pace__stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(22rem, 34rem);
+  align-items: center;
+  gap: clamp(1.2rem, 3vw, 2.4rem);
+  width: min(78rem, calc(100% - 2.4rem));
+  margin-inline: auto;
+}
+
+.hero-pace__kicker {
+  margin: 0 0 1rem;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.hero-pace__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(3.2rem, 7vw, 6.2rem);
+  font-weight: 680;
+  letter-spacing: -0.06em;
+  line-height: 0.86;
+}
+
+.hero-pace__line {
+  max-width: 18ch;
+  margin: 1.1rem 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.4vw, 2rem);
+  font-weight: 620;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+}
+
+.hero-pace__lede {
+  max-width: 28rem;
+  margin: 0.9rem 0 0;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.hero-pace__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 1.4rem;
+}
+
+.pace-disc {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 0.85rem;
+}
+
+.pace-disc__stage {
+  position: relative;
+  width: min(100%, 32rem);
+  aspect-ratio: 1;
+}
+
+.pace-disc__record,
+.pace-disc__orbit,
+.pace-disc__track {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+
+.pace-disc__track {
+  border: 1px solid color-mix(in oklab, var(--foreground) 16%, transparent);
+  box-shadow: inset 0 0 0 10px color-mix(in oklab, var(--foreground) 3%, transparent);
+}
+
+.pace-disc__record {
+  inset: 7%;
+  background:
+    radial-gradient(circle at 50% 50%, #1c2030 0 23%, transparent 23.4%),
+    radial-gradient(circle at 32% 28%, color-mix(in oklab, var(--foreground) 8%, transparent), transparent 42%),
+    #111318;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  animation: pace-spin 36s linear infinite;
+}
+
+.pace-disc__groove,
+.pace-disc__lane {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.pace-disc__groove:nth-child(1) { inset: 12%; }
+.pace-disc__groove:nth-child(2) { inset: 22%; }
+.pace-disc__groove:nth-child(3) { inset: 32%; }
+
+.pace-disc__lane {
+  inset: 4%;
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.pace-disc__orbit {
+  animation: pace-spin 9s linear infinite;
+}
+
+.pace-disc__marker {
+  position: absolute;
+  top: 0.15rem;
+  left: 50%;
+  width: 0.72rem;
+  height: 0.72rem;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 6px color-mix(in oklab, var(--accent) 16%, transparent);
+  transform: translateX(-50%);
+}
+
+.pace-disc__label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+  width: 12.5rem;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  pointer-events: none;
+}
+
+.pace-disc__meta {
+  display: flex;
+  gap: 0.45rem;
+  margin: 0;
+  color: rgba(246, 247, 248, 0.62);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.pace-disc__meta span::before {
+  content: "/";
+  margin-right: 0.45rem;
+}
+
+.pace-disc__skill {
+  margin: 0;
+  color: #f6f7f8;
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 1.6vw, 1.35rem);
+  font-weight: 640;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
+.pace-disc__steps {
+  display: flex;
+  gap: 1rem;
+}
+
+.pace-disc__steps button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.pace-disc__steps button:hover,
+.pace-disc__steps button:focus-visible {
+  color: var(--foreground);
+}
+
+.pace-disc.is-paused .pace-disc__record,
+.pace-disc.is-paused .pace-disc__orbit,
+.pace-disc.is-still .pace-disc__record,
+.pace-disc.is-still .pace-disc__orbit {
+  animation-play-state: paused;
+}
+
+.dark .pace-disc__record {
+  background:
+    radial-gradient(circle at 50% 50%, #1c2030 0 23%, transparent 23.4%),
+    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.08), transparent 42%),
+    #16181f;
+}
+
+@keyframes pace-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 800px) {
+  .hero-pace {
+    align-items: stretch;
+    padding-bottom: 4.6rem;
+  }
+
+  .hero-pace__stage {
+    grid-template-columns: 1fr;
+    width: calc(100% - 2.2rem);
+    gap: 1.4rem;
+  }
+
+  .hero-pace__title {
+    font-size: clamp(2.8rem, 16vw, 4rem);
+  }
+
+  .pace-disc__stage {
+    width: min(100%, 20rem);
+  }
+
+  .pace-disc__label {
+    width: 8.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pace-disc__record,
+  .pace-disc__orbit {
+    animation: none;
+  }
+}

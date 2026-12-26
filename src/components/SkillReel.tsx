@@ -9,6 +9,8 @@ export function SkillReel({ still }: { still: boolean }) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const current = skills[index] ?? skills[0];
+  const lap = String(index + 1).padStart(2, "0");
+  const total = String(skills.length).padStart(2, "0");
 
   useEffect(() => {
     if (still || paused) return;
@@ -20,7 +22,7 @@ export function SkillReel({ still }: { still: boolean }) {
 
   return (
     <div
-      className="skill-credit"
+      className={`pace-disc${still ? " is-still" : ""}${paused ? " is-paused" : ""}`}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
@@ -29,11 +31,30 @@ export function SkillReel({ still }: { still: boolean }) {
           <li key={skill}>{skill}</li>
         ))}
       </ul>
-      <p className="skill-credit__label">Skills</p>
-      <p className="skill-credit__now" aria-live="polite">
-        {current}
-      </p>
-      <div className="skill-credit__steps">
+
+      <div className="pace-disc__stage">
+        <div className="pace-disc__track" aria-hidden />
+        <div className="pace-disc__orbit" aria-hidden>
+          <span className="pace-disc__marker" />
+        </div>
+        <div className="pace-disc__record" aria-hidden>
+          <span className="pace-disc__groove" />
+          <span className="pace-disc__groove" />
+          <span className="pace-disc__groove" />
+          <span className="pace-disc__lane" />
+        </div>
+        <div className="pace-disc__label">
+          <p className="pace-disc__meta">
+            Lap {lap}
+            <span>{total}</span>
+          </p>
+          <p className="pace-disc__skill" aria-live="polite">
+            {current}
+          </p>
+        </div>
+      </div>
+
+      <div className="pace-disc__steps">
         <button
           type="button"
           aria-label="Previous skill"
