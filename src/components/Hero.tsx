@@ -15,12 +15,14 @@ export function Hero() {
       <div className="hero-void__stage">
         <div className="hero-void__copy">
           <p className="hero-void__kicker">
+            <span className="hero-void__index">01</span>
             <span>{portfolio.name}</span>
             {portfolio.role} · {portfolio.location}
           </p>
           <h1 id="hero-heading" className="hero-void__title">
-            I build the systems{" "}
-            <span className="hero-void__hit">financial teams</span> run on.
+            <span>I build the systems</span>
+            <span className="hero-void__hit">financial teams</span>
+            <span>run on.</span>
           </h1>
           <p className="hero-void__lede">{portfolio.headline}</p>
           <div className="hero-void__actions">
@@ -44,6 +46,20 @@ export function Hero() {
               See the work
             </button>
           </div>
+          <dl className="hero-void__specs">
+            <div>
+              <dt>Base</dt>
+              <dd>Veefin</dd>
+            </div>
+            <div>
+              <dt>Focus</dt>
+              <dd>FinTech platforms</dd>
+            </div>
+            <div>
+              <dt>Edge</dt>
+              <dd>AI / ML</dd>
+            </div>
+          </dl>
         </div>
 
         <SkillOrbit still={Boolean(prefersReducedMotion)}>

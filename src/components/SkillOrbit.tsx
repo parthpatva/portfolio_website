@@ -40,6 +40,8 @@ export function SkillOrbit({
         className="skill-orbit-live__stage"
         onMouseLeave={() => setActive(null)}
       >
+        <span className="skill-orbit-live__ticks" aria-hidden />
+        <span className="skill-orbit-live__sweep" aria-hidden />
         <div className="skill-orbit-live__ring">
           {skills.map((skill, index) => {
             const logo = logos[skill];
@@ -70,7 +72,7 @@ export function SkillOrbit({
         <div className="skill-orbit-live__core">{children}</div>
       </div>
       <p className="skill-orbit-live__caption" aria-live="polite">
-        {active ?? "Skills"}
+        {active ?? "Skill index"}
       </p>
     </div>
   );

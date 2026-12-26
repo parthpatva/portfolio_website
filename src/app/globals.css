@@ -7331,3 +7331,285 @@ button {
     height: 0.95rem;
   }
 }
+
+/* Pace: white field, instrument orbit, one aligned grid. */
+:root {
+  --radius-card: 0.7rem;
+  --pace-line: color-mix(in oklab, var(--foreground) 14%, transparent);
+}
+
+.nav-dock,
+.nav-dock.is-scrolled,
+.dark .nav-dock,
+.dark .nav-dock.is-scrolled {
+  background: color-mix(in oklab, var(--background) 88%, transparent);
+  border-bottom: 1px solid var(--pace-line);
+}
+
+.nav-dock nav ul a {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hero-void,
+.dark .hero-void {
+  min-height: 100svh;
+  padding: calc(var(--nav-h) + 0.35rem) 0 1rem;
+}
+
+.hero-void__stage {
+  width: min(78rem, 100%);
+  min-height: calc(100svh - var(--nav-h) - 1.4rem);
+  grid-template-columns: minmax(0, 1.05fr) minmax(22rem, 32rem);
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2.2rem);
+}
+
+.hero-void__kicker {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.hero-void__kicker .hero-void__index {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.16em;
+}
+
+.hero-void__title {
+  max-width: none;
+  font-size: clamp(2.7rem, 5.2vw, 4.55rem);
+  line-height: 0.88;
+  letter-spacing: -0.06em;
+}
+
+.hero-void__title > span {
+  display: block;
+}
+
+@media (min-width: 901px) {
+  .hero-void__title > span {
+    white-space: nowrap;
+  }
+}
+
+.hero-void__lede {
+  max-width: 32rem;
+}
+
+.hero-void .btn-primary,
+.hero-void .btn-secondary,
+.btn-primary,
+.btn-secondary,
+.btn-accent {
+  border-radius: 0.4rem;
+  min-height: 2.7rem;
+}
+
+.hero-void__specs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0.35rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--pace-line);
+  max-width: 32rem;
+}
+
+.hero-void__specs div {
+  display: grid;
+  gap: 0.18rem;
+}
+
+.hero-void__specs dt {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.hero-void__specs dd {
+  margin: 0;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+}
+
+.hero-void__portrait {
+  width: min(10.6rem, 40%);
+  border-radius: 0.35rem;
+  border: 1px solid var(--foreground);
+}
+
+.skill-orbit-live__stage {
+  width: min(30.5rem, 42vw, calc(100svh - var(--nav-h) - 5.5rem));
+  height: min(30.5rem, 42vw, calc(100svh - var(--nav-h) - 5.5rem));
+}
+
+.skill-orbit-live__ticks,
+.skill-orbit-live__sweep {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+.skill-orbit-live__ticks {
+  background: repeating-conic-gradient(
+    from -90deg,
+    color-mix(in oklab, var(--foreground) 55%, transparent) 0 0.45deg,
+    transparent 0.45deg 6deg
+  );
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 9px), #000 calc(100% - 8px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 9px), #000 calc(100% - 8px));
+}
+
+.skill-orbit-live__sweep {
+  inset: 3.5%;
+  background: conic-gradient(
+    from 210deg,
+    transparent 0 82%,
+    color-mix(in oklab, var(--accent) 80%, transparent) 92%,
+    transparent 100%
+  );
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
+  animation: skill-orbit-spin 9s linear infinite;
+}
+
+.skill-orbit-live.is-still .skill-orbit-live__sweep,
+.skill-orbit-live__stage:hover .skill-orbit-live__sweep,
+.skill-orbit-live__stage:focus-within .skill-orbit-live__sweep {
+  animation-play-state: paused;
+}
+
+.skill-orbit-live__stage::before {
+  inset: 8%;
+  border-color: var(--pace-line);
+}
+
+.skill-orbit-live__stage::after {
+  inset: 20%;
+}
+
+.skill-orbit-live__mark {
+  width: 2.05rem;
+  height: 2.05rem;
+  margin: -1.025rem;
+  transform: rotate(var(--a)) translateY(-12.35rem) rotate(calc(var(--a) * -1));
+}
+
+.skill-orbit-live__mark.is-quiet {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: -0.575rem;
+  transform: rotate(var(--a)) translateY(-12.35rem) rotate(calc(var(--a) * -1));
+}
+
+.skill-orbit-live__caption {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.site-shell,
+.site-shell--wide {
+  width: min(78rem, calc(100% - 2.2rem));
+  max-width: 78rem;
+  margin-inline: auto;
+}
+
+.section-heading .section-kicker,
+.about-hero .section-kicker,
+.roundup-hero__kicker {
+  font-family: var(--font-mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.home-card,
+.about-tile,
+.about-tile--sky,
+.about-tile--teal,
+.about-tile--amber,
+.career-feature,
+.career-card,
+.work-row,
+.cert-card,
+.blog-feature,
+.blog-tile,
+.blog-tile:nth-child(2n),
+.contact-panel,
+.contact-panel--form,
+.edu-timeline__item,
+.roundup-story {
+  border-radius: var(--radius-card);
+}
+
+.about-tile__label,
+.career-feature__eyebrow,
+.career-card__company,
+.cert-card__issuer,
+.work-row__num {
+  font-family: var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.work-showcase__filter,
+.arcade-chip {
+  border-radius: 0.4rem;
+}
+
+.contact-panel input,
+.contact-panel textarea {
+  border-radius: 0.4rem;
+}
+
+@media (max-width: 900px) {
+  .hero-void__stage {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    padding-top: 1.1rem;
+    justify-items: stretch;
+  }
+
+  .hero-void__title {
+    font-size: clamp(2.35rem, 11vw, 3.3rem);
+  }
+
+  .hero-void__title > span {
+    white-space: normal;
+  }
+
+  .skill-orbit-live {
+    width: 100%;
+    justify-items: center;
+  }
+
+  .hero-void__specs {
+    grid-template-columns: 1fr;
+    max-width: none;
+  }
+
+  .skill-orbit-live__stage {
+    width: min(22.5rem, 92vw);
+    height: min(22.5rem, 92vw);
+  }
+
+  .skill-orbit-live__mark,
+  .skill-orbit-live__mark.is-quiet {
+    transform: rotate(var(--a)) translateY(-9.15rem) rotate(calc(var(--a) * -1));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-orbit-live__sweep {
+    animation: none;
+  }
+}
