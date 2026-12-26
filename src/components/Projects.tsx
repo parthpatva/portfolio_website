@@ -38,7 +38,7 @@ export function Projects() {
     <section
       id="projects"
       aria-labelledby="projects-heading"
-      className="site-section"
+      className="site-section tone-2"
     >
       <div className="site-shell">
         <SectionHeading
@@ -47,6 +47,7 @@ export function Projects() {
           description="FinTech, analytics, and founding work. Open any project for the problem, the build, and the stack."
           headingId="projects-heading"
           dense
+          tone={2}
         />
 
         <div

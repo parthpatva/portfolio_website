@@ -43,7 +43,7 @@ export function About() {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="site-section about-section"
+      className="site-section about-section tone-2"
     >
       <div className="site-shell site-shell--wide">
         <header className="about-hero">

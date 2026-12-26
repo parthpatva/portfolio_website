@@ -15,7 +15,7 @@ export function BlogTeaser() {
     <section
       id="blog"
       aria-labelledby="blog-heading"
-      className="site-section"
+      className="site-section tone-1"
     >
       <div className="site-shell">
         <SectionHeading
@@ -24,6 +24,7 @@ export function BlogTeaser() {
           description={`Writing on FinTech, Spring Boot, and applied AI. Latest: ${latest.title}.`}
           headingId="blog-heading"
           dense
+          tone={1}
         />
 
         <Link href="/blog" className="btn-secondary w-fit">

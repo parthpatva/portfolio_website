@@ -34,7 +34,7 @@ export function Experience() {
     <section
       id="experience"
       aria-labelledby="experience-heading"
-      className="site-section"
+      className="site-section tone-1"
     >
       <div className="site-shell">
         <SectionHeading
@@ -42,6 +42,7 @@ export function Experience() {
           title="Experience"
           description="Product platforms, founding work, and the education behind them."
           headingId="experience-heading"
+          tone={1}
         />
 
         <div className="career-board">

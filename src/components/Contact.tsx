@@ -111,7 +111,7 @@ export function Contact() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="site-section"
+      className="site-section tone-close"
     >
       <div className="site-shell">
         <SectionHeading
@@ -119,7 +119,7 @@ export function Contact() {
           title="Tell me what you’re building next"
           description={portfolio.contactBlurb}
           headingId="contact-heading"
-          tone={3}
+          tone={1}
         />
 
         <div className="contact-layout">

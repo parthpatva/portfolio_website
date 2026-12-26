@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { Providers } from "@/components/Providers";
-import { SiteSky } from "@/components/SkillVoid";
 import { JsonLd } from "@/components/JsonLd";
 import { portfolio } from "@/data/portfolio";
 import { siteUrl } from "@/lib/seo";
@@ -31,8 +30,8 @@ const titleDefault = `${portfolio.name} — Software Engineer · FinTech · AI/M
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#101114" },
+    { media: "(prefers-color-scheme: light)", color: "#f6f1e8" },
+    { media: "(prefers-color-scheme: dark)", color: "#161310" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -102,7 +101,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <link rel="author" href={siteUrl} />
       </head>
       <body className="site-atmosphere min-h-full font-sans text-foreground">
-        <SiteSky />
         <div className="site-layer">
           <Providers>{children}</Providers>
         </div>

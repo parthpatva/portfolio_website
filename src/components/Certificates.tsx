@@ -14,7 +14,7 @@ export function Certificates() {
     <section
       id="certificates"
       aria-labelledby="certificates-heading"
-      className="site-section cert-section"
+      className="site-section cert-section tone-3"
     >
       <div className="site-shell">
         <SectionHeading
@@ -22,6 +22,7 @@ export function Certificates() {
           title="Certificates"
           description="Programs I finished and put to work."
           headingId="certificates-heading"
+          tone={3}
         />
       </div>
 

@@ -4,23 +4,26 @@
 
 :root {
   /*
-   * White ground, ink type, one electric blue.
+   * Warm paper, ink type, cobalt for action, coral for emphasis.
    */
-  --background: #ffffff;
-  --background-soft: #f3f3f3;
-  --elevated: #ffffff;
-  --panel: #ffffff;
-  --panel-alt: #f4f4f4;
-  --border: rgba(18, 18, 18, 0.12);
-  --foreground: #121212;
-  --muted: #5e5c57;
-  --soft-ink: #86837c;
-  --shadow-ink: 18, 18, 18;
-  --accent: #1d4dff;
-  --accent-2: #1d4dff;
-  --accent-soft: rgba(29, 77, 255, 0.14);
-  --cta: #121212;
-  --cta-ink: #ffffff;
+  --background: #f6f1e8;
+  --background-soft: #efe8dc;
+  --elevated: #fffdf9;
+  --panel: #fffdf9;
+  --panel-alt: #f3ece1;
+  --border: rgba(28, 22, 18, 0.12);
+  --foreground: #1a1612;
+  --muted: #6a6158;
+  --soft-ink: #8a8076;
+  --shadow-ink: 28, 22, 18;
+  --accent: #2457ff;
+  --accent-2: #2457ff;
+  --accent-soft: rgba(36, 87, 255, 0.12);
+  --spark: #ff4d32;
+  --spark-soft: rgba(255, 77, 50, 0.12);
+  --citron: #d4ef4a;
+  --cta: #ff4d32;
+  --cta-ink: #fffaf6;
   --sticker-bg: transparent;
   --radius-panel: 0;
   --sticker-coral: var(--accent);
@@ -29,12 +32,12 @@
   --sticker-amber: var(--accent);
   --sticker-sky: var(--accent);
   --sticker-forest: var(--accent);
-  --wash-coral: #eceae4;
-  --wash-slate: #e7e5df;
-  --wash-teal: #e9e8e3;
-  --wash-amber: #eeece6;
-  --wash-sky: #e4e7ef;
-  --wash-forest: #e8e6e1;
+  --wash-coral: #ffe4dc;
+  --wash-slate: #e7e4f4;
+  --wash-teal: #e4f3ea;
+  --wash-amber: #f8efc8;
+  --wash-sky: #e3e9ff;
+  --wash-forest: #e7f0d4;
   /* legacy aliases used by older CSS */
   --sticker-violet: var(--sticker-slate);
   --sticker-mint: var(--sticker-teal);
@@ -113,21 +116,24 @@
 }
 
 .dark {
-  --background: #101114;
-  --background-soft: #1a1c21;
+  --background: #161310;
+  --background-soft: #211c18;
   --shadow-ink: 0, 0, 0;
-  --elevated: #181a1f;
-  --panel: #14161a;
-  --panel-alt: #1c1e24;
-  --border: rgba(244, 243, 239, 0.14);
-  --foreground: #f4f3ef;
-  --muted: #a8a59e;
-  --soft-ink: #8c8982;
-  --accent: #8aa2ff;
-  --accent-2: #8aa2ff;
-  --accent-soft: rgba(138, 162, 255, 0.18);
-  --cta: #f4f3ef;
-  --cta-ink: #101114;
+  --elevated: #221e1a;
+  --panel: #1d1916;
+  --panel-alt: #28221d;
+  --border: rgba(246, 241, 232, 0.14);
+  --foreground: #f6f1e8;
+  --muted: #b3a89c;
+  --soft-ink: #8f857a;
+  --accent: #8eabff;
+  --accent-2: #8eabff;
+  --accent-soft: rgba(142, 171, 255, 0.16);
+  --spark: #ff6a52;
+  --spark-soft: rgba(255, 106, 82, 0.16);
+  --citron: #d4ef4a;
+  --cta: #ff6a52;
+  --cta-ink: #1a120f;
   --sticker-bg: transparent;
   --sticker-coral: var(--accent);
   --sticker-slate: var(--accent);
@@ -135,12 +141,12 @@
   --sticker-amber: var(--accent);
   --sticker-sky: var(--accent);
   --sticker-forest: var(--accent);
-  --wash-coral: #1c1e24;
-  --wash-slate: #1a1c21;
-  --wash-teal: #1b1d23;
-  --wash-amber: #1e2026;
-  --wash-sky: #1a1d28;
-  --wash-forest: #1b1d22;
+  --wash-coral: #3a221c;
+  --wash-slate: #242033;
+  --wash-teal: #1c2a24;
+  --wash-amber: #2c2818;
+  --wash-sky: #1c2438;
+  --wash-forest: #242818;
   --wash-violet: var(--wash-slate);
   --wash-mint: var(--wash-teal);
   --wash-rose: var(--wash-coral);
@@ -6544,5 +6550,244 @@ button {
   .orrery__orbit,
   .orrery__name {
     animation: none;
+  }
+}
+
+/* Vibrant, restrained: paper ground, coral emphasis, cobalt action. */
+.hero-void {
+  background:
+    radial-gradient(ellipse 55% 42% at 88% 8%, rgba(255, 77, 50, 0.16), transparent 62%),
+    radial-gradient(ellipse 42% 36% at 8% 78%, rgba(36, 87, 255, 0.1), transparent 64%),
+    var(--background);
+  color: var(--foreground);
+}
+
+.dark .hero-void {
+  background:
+    radial-gradient(ellipse 55% 42% at 88% 8%, rgba(255, 106, 82, 0.16), transparent 62%),
+    radial-gradient(ellipse 42% 36% at 8% 78%, rgba(142, 171, 255, 0.1), transparent 64%),
+    var(--background);
+  color: var(--foreground);
+}
+
+.hero-void__kicker,
+.dark .hero-void__kicker {
+  color: var(--muted);
+}
+
+.hero-void__kicker span,
+.hero-void__title,
+.dark .hero-void__kicker span,
+.dark .hero-void__title {
+  color: var(--foreground);
+}
+
+.hero-void__hit,
+.dark .hero-void__hit {
+  color: var(--spark);
+}
+
+.hero-void__lede,
+.dark .hero-void__lede {
+  color: var(--muted);
+}
+
+.hero-void .btn-primary,
+.dark .hero-void .btn-primary,
+.btn-primary,
+.btn-accent {
+  background: var(--cta);
+  color: var(--cta-ink);
+}
+
+.hero-void .btn-secondary,
+.dark .hero-void .btn-secondary {
+  border: 1px solid var(--border);
+  background: var(--elevated);
+  color: var(--foreground);
+}
+
+.hero-void__portrait {
+  box-shadow: 10px 10px 0 var(--spark);
+}
+
+.section-kicker,
+.section-heading .section-kicker,
+.about-hero .section-kicker,
+.roundup-hero__kicker {
+  color: var(--accent);
+}
+
+.section-heading.tone-1 .section-kicker,
+.site-section.tone-1 .section-heading .section-kicker,
+.site-section.tone-close .section-heading .section-kicker {
+  color: var(--spark);
+}
+
+.section-heading.tone-2 .section-kicker,
+.site-section.tone-2 .section-heading .section-kicker,
+.about-section .about-hero .section-kicker {
+  color: var(--accent);
+}
+
+.section-heading.tone-3 .section-kicker,
+.site-section.tone-3 .section-heading .section-kicker {
+  color: #6f8a12;
+}
+
+.dark .section-heading.tone-3 .section-kicker,
+.dark .site-section.tone-3 .section-heading .section-kicker {
+  color: var(--citron);
+}
+
+.career-card__company,
+.career-card:nth-child(2) .career-card__company,
+.career-card:nth-child(3) .career-card__company {
+  color: var(--spark);
+}
+
+.section-kicker::after,
+.about-hero .section-kicker::after,
+.section-heading .section-kicker::after {
+  background: currentColor;
+}
+
+.about-section {
+  background:
+    linear-gradient(180deg, rgba(36, 87, 255, 0.05), transparent 28%),
+    var(--background);
+}
+
+.about-tile {
+  padding: 1rem 1rem 1.05rem;
+  border-top: 3px solid var(--accent);
+  background: var(--elevated);
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.about-tile--teal {
+  border-top-color: var(--spark);
+}
+
+.about-tile--amber {
+  border-top-color: #b7d322;
+}
+
+.about-tile:hover {
+  transform: translateY(-3px);
+}
+
+.about-tile__label,
+.about-tile--sky .about-tile__label,
+.about-tile--teal .about-tile__label,
+.about-tile--amber .about-tile__label {
+  color: var(--muted);
+}
+
+.site-section.tone-1 {
+  background:
+    linear-gradient(180deg, rgba(255, 77, 50, 0.05), transparent 26%),
+    var(--background);
+}
+
+.career-feature {
+  padding: 1.15rem 0 1.2rem 1rem;
+  border-top: 0;
+  border-left: 3px solid var(--spark);
+}
+
+.career-feature__eyebrow {
+  color: var(--spark);
+}
+
+.work-showcase__filter.is-active {
+  color: var(--accent);
+}
+
+.work-row {
+  transition: background 200ms ease;
+}
+
+.work-row:hover {
+  background: color-mix(in oklab, var(--accent) 5%, transparent);
+}
+
+.work-row__title {
+  transition: color 180ms ease;
+}
+
+.work-row:hover .work-row__title {
+  color: var(--accent);
+}
+
+.cert-section {
+  background:
+    linear-gradient(180deg, rgba(212, 239, 74, 0.16), transparent 30%),
+    var(--background);
+}
+
+.cert-card {
+  transition: transform 200ms ease;
+}
+
+.cert-card:hover {
+  transform: translateY(-4px);
+}
+
+.site-section.tone-close {
+  background:
+    linear-gradient(180deg, rgba(255, 77, 50, 0.08), rgba(36, 87, 255, 0.05)),
+    var(--background);
+}
+
+.orrery__ring {
+  border-color: rgba(36, 87, 255, 0.22);
+}
+
+.dark .orrery__ring {
+  border-color: rgba(142, 171, 255, 0.28);
+}
+
+.orrery__star {
+  background: #2457ff;
+  box-shadow: 0 0 0 4px rgba(36, 87, 255, 0.1);
+}
+
+.dark .orrery__star {
+  background: #f6f1e8;
+  box-shadow: 0 0 10px rgba(142, 171, 255, 0.55);
+}
+
+.orrery__name,
+.dark .orrery__name {
+  color: var(--foreground);
+}
+
+.orrery__legend,
+.dark .orrery__legend {
+  color: var(--muted);
+}
+
+.nav-dock a[aria-current="page"],
+.nav-dock .is-active {
+  color: var(--accent);
+}
+
+.page-masthead,
+.page-panel {
+  background: var(--background);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-tile,
+  .cert-card,
+  .work-row,
+  .work-row__title {
+    transition: none;
+  }
+
+  .about-tile:hover,
+  .cert-card:hover {
+    transform: none;
   }
 }
