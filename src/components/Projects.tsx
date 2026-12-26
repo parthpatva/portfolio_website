@@ -10,7 +10,6 @@ import {
 } from "@/data/portfolio";
 import { SectionHeading } from "@/components/SectionHeading";
 import { GitHubIcon } from "@/components/SocialIcons";
-import { ProjectStill } from "@/components/ProjectStill";
 import { calmTween } from "@/lib/motion";
 
 type Filter = "All" | ProjectCategory;
@@ -108,9 +107,6 @@ export function Projects() {
                       )
                     }
                   >
-                    <span className="scene-card__still">
-                      <ProjectStill id={project.id} index={index} />
-                    </span>
                     <span className="scene-card__slate">
                       <span className="scene-card__num">
                         {String(index + 1).padStart(2, "0")}
