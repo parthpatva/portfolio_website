@@ -16,13 +16,13 @@ export function SkillReel({ still }: { still: boolean }) {
     if (still || paused) return;
     const id = window.setInterval(() => {
       setIndex((value) => (value + 1) % skills.length);
-    }, 2200);
+    }, 2400);
     return () => window.clearInterval(id);
   }, [paused, still]);
 
   return (
     <div
-      className={`pace-disc${still ? " is-still" : ""}${paused ? " is-paused" : ""}`}
+      className={`pass-line${still ? " is-still" : ""}${paused ? " is-paused" : ""}`}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
@@ -32,45 +32,36 @@ export function SkillReel({ still }: { still: boolean }) {
         ))}
       </ul>
 
-      <div className="pace-disc__stage">
-        <div className="pace-disc__track" aria-hidden />
-        <div className="pace-disc__orbit" aria-hidden>
-          <span className="pace-disc__marker" />
-        </div>
-        <div className="pace-disc__record" aria-hidden>
-          <span className="pace-disc__groove" />
-          <span className="pace-disc__groove" />
-          <span className="pace-disc__groove" />
-          <span className="pace-disc__lane" />
-        </div>
-        <div className="pace-disc__label">
-          <p className="pace-disc__meta">
-            Lap {lap}
-            <span>{total}</span>
-          </p>
-          <p className="pace-disc__skill" aria-live="polite">
-            {current}
-          </p>
-        </div>
+      <div className="pass-line__rail" aria-hidden>
+        <span className="pass-line__marker" />
       </div>
 
-      <div className="pace-disc__steps">
-        <button
-          type="button"
-          aria-label="Previous skill"
-          onClick={() =>
-            setIndex((value) => (value - 1 + skills.length) % skills.length)
-          }
-        >
-          Prev
-        </button>
-        <button
-          type="button"
-          aria-label="Next skill"
-          onClick={() => setIndex((value) => (value + 1) % skills.length)}
-        >
-          Next
-        </button>
+      <div className="pass-line__readout">
+        <p className="pass-line__skill" aria-live="polite">
+          {current}
+        </p>
+        <p className="pass-line__count">
+          {lap}
+          <span>{total}</span>
+        </p>
+        <div className="pass-line__steps">
+          <button
+            type="button"
+            aria-label="Previous skill"
+            onClick={() =>
+              setIndex((value) => (value - 1 + skills.length) % skills.length)
+            }
+          >
+            Prev
+          </button>
+          <button
+            type="button"
+            aria-label="Next skill"
+            onClick={() => setIndex((value) => (value + 1) % skills.length)}
+          >
+            Next
+          </button>
+        </div>
       </div>
     </div>
   );

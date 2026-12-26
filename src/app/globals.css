@@ -8563,3 +8563,260 @@ button {
     animation: none;
   }
 }
+
+/* One language: white field, ink type, a red cue. */
+:root {
+  --accent: #e10600;
+  --accent-2: #e10600;
+  --accent-soft: rgba(225, 6, 0, 0.08);
+  --spark: #e10600;
+  --citron: #e10600;
+  --cta: #0c0c0d;
+  --cta-ink: #ffffff;
+  --foreground: #0c0c0d;
+  --muted: #5e6168;
+  --radius-card: 0;
+}
+
+.dark {
+  --accent: #ff4d45;
+  --accent-2: #ff4d45;
+  --spark: #ff4d45;
+  --citron: #ff4d45;
+}
+
+.about-tile,
+.career-feature,
+.career-card,
+.scene-card,
+.home-card,
+.contact-card,
+.cert-card__frame {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.btn-primary,
+.btn-secondary,
+.btn-accent {
+  border-radius: 0;
+}
+
+.hero-pass {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 100svh;
+  overflow: hidden;
+  padding: calc(var(--nav-h) + 1.5rem) 0 1.6rem;
+  background:
+    radial-gradient(ellipse 42% 36% at 88% 8%, rgba(225, 6, 0, 0.07), transparent 62%),
+    #ffffff;
+  color: var(--foreground);
+}
+
+.hero-pass__frame {
+  width: min(86rem, calc(100% - 2.4rem));
+  margin-inline: auto;
+}
+
+.hero-pass__kicker {
+  margin: 0 0 1.1rem;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.hero-pass__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(4.6rem, 13vw, 10.5rem);
+  font-weight: 700;
+  letter-spacing: -0.075em;
+  line-height: 0.78;
+}
+
+.hero-pass__title span {
+  display: block;
+}
+
+.hero-pass__line {
+  max-width: 16ch;
+  margin: 1.3rem 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.2vw, 1.9rem);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+}
+
+.pass-line {
+  margin-top: 2.2rem;
+}
+
+.pass-line__rail {
+  position: relative;
+  height: 1px;
+  background: var(--foreground);
+}
+
+.pass-line__marker {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: var(--accent);
+  transform: translate(-50%, -50%);
+  animation: pass-run 2.4s linear infinite;
+}
+
+.pass-line.is-paused .pass-line__marker,
+.pass-line.is-still .pass-line__marker {
+  animation-play-state: paused;
+}
+
+.pass-line__readout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: baseline;
+  gap: 1rem;
+  margin-top: 0.9rem;
+}
+
+.pass-line__skill {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+  font-weight: 640;
+  letter-spacing: -0.045em;
+}
+
+.pass-line__count,
+.pass-line__steps button {
+  margin: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.pass-line__count span::before {
+  content: "/";
+  margin: 0 0.35rem;
+}
+
+.pass-line__steps {
+  display: flex;
+  gap: 0.9rem;
+}
+
+.pass-line__steps button {
+  padding: 0;
+  cursor: pointer;
+}
+
+.pass-line__steps button:hover,
+.pass-line__steps button:focus-visible {
+  color: var(--foreground);
+}
+
+.hero-pass__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 1.5rem;
+}
+
+@keyframes pass-run {
+  from {
+    left: 0;
+  }
+  to {
+    left: 100%;
+  }
+}
+
+.project-still {
+  color: var(--foreground);
+  background:
+    linear-gradient(180deg, #ffffff 0%, #f7f7f8 100%);
+}
+
+.project-still::after {
+  opacity: 0;
+}
+
+.project-still__index,
+.project-still__kicker,
+.project-still__line,
+.project-still__stage li,
+.project-still__stage li span {
+  color: var(--foreground);
+}
+
+.project-still__kicker,
+.project-still__index {
+  color: var(--muted);
+}
+
+.project-still__stage li {
+  border-top-color: color-mix(in oklab, var(--foreground) 14%, transparent);
+}
+
+.project-still__stage li span,
+.project-still__stage svg,
+.project-still__finder span {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.project-still__globe {
+  border-color: color-mix(in oklab, var(--foreground) 28%, transparent);
+  background:
+    linear-gradient(color-mix(in oklab, var(--foreground) 18%, transparent), color-mix(in oklab, var(--foreground) 18%, transparent)) center / 1px 78% no-repeat,
+    linear-gradient(color-mix(in oklab, var(--foreground) 18%, transparent), color-mix(in oklab, var(--foreground) 18%, transparent)) center / 78% 1px no-repeat;
+}
+
+.project-still__finder {
+  border-color: color-mix(in oklab, var(--foreground) 22%, transparent);
+}
+
+.scene-card__still {
+  background: #ffffff;
+}
+
+@media (max-width: 800px) {
+  .hero-pass {
+    padding-bottom: 4.8rem;
+  }
+
+  .hero-pass__frame {
+    width: calc(100% - 2.2rem);
+  }
+
+  .hero-pass__title {
+    font-size: clamp(4rem, 22vw, 6.2rem);
+  }
+
+  .pass-line__readout {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .pass-line__steps {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pass-line__marker {
+    animation: none;
+    left: 0;
+  }
+}
