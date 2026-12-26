@@ -8921,3 +8921,239 @@ button {
     animation: none;
   }
 }
+
+/* Depth landing: white sky, one horizon, a receding floor. */
+.hero-depth {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  min-height: 100svh;
+  overflow: hidden;
+  padding: calc(var(--nav-h) + 1.6rem) 0 1.8rem;
+  background: #ffffff;
+  color: #0c0c0d;
+}
+
+.hero-depth__stage {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero-depth__sky {
+  position: absolute;
+  inset: 0 0 36% 0;
+  background:
+    linear-gradient(180deg, #ffffff 0%, #fbfbfc 62%, #f3f4f6 100%);
+}
+
+.hero-depth__glow {
+  position: absolute;
+  top: 8%;
+  right: 8%;
+  width: min(42vw, 28rem);
+  height: min(42vw, 28rem);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(225, 6, 0, 0.08) 38%,
+    transparent 70%
+  );
+  animation: depth-glow 10s ease-in-out infinite;
+}
+
+.hero-depth__horizon {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 64%;
+  z-index: 1;
+  height: 1px;
+  background: rgba(12, 12, 13, 0.55);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.8),
+    0 18px 40px rgba(12, 12, 13, 0.05);
+}
+
+.hero-depth__ground {
+  position: absolute;
+  left: -18%;
+  right: -18%;
+  top: 64%;
+  bottom: -8%;
+  overflow: hidden;
+  background: linear-gradient(180deg, #e7e9ed 0%, #f4f5f7 38%, #ffffff 100%);
+}
+
+.hero-depth__ground::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  height: 46%;
+  background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.92) 72%);
+  pointer-events: none;
+}
+
+.hero-depth__plane {
+  position: absolute;
+  inset: 0;
+  transform: perspective(820px) rotateX(64deg);
+  transform-origin: center top;
+}
+
+.hero-depth__lane {
+  position: absolute;
+  top: -8%;
+  bottom: -20%;
+  left: 50%;
+  width: 1px;
+  background: linear-gradient(
+    180deg,
+    rgba(12, 12, 13, 0.28),
+    rgba(12, 12, 13, 0.06) 70%,
+    transparent
+  );
+  transform-origin: top center;
+}
+
+.hero-depth__cross {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  height: 1px;
+  background: rgba(12, 12, 13, 0.12);
+}
+
+.hero-depth__cross--far {
+  top: 14%;
+  opacity: 0.45;
+}
+
+.hero-depth__cross--mid {
+  top: 38%;
+  opacity: 0.7;
+}
+
+.hero-depth__cross--near {
+  top: 68%;
+}
+
+.hero-depth__veil {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  height: 34%;
+  background: linear-gradient(180deg, transparent, #ffffff 62%);
+  pointer-events: none;
+}
+
+.hero-depth__frame {
+  position: relative;
+  z-index: 2;
+  width: min(78rem, calc(100% - 3.2rem));
+  margin-inline: auto;
+  padding-bottom: 0.4rem;
+}
+
+.hero-depth__kicker {
+  margin: 0 0 0.9rem;
+  color: #e10600;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.hero-depth__title {
+  margin: 0;
+  max-width: 8ch;
+  font-family: var(--font-display);
+  font-size: clamp(4.4rem, 11vw, 8.6rem);
+  font-weight: 700;
+  letter-spacing: -0.07em;
+  line-height: 0.8;
+  color: #0c0c0d;
+}
+
+.hero-depth__title span {
+  display: block;
+}
+
+.hero-depth__line {
+  max-width: 18ch;
+  margin: 1.1rem 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2vw, 1.65rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+}
+
+.hero-depth .pass-line {
+  margin-top: 1.6rem;
+}
+
+.hero-depth .pass-line__rail {
+  background: rgba(12, 12, 13, 0.55);
+}
+
+.hero-depth__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 1.2rem;
+}
+
+@keyframes depth-glow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate3d(-1.4rem, 0.8rem, 0);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 800px) {
+  .hero-depth {
+    padding-bottom: 5rem;
+  }
+
+  .hero-depth__horizon,
+  .hero-depth__ground {
+    top: 58%;
+  }
+
+  .hero-depth__sky {
+    inset: 0 0 42% 0;
+  }
+
+  .hero-depth__frame {
+    width: calc(100% - 2.2rem);
+  }
+
+  .hero-depth__title {
+    font-size: clamp(3.6rem, 18vw, 5.2rem);
+  }
+
+  .hero-depth__veil {
+    height: 48%;
+    background: linear-gradient(180deg, transparent, #ffffff 42%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-depth__glow {
+    animation: none;
+  }
+}
