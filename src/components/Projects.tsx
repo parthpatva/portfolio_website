@@ -1,6 +1,7 @@
 ﻿"use client";
 
 import { useMemo, useState } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ChevronDown, ExternalLink } from "lucide-react";
 import {
@@ -9,7 +10,6 @@ import {
   type ProjectCategory,
 } from "@/data/portfolio";
 import { SectionHeading } from "@/components/SectionHeading";
-import { ProjectVisual } from "@/components/ProjectVisual";
 import { GitHubIcon } from "@/components/SocialIcons";
 import { calmTween } from "@/lib/motion";
 
@@ -107,8 +107,14 @@ export function Projects() {
                       )
                     }
                   >
-                    <span className="work-row__num" aria-hidden>
-                      {String(index + 1).padStart(2, "0")}
+                    <span className="work-row__shot">
+                      <Image
+                        src={project.thumbnail}
+                        alt=""
+                        fill
+                        className="object-cover"
+                        sizes="(max-width: 720px) 100vw, 11rem"
+                      />
                     </span>
                     <span className="work-row__main">
                       <span className="work-row__title-line">
@@ -185,11 +191,12 @@ function ProjectDetails({ project }: { project: Project }) {
   return (
     <div className="work-row__details">
       <div className="work-row__media project-media">
-        <ProjectVisual
-          projectId={project.id}
-          title={project.title}
-          variant="sheet"
-          className="h-full w-full"
+        <Image
+          src={project.thumbnail}
+          alt={`${project.title} interface`}
+          fill
+          className="object-cover"
+          sizes="(max-width: 800px) 100vw, 28rem"
         />
       </div>
       <div className="work-row__copy">

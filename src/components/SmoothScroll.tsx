@@ -73,27 +73,38 @@ export function smoothScrollTo(id: string, instant = false) {
   const el = document.getElementById(id);
   if (!el) return;
 
-  // Force layout for content-visibility / lazy sections before measuring
+  // content-visibility skips layout until a section is near the viewport
+  document.querySelectorAll<HTMLElement>(".site-section").forEach((section) => {
+    section.style.contentVisibility = "visible";
+  });
   void el.offsetHeight;
 
   const offset = navScrollOffset();
   const lenis = getLenis();
+  const intendedTop = -offset;
 
-  if (lenis && !instant) {
-    lenis.scrollTo(el, {
-      offset,
-      duration: 0.85,
-      easing: (t) => 1 - Math.pow(1 - t, 3),
+  const scrollNow = (immediate: boolean) => {
+    const top = el.getBoundingClientRect().top + window.scrollY + offset;
+    if (lenis) {
+      lenis.scrollTo(top, {
+        immediate,
+        duration: immediate ? 0 : 0.85,
+        easing: (t) => 1 - Math.pow(1 - t, 3),
+      });
+      return;
+    }
+    window.scrollTo({
+      top,
+      behavior: immediate ? "auto" : "smooth",
     });
-    return;
-  }
+  };
 
-  const top =
-    el.getBoundingClientRect().top + window.scrollY + offset;
-  window.scrollTo({
-    top,
-    behavior: instant ? "auto" : "smooth",
-  });
+  scrollNow(instant);
+
+  window.setTimeout(() => {
+    const drift = el.getBoundingClientRect().top - intendedTop;
+    if (Math.abs(drift) > 18) scrollNow(true);
+  }, instant ? 40 : 920);
 }
 
 export function getScrollY() {
