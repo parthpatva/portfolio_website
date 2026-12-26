@@ -6,13 +6,11 @@ import { useReducedMotion } from "framer-motion";
 import { portfolio } from "@/data/portfolio";
 
 type Speck = {
-  phase: number;
+  radius: number;
   theta: number;
-  jitter: number;
-  lift: number;
+  arm: number;
   size: number;
-  ring: boolean;
-  streak: boolean;
+  dust: boolean;
 };
 
 function seeded(seed: number) {
@@ -24,16 +22,17 @@ function seeded(seed: number) {
 }
 
 function makeSpecks(count: number): Speck[] {
-  const rand = seeded(29);
-  return Array.from({ length: count }, (_, index) => ({
-    phase: rand(),
-    theta: rand() * Math.PI * 2,
-    jitter: (rand() - 0.5) * 0.08,
-    lift: (rand() - 0.5) * 0.7,
-    size: 0.7 + rand() * 1.5,
-    ring: index % 7 === 0,
-    streak: index % 5 === 0,
-  }));
+    const rand = seeded(29);
+  return Array.from({ length: count }, (_, index) => {
+    const dust = index % 5 === 0;
+    return {
+      radius: 0.28 + Math.pow(rand(), 0.85) * 0.72,
+      theta: rand() * Math.PI * 2,
+      arm: index % 3,
+      size: dust ? 0.55 + rand() * 0.45 : 0.7 + rand() * 0.7,
+      dust,
+    };
+  });
 }
 
 function CosmosField({ still }: { still: boolean }) {
@@ -45,7 +44,7 @@ function CosmosField({ still }: { still: boolean }) {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const specks = makeSpecks(window.innerWidth < 720 ? 520 : 1280);
+    const specks = makeSpecks(window.innerWidth < 720 ? 420 : 980);
     const pointer = { x: 0.5, y: 0.5 };
     let frame = 0;
     let running = true;
@@ -80,10 +79,22 @@ function CosmosField({ still }: { still: boolean }) {
 
       ctx.clearRect(0, 0, width, height);
 
-      const cx = width * (0.5 + (pointer.x - 0.5) * 0.03);
-      const cy = height * (0.42 + (pointer.y - 0.5) * 0.02) - progress * height * 0.08;
-      const outer = Math.max(width, height) * (0.62 + progress * 0.28);
-      const hole = Math.min(width, height) * 0.17;
+      const portrait = document.querySelector(".skill-field")?.getBoundingClientRect();
+      const canvasBoxNow = canvas.getBoundingClientRect();
+      const cx =
+        (portrait
+          ? portrait.left + portrait.width / 2 - canvasBoxNow.left
+          : width * 0.5) +
+        (pointer.x - 0.5) * 10;
+      const cy =
+        (portrait
+          ? portrait.top + portrait.height / 2 - canvasBoxNow.top
+          : height * 0.42) +
+        (pointer.y - 0.5) * 8 -
+        progress * height * 0.04;
+      const outer =
+        Math.min(width * 0.46, height * 0.62) * (1 + progress * 0.12);
+      const hole = portrait ? portrait.width * 0.62 : Math.min(width, height) * 0.2;
       const canvasBox = canvas.getBoundingClientRect();
       const quiet = [
         ".hero-disc__identity",
@@ -96,60 +107,76 @@ function CosmosField({ still }: { still: boolean }) {
         const box = node.getBoundingClientRect();
         return [
           {
-            left: box.left - canvasBox.left - 10,
-            right: box.right - canvasBox.left + 10,
-            top: box.top - canvasBox.top - 8,
-            bottom: box.bottom - canvasBox.top + 8,
+            left: box.left - canvasBox.left - 16,
+            right: box.right - canvasBox.left + 16,
+            top: box.top - canvasBox.top - 12,
+            bottom: box.bottom - canvasBox.top + 12,
           },
         ];
       });
       const covered = (x: number, y: number) =>
         quiet.some(
-          (box) => x >= box.left && x <= box.right && y >= box.top && y <= box.bottom,
+          (box) =>
+            x >= box.left && x <= box.right && y >= box.top && y <= box.bottom,
         );
 
+      const project = (radius: number, theta: number) => {
+        const bowl = Math.pow(radius / outer, 1.35) * height * 0.045;
+        return {
+          x: cx + Math.cos(theta) * radius,
+          y: cy + Math.sin(theta) * radius * 0.38 - bowl,
+        };
+      };
+
+      ctx.strokeStyle = accent;
+      for (const ring of [0.42, 0.62, 0.82, 1]) {
+        ctx.beginPath();
+        ctx.globalAlpha = 0.08;
+        ctx.lineWidth = 1;
+        ctx.ellipse(cx, cy, outer * ring, outer * ring * 0.38, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
       for (const speck of specks) {
-        const life = speck.ring ? 0.42 : (speck.phase + time / 46) % 1;
-        const radius =
-          outer * Math.pow(1 - life * 0.82, 1.35) * (1 + speck.jitter);
-        if (radius < hole) continue;
+        const radius = hole + speck.radius * (outer - hole);
+        const spin = time * (0.05 + 0.22 / Math.max(radius / outer, 0.28));
+        const theta =
+          speck.theta + Math.log(radius / hole) * 0.42 + speck.arm * 0.08 + spin;
+        const head = project(radius, theta);
+        const dx = head.x - cx;
+        const dy = (head.y - cy) / 0.38;
+        if (Math.hypot(dx, dy) < hole * 0.98) continue;
+        if (covered(head.x, head.y)) continue;
 
-        const spin = time * (0.18 + 1.8 / Math.max(radius / 40, 0.7));
-        const theta = speck.theta + (speck.ring ? time * 0.12 : spin);
-        const bowl = Math.pow(radius / outer, 1.4) * height * 0.08;
-        const x = cx + Math.cos(theta) * radius;
-        const y =
-          cy +
-          Math.sin(theta) * radius * 0.46 -
-          bowl +
-          speck.lift * (4 + radius * 0.01);
         const depth = (Math.sin(theta) + 1) / 2;
-        const ring =
-          Math.exp(-Math.pow((radius - outer * 0.46) / (outer * 0.08), 2)) * 0.55;
-        const fade =
-          life < 0.06 ? life / 0.06 : life > 0.9 ? (1 - life) / 0.1 : 1;
-        const alpha = Math.min(0.72, (0.16 + depth * 0.38 + ring) * fade);
-        if (covered(x, y)) continue;
+        const alpha = (speck.dust ? 0.24 : 0.4) + depth * 0.28;
 
-        if (speck.streak) {
-          const back = theta - 0.05 - 0.22 / Math.max(radius / 50, 1);
-          const bx = cx + Math.cos(back) * radius;
-          const by = cy + Math.sin(back) * radius * 0.46 - bowl;
-          if (!covered(bx, by) && !covered((bx + x) / 2, (by + y) / 2)) {
-            ctx.beginPath();
-            ctx.strokeStyle = accent;
-            ctx.globalAlpha = alpha * 0.4;
-            ctx.lineWidth = 0.7;
-            ctx.moveTo(bx, by);
-            ctx.lineTo(x, y);
-            ctx.stroke();
+        if (!speck.dust) {
+          ctx.beginPath();
+          ctx.strokeStyle = accent;
+          ctx.lineWidth = 1.05;
+          let started = false;
+          for (let step = 5; step >= 0; step -= 1) {
+            const point = project(radius, theta - step * 0.028);
+            if (covered(point.x, point.y)) {
+              started = false;
+              continue;
+            }
+            if (!started) {
+              ctx.moveTo(point.x, point.y);
+              started = true;
+            } else {
+              ctx.lineTo(point.x, point.y);
+            }
           }
+          ctx.globalAlpha = Math.min(0.78, alpha);
+          ctx.stroke();
         }
 
         ctx.beginPath();
         ctx.fillStyle = accent;
-        ctx.globalAlpha = alpha;
-        ctx.arc(x, y, speck.size * (0.55 + depth * 0.7), 0, Math.PI * 2);
+        ctx.globalAlpha = Math.min(0.88, alpha + 0.08);
+        ctx.arc(head.x, head.y, speck.size * (0.65 + depth * 0.4), 0, Math.PI * 2);
         ctx.fill();
       }
 
