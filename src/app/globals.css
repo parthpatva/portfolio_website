@@ -5506,3 +5506,52 @@ button {
     font-size: clamp(1.8rem, 8vw, 2.4rem);
   }
 }
+
+/* Dark rules above are more specific than the quiet platter, so they win
+   unless the stone ring is restated here. */
+.dark .skill-field__platter,
+.skill-field.is-playing .skill-field__platter,
+.dark .skill-field.is-playing .skill-field__platter {
+  inset: 0;
+  background: transparent;
+  border: 1px solid var(--border);
+  box-shadow: none;
+}
+
+.dark .skill-field.is-playing .skill-field__platter {
+  border-color: var(--accent);
+}
+
+.dark .skill-field__core,
+.dark .skill-field__tick {
+  background: transparent;
+  box-shadow: none;
+}
+
+.dark .skill-field__tick {
+  background: var(--accent);
+}
+
+@media (max-height: 780px) {
+  .hero-disc {
+    min-height: calc(100svh - 0.25rem);
+    padding-top: calc(var(--nav-h) + 0.7rem);
+    padding-bottom: 0.9rem;
+  }
+
+  .hero-disc__body {
+    gap: 0.65rem;
+  }
+
+  .skill-disc {
+    gap: 0.45rem;
+  }
+
+  .skill-field {
+    --field-size: min(13.25rem, 42vw, 34svh);
+  }
+
+  .hero-disc .hero-panel__title {
+    font-size: clamp(1.55rem, 3.6vw, 2.15rem);
+  }
+}

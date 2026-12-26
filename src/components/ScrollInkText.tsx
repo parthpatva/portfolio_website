@@ -79,7 +79,7 @@ function InkWord({
   progress: MotionValue<number>;
   range: [number, number];
 }) {
-  const opacity = useTransform(progress, [range[0], range[1]], [0.16, 1]);
+  const opacity = useTransform(progress, [range[0], range[1]], [0.42, 1]);
   const y = useTransform(progress, [range[0], range[1]], [5, 0]);
 
   return (

@@ -53,7 +53,7 @@ export function About() {
             id="about-heading"
             text={portfolio.aboutStatement}
             className="about-hero__title"
-            offset={["start 0.95", "start 0.22"]}
+            offset={["start 0.92", "start 0.58"]}
           />
         </header>
 
