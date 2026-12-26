@@ -69,20 +69,16 @@ export function Hero() {
         animate="show"
       >
         <motion.div variants={fadeUp} className="hero-disc__stage">
-          <div className="hero-disc__rail">
-            <p className="hero-disc__kicker">Software engineer</p>
-            <p className="hero-disc__name">
-              <span>{first}</span>
-              {last ? <span>{last}</span> : null}
-            </p>
-          </div>
-
+          <p className="hero-disc__identity">
+            <span className="hero-disc__name">
+              {first}
+              {last ? ` ${last}` : ""}
+            </span>
+            <span className="hero-disc__role">
+              {portfolio.role} · {portfolio.location}
+            </span>
+          </p>
           <HeroSkillOrbit />
-
-          <div className="hero-disc__rail hero-disc__rail--meta">
-            <p className="hero-disc__role">{portfolio.role}</p>
-            <p className="hero-disc__loc">{portfolio.location}</p>
-          </div>
         </motion.div>
 
         <motion.div variants={fadeUp} className="hero-disc__copy">

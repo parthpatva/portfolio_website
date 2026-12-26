@@ -4886,7 +4886,7 @@ button {
 /* Spinning platter hero, white field, ice signal. */
 .hero-disc {
   min-height: calc(100svh - 0.25rem);
-  padding-bottom: clamp(1.1rem, 2.4vh, 1.8rem);
+  padding-bottom: 1.1rem;
 }
 
 .hero-disc__body {
@@ -4894,55 +4894,43 @@ button {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: clamp(0.7rem, 1.6vh, 1.15rem);
-  padding-top: 0.25rem;
+  align-items: center;
+  gap: 0.85rem;
+  padding-top: 0.15rem;
 }
 
 .hero-disc__stage {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(0.75rem, 2vw, 2rem);
+  justify-items: center;
+  gap: 0.7rem;
+  width: 100%;
 }
 
-.hero-disc__rail {
-  min-width: 0;
-}
-
-.hero-disc__rail--meta {
-  text-align: right;
-}
-
-.hero-disc__kicker,
-.hero-disc__role,
-.hero-disc__loc {
+.hero-disc__identity {
   margin: 0;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--accent);
+  display: grid;
+  justify-items: center;
+  gap: 0.28rem;
+  text-align: center;
 }
 
 .hero-disc__name {
-  margin: 0.55rem 0 0;
-  display: grid;
+  margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(2.4rem, 5.4vw, 4.6rem);
+  font-size: clamp(1.7rem, 3vw, 2.35rem);
   font-weight: 700;
-  line-height: 0.86;
-  letter-spacing: -0.06em;
+  line-height: 1;
+  letter-spacing: -0.05em;
   color: var(--foreground);
 }
 
 .hero-disc__role {
-  color: var(--foreground);
-  letter-spacing: 0.08em;
-}
-
-.hero-disc__loc {
-  margin-top: 0.45rem;
-  color: var(--muted);
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
 }
 
 .hero-disc__copy {
@@ -4965,36 +4953,44 @@ button {
 .skill-disc {
   display: grid;
   justify-items: center;
-  gap: 0.85rem;
-  padding: 0.4rem 1.6rem 0;
+  gap: 0.7rem;
+  padding: 0.2rem 1.8rem 0;
 }
 
 .skill-field {
-  --field-size: min(22.5rem, 78vw);
-  --ring-inner: calc(var(--field-size) * 0.335);
-  --ring-outer: calc(var(--field-size) * 0.475);
-  --photo-size: calc(var(--field-size) * 0.4);
+  --field-size: min(21.5rem, 78vw, calc(100svh - 24rem));
+  --ring-inner: calc(var(--field-size) * 0.33);
+  --ring-outer: calc(var(--field-size) * 0.455);
+  --photo-size: calc(var(--field-size) * 0.42);
 }
 
 @media (min-width: 720px) {
   .skill-field {
-    --field-size: min(28rem, 46vw);
+    --field-size: min(28rem, 52vw, calc(100svh - 23rem));
   }
 }
 
 @media (min-width: 1100px) {
   .skill-field {
-    --field-size: min(27.5rem, 34vw, 46vh);
+    --field-size: min(32rem, 38vw, calc(100svh - 22.5rem));
   }
 }
 
-@media (min-width: 1100px) and (max-height: 820px) {
-  .skill-field {
-    --field-size: min(24rem, 42vh);
+@media (min-width: 900px) and (max-height: 940px) {
+  .hero-disc__body {
+    gap: 0.55rem;
   }
 
-  .hero-disc__name {
-    font-size: clamp(2rem, 4vw, 3.2rem);
+  .skill-disc {
+    gap: 0.45rem;
+  }
+
+  .skill-field {
+    --field-size: min(26.5rem, 36vw, calc(100svh - 27.5rem));
+  }
+
+  .hero-disc .hero-panel__title {
+    font-size: clamp(1.7rem, 3vw, 2.35rem);
   }
 }
 
@@ -5011,17 +5007,17 @@ button {
 .skill-field__platter {
   inset: 1.5%;
   background:
-    radial-gradient(circle at 50% 42%, #ffffff 0 16%, transparent 34%),
+    radial-gradient(circle at 50% 42%, #ffffff 0 14%, transparent 32%),
     repeating-radial-gradient(
       circle at center,
-      #f8fbff 0 0.16rem,
-      #d5e6f4 0.16rem 0.24rem
+      #f4f8fc 0 0.18rem,
+      #c5d8ea 0.18rem 0.28rem
     );
-  border-color: rgba(10, 111, 150, 0.28);
+  border-color: rgba(10, 111, 150, 0.4);
   box-shadow:
-    0 28px 60px -28px rgba(7, 17, 31, 0.38),
-    inset 0 0 0 0.55rem #e7f4fb,
-    inset 0 0 0 0.72rem rgba(10, 111, 150, 0.22);
+    0 28px 60px -28px rgba(7, 17, 31, 0.42),
+    inset 0 0 0 0.62rem #e4f3fb,
+    inset 0 0 0 0.82rem rgba(10, 111, 150, 0.38);
 }
 
 .dark .skill-field__platter {
@@ -5308,27 +5304,6 @@ button {
 }
 
 @media (max-width: 899px) {
-  .hero-disc__stage {
-    grid-template-columns: 1fr;
-    justify-items: center;
-  }
-
-  .hero-disc__rail,
-  .hero-disc__rail--meta {
-    text-align: center;
-  }
-
-  .hero-disc__name {
-    display: flex;
-    justify-content: center;
-    gap: 0.4rem;
-    font-size: clamp(1.8rem, 8vw, 2.6rem);
-  }
-
-  .hero-disc__rail--meta {
-    display: none;
-  }
-
   .skill-logo {
     width: 2.25rem;
     height: 2.25rem;
@@ -5337,6 +5312,16 @@ button {
   .skill-logo img {
     width: 1.15rem;
     height: 1.15rem;
+  }
+}
+
+@media (max-height: 760px) {
+  .hero-disc__copy {
+    gap: 0.45rem;
+  }
+
+  .hero-disc .hero-panel__title {
+    font-size: clamp(1.55rem, 3.2vw, 2.2rem);
   }
 }
 
