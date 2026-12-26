@@ -1,41 +1,31 @@
 "use client";
 
 import { useEffect, useId, useMemo, useState } from "react";
+import { createPortal } from "react-dom";
 import { useReducedMotion } from "framer-motion";
 import { portfolio } from "@/data/portfolio";
 
-const PLACES = [
-  { x: 7, y: 18 },
-  { x: 15, y: 28 },
-  { x: 5, y: 40 },
-  { x: 12, y: 52 },
-  { x: 8, y: 66 },
-  { x: 16, y: 76 },
-  { x: 6, y: 86 },
-  { x: 18, y: 16 },
-  { x: 11, y: 34 },
-  { x: 17, y: 46 },
-  { x: 4, y: 58 },
-  { x: 14, y: 62 },
-  { x: 9, y: 74 },
-  { x: 19, y: 84 },
-  { x: 13, y: 22 },
-  { x: 93, y: 18 },
-  { x: 85, y: 28 },
-  { x: 95, y: 40 },
-  { x: 88, y: 52 },
-  { x: 92, y: 66 },
-  { x: 84, y: 76 },
-  { x: 94, y: 84 },
-  { x: 82, y: 16 },
-  { x: 89, y: 34 },
-  { x: 83, y: 46 },
-  { x: 96, y: 58 },
-  { x: 86, y: 62 },
-  { x: 91, y: 74 },
-  { x: 81, y: 84 },
-  { x: 87, y: 22 },
-] as const;
+function evenPlaces(count: number) {
+  const leftCount = Math.ceil(count / 2);
+  const columns = 3;
+  const rows = Math.ceil(leftCount / columns);
+  const places: { x: number; y: number }[] = [];
+
+  const fill = (side: "left" | "right", total: number) => {
+    for (let index = 0; index < total; index += 1) {
+      const column = index % columns;
+      const row = Math.floor(index / columns);
+      const x =
+        side === "left" ? 6 + column * 6.5 : 94 - column * 6.5;
+      const y = rows === 1 ? 50 : 18 + (row * 64) / (rows - 1);
+      places.push({ x, y });
+    }
+  };
+
+  fill("left", leftCount);
+  fill("right", count - leftCount);
+  return places;
+}
 
 export function SkillCosmos() {
   const prefersReducedMotion = useReducedMotion();
@@ -44,8 +34,14 @@ export function SkillCosmos() {
     () => portfolio.skillGroups.flatMap((group) => group.skills),
     [],
   );
+  const places = useMemo(() => evenPlaces(skills.length), [skills.length]);
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [slot, setSlot] = useState<HTMLElement | null>(null);
+
+  useEffect(() => {
+    setSlot(document.getElementById("skill-now"));
+  }, []);
 
   useEffect(() => {
     if (prefersReducedMotion || paused || skills.length === 0) return;
@@ -68,7 +64,7 @@ export function SkillCosmos() {
 
       <div className="skill-sky__field">
         {skills.map((skill, index) => {
-          const place = PLACES[index] ?? PLACES[index % PLACES.length];
+          const place = places[index];
           const lit = index === active;
           return (
             <button
@@ -93,10 +89,15 @@ export function SkillCosmos() {
         })}
       </div>
 
-      <p className="skill-sky__now" aria-live="polite">
-        <span className="skill-cosmos__mark" aria-hidden />
-        <span>{current}</span>
-      </p>
+      {slot
+        ? createPortal(
+            <p className="skill-sky__now" aria-live="polite">
+              <span className="skill-cosmos__mark" aria-hidden />
+              <span>{current}</span>
+            </p>,
+            slot,
+          )
+        : null}
     </div>
   );
 }
