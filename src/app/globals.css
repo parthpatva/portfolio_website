@@ -4,23 +4,23 @@
 
 :root {
   /*
-   * White ground, ink type, one electric blue.
+   * Void ground, starlight type, one cool signal.
    */
-  --background: #ffffff;
-  --background-soft: #f3f3f3;
-  --elevated: #ffffff;
-  --panel: #ffffff;
-  --panel-alt: #f4f4f4;
-  --border: rgba(18, 18, 18, 0.12);
-  --foreground: #121212;
-  --muted: #5e5c57;
-  --soft-ink: #86837c;
-  --shadow-ink: 18, 18, 18;
-  --accent: #1d4dff;
-  --accent-2: #1d4dff;
-  --accent-soft: rgba(29, 77, 255, 0.14);
-  --cta: #121212;
-  --cta-ink: #ffffff;
+  --background: #04050a;
+  --background-soft: #0b0d14;
+  --elevated: #0c0e16;
+  --panel: #0c0e16;
+  --panel-alt: #12151f;
+  --border: rgba(244, 243, 239, 0.12);
+  --foreground: #f4f3ef;
+  --muted: #a7a49e;
+  --soft-ink: #8c8982;
+  --shadow-ink: 0, 0, 0;
+  --accent: #c5d4ff;
+  --accent-2: #c5d4ff;
+  --accent-soft: rgba(197, 212, 255, 0.16);
+  --cta: #f4f3ef;
+  --cta-ink: #101114;
   --sticker-bg: transparent;
   --radius-panel: 0;
   --sticker-coral: var(--accent);
@@ -29,12 +29,12 @@
   --sticker-amber: var(--accent);
   --sticker-sky: var(--accent);
   --sticker-forest: var(--accent);
-  --wash-coral: #eceae4;
-  --wash-slate: #e7e5df;
-  --wash-teal: #e9e8e3;
-  --wash-amber: #eeece6;
-  --wash-sky: #e4e7ef;
-  --wash-forest: #e8e6e1;
+  --wash-coral: #141722;
+  --wash-slate: #10131c;
+  --wash-teal: #12151e;
+  --wash-amber: #161924;
+  --wash-sky: #141a2a;
+  --wash-forest: #12161c;
   /* legacy aliases used by older CSS */
   --sticker-violet: var(--sticker-slate);
   --sticker-mint: var(--sticker-teal);
@@ -113,8 +113,8 @@
 }
 
 .dark {
-  --background: #101114;
-  --background-soft: #1a1c21;
+  --background: #04050a;
+  --background-soft: #0b0d14;
   --shadow-ink: 0, 0, 0;
   --elevated: #181a1f;
   --panel: #14161a;
@@ -264,7 +264,7 @@ samp,
 }
 
 .dark .site-atmosphere::after {
-  opacity: 0.5;
+  opacity: 0.08;
   mix-blend-mode: screen;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 0.97 0 0 0 0 0.9 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
@@ -5481,11 +5481,18 @@ button {
   border-top: 1px solid var(--border);
 }
 
+.contact-panel label {
+  display: block;
+  margin-bottom: 0.4rem;
+}
+
 .contact-panel input,
 .contact-panel textarea {
-  border-color: var(--border);
+  margin-top: 0;
+  border: 1px solid var(--border);
   border-radius: 0;
-  background: transparent;
+  background: rgba(12, 14, 22, 0.72);
+  padding: 0.75rem 0.9rem;
   box-shadow: none;
 }
 
@@ -6122,8 +6129,20 @@ button {
   padding: calc(var(--nav-h) + 0.8rem) 0 1.2rem;
   background:
     radial-gradient(ellipse 80% 55% at 50% -10%, rgba(70, 86, 130, 0.18), transparent 58%),
-    #04050a;
+    transparent;
   color: #f4f3ef;
+}
+
+.site-sky {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.site-layer {
+  position: relative;
+  z-index: 1;
 }
 
 .hero-void__stars {
@@ -6134,7 +6153,7 @@ button {
 }
 
 .hero-void__stage,
-.sky-chart {
+.orrery-block {
   position: relative;
   z-index: 1;
 }
@@ -6230,61 +6249,153 @@ button {
   object-position: 50% 8%;
 }
 
-.sky-chart {
+.orrery-block {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1rem 2.4rem;
-  width: min(78rem, 100%);
-  margin: auto auto 0;
-  padding: 1.15rem clamp(1.1rem, 4vw, 2.5rem) 0.2rem;
+  justify-items: center;
+  padding-bottom: 1.2rem;
 }
 
-.sky-group ul {
-  display: grid;
-  gap: 0.28rem;
+.orrery-scale {
+  width: 48rem;
+  height: 48rem;
+}
+
+.orrery {
+  position: relative;
+  width: 48rem;
+  height: 48rem;
   margin: 0;
-  padding: 0;
-  list-style: none;
 }
 
-.sky-group__label {
-  margin: 0 0 0.7rem;
-  color: #8f8b84;
+.orrery__sun {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 4.6rem;
+  height: 4.6rem;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 30%, #fff6df, #e4c48a 38%, #8a6230 100%);
+  box-shadow:
+    0 0 28px rgba(228, 196, 138, 0.45),
+    0 0 80px rgba(228, 196, 138, 0.16);
+  transform: translate(-50%, -50%);
+  color: #2a2114;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
-  font-weight: 500;
-  letter-spacing: 0.16em;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
-.sky-skill {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  color: #ddd9d2;
-  font-size: 0.86rem;
-  letter-spacing: -0.015em;
+.orrery__orbit {
+  position: absolute;
+  inset: 0;
 }
 
-.sky-skill__star {
-  width: 0.42rem;
-  height: 0.42rem;
-  flex: 0 0 auto;
+.orrery__ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border: 1px solid rgba(197, 212, 255, 0.18);
   border-radius: 50%;
-  background: #fff;
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.15),
-    0 0 10px rgba(220, 230, 255, 0.85);
-  opacity: 0.86;
+  transform: translate(-50%, -50%);
 }
 
-.sky-skill__star.is-bright {
-  width: 0.58rem;
-  height: 0.58rem;
-  opacity: 1;
-  box-shadow:
-    0 0 0 1px rgba(210, 222, 255, 0.35),
-    0 0 14px rgba(186, 206, 255, 0.95);
+.orrery__orbit-name {
+  position: absolute;
+  left: calc(50% + var(--r) + 0.45rem);
+  top: 50%;
+  transform: translateY(-50%);
+  color: #8f8b84;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.orrery__body {
+  position: absolute;
+  width: var(--d);
+  height: var(--d);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.orrery__planet {
+  background: radial-gradient(circle at 32% 28%, #fff, var(--tone) 46%, #151821 100%);
+  box-shadow: 0 0 14px color-mix(in oklab, var(--tone) 70%, transparent);
+}
+
+.orrery__star {
+  background: #f7f6f2;
+  box-shadow: 0 0 10px rgba(220, 230, 255, 0.8);
+}
+
+.orrery__name {
+  position: absolute;
+  z-index: 3;
+  color: #ece8e0;
+  font-size: 0.68rem;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.orrery__legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.85rem 1.35rem;
+  margin: 0.15rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: #b7b3ab;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.orrery__legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.orrery__legend i {
+  width: 0.48rem;
+  height: 0.48rem;
+  border-radius: 50%;
+}
+
+.orrery.is-still .orrery__orbit,
+.orrery.is-still .orrery__name {
+  animation: none;
+}
+
+.btn-secondary,
+.skill-orbit__deck,
+.pill-chip,
+.arcade-chip {
+  background: var(--panel);
+  color: var(--foreground);
+}
+
+@keyframes orrery-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orrery-counter {
+  to {
+    transform: translate(var(--label-x, -50%), var(--label-y, -50%));
+  }
 }
 
 @media (max-width: 900px) {
@@ -6301,19 +6412,79 @@ button {
     font-size: clamp(2.3rem, 11vw, 3.2rem);
   }
 
-  .sky-chart {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.2rem 1.1rem;
-    padding-top: 1.2rem;
+  .orrery-block {
+    width: 100%;
+    overflow-x: clip;
+  }
+
+  .orrery-scale {
+    width: min(34rem, 92vw);
+    height: min(34rem, 92vw);
+  }
+
+  .orrery {
+    transform: scale(0.708);
+    transform-origin: top left;
   }
 }
 
-@media (max-width: 520px) {
-  .sky-chart {
-    grid-template-columns: 1fr 1fr;
+.orrery__readout {
+  display: none;
+}
+
+.orrery__orbit-name {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .orrery__name,
+  .orrery__orbit-name,
+  .orrery__legend {
+    display: none;
   }
 
-  .sky-skill {
-    font-size: 0.8rem;
+  .orrery__readout {
+    display: grid;
+    gap: 0.55rem;
+    width: calc(100% - 2rem);
+    margin: 0.4rem auto 1rem;
+  }
+
+  .orrery__readout p {
+    margin: 0;
+    color: #cfcbc3;
+    font-size: 0.78rem;
+    line-height: 1.45;
+  }
+
+  .orrery__readout span {
+    display: block;
+    margin-bottom: 0.12rem;
+    color: #8f8b84;
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .orrery-scale {
+    width: min(22.5rem, 92vw);
+    height: min(22.5rem, 92vw);
+  }
+
+  .orrery {
+    transform: scale(0.469);
+    transform-origin: top left;
+  }
+
+  .orrery__readout p {
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orrery__orbit,
+  .orrery__name {
+    animation: none;
   }
 }

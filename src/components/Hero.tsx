@@ -6,14 +6,13 @@ import { ArrowUpRight } from "lucide-react";
 import { portfolio } from "@/data/portfolio";
 import { fadeUp, fadeUpStagger } from "@/lib/motion";
 import { smoothScrollTo } from "@/components/SmoothScroll";
-import { SkillStars, VoidStars } from "@/components/SkillVoid";
+import { SolarSystem } from "@/components/SkillVoid";
 
 export function Hero() {
   const prefersReducedMotion = useReducedMotion();
 
   return (
     <section id="hero" aria-labelledby="hero-heading" className="hero-void">
-      <VoidStars still={Boolean(prefersReducedMotion)} />
       <div className="hero-void__stage">
         <motion.div
           className="hero-void__copy"
@@ -77,7 +76,7 @@ export function Hero() {
         </motion.figure>
       </div>
 
-      <SkillStars />
+      <SolarSystem still={Boolean(prefersReducedMotion)} />
     </section>
   );
 }
