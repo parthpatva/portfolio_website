@@ -14,9 +14,11 @@ function seeded(seed: number) {
 export function VoidStars({
   still,
   fixed = false,
+  night = true,
 }: {
   still: boolean;
   fixed?: boolean;
+  night?: boolean;
 }) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
@@ -58,13 +60,22 @@ export function VoidStars({
           x: rand() * width,
           y: rand() * height,
           r: bright ? 1.15 + rand() * 0.55 : 0.4 + rand() * 0.55,
-          a: bright ? 0.86 + rand() * 0.12 : 0.28 + rand() * 0.4,
-          tint:
-            tone > 0.86
+          a: night
+            ? bright
+              ? 0.86 + rand() * 0.12
+              : 0.28 + rand() * 0.4
+            : bright
+              ? 0.28 + rand() * 0.1
+              : 0.08 + rand() * 0.1,
+          tint: night
+            ? tone > 0.86
               ? "186, 206, 255"
               : tone < 0.12
                 ? "255, 226, 196"
-                : "244, 243, 239",
+                : "244, 243, 239"
+            : tone > 0.7
+              ? "29, 77, 255"
+              : "70, 78, 96",
           phase: rand() * Math.PI * 2,
         };
       });
@@ -101,7 +112,7 @@ export function VoidStars({
       window.removeEventListener("resize", onResize);
       window.cancelAnimationFrame(frame);
     };
-  }, [still, fixed]);
+  }, [still, fixed, night]);
 
   return (
     <canvas
@@ -114,16 +125,28 @@ export function VoidStars({
 
 export function SiteSky() {
   const [still, setStill] = useState(false);
+  const [night, setNight] = useState(false);
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = () => setStill(media.matches);
-    sync();
-    media.addEventListener("change", sync);
-    return () => media.removeEventListener("change", sync);
+    const syncMotion = () => setStill(media.matches);
+    const syncTheme = () =>
+      setNight(document.documentElement.classList.contains("dark"));
+    syncMotion();
+    syncTheme();
+    media.addEventListener("change", syncMotion);
+    const observer = new MutationObserver(syncTheme);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
+    return () => {
+      media.removeEventListener("change", syncMotion);
+      observer.disconnect();
+    };
   }, []);
 
-  return <VoidStars still={still} fixed />;
+  return <VoidStars still={still} fixed night={night} />;
 }
 
 const orbitOrder = ["ai", "data", "fintech", "delivery"] as const;

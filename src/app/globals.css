@@ -4,23 +4,23 @@
 
 :root {
   /*
-   * Void ground, starlight type, one cool signal.
+   * White ground, ink type, one electric blue.
    */
-  --background: #04050a;
-  --background-soft: #0b0d14;
-  --elevated: #0c0e16;
-  --panel: #0c0e16;
-  --panel-alt: #12151f;
-  --border: rgba(244, 243, 239, 0.12);
-  --foreground: #f4f3ef;
-  --muted: #a7a49e;
-  --soft-ink: #8c8982;
-  --shadow-ink: 0, 0, 0;
-  --accent: #c5d4ff;
-  --accent-2: #c5d4ff;
-  --accent-soft: rgba(197, 212, 255, 0.16);
-  --cta: #f4f3ef;
-  --cta-ink: #101114;
+  --background: #ffffff;
+  --background-soft: #f3f3f3;
+  --elevated: #ffffff;
+  --panel: #ffffff;
+  --panel-alt: #f4f4f4;
+  --border: rgba(18, 18, 18, 0.12);
+  --foreground: #121212;
+  --muted: #5e5c57;
+  --soft-ink: #86837c;
+  --shadow-ink: 18, 18, 18;
+  --accent: #1d4dff;
+  --accent-2: #1d4dff;
+  --accent-soft: rgba(29, 77, 255, 0.14);
+  --cta: #121212;
+  --cta-ink: #ffffff;
   --sticker-bg: transparent;
   --radius-panel: 0;
   --sticker-coral: var(--accent);
@@ -29,12 +29,12 @@
   --sticker-amber: var(--accent);
   --sticker-sky: var(--accent);
   --sticker-forest: var(--accent);
-  --wash-coral: #141722;
-  --wash-slate: #10131c;
-  --wash-teal: #12151e;
-  --wash-amber: #161924;
-  --wash-sky: #141a2a;
-  --wash-forest: #12161c;
+  --wash-coral: #eceae4;
+  --wash-slate: #e7e5df;
+  --wash-teal: #e9e8e3;
+  --wash-amber: #eeece6;
+  --wash-sky: #e4e7ef;
+  --wash-forest: #e8e6e1;
   /* legacy aliases used by older CSS */
   --sticker-violet: var(--sticker-slate);
   --sticker-mint: var(--sticker-teal);
@@ -113,8 +113,8 @@
 }
 
 .dark {
-  --background: #04050a;
-  --background-soft: #0b0d14;
+  --background: #101114;
+  --background-soft: #1a1c21;
   --shadow-ink: 0, 0, 0;
   --elevated: #181a1f;
   --panel: #14161a;
@@ -5491,7 +5491,8 @@ button {
   margin-top: 0;
   border: 1px solid var(--border);
   border-radius: 0;
-  background: rgba(12, 14, 22, 0.72);
+  background: var(--elevated);
+  color: var(--foreground);
   padding: 0.75rem 0.9rem;
   box-shadow: none;
 }
@@ -6128,9 +6129,22 @@ button {
   min-height: 100svh;
   padding: calc(var(--nav-h) + 0.8rem) 0 1.2rem;
   background:
-    radial-gradient(ellipse 80% 55% at 50% -10%, rgba(70, 86, 130, 0.18), transparent 58%),
+    radial-gradient(ellipse 70% 48% at 50% -8%, rgba(29, 77, 255, 0.08), transparent 62%),
     transparent;
+  color: var(--foreground);
+}
+
+.dark .hero-void {
+  background:
+    radial-gradient(ellipse 80% 55% at 50% -10%, rgba(70, 86, 130, 0.18), transparent 58%),
+    #04050a;
   color: #f4f3ef;
+}
+
+.site-section,
+.page-panel,
+.site-footer {
+  background: var(--background);
 }
 
 .site-sky {
@@ -6179,13 +6193,13 @@ button {
   flex-direction: column;
   gap: 0.16rem;
   margin: 0;
-  color: #a7a49e;
+  color: var(--muted);
   font-size: 0.95rem;
   line-height: 1.35;
 }
 
 .hero-void__kicker span {
-  color: #f4f3ef;
+  color: var(--foreground);
   font-family: var(--font-display);
   font-size: clamp(1.2rem, 1.7vw, 1.5rem);
   font-weight: 650;
@@ -6200,17 +6214,17 @@ button {
   font-weight: 680;
   line-height: 0.94;
   letter-spacing: -0.055em;
-  color: #f7f6f2;
+  color: var(--foreground);
 }
 
 .hero-void__hit {
-  color: #c5d4ff;
+  color: var(--accent);
 }
 
 .hero-void__lede {
   margin: 0;
   max-width: 34rem;
-  color: #b7b3ab;
+  color: var(--muted);
   font-size: 1.02rem;
   line-height: 1.5;
 }
@@ -6223,16 +6237,43 @@ button {
 }
 
 .hero-void .btn-primary {
-  background: #f4f3ef;
-  color: #101114;
+  background: var(--cta);
+  color: var(--cta-ink);
   box-shadow: none;
 }
 
 .hero-void .btn-secondary {
-  border-color: rgba(244, 243, 239, 0.28);
+  border-color: var(--border);
   background: transparent;
-  color: #f4f3ef;
+  color: var(--foreground);
   box-shadow: none;
+}
+
+.dark .hero-void__kicker {
+  color: #a7a49e;
+}
+
+.dark .hero-void__kicker span,
+.dark .hero-void__title {
+  color: #f7f6f2;
+}
+
+.dark .hero-void__hit {
+  color: #c5d4ff;
+}
+
+.dark .hero-void__lede {
+  color: #b7b3ab;
+}
+
+.dark .hero-void .btn-primary {
+  background: #f4f3ef;
+  color: #101114;
+}
+
+.dark .hero-void .btn-secondary {
+  border-color: rgba(244, 243, 239, 0.28);
+  color: #f4f3ef;
 }
 
 .hero-void__portrait {
@@ -6300,9 +6341,13 @@ button {
   position: absolute;
   left: 50%;
   top: 50%;
-  border: 1px solid rgba(197, 212, 255, 0.18);
+  border: 1px solid rgba(18, 18, 18, 0.16);
   border-radius: 50%;
   transform: translate(-50%, -50%);
+}
+
+.dark .orrery__ring {
+  border-color: rgba(197, 212, 255, 0.18);
 }
 
 .orrery__orbit-name {
@@ -6331,6 +6376,11 @@ button {
 }
 
 .orrery__star {
+  background: #1c2233;
+  box-shadow: 0 0 0 3px rgba(29, 77, 255, 0.08);
+}
+
+.dark .orrery__star {
   background: #f7f6f2;
   box-shadow: 0 0 10px rgba(220, 230, 255, 0.8);
 }
@@ -6338,7 +6388,7 @@ button {
 .orrery__name {
   position: absolute;
   z-index: 3;
-  color: #ece8e0;
+  color: #1c1c1c;
   font-size: 0.68rem;
   letter-spacing: -0.01em;
   line-height: 1;
@@ -6354,11 +6404,19 @@ button {
   margin: 0.15rem 0 0;
   padding: 0;
   list-style: none;
-  color: #b7b3ab;
+  color: #5e5c57;
   font-family: var(--font-mono);
   font-size: 0.68rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
+}
+
+.dark .orrery__name {
+  color: #ece8e0;
+}
+
+.dark .orrery__legend {
+  color: #b7b3ab;
 }
 
 .orrery__legend li {
@@ -6452,7 +6510,7 @@ button {
 
   .orrery__readout p {
     margin: 0;
-    color: #cfcbc3;
+    color: var(--foreground);
     font-size: 0.78rem;
     line-height: 1.45;
   }
@@ -6460,7 +6518,7 @@ button {
   .orrery__readout span {
     display: block;
     margin-bottom: 0.12rem;
-    color: #8f8b84;
+    color: var(--muted);
     font-family: var(--font-mono);
     font-size: 0.64rem;
     letter-spacing: 0.14em;
