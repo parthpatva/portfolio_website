@@ -7,21 +7,21 @@
    * One system: bone ground, graphite type, ion as the only signal.
    * Every leftover sticker hue aliases to that signal.
    */
-  --background: #f5f8fc;
-  --background-soft: #e7eef8;
-  --elevated: #ffffff;
-  --panel: #ffffff;
-  --panel-alt: #e7eef8;
-  --border: rgba(7, 17, 31, 0.12);
-  --foreground: #07111f;
-  --muted: #4d5d78;
-  --soft-ink: #73819a;
-  --shadow-ink: 7, 17, 31;
-  --accent: #0a6f96;
-  --accent-2: #0a6f96;
-  --accent-soft: rgba(61, 224, 255, 0.35);
-  --cta: #07111f;
-  --cta-ink: #f5f8fc;
+  --background: #f3efe6;
+  --background-soft: #e7e0d4;
+  --elevated: #faf7f1;
+  --panel: #faf7f1;
+  --panel-alt: #e7e0d4;
+  --border: rgba(28, 25, 22, 0.14);
+  --foreground: #1c1916;
+  --muted: #6d655c;
+  --soft-ink: #8a8176;
+  --shadow-ink: 28, 25, 22;
+  --accent: #9a432c;
+  --accent-2: #9a432c;
+  --accent-soft: rgba(154, 67, 44, 0.16);
+  --cta: #1c1916;
+  --cta-ink: #f3efe6;
   --sticker-bg: transparent;
   --radius-panel: 0;
   --sticker-coral: var(--accent);
@@ -30,12 +30,12 @@
   --sticker-amber: var(--accent);
   --sticker-sky: var(--accent);
   --sticker-forest: var(--accent);
-  --wash-coral: #e7f6fb;
-  --wash-slate: #eef3f8;
-  --wash-teal: #e5f4f8;
-  --wash-amber: #eef6fb;
-  --wash-sky: #dff3fb;
-  --wash-forest: #e8f2f6;
+  --wash-coral: #efe4d8;
+  --wash-slate: #ebe4d8;
+  --wash-teal: #e8e2d4;
+  --wash-amber: #efe6d6;
+  --wash-sky: #eadfd2;
+  --wash-forest: #e6e0d2;
   /* legacy aliases used by older CSS */
   --sticker-violet: var(--sticker-slate);
   --sticker-mint: var(--sticker-teal);
@@ -114,21 +114,21 @@
 }
 
 .dark {
-  --background: #050814;
-  --background-soft: #0c1424;
+  --background: #161311;
+  --background-soft: #221e1a;
   --shadow-ink: 0, 0, 0;
-  --elevated: #0c1424;
-  --panel: #08101c;
-  --panel-alt: #101a2c;
-  --border: rgba(214, 236, 255, 0.14);
-  --foreground: #f4f8ff;
-  --muted: #9aadc8;
-  --soft-ink: #6d819c;
-  --accent: #7ee7ff;
-  --accent-2: #7ee7ff;
-  --accent-soft: rgba(126, 231, 255, 0.18);
-  --cta: #7ee7ff;
-  --cta-ink: #050814;
+  --elevated: #221e1a;
+  --panel: #1c1916;
+  --panel-alt: #26211c;
+  --border: rgba(243, 239, 230, 0.14);
+  --foreground: #f3efe6;
+  --muted: #b3a89b;
+  --soft-ink: #8d8378;
+  --accent: #e0a08a;
+  --accent-2: #e0a08a;
+  --accent-soft: rgba(224, 160, 138, 0.16);
+  --cta: #f3efe6;
+  --cta-ink: #161311;
   --sticker-bg: transparent;
   --sticker-coral: var(--accent);
   --sticker-slate: var(--accent);
@@ -136,12 +136,12 @@
   --sticker-amber: var(--accent);
   --sticker-sky: var(--accent);
   --sticker-forest: var(--accent);
-  --wash-coral: #102033;
-  --wash-slate: #0e1a2c;
-  --wash-teal: #102433;
-  --wash-amber: #122033;
-  --wash-sky: #123044;
-  --wash-forest: #10242e;
+  --wash-coral: #2a221c;
+  --wash-slate: #26211c;
+  --wash-teal: #28231e;
+  --wash-amber: #2c261f;
+  --wash-sky: #2a241e;
+  --wash-forest: #24201c;
   --wash-violet: var(--wash-slate);
   --wash-mint: var(--wash-teal);
   --wash-rose: var(--wash-coral);
@@ -5328,5 +5328,181 @@ button {
 @media (prefers-reduced-motion: reduce) {
   .skill-orbit__eq.is-on i {
     animation: none;
+  }
+}
+
+/* Quiet stone field. One disc, no orbit clutter. */
+.site-atmosphere::before,
+.dark .site-atmosphere::before,
+.site-atmosphere::after,
+.dark .site-atmosphere::after,
+.hero-panel::before,
+.panel-stack > .site-section {
+  background: none;
+}
+
+.site-atmosphere::after {
+  opacity: 0;
+}
+
+.hero-disc {
+  min-height: calc(100svh - 0.25rem);
+  padding:
+    calc(var(--nav-h) + 1.4rem)
+    clamp(1rem, 4vw, 2.5rem)
+    1.5rem;
+}
+
+.hero-disc__body {
+  gap: 1.4rem;
+}
+
+.hero-disc__name {
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+
+.hero-disc__role {
+  color: var(--muted);
+  letter-spacing: 0.12em;
+}
+
+.hero-disc .hero-panel__title {
+  max-width: 14ch;
+  font-size: clamp(2rem, 4.6vw, 3.6rem);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+}
+
+.skill-disc {
+  gap: 0.9rem;
+  padding: 0;
+}
+
+.skill-field {
+  --field-size: min(16.5rem, 62vw);
+  --photo-size: calc(var(--field-size) * 0.78);
+  width: var(--field-size);
+  height: var(--field-size);
+}
+
+@media (min-width: 900px) {
+  .skill-field {
+    --field-size: min(18.5rem, 28vw);
+  }
+}
+
+.skill-field__platter {
+  inset: 0;
+  background: transparent;
+  border: 1px solid var(--border);
+  box-shadow: none;
+  animation: orbit-spin 28s linear infinite;
+}
+
+.skill-field.is-playing .skill-field__platter {
+  animation-duration: 12s;
+  border-color: var(--accent);
+}
+
+.skill-field__tick {
+  top: 0.35rem;
+  height: 0.7rem;
+  width: 1px;
+  background: var(--accent);
+  box-shadow: none;
+}
+
+.skill-field__core {
+  width: var(--photo-size);
+  height: var(--photo-size);
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.skill-field__photo-hit,
+.skill-field__photo {
+  border-radius: 999px;
+}
+
+.skill-disc .skill-field__deck {
+  gap: 0.85rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.skill-field__skip {
+  width: auto;
+  height: auto;
+  padding: 0.2rem 0;
+  border-radius: 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.skill-field__now-title {
+  font-weight: 500;
+}
+
+.btn-primary,
+.btn-accent {
+  background: var(--cta);
+  color: var(--cta-ink);
+  box-shadow: none;
+}
+
+.btn-primary:hover,
+.btn-accent:hover {
+  background: var(--accent);
+  color: #faf7f1;
+}
+
+.section-heading .section-kicker::after,
+.about-hero .section-kicker::after,
+.roundup-hero__kicker::after {
+  background: var(--accent);
+}
+
+.about-tile,
+.career-feature {
+  border-top-color: var(--border);
+}
+
+.panel-stack > .site-section {
+  border-top: 1px solid var(--border);
+}
+
+.contact-panel input,
+.contact-panel textarea {
+  border-color: var(--border);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.contact-panel input:focus,
+.contact-panel textarea:focus {
+  border-color: var(--foreground);
+  box-shadow: none;
+}
+
+.cert-card__frame {
+  box-shadow: none;
+  background: transparent;
+}
+
+@media (max-width: 899px) {
+  .hero-disc .hero-panel__title {
+    font-size: clamp(1.8rem, 8vw, 2.4rem);
   }
 }

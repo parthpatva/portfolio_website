@@ -1,14 +1,7 @@
 "use client";
 
-import {
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-  type PointerEvent,
-} from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { Pause, Play } from "lucide-react";
 import { useReducedMotion } from "framer-motion";
 import { portfolio } from "@/data/portfolio";
 
@@ -185,58 +178,9 @@ const PREVIEW_TRACKS: PreviewTrack[] = [
   },
 ];
 
-type SkillNode = {
-  id: string;
-  label: string;
-  logo: string;
-  ring: 0 | 1;
-  angle: number;
-};
-
-const INNER = [
-  { label: "Java 21", logo: "/skills/java.svg" },
-  { label: "Spring Boot", logo: "/skills/spring.svg" },
-  { label: "Kafka", logo: "/skills/kafka.svg" },
-  { label: "Angular", logo: "/skills/angular.svg" },
-  { label: "NestJS", logo: "/skills/nestjs.svg" },
-  { label: "Flutter", logo: "/skills/flutter.svg" },
-] as const;
-
-const OUTER = [
-  { label: "Python", logo: "/skills/python.svg" },
-  { label: "Machine learning", logo: "/skills/tensorflow.svg" },
-  { label: "PostgreSQL", logo: "/skills/postgresql.svg" },
-  { label: "Redis", logo: "/skills/redis.svg" },
-  { label: "Docker", logo: "/skills/docker.svg" },
-  { label: "Systems design", logo: "/skills/systems.svg" },
-] as const;
-
-function buildNodes(): SkillNode[] {
-  const inner = INNER.map((skill, i) => ({
-    id: `in-${skill.label}`,
-    label: skill.label,
-    logo: skill.logo,
-    ring: 0 as const,
-    angle: (360 / INNER.length) * i,
-  }));
-  const outer = OUTER.map((skill, i) => ({
-    id: `out-${skill.label}`,
-    label: skill.label,
-    logo: skill.logo,
-    ring: 1 as const,
-    angle: (360 / OUTER.length) * i + 180 / OUTER.length,
-  }));
-  return [...inner, ...outer];
-}
-
-const NODES = buildNodes();
-
 export function HeroSkillOrbit() {
   const prefersReducedMotion = useReducedMotion();
-  const rootRef = useRef<HTMLDivElement>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
-  const [magnet, setMagnet] = useState({ x: 0, y: 0 });
-  const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const [playing, setPlaying] = useState(false);
   const [trackIndex, setTrackIndex] = useState(0);
 
@@ -310,101 +254,20 @@ export function HeroSkillOrbit() {
     [loadAndMaybePlay, playing, trackIndex],
   );
 
-  const onPointerMove = useCallback(
-    (e: PointerEvent<HTMLDivElement>) => {
-      if (prefersReducedMotion) return;
-      const el = rootRef.current;
-      if (!el) return;
-      const rect = el.getBoundingClientRect();
-      const x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-      const y = ((e.clientY - rect.top) / rect.height) * 2 - 1;
-      setMagnet({ x: x * 8, y: y * 6 });
-      setTilt({ x: x * 6, y: y * -5 });
-    },
-    [prefersReducedMotion],
-  );
-
-  const onPointerLeave = useCallback(() => {
-    setMagnet({ x: 0, y: 0 });
-    setTilt({ x: 0, y: 0 });
-  }, []);
-
   const track = PREVIEW_TRACKS[trackIndex];
-  const innerDuration = playing ? 22 : 34;
-  const outerDuration = playing ? 32 : 48;
 
   return (
     <div className="skill-disc">
       <div
-        ref={rootRef}
         className={`skill-field${prefersReducedMotion ? " is-still" : ""}${
           playing ? " is-playing" : ""
         }`}
-        onPointerMove={onPointerMove}
-        onPointerLeave={onPointerLeave}
-        style={
-          prefersReducedMotion
-            ? undefined
-            : {
-                transform: `perspective(900px) rotateX(${tilt.y}deg) rotateY(${tilt.x}deg)`,
-              }
-        }
       >
-        <div className="skill-field__aura" aria-hidden />
-
         <div className="skill-field__platter" aria-hidden>
-          <span className="skill-field__sheen" />
-          <span className="skill-field__groove" />
-          <span className="skill-field__groove skill-field__groove--mid" />
-          <span className="skill-field__groove skill-field__groove--outer" />
-          <span className="skill-field__rim" />
           <span className="skill-field__tick" />
         </div>
 
-        {!prefersReducedMotion ? (
-          <>
-            <div className="skill-field__ring skill-field__ring--inner">
-              {NODES.filter((n) => n.ring === 0).map((node) => (
-                <SkillMark
-                  key={node.id}
-                  node={node}
-                  radiusVar="--ring-inner"
-                  duration={innerDuration}
-                />
-              ))}
-            </div>
-            <div className="skill-field__ring skill-field__ring--outer">
-              {NODES.filter((n) => n.ring === 1).map((node) => (
-                <SkillMark
-                  key={node.id}
-                  node={node}
-                  radiusVar="--ring-outer"
-                  duration={outerDuration}
-                  reverse
-                />
-              ))}
-            </div>
-          </>
-        ) : (
-          <ul className="skill-field__static skill-field__static--logos">
-            {NODES.map((node) => (
-              <li key={node.id}>
-                <span className="skill-logo" title={node.label}>
-                  {/* Local brand marks; next/image is unnecessary for these SVGs. */}
-                  <img src={node.logo} alt="" width={22} height={22} />
-                  <span className="sr-only">{node.label}</span>
-                </span>
-              </li>
-            ))}
-          </ul>
-        )}
-
-        <div
-          className="skill-field__core"
-          style={{
-            transform: `translate(${magnet.x}px, ${magnet.y}px)`,
-          }}
-        >
+        <div className="skill-field__core">
           <button
             type="button"
             className="skill-field__photo-hit"
@@ -426,39 +289,21 @@ export function HeroSkillOrbit() {
                 priority
                 unoptimized
                 className="object-cover object-[center_18%]"
-                sizes="(max-width: 1024px) 42vw, 16rem"
+                sizes="(max-width: 1024px) 56vw, 18rem"
               />
             </span>
           </button>
-          <span className="skill-field__play" aria-hidden>
-            {playing ? (
-              <Pause className="size-3.5" />
-            ) : (
-              <Play className="size-3.5" />
-            )}
-          </span>
         </div>
       </div>
 
       <div className="skill-field__deck">
-        <span className={`skill-orbit__eq${playing ? " is-on" : ""}`} aria-hidden>
-          <i />
-          <i />
-          <i />
-          <i />
-        </span>
         <button
           type="button"
           className="skill-field__skip"
           onClick={() => skipTrack(-1)}
           aria-label="Previous track"
         >
-          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden>
-            <path
-              fill="currentColor"
-              d="M3.5 2.5v11h1.5V8.9L12 13.5V2.5L5 7.1V2.5H3.5z"
-            />
-          </svg>
+          Prev
         </button>
         <div className="skill-field__now" aria-live="polite">
           <span className="skill-field__now-title">{track.title}</span>
@@ -470,50 +315,7 @@ export function HeroSkillOrbit() {
           onClick={() => skipTrack(1)}
           aria-label="Next track"
         >
-          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden>
-            <path
-              fill="currentColor"
-              d="M12.5 2.5v11H11V8.9L4 13.5V2.5l7 4.6V2.5h1.5z"
-            />
-          </svg>
-        </button>
-      </div>
-    </div>
-  );
-}
-
-function SkillMark({
-  node,
-  radiusVar,
-  duration,
-  reverse = false,
-}: {
-  node: SkillNode;
-  radiusVar: string;
-  duration: number;
-  reverse?: boolean;
-}) {
-  return (
-    <div
-      className={`skill-field__slot${reverse ? " is-reverse" : ""}`}
-      style={{
-        ["--orbit-a" as string]: `${node.angle}deg`,
-        ["--orbit-r" as string]: `var(${radiusVar})`,
-      }}
-    >
-      <div
-        className="skill-field__keeper"
-        style={{ animationDuration: `${duration}s` }}
-      >
-        <button
-          type="button"
-          className="skill-logo"
-          style={{ transform: "rotate(calc(-1 * var(--orbit-a)))" }}
-          aria-label={node.label}
-        >
-          {/* Local brand marks; next/image is unnecessary for these SVGs. */}
-          <img src={node.logo} alt="" width={26} height={26} />
-          <span className="skill-logo__name">{node.label}</span>
+          Next
         </button>
       </div>
     </div>
