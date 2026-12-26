@@ -4,13 +4,13 @@
 
 :root {
   /*
-   * Cool paper, ink type, one electric blue. Same temperature everywhere.
+   * White ground, ink type, one electric blue.
    */
-  --background: #f4f3ef;
-  --background-soft: #e8e6e0;
-  --elevated: #fbfaf7;
-  --panel: #fbfaf7;
-  --panel-alt: #e8e6e0;
+  --background: #ffffff;
+  --background-soft: #f3f3f3;
+  --elevated: #ffffff;
+  --panel: #ffffff;
+  --panel-alt: #f4f4f4;
   --border: rgba(18, 18, 18, 0.12);
   --foreground: #121212;
   --muted: #5e5c57;
@@ -20,7 +20,7 @@
   --accent-2: #1d4dff;
   --accent-soft: rgba(29, 77, 255, 0.14);
   --cta: #121212;
-  --cta-ink: #f4f3ef;
+  --cta-ink: #ffffff;
   --sticker-bg: transparent;
   --radius-panel: 0;
   --sticker-coral: var(--accent);
@@ -5626,7 +5626,7 @@ button {
 .btn-primary:hover,
 .btn-accent:hover {
   background: var(--accent);
-  color: #f4f3ef;
+  color: #ffffff;
 }
 
 .dark .btn-primary:hover,
@@ -5703,6 +5703,145 @@ button {
 @media (prefers-reduced-motion: reduce) {
   .skill-field__orbit,
   .skill-pulse__track {
+    animation: none;
+  }
+}
+
+.hero-disc__body {
+  position: relative;
+  z-index: 1;
+}
+
+.skill-cosmos {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.skill-cosmos__dust,
+.skill-cosmos__sky {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skill-cosmos__dust {
+  mask-image: radial-gradient(circle at 50% 46%, transparent 0 16%, #000 38%);
+}
+
+.skill-cosmos__dust span {
+  position: absolute;
+  border-radius: 999px;
+  background: var(--foreground);
+  opacity: 0.22;
+  animation: star-twinkle 3.6s ease-in-out infinite;
+}
+
+.skill-cosmos__star {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  max-width: 11.5rem;
+  color: var(--foreground);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  white-space: nowrap;
+  animation: star-drift 7s ease-in-out infinite;
+}
+
+.skill-cosmos__star--right {
+  flex-direction: row-reverse;
+  text-align: right;
+}
+
+.skill-cosmos__mark {
+  flex: 0 0 auto;
+  width: 0.42rem;
+  height: 0.42rem;
+  background: var(--accent);
+  clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+
+.skill-cosmos__band {
+  display: none;
+}
+
+@media (max-width: 1099px) {
+  .skill-cosmos__sky {
+    display: none;
+  }
+
+  .skill-cosmos__band {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.55rem 0.9rem;
+    width: min(36rem, 100%);
+    margin: 1.1rem auto 0;
+    padding: 0 0 4.5rem;
+    list-style: none;
+  }
+
+  .skill-cosmos__band li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-family: var(--font-display);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+}
+
+@media (min-width: 1100px) {
+  .skill-cosmos__band {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+}
+
+@keyframes star-twinkle {
+  0%,
+  100% {
+    opacity: 0.12;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 0.42;
+    transform: scale(1);
+  }
+}
+
+@keyframes star-drift {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-cosmos__dust span,
+  .skill-cosmos__star {
     animation: none;
   }
 }

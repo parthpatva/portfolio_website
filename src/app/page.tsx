@@ -1,6 +1,5 @@
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
-import { SkillPulse } from "@/components/SkillPulse";
 import { About } from "@/components/About";
 import { Projects } from "@/components/Projects";
 import { Experience } from "@/components/Experience";
@@ -26,7 +25,6 @@ export default function Home() {
           Learning from Dwarkadas J. Sanghvi College of Engineering.
         </p>
         <Hero />
-        <SkillPulse />
         <About />
         <Experience />
         <Projects />

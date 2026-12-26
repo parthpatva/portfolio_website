@@ -6,6 +6,7 @@ import { portfolio } from "@/data/portfolio";
 import { fadeUp, fadeUpStagger } from "@/lib/motion";
 import { smoothScrollTo } from "@/components/SmoothScroll";
 import { HeroSkillOrbit } from "@/components/HeroSkillOrbit";
+import { SkillCosmos } from "@/components/SkillCosmos";
 
 export function Hero() {
   const prefersReducedMotion = useReducedMotion();
@@ -57,6 +58,7 @@ export function Hero() {
           </div>
         </motion.div>
       </motion.div>
+      <SkillCosmos />
     </section>
   );
 }
