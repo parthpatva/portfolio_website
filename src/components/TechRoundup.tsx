@@ -22,7 +22,7 @@ export function TechRoundup() {
       aria-labelledby="roundup-heading"
       className="site-section tone-2"
     >
-      <div className="site-shell roundup-teaser home-card">
+      <div className="site-shell roundup-teaser">
         <SectionHeading
           eyebrow={`Weekly · ${formatWeekLabel(latest.weekOf)}`}
           title="This week’s research wall"

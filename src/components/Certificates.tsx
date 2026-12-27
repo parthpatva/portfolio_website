@@ -1,14 +1,9 @@
-"use client";
-
 import Image from "next/image";
-import { useReducedMotion } from "framer-motion";
 import { portfolio, type Certification } from "@/data/portfolio";
 import { SectionHeading } from "@/components/SectionHeading";
 
 export function Certificates() {
-  const prefersReducedMotion = useReducedMotion();
   const items = portfolio.certifications;
-  const loop = [...items, ...items];
 
   return (
     <section
@@ -24,53 +19,30 @@ export function Certificates() {
           headingId="certificates-heading"
           tone={3}
         />
-      </div>
 
-      {prefersReducedMotion ? (
-        <div className="site-shell">
-          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {items.map((cert) => (
-              <li key={cert.id}>
-                <CertCard cert={cert} />
-              </li>
-            ))}
-          </ul>
-        </div>
-      ) : (
-        <div className="cert-marquee" aria-label="Certificate carousel">
-          <div className="cert-marquee__track">
-            {loop.map((cert, i) => (
-              <CertCard
-                key={`${cert.id}-${i}`}
-                cert={cert}
-                ariaHidden={i >= items.length}
-              />
-            ))}
-          </div>
-        </div>
-      )}
+        <ul className="cert-grid">
+          {items.map((cert) => (
+            <li key={cert.id}>
+              <CertCard cert={cert} />
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }
 
-function CertCard({
-  cert,
-  ariaHidden = false,
-}: {
-  cert: Certification;
-  ariaHidden?: boolean;
-}) {
+function CertCard({ cert }: { cert: Certification }) {
   return (
-    <article className="cert-card" aria-hidden={ariaHidden || undefined}>
-      <div className="cert-card__glow" aria-hidden />
+    <article className="cert-card">
       <div className="cert-card__frame">
         <Image
           src={cert.image}
-          alt={ariaHidden ? "" : `${cert.title} — ${cert.issuer}`}
+          alt={`${cert.title} — ${cert.issuer}`}
           fill
           unoptimized
           className="object-contain object-center p-3"
-          sizes="(max-width: 640px) 80vw, 340px"
+          sizes="(max-width: 640px) 90vw, 340px"
           draggable={false}
         />
       </div>
