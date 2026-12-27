@@ -20,11 +20,23 @@ export function Hero() {
     let py = 0;
     let tx = 0;
     let ty = 0;
+    let heroTop = 0;
+    let heroLeft = 0;
+    let heroHeight = hero.offsetHeight;
+    let heroWidth = hero.offsetWidth;
+
+    const measure = () => {
+      const rect = hero.getBoundingClientRect();
+      heroTop = rect.top + getScrollY();
+      heroLeft = rect.left;
+      heroHeight = rect.height;
+      heroWidth = rect.width;
+    };
 
     const onPointer = (event: PointerEvent) => {
-      const rect = hero.getBoundingClientRect();
-      tx = ((event.clientX - rect.left) / Math.max(rect.width, 1) - 0.5) * 2;
-      ty = ((event.clientY - rect.top) / Math.max(rect.height, 1) - 0.5) * 2;
+      const localY = event.clientY - (heroTop - getScrollY());
+      tx = ((event.clientX - heroLeft) / Math.max(heroWidth, 1) - 0.5) * 2;
+      ty = (localY / Math.max(heroHeight, 1) - 0.5) * 2;
     };
 
     const tick = () => {
@@ -32,7 +44,7 @@ export function Hero() {
       py += (ty - py) * 0.08;
       const scroll = Math.min(
         1,
-        Math.max(0, getScrollY() / Math.max(hero.offsetHeight, 1)),
+        Math.max(0, getScrollY() / Math.max(heroHeight, 1)),
       );
       hero.style.setProperty("--px", px.toFixed(3));
       hero.style.setProperty("--py", py.toFixed(3));
@@ -40,11 +52,15 @@ export function Hero() {
       frame = requestAnimationFrame(tick);
     };
 
+    measure();
+    window.addEventListener("resize", measure);
+
     window.addEventListener("pointermove", onPointer, { passive: true });
     frame = requestAnimationFrame(tick);
 
     return () => {
       window.removeEventListener("pointermove", onPointer);
+      window.removeEventListener("resize", measure);
       cancelAnimationFrame(frame);
     };
   }, [prefersReducedMotion]);
