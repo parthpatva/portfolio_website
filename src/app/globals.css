@@ -9970,3 +9970,107 @@ button {
     animation: none;
   }
 }
+
+.skill-credits {
+  padding-top: 1.05rem;
+  border-top: 1px solid rgba(246, 243, 236, 0.16);
+}
+
+.skill-credits__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.35rem;
+  color: rgba(246, 243, 236, 0.58);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.skill-credits__head p {
+  margin: 0;
+}
+
+.skill-credits__row {
+  border-top: 1px solid rgba(246, 243, 236, 0.1);
+}
+
+.skill-credits__row button {
+  display: grid;
+  grid-template-columns: 2rem minmax(12rem, 0.9fr) minmax(0, 1.1fr);
+  gap: 0.8rem;
+  align-items: baseline;
+  width: 100%;
+  padding: 0.72rem 0;
+  border: 0;
+  background: transparent;
+  color: #f6f3ec;
+  text-align: left;
+  cursor: pointer;
+}
+
+.skill-credits__num {
+  color: #ffb15a;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+}
+
+.skill-credits__title {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+}
+
+.skill-credits__preview {
+  overflow: hidden;
+  color: rgba(246, 243, 236, 0.38);
+  font-size: 0.86rem;
+  white-space: nowrap;
+  mask-image: linear-gradient(90deg, #000 0%, #000 62%, transparent 100%);
+}
+
+.skill-credits__row.is-open .skill-credits__preview {
+  opacity: 0;
+}
+
+.skill-credits__row ul[hidden] {
+  display: none;
+}
+
+.skill-credits__row ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.1rem;
+  margin: 0;
+  padding: 0 0 0.85rem 2.8rem;
+  list-style: none;
+}
+
+.skill-credits__row li {
+  color: rgba(246, 243, 236, 0.78);
+  font-size: 0.92rem;
+}
+
+.skill-credits__row button:hover .skill-credits__title,
+.skill-credits__row.is-open .skill-credits__title {
+  color: #ffffff;
+}
+
+@media (max-width: 800px) {
+  .skill-credits__row button {
+    grid-template-columns: 1.7rem minmax(0, 1fr);
+  }
+
+  .skill-credits__preview {
+    grid-column: 2;
+    mask-image: linear-gradient(90deg, #000 0%, #000 70%, transparent 100%);
+  }
+
+  .skill-credits__row ul {
+    padding-left: 1.7rem;
+  }
+}
