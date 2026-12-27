@@ -9723,6 +9723,9 @@ button {
 
 /* Title scene: a lit canvas, the name in the frame, skills as credits. */
 .hero-reel {
+  --px: 0;
+  --py: 0;
+  --sy: 0;
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -9750,17 +9753,21 @@ button {
 .hero-reel__key {
   background: radial-gradient(
     ellipse 62% 48% at 8% 12%,
-    rgba(255, 186, 112, 0.34),
+    rgba(255, 186, 112, 0.38),
     transparent 62%
   );
-  animation: reel-key 18s ease-in-out infinite alternate;
+  transform: translate3d(
+    calc(var(--px) * -42px),
+    calc(var(--py) * -28px + var(--sy) * 120px),
+    0
+  );
 }
 
 .hero-reel__rim {
   background:
     radial-gradient(
       ellipse 48% 62% at 96% 78%,
-      rgba(78, 122, 196, 0.34),
+      rgba(78, 122, 196, 0.38),
       transparent 64%
     ),
     radial-gradient(
@@ -9768,6 +9775,11 @@ button {
       rgba(255, 255, 255, 0.06),
       transparent 70%
     );
+  transform: translate3d(
+    calc(var(--px) * 48px),
+    calc(var(--py) * 30px + var(--sy) * 64px),
+    0
+  );
 }
 
 .hero-reel__grain {
@@ -9776,17 +9788,19 @@ button {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
 }
 
-.hero-reel.is-still .hero-reel__key {
-  animation: none;
+.hero-reel.is-still .hero-reel__key,
+.hero-reel.is-still .hero-reel__rim,
+.hero-reel.is-still .hero-reel__copy,
+.hero-reel.is-still .skill-stage {
+  transform: none;
 }
 
-@keyframes reel-key {
-  from {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  to {
-    transform: translate3d(3%, 4%, 0) scale(1.06);
-  }
+.hero-reel__copy {
+  transform: translate3d(
+    calc(var(--px) * 12px),
+    calc(var(--py) * 8px + var(--sy) * -36px),
+    0
+  );
 }
 
 .hero-reel__frame {
@@ -9966,8 +9980,112 @@ button {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-reel__key {
-    animation: none;
+  .hero-reel__key,
+  .hero-reel__rim,
+  .hero-reel__copy,
+  .skill-stage {
+    transform: none;
+  }
+}
+
+.skill-stage {
+  transform: translate3d(
+    calc(var(--px) * -16px),
+    calc(var(--py) * -10px + var(--sy) * 28px),
+    0
+  );
+  padding-top: 1.05rem;
+  border-top: 1px solid rgba(246, 243, 236, 0.16);
+}
+
+.skill-stage__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.85rem;
+  color: rgba(246, 243, 236, 0.58);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.skill-stage__head p {
+  margin: 0;
+}
+
+.skill-stage__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem 1.4rem;
+}
+
+.skill-stage__group button {
+  display: grid;
+  grid-template-columns: 1.7rem minmax(0, 1fr);
+  gap: 0.4rem;
+  width: 100%;
+  margin: 0 0 0.55rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #f6f3ec;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+}
+
+.skill-stage__group button span {
+  color: #ffb15a;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+}
+
+.skill-stage__group ul {
+  display: grid;
+  gap: 0.28rem;
+  max-height: 6.4rem;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  list-style: none;
+  mask-image: linear-gradient(#000 42%, transparent 100%);
+}
+
+.skill-stage__group.is-open ul,
+.skill-stage__group:hover ul,
+.skill-stage__group:focus-within ul {
+  max-height: 18rem;
+  mask-image: none;
+}
+
+.skill-stage__group li {
+  color: rgba(246, 243, 236, 0.74);
+  font-size: 0.9rem;
+  line-height: 1.3;
+}
+
+@media (max-width: 800px) {
+  .skill-stage__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .skill-stage__group ul {
+    max-height: 5.4rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .skill-stage__grid {
+    grid-template-columns: 1fr;
   }
 }
 

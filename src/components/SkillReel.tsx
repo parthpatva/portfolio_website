@@ -5,22 +5,25 @@ import { portfolio } from "@/data/portfolio";
 
 export function SkillReel() {
   const [openId, setOpenId] = useState<string | null>(null);
+  const count = portfolio.skillGroups.reduce(
+    (total, group) => total + group.skills.length,
+    0,
+  );
 
   return (
-    <div className="skill-credits" aria-label="Skills">
-      <div className="skill-credits__head">
+    <div className="skill-stage" aria-label="Skills">
+      <div className="skill-stage__head">
         <p>Skills</p>
-        <p>{portfolio.skillGroups.length} areas</p>
+        <p>{count} names</p>
       </div>
-      <div className="skill-credits__list">
+      <div className="skill-stage__grid">
         {portfolio.skillGroups.map((group, index) => {
           const open = openId === group.id;
-          const preview = group.skills.slice(0, 3).join("  ·  ");
 
           return (
             <section
               key={group.id}
-              className={`skill-credits__row${open ? " is-open" : ""}`}
+              className={`skill-stage__group${open ? " is-open" : ""}`}
             >
               <button
                 type="button"
@@ -29,22 +32,14 @@ export function SkillReel() {
                   setOpenId((current) => (current === group.id ? null : group.id))
                 }
               >
-                <span className="skill-credits__num">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <span className="skill-credits__title">{group.title}</span>
-                <span className="skill-credits__preview" aria-hidden>
-                  {preview}
-                </span>
+                <span>{String(index + 1).padStart(2, "0")}</span>
+                {group.title}
               </button>
-              <ul hidden={!open}>
+              <ul>
                 {group.skills.map((skill) => (
                   <li key={skill}>{skill}</li>
                 ))}
               </ul>
-              {open ? null : (
-                <p className="sr-only">{group.skills.join(", ")}</p>
-              )}
             </section>
           );
         })}

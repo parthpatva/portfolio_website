@@ -1,16 +1,57 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { portfolio } from "@/data/portfolio";
-import { smoothScrollTo } from "@/components/SmoothScroll";
+import { getScrollY, smoothScrollTo } from "@/components/SmoothScroll";
 import { SkillReel } from "@/components/SkillReel";
 
 export function Hero() {
   const prefersReducedMotion = useReducedMotion();
+  const heroRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const hero = heroRef.current;
+    if (!hero || prefersReducedMotion) return;
+
+    let frame = 0;
+    let px = 0;
+    let py = 0;
+    let tx = 0;
+    let ty = 0;
+
+    const onPointer = (event: PointerEvent) => {
+      const rect = hero.getBoundingClientRect();
+      tx = ((event.clientX - rect.left) / Math.max(rect.width, 1) - 0.5) * 2;
+      ty = ((event.clientY - rect.top) / Math.max(rect.height, 1) - 0.5) * 2;
+    };
+
+    const tick = () => {
+      px += (tx - px) * 0.08;
+      py += (ty - py) * 0.08;
+      const scroll = Math.min(
+        1,
+        Math.max(0, getScrollY() / Math.max(hero.offsetHeight, 1)),
+      );
+      hero.style.setProperty("--px", px.toFixed(3));
+      hero.style.setProperty("--py", py.toFixed(3));
+      hero.style.setProperty("--sy", scroll.toFixed(3));
+      frame = requestAnimationFrame(tick);
+    };
+
+    window.addEventListener("pointermove", onPointer, { passive: true });
+    frame = requestAnimationFrame(tick);
+
+    return () => {
+      window.removeEventListener("pointermove", onPointer);
+      cancelAnimationFrame(frame);
+    };
+  }, [prefersReducedMotion]);
 
   return (
     <section
+      ref={heroRef}
       id="hero"
       aria-labelledby="hero-heading"
       className={`hero-reel${prefersReducedMotion ? " is-still" : ""}`}
