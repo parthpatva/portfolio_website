@@ -9791,7 +9791,7 @@ button {
 .hero-reel.is-still .hero-reel__key,
 .hero-reel.is-still .hero-reel__rim,
 .hero-reel.is-still .hero-reel__copy,
-.hero-reel.is-still .skill-cosmos {
+.hero-reel.is-still .skill-sphere {
   transform: none;
 }
 
@@ -9983,12 +9983,8 @@ button {
   .hero-reel__key,
   .hero-reel__rim,
   .hero-reel__copy,
-  .skill-cosmos {
+  .skill-sphere {
     transform: none;
-  }
-
-  .skill-cosmos__ring {
-    animation: none;
   }
 }
 
@@ -10365,7 +10361,7 @@ button {
   margin-top: 1.25rem;
 }
 
-.skill-cosmos {
+.skill-sphere {
   position: relative;
   width: min(100%, 30rem);
   aspect-ratio: 1;
@@ -10377,105 +10373,69 @@ button {
   );
 }
 
-.skill-cosmos__ring {
+.skill-sphere__limb {
   position: absolute;
-  inset: calc(2% + var(--ring) * 10%);
-  border: 1px solid rgba(246, 243, 236, 0.16);
+  inset: 18%;
   border-radius: 50%;
-  animation: cosmos-spin var(--dur) linear infinite;
+  background:
+    radial-gradient(circle at 34% 28%, rgba(255, 214, 168, 0.2), transparent 34%),
+    radial-gradient(circle at 68% 72%, rgba(92, 132, 206, 0.18), transparent 46%);
+  box-shadow: inset -28px -18px 48px rgba(0, 0, 0, 0.38);
+  pointer-events: none;
 }
 
-.skill-cosmos__ring.is-reverse {
-  animation-direction: reverse;
-}
-
-.skill-cosmos.is-still .skill-cosmos__ring {
-  animation: none;
-}
-
-.skill-cosmos__star {
+.skill-sphere__point {
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
+  width: 1.15rem;
+  height: 1.15rem;
   padding: 0;
   border: 0;
   background: transparent;
-  transform: rotate(var(--a));
-  pointer-events: none;
   cursor: pointer;
+  opacity: 0;
 }
 
-.skill-cosmos__star i {
-  position: absolute;
-  top: 0;
-  left: 50%;
+.skill-sphere__point i {
   display: block;
-  width: 0.58rem;
-  height: 0.58rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin: 0.32rem;
   border-radius: 50%;
-  background: #f6f3ec;
-  box-shadow: 0 0 14px rgba(255, 177, 90, 0.5);
-  transform: translate(-50%, -50%);
-  pointer-events: auto;
+  background: #f7f3ec;
+  box-shadow: 0 0 14px rgba(255, 196, 128, 0.55);
 }
 
-.skill-cosmos__ring:nth-child(2) .skill-cosmos__star i {
-  background: #ffb15a;
+.skill-sphere__point:hover i,
+.skill-sphere__point:focus-visible i {
+  background: #ffffff;
+  box-shadow: 0 0 16px rgba(255, 214, 160, 0.8);
+  transform: scale(1.45);
 }
 
-.skill-cosmos__ring:nth-child(3) .skill-cosmos__star i {
-  background: #9ec0ff;
+.skill-sphere__point:focus-visible {
+  outline: none;
 }
 
-.skill-cosmos__ring:nth-child(4) .skill-cosmos__star i {
-  background: #f0d7b0;
-}
-
-.skill-cosmos__star:hover i,
-.skill-cosmos__star:focus-visible i {
-  transform: translate(-50%, -50%) scale(1.55);
-}
-
-.skill-cosmos__star:focus-visible i {
+.skill-sphere__point:focus-visible i {
   outline: 1px solid #f6f3ec;
   outline-offset: 4px;
 }
 
-.skill-cosmos__core {
+.skill-sphere__caption {
   position: absolute;
-  inset: 36%;
-  display: grid;
-  place-content: center;
-  gap: 0.25rem;
-  border: 1px solid rgba(246, 243, 236, 0.16);
-  border-radius: 50%;
-  background: rgba(7, 8, 12, 0.5);
-  text-align: center;
-  pointer-events: none;
-}
-
-.skill-cosmos__core p {
+  left: 50%;
+  bottom: 0.2rem;
   margin: 0;
-  color: rgba(246, 243, 236, 0.55);
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-
-.skill-cosmos__core strong {
-  max-width: 9rem;
   color: #f6f3ec;
   font-family: var(--font-display);
-  font-size: 0.98rem;
-  font-weight: 650;
+  font-size: 1.05rem;
+  font-weight: 600;
   letter-spacing: -0.03em;
-  line-height: 1.15;
-}
-
-@keyframes cosmos-spin {
-  to {
-    transform: rotate(360deg);
-  }
+  transform: translateX(-50%);
+  white-space: nowrap;
+  pointer-events: none;
 }
 
 @media (max-width: 800px) {
@@ -10508,7 +10468,7 @@ button {
     margin-top: 0.7rem;
   }
 
-  .skill-cosmos {
+  .skill-sphere {
     width: min(72vw, 17.5rem);
   }
 }
