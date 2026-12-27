@@ -1,14 +1,22 @@
 "use client";
 
 import { useState } from "react";
+import { useReducedMotion } from "framer-motion";
 import { portfolio } from "@/data/portfolio";
 
+const skillNames = portfolio.skillGroups.flatMap((group) => group.skills);
+
 export function SkillReel() {
+  const prefersReducedMotion = useReducedMotion();
   const [openId, setOpenId] = useState<string | null>(null);
   const openGroup = portfolio.skillGroups.find((group) => group.id === openId);
+  const loop = prefersReducedMotion ? skillNames : [...skillNames, ...skillNames];
 
   return (
-    <div className="skill-cue" aria-label="Skills">
+    <div
+      className={`skill-cue${prefersReducedMotion ? " is-still" : ""}`}
+      aria-label="Skills"
+    >
       <div className="skill-cue__head">
         <p>Skills</p>
         <p>Select an area</p>
@@ -34,6 +42,15 @@ export function SkillReel() {
           );
         })}
       </div>
+
+      <div className="skill-rail" aria-hidden>
+        <div className="skill-rail__track">
+          {loop.map((skill, index) => (
+            <span key={`${skill}-${index}`}>{skill}</span>
+          ))}
+        </div>
+      </div>
+
       {openGroup ? (
         <ul className="skill-cue__open">
           {openGroup.skills.map((skill) => (

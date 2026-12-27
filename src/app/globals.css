@@ -9986,6 +9986,10 @@ button {
   .skill-cue {
     transform: none;
   }
+
+  .skill-rail__track {
+    animation: none;
+  }
 }
 
 .skill-cue {
@@ -10057,6 +10061,60 @@ button {
 .skill-cue__row button.is-open,
 .skill-cue__row button:hover {
   border-color: rgba(246, 243, 236, 0.42);
+}
+
+.skill-rail {
+  overflow: hidden;
+  margin-top: 0.75rem;
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 7%,
+    #000 93%,
+    transparent
+  );
+}
+
+.skill-rail__track {
+  display: flex;
+  gap: 1.5rem;
+  width: max-content;
+  animation: skill-rail 38s linear infinite;
+}
+
+.skill-rail__track span {
+  color: rgba(246, 243, 236, 0.62);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.skill-rail__track span::before {
+  content: "·";
+  margin-right: 1.5rem;
+  color: #ffb15a;
+}
+
+.skill-cue:hover .skill-rail__track,
+.skill-cue.is-still .skill-rail__track {
+  animation-play-state: paused;
+}
+
+.skill-cue.is-still .skill-rail__track {
+  animation: none;
+  flex-wrap: wrap;
+  width: auto;
+}
+
+@keyframes skill-rail {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 .skill-cue__open {
