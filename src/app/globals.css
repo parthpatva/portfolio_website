@@ -9791,7 +9791,7 @@ button {
 .hero-reel.is-still .hero-reel__key,
 .hero-reel.is-still .hero-reel__rim,
 .hero-reel.is-still .hero-reel__copy,
-.hero-reel.is-still .skill-cue {
+.hero-reel.is-still .skill-cosmos {
   transform: none;
 }
 
@@ -9983,11 +9983,11 @@ button {
   .hero-reel__key,
   .hero-reel__rim,
   .hero-reel__copy,
-  .skill-cue {
+  .skill-cosmos {
     transform: none;
   }
 
-  .skill-rail__track {
+  .skill-cosmos__ring {
     animation: none;
   }
 }
@@ -10339,5 +10339,176 @@ button {
 
   .skill-credits__row ul {
     padding-left: 1.7rem;
+  }
+}
+
+.hero-reel__frame--orbit {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(18rem, 0.92fr);
+  align-items: center;
+  gap: clamp(1.2rem, 3.5vw, 3rem);
+}
+
+.hero-reel__frame--orbit .hero-reel__meta {
+  justify-content: flex-start;
+  gap: 1.4rem;
+}
+
+.hero-reel__frame--orbit .hero-reel__title {
+  font-size: clamp(3.4rem, 6.8vw, 6.5rem);
+}
+
+.hero-reel__frame--orbit .hero-reel__intro {
+  grid-template-columns: 1fr;
+  align-items: start;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.skill-cosmos {
+  position: relative;
+  width: min(100%, 30rem);
+  aspect-ratio: 1;
+  margin-inline: auto;
+  transform: translate3d(
+    calc(var(--px) * -18px),
+    calc(var(--py) * -12px + var(--sy) * 24px),
+    0
+  );
+}
+
+.skill-cosmos__ring {
+  position: absolute;
+  inset: calc(2% + var(--ring) * 10%);
+  border: 1px solid rgba(246, 243, 236, 0.16);
+  border-radius: 50%;
+  animation: cosmos-spin var(--dur) linear infinite;
+}
+
+.skill-cosmos__ring.is-reverse {
+  animation-direction: reverse;
+}
+
+.skill-cosmos.is-still .skill-cosmos__ring {
+  animation: none;
+}
+
+.skill-cosmos__star {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  transform: rotate(var(--a));
+  pointer-events: none;
+  cursor: pointer;
+}
+
+.skill-cosmos__star i {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  display: block;
+  width: 0.58rem;
+  height: 0.58rem;
+  border-radius: 50%;
+  background: #f6f3ec;
+  box-shadow: 0 0 14px rgba(255, 177, 90, 0.5);
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+}
+
+.skill-cosmos__ring:nth-child(2) .skill-cosmos__star i {
+  background: #ffb15a;
+}
+
+.skill-cosmos__ring:nth-child(3) .skill-cosmos__star i {
+  background: #9ec0ff;
+}
+
+.skill-cosmos__ring:nth-child(4) .skill-cosmos__star i {
+  background: #f0d7b0;
+}
+
+.skill-cosmos__star:hover i,
+.skill-cosmos__star:focus-visible i {
+  transform: translate(-50%, -50%) scale(1.55);
+}
+
+.skill-cosmos__star:focus-visible i {
+  outline: 1px solid #f6f3ec;
+  outline-offset: 4px;
+}
+
+.skill-cosmos__core {
+  position: absolute;
+  inset: 36%;
+  display: grid;
+  place-content: center;
+  gap: 0.25rem;
+  border: 1px solid rgba(246, 243, 236, 0.16);
+  border-radius: 50%;
+  background: rgba(7, 8, 12, 0.5);
+  text-align: center;
+  pointer-events: none;
+}
+
+.skill-cosmos__core p {
+  margin: 0;
+  color: rgba(246, 243, 236, 0.55);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.skill-cosmos__core strong {
+  max-width: 9rem;
+  color: #f6f3ec;
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+@keyframes cosmos-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 800px) {
+  .hero-reel__frame--orbit {
+    grid-template-columns: 1fr;
+    align-content: start;
+    gap: 0.7rem;
+    padding-bottom: 1.1rem;
+  }
+
+  .hero-reel__frame--orbit .hero-reel__meta {
+    margin-bottom: 0.7rem;
+  }
+
+  .hero-reel__frame--orbit .hero-reel__title {
+    font-size: clamp(3rem, 14.5vw, 4rem);
+  }
+
+  .hero-reel__frame--orbit .hero-reel__intro {
+    margin-top: 0.75rem;
+    gap: 0.65rem;
+  }
+
+  .hero-reel__frame--orbit .hero-reel__lede {
+    font-size: 0.92rem;
+    line-height: 1.4;
+  }
+
+  .hero-reel__frame--orbit .hero-reel__actions {
+    margin-top: 0.7rem;
+  }
+
+  .skill-cosmos {
+    width: min(72vw, 17.5rem);
   }
 }

@@ -1,69 +1,77 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { useReducedMotion } from "framer-motion";
 import { portfolio } from "@/data/portfolio";
 
-const skillNames = portfolio.skillGroups.flatMap((group) => group.skills);
+const ringMotion = [
+  { duration: "42s", reverse: false },
+  { duration: "34s", reverse: true },
+  { duration: "28s", reverse: false },
+  { duration: "22s", reverse: true },
+];
 
 export function SkillReel() {
   const prefersReducedMotion = useReducedMotion();
-  const [openId, setOpenId] = useState<string | null>(null);
-  const openGroup = portfolio.skillGroups.find((group) => group.id === openId);
-  const loop = prefersReducedMotion ? skillNames : [...skillNames, ...skillNames];
+  const [active, setActive] = useState<string | null>(null);
+  const count = portfolio.skillGroups.reduce(
+    (total, group) => total + group.skills.length,
+    0,
+  );
 
   return (
     <div
-      className={`skill-cue${prefersReducedMotion ? " is-still" : ""}`}
+      className={`skill-cosmos${prefersReducedMotion ? " is-still" : ""}`}
       aria-label="Skills"
     >
-      <div className="skill-cue__head">
+      {portfolio.skillGroups.map((group, ringIndex) => {
+        const motion = ringMotion[ringIndex] ?? ringMotion[0];
+
+        return (
+          <div
+            key={group.id}
+            className={`skill-cosmos__ring${motion.reverse ? " is-reverse" : ""}`}
+            style={
+              {
+                "--ring": String(ringIndex),
+                "--dur": motion.duration,
+              } as CSSProperties
+            }
+          >
+            {group.skills.map((skill, index) => (
+              <button
+                key={skill}
+                type="button"
+                className="skill-cosmos__star"
+                style={
+                  {
+                    "--a": `${(360 / group.skills.length) * index}deg`,
+                  } as CSSProperties
+                }
+                aria-label={skill}
+                onMouseEnter={() => setActive(skill)}
+                onFocus={() => setActive(skill)}
+                onClick={() => setActive(skill)}
+                onMouseLeave={() => setActive(null)}
+                onBlur={() => setActive(null)}
+              >
+                <i />
+              </button>
+            ))}
+          </div>
+        );
+      })}
+
+      <div className="skill-cosmos__core">
         <p>Skills</p>
-        <p>Select an area</p>
-      </div>
-      <div className="skill-cue__row">
-        {portfolio.skillGroups.map((group, index) => {
-          const open = openId === group.id;
-
-          return (
-            <button
-              key={group.id}
-              type="button"
-              aria-expanded={open}
-              className={open ? "is-open" : ""}
-              onClick={() =>
-                setOpenId((current) => (current === group.id ? null : group.id))
-              }
-            >
-              <span>{String(index + 1).padStart(2, "0")}</span>
-              <strong>{group.title}</strong>
-              <em>{group.skills[0]}</em>
-            </button>
-          );
-        })}
+        <strong>{active ?? `${count} in orbit`}</strong>
       </div>
 
-      <div className="skill-rail" aria-hidden>
-        <div className="skill-rail__track">
-          {loop.map((skill, index) => (
-            <span key={`${skill}-${index}`}>{skill}</span>
-          ))}
-        </div>
-      </div>
-
-      {openGroup ? (
-        <ul className="skill-cue__open">
-          {openGroup.skills.map((skill) => (
-            <li key={skill}>{skill}</li>
-          ))}
-        </ul>
-      ) : (
-        <p className="sr-only">
-          {portfolio.skillGroups
-            .map((group) => `${group.title}: ${group.skills.join(", ")}`)
-            .join(". ")}
-        </p>
-      )}
+      <p className="sr-only">
+        {portfolio.skillGroups
+          .map((group) => `${group.title}: ${group.skills.join(", ")}`)
+          .join(". ")}
+      </p>
     </div>
   );
 }

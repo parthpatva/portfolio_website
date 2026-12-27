@@ -62,7 +62,7 @@ export function Hero() {
         <span className="hero-reel__grain" />
       </div>
 
-      <div className="site-shell hero-reel__frame">
+      <div className="site-shell hero-reel__frame hero-reel__frame--orbit">
         <div className="hero-reel__copy">
           <div className="hero-reel__meta">
             <p>{portfolio.role}</p>
